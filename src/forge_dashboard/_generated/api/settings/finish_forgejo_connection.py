@@ -87,7 +87,9 @@ def sync_detailed(
 
      Checks `state` (single use, ten minutes), exchanges `code` with the
     PKCE verifier, stores the token pair encrypted, and redirects the
-    browser to `/setup`. Anything that goes wrong stores nothing and
+    browser to `/setup`. A new link replaces any earlier one, together with
+    its client ID and the saved instance and account name, in one write.
+    Anything that goes wrong stores nothing and
     redirects to `/setup?error=<code>` (`SetupErrorCode`): the person is
     in a browser tab, and a JSON body would be a dead end. The forge's own
     error text is never echoed.
@@ -131,7 +133,9 @@ def sync(
 
      Checks `state` (single use, ten minutes), exchanges `code` with the
     PKCE verifier, stores the token pair encrypted, and redirects the
-    browser to `/setup`. Anything that goes wrong stores nothing and
+    browser to `/setup`. A new link replaces any earlier one, together with
+    its client ID and the saved instance and account name, in one write.
+    Anything that goes wrong stores nothing and
     redirects to `/setup?error=<code>` (`SetupErrorCode`): the person is
     in a browser tab, and a JSON body would be a dead end. The forge's own
     error text is never echoed.
@@ -170,7 +174,9 @@ async def asyncio_detailed(
 
      Checks `state` (single use, ten minutes), exchanges `code` with the
     PKCE verifier, stores the token pair encrypted, and redirects the
-    browser to `/setup`. Anything that goes wrong stores nothing and
+    browser to `/setup`. A new link replaces any earlier one, together with
+    its client ID and the saved instance and account name, in one write.
+    Anything that goes wrong stores nothing and
     redirects to `/setup?error=<code>` (`SetupErrorCode`): the person is
     in a browser tab, and a JSON body would be a dead end. The forge's own
     error text is never echoed.
@@ -214,7 +220,9 @@ async def asyncio(
 
      Checks `state` (single use, ten minutes), exchanges `code` with the
     PKCE verifier, stores the token pair encrypted, and redirects the
-    browser to `/setup`. Anything that goes wrong stores nothing and
+    browser to `/setup`. A new link replaces any earlier one, together with
+    its client ID and the saved instance and account name, in one write.
+    Anything that goes wrong stores nothing and
     redirects to `/setup?error=<code>` (`SetupErrorCode`): the person is
     in a browser tab, and a JSON body would be a dead end. The forge's own
     error text is never echoed.
