@@ -87,7 +87,9 @@ def sync_detailed(
     ID is stored as an installation only when it is in the connected
     user's own `GET /user/installations`, read with the linked account's
     token. Otherwise nothing is stored. Redirects to `/setup`, with
-    `?error=<code>` when nothing was stored. An owner who may not install
+    `?error=<code>` when nothing was stored, also when the install was
+    started from Settings: this redirect carries no `state` that
+    `returnTo` could be held with. An owner who may not install
     the App sends a request to the organisation's owners instead, and
     GitHub then sends the browser here with `setup_action=request` and no
     `installation_id`: that redirects to `/setup?install=requested`.
@@ -132,7 +134,9 @@ def sync(
     ID is stored as an installation only when it is in the connected
     user's own `GET /user/installations`, read with the linked account's
     token. Otherwise nothing is stored. Redirects to `/setup`, with
-    `?error=<code>` when nothing was stored. An owner who may not install
+    `?error=<code>` when nothing was stored, also when the install was
+    started from Settings: this redirect carries no `state` that
+    `returnTo` could be held with. An owner who may not install
     the App sends a request to the organisation's owners instead, and
     GitHub then sends the browser here with `setup_action=request` and no
     `installation_id`: that redirects to `/setup?install=requested`.
@@ -172,7 +176,9 @@ async def asyncio_detailed(
     ID is stored as an installation only when it is in the connected
     user's own `GET /user/installations`, read with the linked account's
     token. Otherwise nothing is stored. Redirects to `/setup`, with
-    `?error=<code>` when nothing was stored. An owner who may not install
+    `?error=<code>` when nothing was stored, also when the install was
+    started from Settings: this redirect carries no `state` that
+    `returnTo` could be held with. An owner who may not install
     the App sends a request to the organisation's owners instead, and
     GitHub then sends the browser here with `setup_action=request` and no
     `installation_id`: that redirects to `/setup?install=requested`.
@@ -217,7 +223,9 @@ async def asyncio(
     ID is stored as an installation only when it is in the connected
     user's own `GET /user/installations`, read with the linked account's
     token. Otherwise nothing is stored. Redirects to `/setup`, with
-    `?error=<code>` when nothing was stored. An owner who may not install
+    `?error=<code>` when nothing was stored, also when the install was
+    started from Settings: this redirect carries no `state` that
+    `returnTo` could be held with. An owner who may not install
     the App sends a request to the organisation's owners instead, and
     GitHub then sends the browser here with `setup_action=request` and no
     `installation_id`: that redirects to `/setup?install=requested`.
