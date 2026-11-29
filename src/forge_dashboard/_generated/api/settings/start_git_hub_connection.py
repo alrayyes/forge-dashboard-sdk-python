@@ -55,13 +55,6 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_401
 
-    if response.status_code == 409:
-        response_409 = Error.from_dict(response.json())
-
-
-
-        return response_409
-
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -88,9 +81,12 @@ def sync_detailed(
     returns GitHub's consent page URL. The browser goes there; GitHub sends
     it back to `GET /api/v1/connections/github/callback`. The token is a
     user-to-server token: it expires and its refresh token rotates, and its
-    reach is whatever the App and the account's installations allow. Fails
-    with 409 when an account is already connected. Needs
-    `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET` on the server; see
+    reach is whatever the App and the account's installations allow. With
+    an account already connected, this signs in over that link, with no
+    disconnect first. The existing link stays until the callback has stored
+    the new one, so an attempt that is denied, abandoned or fails changes
+    nothing here. Needs `GITHUB_APP_CLIENT_ID` and
+    `GITHUB_APP_CLIENT_SECRET` on the server; see
     `SettingsResponse.githubOAuthConfigured`.
 
     Raises:
@@ -123,9 +119,12 @@ def sync(
     returns GitHub's consent page URL. The browser goes there; GitHub sends
     it back to `GET /api/v1/connections/github/callback`. The token is a
     user-to-server token: it expires and its refresh token rotates, and its
-    reach is whatever the App and the account's installations allow. Fails
-    with 409 when an account is already connected. Needs
-    `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET` on the server; see
+    reach is whatever the App and the account's installations allow. With
+    an account already connected, this signs in over that link, with no
+    disconnect first. The existing link stays until the callback has stored
+    the new one, so an attempt that is denied, abandoned or fails changes
+    nothing here. Needs `GITHUB_APP_CLIENT_ID` and
+    `GITHUB_APP_CLIENT_SECRET` on the server; see
     `SettingsResponse.githubOAuthConfigured`.
 
     Raises:
@@ -153,9 +152,12 @@ async def asyncio_detailed(
     returns GitHub's consent page URL. The browser goes there; GitHub sends
     it back to `GET /api/v1/connections/github/callback`. The token is a
     user-to-server token: it expires and its refresh token rotates, and its
-    reach is whatever the App and the account's installations allow. Fails
-    with 409 when an account is already connected. Needs
-    `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET` on the server; see
+    reach is whatever the App and the account's installations allow. With
+    an account already connected, this signs in over that link, with no
+    disconnect first. The existing link stays until the callback has stored
+    the new one, so an attempt that is denied, abandoned or fails changes
+    nothing here. Needs `GITHUB_APP_CLIENT_ID` and
+    `GITHUB_APP_CLIENT_SECRET` on the server; see
     `SettingsResponse.githubOAuthConfigured`.
 
     Raises:
@@ -188,9 +190,12 @@ async def asyncio(
     returns GitHub's consent page URL. The browser goes there; GitHub sends
     it back to `GET /api/v1/connections/github/callback`. The token is a
     user-to-server token: it expires and its refresh token rotates, and its
-    reach is whatever the App and the account's installations allow. Fails
-    with 409 when an account is already connected. Needs
-    `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET` on the server; see
+    reach is whatever the App and the account's installations allow. With
+    an account already connected, this signs in over that link, with no
+    disconnect first. The existing link stays until the callback has stored
+    the new one, so an attempt that is denied, abandoned or fails changes
+    nothing here. Needs `GITHUB_APP_CLIENT_ID` and
+    `GITHUB_APP_CLIENT_SECRET` on the server; see
     `SettingsResponse.githubOAuthConfigured`.
 
     Raises:
