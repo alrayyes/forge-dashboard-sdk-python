@@ -1,5 +1,14 @@
 # Changelog
 
+## [18.0.5](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v18.0.4...v18.0.5) (2026-11-29)
+
+
+### Bug Fixes
+
+* bump mkdocs-material from 9.8.1 to 9.8.2 ([#652](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/652)) ([c47b8a6](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/c47b8a68bb9f3a18c56811887b661e1f444dadad))
+* bump ruff from 0.17.5 to 0.17.6 ([#651](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/651)) ([7adf1be](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/7adf1be22a01247ed1b9a99c2460c1eb53d36a98))
+* regenerate client from updated forge-dashboard spec ([#653](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/653)) ([0dc12c6](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/0dc12c643f48aeef1d583519a91715a66fee471c))
+
 ## [18.0.4](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v18.0.3...v18.0.4) (2026-11-27)
 
 
