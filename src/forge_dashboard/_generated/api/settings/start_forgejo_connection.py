@@ -108,7 +108,8 @@ def sync_detailed(
     `SettingsResponse.forgejoOAuthConfigured`. When the connected link was
     made with a `clientId` and `instanceUrl` is that link's instance,
     omitting `clientId` reuses the stored one. It is never reused for
-    another instance.
+    another instance. `returnTo` says which page the callback sends the
+    browser back to (`SignInReturnTo`).
 
     Args:
         body (StartForgejoConnectionRequest):
@@ -163,7 +164,8 @@ def sync(
     `SettingsResponse.forgejoOAuthConfigured`. When the connected link was
     made with a `clientId` and `instanceUrl` is that link's instance,
     omitting `clientId` reuses the stored one. It is never reused for
-    another instance.
+    another instance. `returnTo` says which page the callback sends the
+    browser back to (`SignInReturnTo`).
 
     Args:
         body (StartForgejoConnectionRequest):
@@ -213,7 +215,8 @@ async def asyncio_detailed(
     `SettingsResponse.forgejoOAuthConfigured`. When the connected link was
     made with a `clientId` and `instanceUrl` is that link's instance,
     omitting `clientId` reuses the stored one. It is never reused for
-    another instance.
+    another instance. `returnTo` says which page the callback sends the
+    browser back to (`SignInReturnTo`).
 
     Args:
         body (StartForgejoConnectionRequest):
@@ -268,7 +271,8 @@ async def asyncio(
     `SettingsResponse.forgejoOAuthConfigured`. When the connected link was
     made with a `clientId` and `instanceUrl` is that link's instance,
     omitting `clientId` reuses the stored one. It is never reused for
-    another instance.
+    another instance. `returnTo` says which page the callback sends the
+    browser back to (`SignInReturnTo`).
 
     Args:
         body (StartForgejoConnectionRequest):

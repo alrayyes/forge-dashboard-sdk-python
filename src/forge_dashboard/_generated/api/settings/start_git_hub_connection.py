@@ -10,14 +10,19 @@ from ... import errors
 
 from ...models.connection_authorize_response import ConnectionAuthorizeResponse
 from ...models.error import Error
+from ...models.start_git_hub_connection_request import StartGitHubConnectionRequest
+from ...types import UNSET, Unset
 from typing import cast
 
 
 
 def _get_kwargs(
-    
+    *,
+    body: StartGitHubConnectionRequest | Unset = UNSET,
+
 ) -> dict[str, Any]:
-    
+    headers: dict[str, Any] = {}
+
 
     
 
@@ -28,7 +33,13 @@ def _get_kwargs(
         "url": "/api/v1/connections/github",
     }
 
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
+    headers["Content-Type"] = "application/json"
+
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -73,6 +84,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    body: StartGitHubConnectionRequest | Unset = UNSET,
 
 ) -> Response[ConnectionAuthorizeResponse | Error]:
     """ Start linking a GitHub account through the GitHub App
@@ -87,7 +99,12 @@ def sync_detailed(
     the new one, so an attempt that is denied, abandoned or fails changes
     nothing here. Needs `GITHUB_APP_CLIENT_ID` and
     `GITHUB_APP_CLIENT_SECRET` on the server; see
-    `SettingsResponse.githubOAuthConfigured`.
+    `SettingsResponse.githubOAuthConfigured`. `returnTo` says which page
+    the callback sends the browser back to (`SignInReturnTo`). The body is
+    optional.
+
+    Args:
+        body (StartGitHubConnectionRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -99,7 +116,8 @@ def sync_detailed(
 
 
     kwargs = _get_kwargs(
-        
+        body=body,
+
     )
 
     response = client.get_httpx_client().request(
@@ -111,6 +129,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    body: StartGitHubConnectionRequest | Unset = UNSET,
 
 ) -> ConnectionAuthorizeResponse | Error | None:
     """ Start linking a GitHub account through the GitHub App
@@ -125,7 +144,12 @@ def sync(
     the new one, so an attempt that is denied, abandoned or fails changes
     nothing here. Needs `GITHUB_APP_CLIENT_ID` and
     `GITHUB_APP_CLIENT_SECRET` on the server; see
-    `SettingsResponse.githubOAuthConfigured`.
+    `SettingsResponse.githubOAuthConfigured`. `returnTo` says which page
+    the callback sends the browser back to (`SignInReturnTo`). The body is
+    optional.
+
+    Args:
+        body (StartGitHubConnectionRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -138,12 +162,14 @@ def sync(
 
     return sync_detailed(
         client=client,
+body=body,
 
     ).parsed
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    body: StartGitHubConnectionRequest | Unset = UNSET,
 
 ) -> Response[ConnectionAuthorizeResponse | Error]:
     """ Start linking a GitHub account through the GitHub App
@@ -158,7 +184,12 @@ async def asyncio_detailed(
     the new one, so an attempt that is denied, abandoned or fails changes
     nothing here. Needs `GITHUB_APP_CLIENT_ID` and
     `GITHUB_APP_CLIENT_SECRET` on the server; see
-    `SettingsResponse.githubOAuthConfigured`.
+    `SettingsResponse.githubOAuthConfigured`. `returnTo` says which page
+    the callback sends the browser back to (`SignInReturnTo`). The body is
+    optional.
+
+    Args:
+        body (StartGitHubConnectionRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -170,7 +201,8 @@ async def asyncio_detailed(
 
 
     kwargs = _get_kwargs(
-        
+        body=body,
+
     )
 
     response = await client.get_async_httpx_client().request(
@@ -182,6 +214,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    body: StartGitHubConnectionRequest | Unset = UNSET,
 
 ) -> ConnectionAuthorizeResponse | Error | None:
     """ Start linking a GitHub account through the GitHub App
@@ -196,7 +229,12 @@ async def asyncio(
     the new one, so an attempt that is denied, abandoned or fails changes
     nothing here. Needs `GITHUB_APP_CLIENT_ID` and
     `GITHUB_APP_CLIENT_SECRET` on the server; see
-    `SettingsResponse.githubOAuthConfigured`.
+    `SettingsResponse.githubOAuthConfigured`. `returnTo` says which page
+    the callback sends the browser back to (`SignInReturnTo`). The body is
+    optional.
+
+    Args:
+        body (StartGitHubConnectionRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -209,5 +247,6 @@ async def asyncio(
 
     return (await asyncio_detailed(
         client=client,
+body=body,
 
     )).parsed
