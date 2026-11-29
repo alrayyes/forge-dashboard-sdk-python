@@ -102,8 +102,11 @@ def sync_detailed(
     `/settings.html?error=<code>&forge=forgejo#connections`. `<code>` is a
     `SetupErrorCode`. Every answer uses up the `state`, a denied consent
     included. When `state` is missing, unknown, used or older than ten
-    minutes (or the server restarted since), the browser goes to
-    `/setup?error=<code>`, wherever the sign-in was started.
+    minutes (or the server restarted, or the forge was disconnected,
+    since), the browser goes to `/setup?error=<code>`, wherever the sign-in
+    was started. A disconnect that lands while the code is being exchanged
+    wins too: nothing is stored, and the browser goes to the page the
+    sign-in was started from with `invalid_state`.
 
     Args:
         code (str | Unset):
@@ -159,8 +162,11 @@ def sync(
     `/settings.html?error=<code>&forge=forgejo#connections`. `<code>` is a
     `SetupErrorCode`. Every answer uses up the `state`, a denied consent
     included. When `state` is missing, unknown, used or older than ten
-    minutes (or the server restarted since), the browser goes to
-    `/setup?error=<code>`, wherever the sign-in was started.
+    minutes (or the server restarted, or the forge was disconnected,
+    since), the browser goes to `/setup?error=<code>`, wherever the sign-in
+    was started. A disconnect that lands while the code is being exchanged
+    wins too: nothing is stored, and the browser goes to the page the
+    sign-in was started from with `invalid_state`.
 
     Args:
         code (str | Unset):
@@ -211,8 +217,11 @@ async def asyncio_detailed(
     `/settings.html?error=<code>&forge=forgejo#connections`. `<code>` is a
     `SetupErrorCode`. Every answer uses up the `state`, a denied consent
     included. When `state` is missing, unknown, used or older than ten
-    minutes (or the server restarted since), the browser goes to
-    `/setup?error=<code>`, wherever the sign-in was started.
+    minutes (or the server restarted, or the forge was disconnected,
+    since), the browser goes to `/setup?error=<code>`, wherever the sign-in
+    was started. A disconnect that lands while the code is being exchanged
+    wins too: nothing is stored, and the browser goes to the page the
+    sign-in was started from with `invalid_state`.
 
     Args:
         code (str | Unset):
@@ -268,8 +277,11 @@ async def asyncio(
     `/settings.html?error=<code>&forge=forgejo#connections`. `<code>` is a
     `SetupErrorCode`. Every answer uses up the `state`, a denied consent
     included. When `state` is missing, unknown, used or older than ten
-    minutes (or the server restarted since), the browser goes to
-    `/setup?error=<code>`, wherever the sign-in was started.
+    minutes (or the server restarted, or the forge was disconnected,
+    since), the browser goes to `/setup?error=<code>`, wherever the sign-in
+    was started. A disconnect that lands while the code is being exchanged
+    wins too: nothing is stored, and the browser goes to the page the
+    sign-in was started from with `invalid_state`.
 
     Args:
         code (str | Unset):

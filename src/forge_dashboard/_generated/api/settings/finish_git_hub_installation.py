@@ -86,7 +86,8 @@ def sync_detailed(
     `installation_id` and `setup_action`. The redirect is not trusted: the
     ID is stored as an installation only when it is in the connected
     user's own `GET /user/installations`, read with the linked account's
-    token. Otherwise nothing is stored. Redirects to `/setup`, with
+    token. Otherwise nothing is stored, and neither is it when GitHub is
+    disconnected while it is being checked. Redirects to `/setup`, with
     `?error=<code>` when nothing was stored, also when the install was
     started from Settings: this redirect carries no `state` that
     `returnTo` could be held with. An owner who may not install
@@ -133,7 +134,8 @@ def sync(
     `installation_id` and `setup_action`. The redirect is not trusted: the
     ID is stored as an installation only when it is in the connected
     user's own `GET /user/installations`, read with the linked account's
-    token. Otherwise nothing is stored. Redirects to `/setup`, with
+    token. Otherwise nothing is stored, and neither is it when GitHub is
+    disconnected while it is being checked. Redirects to `/setup`, with
     `?error=<code>` when nothing was stored, also when the install was
     started from Settings: this redirect carries no `state` that
     `returnTo` could be held with. An owner who may not install
@@ -175,7 +177,8 @@ async def asyncio_detailed(
     `installation_id` and `setup_action`. The redirect is not trusted: the
     ID is stored as an installation only when it is in the connected
     user's own `GET /user/installations`, read with the linked account's
-    token. Otherwise nothing is stored. Redirects to `/setup`, with
+    token. Otherwise nothing is stored, and neither is it when GitHub is
+    disconnected while it is being checked. Redirects to `/setup`, with
     `?error=<code>` when nothing was stored, also when the install was
     started from Settings: this redirect carries no `state` that
     `returnTo` could be held with. An owner who may not install
@@ -222,7 +225,8 @@ async def asyncio(
     `installation_id` and `setup_action`. The redirect is not trusted: the
     ID is stored as an installation only when it is in the connected
     user's own `GET /user/installations`, read with the linked account's
-    token. Otherwise nothing is stored. Redirects to `/setup`, with
+    token. Otherwise nothing is stored, and neither is it when GitHub is
+    disconnected while it is being checked. Redirects to `/setup`, with
     `?error=<code>` when nothing was stored, also when the install was
     started from Settings: this redirect carries no `state` that
     `returnTo` could be held with. An owner who may not install
