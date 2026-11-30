@@ -98,7 +98,9 @@ def sync_detailed(
     after the consent was approved can leave the old link working only
     until its access token expires. Sign in again then.
     An attempt may name another instance, and the link moves there when it
-    finishes. `PUT /api/v1/settings` still refuses to change `forgejoUrl`
+    finishes, deleting the Forgejo choices made per repository (armed
+    auto-merges and queued actions included). Saving another `forgejoUrl`
+    does the same. `PUT /api/v1/settings` still refuses to change `forgejoUrl`
     while an account is connected. Replaces pasting a Forgejo token. The
     owner creates a public OAuth client on their own instance
     and names its Client ID in `clientId`: no secret, PKCE only, scopes
@@ -154,7 +156,9 @@ def sync(
     after the consent was approved can leave the old link working only
     until its access token expires. Sign in again then.
     An attempt may name another instance, and the link moves there when it
-    finishes. `PUT /api/v1/settings` still refuses to change `forgejoUrl`
+    finishes, deleting the Forgejo choices made per repository (armed
+    auto-merges and queued actions included). Saving another `forgejoUrl`
+    does the same. `PUT /api/v1/settings` still refuses to change `forgejoUrl`
     while an account is connected. Replaces pasting a Forgejo token. The
     owner creates a public OAuth client on their own instance
     and names its Client ID in `clientId`: no secret, PKCE only, scopes
@@ -205,7 +209,9 @@ async def asyncio_detailed(
     after the consent was approved can leave the old link working only
     until its access token expires. Sign in again then.
     An attempt may name another instance, and the link moves there when it
-    finishes. `PUT /api/v1/settings` still refuses to change `forgejoUrl`
+    finishes, deleting the Forgejo choices made per repository (armed
+    auto-merges and queued actions included). Saving another `forgejoUrl`
+    does the same. `PUT /api/v1/settings` still refuses to change `forgejoUrl`
     while an account is connected. Replaces pasting a Forgejo token. The
     owner creates a public OAuth client on their own instance
     and names its Client ID in `clientId`: no secret, PKCE only, scopes
@@ -261,7 +267,9 @@ async def asyncio(
     after the consent was approved can leave the old link working only
     until its access token expires. Sign in again then.
     An attempt may name another instance, and the link moves there when it
-    finishes. `PUT /api/v1/settings` still refuses to change `forgejoUrl`
+    finishes, deleting the Forgejo choices made per repository (armed
+    auto-merges and queued actions included). Saving another `forgejoUrl`
+    does the same. `PUT /api/v1/settings` still refuses to change `forgejoUrl`
     while an account is connected. Replaces pasting a Forgejo token. The
     owner creates a public OAuth client on their own instance
     and names its Client ID in `clientId`: no secret, PKCE only, scopes
