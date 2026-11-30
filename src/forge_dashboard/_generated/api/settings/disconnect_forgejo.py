@@ -71,7 +71,8 @@ def sync_detailed(
     fallback, and it works with or without a sign-in. The dashboard stops
     reading Forgejo at once, and a pending sign-in can no longer finish.
     GitHub, the webhook token and secret, and the choices made per
-    repository stay. Forgejo has no token revocation endpoint, so the grant
+    repository stay. The Forgejo ones are deleted if a different instance is
+    saved later. Forgejo has no token revocation endpoint, so the grant
     stays at the instance until it is removed under Settings, Applications,
     Authorized OAuth2 Applications. Webhooks registered there stay too.
     Passkey sign-in is unaffected.
@@ -107,7 +108,8 @@ def sync(
     fallback, and it works with or without a sign-in. The dashboard stops
     reading Forgejo at once, and a pending sign-in can no longer finish.
     GitHub, the webhook token and secret, and the choices made per
-    repository stay. Forgejo has no token revocation endpoint, so the grant
+    repository stay. The Forgejo ones are deleted if a different instance is
+    saved later. Forgejo has no token revocation endpoint, so the grant
     stays at the instance until it is removed under Settings, Applications,
     Authorized OAuth2 Applications. Webhooks registered there stay too.
     Passkey sign-in is unaffected.
@@ -138,7 +140,8 @@ async def asyncio_detailed(
     fallback, and it works with or without a sign-in. The dashboard stops
     reading Forgejo at once, and a pending sign-in can no longer finish.
     GitHub, the webhook token and secret, and the choices made per
-    repository stay. Forgejo has no token revocation endpoint, so the grant
+    repository stay. The Forgejo ones are deleted if a different instance is
+    saved later. Forgejo has no token revocation endpoint, so the grant
     stays at the instance until it is removed under Settings, Applications,
     Authorized OAuth2 Applications. Webhooks registered there stay too.
     Passkey sign-in is unaffected.
@@ -174,7 +177,8 @@ async def asyncio(
     fallback, and it works with or without a sign-in. The dashboard stops
     reading Forgejo at once, and a pending sign-in can no longer finish.
     GitHub, the webhook token and secret, and the choices made per
-    repository stay. Forgejo has no token revocation endpoint, so the grant
+    repository stay. The Forgejo ones are deleted if a different instance is
+    saved later. Forgejo has no token revocation endpoint, so the grant
     stays at the instance until it is removed under Settings, Applications,
     Authorized OAuth2 Applications. Webhooks registered there stay too.
     Passkey sign-in is unaffected.
