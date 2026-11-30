@@ -76,6 +76,9 @@ def sync_detailed(
     `github.installations` is the signed-in GitHub account's own
     installations of the App, read live with its token; when GitHub can't
     be asked it is empty and `installationsUnavailable` is true.
+    It stores nothing, with one exception: after a sign-in that ended in
+    `installations_unavailable`, the first read that lists them saves them
+    before answering.
     Repository counts come from the last refresh of the board, and
     `refreshed` says whether one has finished since this process started,
     so zero before that means "not known yet", not "none". It is also
@@ -113,6 +116,9 @@ def sync(
     `github.installations` is the signed-in GitHub account's own
     installations of the App, read live with its token; when GitHub can't
     be asked it is empty and `installationsUnavailable` is true.
+    It stores nothing, with one exception: after a sign-in that ended in
+    `installations_unavailable`, the first read that lists them saves them
+    before answering.
     Repository counts come from the last refresh of the board, and
     `refreshed` says whether one has finished since this process started,
     so zero before that means "not known yet", not "none". It is also
@@ -145,6 +151,9 @@ async def asyncio_detailed(
     `github.installations` is the signed-in GitHub account's own
     installations of the App, read live with its token; when GitHub can't
     be asked it is empty and `installationsUnavailable` is true.
+    It stores nothing, with one exception: after a sign-in that ended in
+    `installations_unavailable`, the first read that lists them saves them
+    before answering.
     Repository counts come from the last refresh of the board, and
     `refreshed` says whether one has finished since this process started,
     so zero before that means "not known yet", not "none". It is also
@@ -182,6 +191,9 @@ async def asyncio(
     `github.installations` is the signed-in GitHub account's own
     installations of the App, read live with its token; when GitHub can't
     be asked it is empty and `installationsUnavailable` is true.
+    It stores nothing, with one exception: after a sign-in that ended in
+    `installations_unavailable`, the first read that lists them saves them
+    before answering.
     Repository counts come from the last refresh of the board, and
     `refreshed` says whether one has finished since this process started,
     so zero before that means "not known yet", not "none". It is also
