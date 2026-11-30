@@ -87,9 +87,18 @@ def sync_detailed(
 
      Checks `state` (single use, ten minutes), exchanges `code` with the
     PKCE verifier, reads the account's login, stores the token pair
-    encrypted, and redirects the browser to the page the sign-in was
-    started from. Anything that goes wrong stores nothing and redirects
-    there with an error code.
+    encrypted, saves the App's installations the account already has
+    (`GET /user/installations`), and redirects the browser to the page the
+    sign-in was started from. Anything that goes wrong before the tokens
+    are stored stores nothing and redirects there with an error code.
+
+    A suspended installation is saved as suspended, which reads skip. One
+    saved already keeps whether it is enabled, except that a suspended one
+    GitHub no longer lists as suspended is enabled again. When the
+    installations can't be listed or saved, the account stays linked and
+    the browser goes there with `installations_unavailable`; the next `GET
+    /api/v1/setup` that can list them saves them, unless the server has
+    restarted since.
 
     Where the browser goes was fixed when the sign-in started
     (`returnTo`), held by the server with `state`; nothing in this request
@@ -144,9 +153,18 @@ def sync(
 
      Checks `state` (single use, ten minutes), exchanges `code` with the
     PKCE verifier, reads the account's login, stores the token pair
-    encrypted, and redirects the browser to the page the sign-in was
-    started from. Anything that goes wrong stores nothing and redirects
-    there with an error code.
+    encrypted, saves the App's installations the account already has
+    (`GET /user/installations`), and redirects the browser to the page the
+    sign-in was started from. Anything that goes wrong before the tokens
+    are stored stores nothing and redirects there with an error code.
+
+    A suspended installation is saved as suspended, which reads skip. One
+    saved already keeps whether it is enabled, except that a suspended one
+    GitHub no longer lists as suspended is enabled again. When the
+    installations can't be listed or saved, the account stays linked and
+    the browser goes there with `installations_unavailable`; the next `GET
+    /api/v1/setup` that can list them saves them, unless the server has
+    restarted since.
 
     Where the browser goes was fixed when the sign-in started
     (`returnTo`), held by the server with `state`; nothing in this request
@@ -196,9 +214,18 @@ async def asyncio_detailed(
 
      Checks `state` (single use, ten minutes), exchanges `code` with the
     PKCE verifier, reads the account's login, stores the token pair
-    encrypted, and redirects the browser to the page the sign-in was
-    started from. Anything that goes wrong stores nothing and redirects
-    there with an error code.
+    encrypted, saves the App's installations the account already has
+    (`GET /user/installations`), and redirects the browser to the page the
+    sign-in was started from. Anything that goes wrong before the tokens
+    are stored stores nothing and redirects there with an error code.
+
+    A suspended installation is saved as suspended, which reads skip. One
+    saved already keeps whether it is enabled, except that a suspended one
+    GitHub no longer lists as suspended is enabled again. When the
+    installations can't be listed or saved, the account stays linked and
+    the browser goes there with `installations_unavailable`; the next `GET
+    /api/v1/setup` that can list them saves them, unless the server has
+    restarted since.
 
     Where the browser goes was fixed when the sign-in started
     (`returnTo`), held by the server with `state`; nothing in this request
@@ -253,9 +280,18 @@ async def asyncio(
 
      Checks `state` (single use, ten minutes), exchanges `code` with the
     PKCE verifier, reads the account's login, stores the token pair
-    encrypted, and redirects the browser to the page the sign-in was
-    started from. Anything that goes wrong stores nothing and redirects
-    there with an error code.
+    encrypted, saves the App's installations the account already has
+    (`GET /user/installations`), and redirects the browser to the page the
+    sign-in was started from. Anything that goes wrong before the tokens
+    are stored stores nothing and redirects there with an error code.
+
+    A suspended installation is saved as suspended, which reads skip. One
+    saved already keeps whether it is enabled, except that a suspended one
+    GitHub no longer lists as suspended is enabled again. When the
+    installations can't be listed or saved, the account stays linked and
+    the browser goes there with `installations_unavailable`; the next `GET
+    /api/v1/setup` that can list them saves them, unless the server has
+    restarted since.
 
     Where the browser goes was fixed when the sign-in started
     (`returnTo`), held by the server with `state`; nothing in this request

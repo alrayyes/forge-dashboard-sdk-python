@@ -99,8 +99,8 @@ def sync_detailed(
             the only way to update the username fields without having to
             resubmit a token you don't want to re-paste. githubAppInstallationId
             is different: a plain replace like githubUsername, not coalesced —
-            0 or omitted really does disconnect the App. Rejected (400) if
-            the server has no GitHub App configured (see
+            0 or omitted really does disconnect the App. A new ID is rejected
+            (400) if the server has no GitHub App configured (see
             SettingsResponse.githubAppConfigured). Theme isn't settable
             here at all — see PUT /api/v1/settings/theme.
 
@@ -145,8 +145,8 @@ def sync(
             the only way to update the username fields without having to
             resubmit a token you don't want to re-paste. githubAppInstallationId
             is different: a plain replace like githubUsername, not coalesced —
-            0 or omitted really does disconnect the App. Rejected (400) if
-            the server has no GitHub App configured (see
+            0 or omitted really does disconnect the App. A new ID is rejected
+            (400) if the server has no GitHub App configured (see
             SettingsResponse.githubAppConfigured). Theme isn't settable
             here at all — see PUT /api/v1/settings/theme.
 
@@ -186,8 +186,8 @@ async def asyncio_detailed(
             the only way to update the username fields without having to
             resubmit a token you don't want to re-paste. githubAppInstallationId
             is different: a plain replace like githubUsername, not coalesced —
-            0 or omitted really does disconnect the App. Rejected (400) if
-            the server has no GitHub App configured (see
+            0 or omitted really does disconnect the App. A new ID is rejected
+            (400) if the server has no GitHub App configured (see
             SettingsResponse.githubAppConfigured). Theme isn't settable
             here at all — see PUT /api/v1/settings/theme.
 
@@ -232,8 +232,8 @@ async def asyncio(
             the only way to update the username fields without having to
             resubmit a token you don't want to re-paste. githubAppInstallationId
             is different: a plain replace like githubUsername, not coalesced —
-            0 or omitted really does disconnect the App. Rejected (400) if
-            the server has no GitHub App configured (see
+            0 or omitted really does disconnect the App. A new ID is rejected
+            (400) if the server has no GitHub App configured (see
             SettingsResponse.githubAppConfigured). Theme isn't settable
             here at all — see PUT /api/v1/settings/theme.
 
