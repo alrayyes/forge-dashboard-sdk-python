@@ -10,6 +10,8 @@ from ..types import UNSET, Unset
 
 from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.setup_forgejo_choices import SetupForgejoChoices
 
 
 
@@ -30,6 +32,8 @@ class SetupForgejo:
             account (str):
             repository_count (int): Repositories the board sees on Forgejo as of its last refresh.
             reachable (bool): Whether the last refresh reached the instance. True while there has been none.
+            choices (None | SetupForgejoChoices): Null when no Forgejo per-repository choices are stored. Otherwise
+                some are, whether or not an account is linked.
      """
 
     redirect_uri: str
@@ -39,6 +43,7 @@ class SetupForgejo:
     account: str
     repository_count: int
     reachable: bool
+    choices: None | SetupForgejoChoices
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -46,6 +51,7 @@ class SetupForgejo:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.setup_forgejo_choices import SetupForgejoChoices # noqa: PLC0415
         redirect_uri = self.redirect_uri
 
         scopes = self.scopes
@@ -62,6 +68,12 @@ class SetupForgejo:
 
         reachable = self.reachable
 
+        choices: dict[str, Any] | None
+        if isinstance(self.choices, SetupForgejoChoices):
+            choices = self.choices.to_dict()
+        else:
+            choices = self.choices
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -73,6 +85,7 @@ class SetupForgejo:
             "account": account,
             "repositoryCount": repository_count,
             "reachable": reachable,
+            "choices": choices,
         })
 
         return field_dict
@@ -81,6 +94,7 @@ class SetupForgejo:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.setup_forgejo_choices import SetupForgejoChoices # noqa: PLC0415
         d = dict(src_dict)
         redirect_uri = d.pop("redirectUri")
 
@@ -97,6 +111,24 @@ class SetupForgejo:
 
         reachable = d.pop("reachable")
 
+        def _parse_choices(data: object) -> None | SetupForgejoChoices:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                choices_type_0 = SetupForgejoChoices.from_dict(data)
+
+
+
+                return choices_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | SetupForgejoChoices, data)
+
+        choices = _parse_choices(d.pop("choices"))
+
+
         setup_forgejo = cls(
             redirect_uri=redirect_uri,
             scopes=scopes,
@@ -105,6 +137,7 @@ class SetupForgejo:
             account=account,
             repository_count=repository_count,
             reachable=reachable,
+            choices=choices,
         )
 
 
