@@ -27,8 +27,9 @@ class SettingsRequest:
     already saved for that forge rather than clearing it — this is
     the only way to update the username fields without having to
     resubmit a token you don't want to re-paste. githubAppInstallationId
-    is different: a plain replace like githubUsername, not coalesced —
-    0 or omitted really does disconnect the App. A new ID is rejected
+    is different: not coalesced. 0 or omitted removes the installation
+    that SettingsResponse reports and no other, so with another enabled
+    one saved the response reports that next one. A new ID is rejected
     (400) if the server has no GitHub App configured (see
     SettingsResponse.githubAppConfigured). Theme isn't settable
     here at all — see PUT /api/v1/settings/theme.
@@ -36,9 +37,9 @@ class SettingsRequest:
         Attributes:
             github_token (str | Unset):
             github_username (str | Unset):
-            github_app_installation_id (int | Unset): 0 means none. A negative or non-integer value is a 400 naming
-                this field, as is a value other than 0 or the saved one on a
-                server with no GitHub App configured.
+            github_app_installation_id (int | Unset): 0 removes the reported installation. A negative or non-integer
+                value is a 400 naming this field, as is a value other than 0 or the
+                saved one on a server with no GitHub App configured.
             forgejo_url (str | Unset): Required, once the save is merged with what is already stored,
                 whenever a Forgejo token or username is set. That depends on
                 stored state, so a schema alone can't express it: a save that
