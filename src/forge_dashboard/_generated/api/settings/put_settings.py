@@ -90,7 +90,9 @@ def sync_detailed(
     whatever's already saved" rather than "clear it" — the only
     sensible behavior for a field the browser is never shown the
     current value of. Saving triggers that user's dashboard to start
-    refreshing from the new configuration.
+    refreshing from the new configuration. The response holds what is
+    saved afterwards, as a following `GET /api/v1/settings` reports it,
+    so `githubAppInstallationId` can differ from the one sent.
 
     Args:
         body (SettingsRequest): Replaces the signed-in user's saved GitHub/Forgejo configuration.
@@ -98,8 +100,9 @@ def sync_detailed(
             already saved for that forge rather than clearing it — this is
             the only way to update the username fields without having to
             resubmit a token you don't want to re-paste. githubAppInstallationId
-            is different: a plain replace like githubUsername, not coalesced —
-            0 or omitted really does disconnect the App. A new ID is rejected
+            is different: not coalesced. 0 or omitted removes the installation
+            that SettingsResponse reports and no other, so with another enabled
+            one saved the response reports that next one. A new ID is rejected
             (400) if the server has no GitHub App configured (see
             SettingsResponse.githubAppConfigured). Theme isn't settable
             here at all — see PUT /api/v1/settings/theme.
@@ -136,7 +139,9 @@ def sync(
     whatever's already saved" rather than "clear it" — the only
     sensible behavior for a field the browser is never shown the
     current value of. Saving triggers that user's dashboard to start
-    refreshing from the new configuration.
+    refreshing from the new configuration. The response holds what is
+    saved afterwards, as a following `GET /api/v1/settings` reports it,
+    so `githubAppInstallationId` can differ from the one sent.
 
     Args:
         body (SettingsRequest): Replaces the signed-in user's saved GitHub/Forgejo configuration.
@@ -144,8 +149,9 @@ def sync(
             already saved for that forge rather than clearing it — this is
             the only way to update the username fields without having to
             resubmit a token you don't want to re-paste. githubAppInstallationId
-            is different: a plain replace like githubUsername, not coalesced —
-            0 or omitted really does disconnect the App. A new ID is rejected
+            is different: not coalesced. 0 or omitted removes the installation
+            that SettingsResponse reports and no other, so with another enabled
+            one saved the response reports that next one. A new ID is rejected
             (400) if the server has no GitHub App configured (see
             SettingsResponse.githubAppConfigured). Theme isn't settable
             here at all — see PUT /api/v1/settings/theme.
@@ -177,7 +183,9 @@ async def asyncio_detailed(
     whatever's already saved" rather than "clear it" — the only
     sensible behavior for a field the browser is never shown the
     current value of. Saving triggers that user's dashboard to start
-    refreshing from the new configuration.
+    refreshing from the new configuration. The response holds what is
+    saved afterwards, as a following `GET /api/v1/settings` reports it,
+    so `githubAppInstallationId` can differ from the one sent.
 
     Args:
         body (SettingsRequest): Replaces the signed-in user's saved GitHub/Forgejo configuration.
@@ -185,8 +193,9 @@ async def asyncio_detailed(
             already saved for that forge rather than clearing it — this is
             the only way to update the username fields without having to
             resubmit a token you don't want to re-paste. githubAppInstallationId
-            is different: a plain replace like githubUsername, not coalesced —
-            0 or omitted really does disconnect the App. A new ID is rejected
+            is different: not coalesced. 0 or omitted removes the installation
+            that SettingsResponse reports and no other, so with another enabled
+            one saved the response reports that next one. A new ID is rejected
             (400) if the server has no GitHub App configured (see
             SettingsResponse.githubAppConfigured). Theme isn't settable
             here at all — see PUT /api/v1/settings/theme.
@@ -223,7 +232,9 @@ async def asyncio(
     whatever's already saved" rather than "clear it" — the only
     sensible behavior for a field the browser is never shown the
     current value of. Saving triggers that user's dashboard to start
-    refreshing from the new configuration.
+    refreshing from the new configuration. The response holds what is
+    saved afterwards, as a following `GET /api/v1/settings` reports it,
+    so `githubAppInstallationId` can differ from the one sent.
 
     Args:
         body (SettingsRequest): Replaces the signed-in user's saved GitHub/Forgejo configuration.
@@ -231,8 +242,9 @@ async def asyncio(
             already saved for that forge rather than clearing it — this is
             the only way to update the username fields without having to
             resubmit a token you don't want to re-paste. githubAppInstallationId
-            is different: a plain replace like githubUsername, not coalesced —
-            0 or omitted really does disconnect the App. A new ID is rejected
+            is different: not coalesced. 0 or omitted removes the installation
+            that SettingsResponse reports and no other, so with another enabled
+            one saved the response reports that next one. A new ID is rejected
             (400) if the server has no GitHub App configured (see
             SettingsResponse.githubAppConfigured). Theme isn't settable
             here at all — see PUT /api/v1/settings/theme.

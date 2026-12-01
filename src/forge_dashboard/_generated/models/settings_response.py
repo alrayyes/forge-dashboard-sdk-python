@@ -33,8 +33,8 @@ class SettingsResponse:
         Attributes:
             github_username (str): Used as a token-free public-repos fallback when no GitHub token is set.
             github_token_set (bool): Whether a GitHub token is currently saved.
-            github_app_installation_id (int): The installation ID of the server's GitHub App that this user
-                has connected, or 0 if none. Not a
+            github_app_installation_id (int): The first enabled installation of the server's GitHub App that
+                this user has saved, or 0 if none is enabled. Not a
                 secret — it's an opaque integer GitHub already shows the
                 user on its own installation settings page — so, unlike
                 githubTokenSet, this round-trips as a plain value. Takes
