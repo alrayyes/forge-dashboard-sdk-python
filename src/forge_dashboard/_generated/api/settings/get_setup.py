@@ -74,8 +74,10 @@ def sync_detailed(
     which state a forge is in and whether Continue is enabled. Reads no
     secret: a Forgejo Client ID is public, tokens are never returned.
     `github.installations` is the signed-in GitHub account's own
-    installations of the App, read live with its token; when GitHub can't
-    be asked it is empty and `installationsUnavailable` is true.
+    installations of the App, read live with its token. When GitHub can't
+    be asked, `installationsUnavailable` is true and the list holds only
+    the installations this server has saved, as it last stored them. It is
+    empty without a linked account.
     It stores nothing, with one exception: after a sign-in that ended in
     `installations_unavailable`, the first read that lists them saves them
     before answering.
@@ -114,8 +116,10 @@ def sync(
     which state a forge is in and whether Continue is enabled. Reads no
     secret: a Forgejo Client ID is public, tokens are never returned.
     `github.installations` is the signed-in GitHub account's own
-    installations of the App, read live with its token; when GitHub can't
-    be asked it is empty and `installationsUnavailable` is true.
+    installations of the App, read live with its token. When GitHub can't
+    be asked, `installationsUnavailable` is true and the list holds only
+    the installations this server has saved, as it last stored them. It is
+    empty without a linked account.
     It stores nothing, with one exception: after a sign-in that ended in
     `installations_unavailable`, the first read that lists them saves them
     before answering.
@@ -149,8 +153,10 @@ async def asyncio_detailed(
     which state a forge is in and whether Continue is enabled. Reads no
     secret: a Forgejo Client ID is public, tokens are never returned.
     `github.installations` is the signed-in GitHub account's own
-    installations of the App, read live with its token; when GitHub can't
-    be asked it is empty and `installationsUnavailable` is true.
+    installations of the App, read live with its token. When GitHub can't
+    be asked, `installationsUnavailable` is true and the list holds only
+    the installations this server has saved, as it last stored them. It is
+    empty without a linked account.
     It stores nothing, with one exception: after a sign-in that ended in
     `installations_unavailable`, the first read that lists them saves them
     before answering.
@@ -189,8 +195,10 @@ async def asyncio(
     which state a forge is in and whether Continue is enabled. Reads no
     secret: a Forgejo Client ID is public, tokens are never returned.
     `github.installations` is the signed-in GitHub account's own
-    installations of the App, read live with its token; when GitHub can't
-    be asked it is empty and `installationsUnavailable` is true.
+    installations of the App, read live with its token. When GitHub can't
+    be asked, `installationsUnavailable` is true and the list holds only
+    the installations this server has saved, as it last stored them. It is
+    empty without a linked account.
     It stores nothing, with one exception: after a sign-in that ended in
     `installations_unavailable`, the first read that lists them saves them
     before answering.
