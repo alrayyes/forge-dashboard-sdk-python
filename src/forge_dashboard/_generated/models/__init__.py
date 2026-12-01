@@ -138,6 +138,7 @@ from .settings_response_theme import SettingsResponseTheme
 from .settings_summary import SettingsSummary
 from .settings_summary_theme import SettingsSummaryTheme
 from .setup_forgejo import SetupForgejo
+from .setup_forgejo_choices import SetupForgejoChoices
 from .setup_git_hub import SetupGitHub
 from .setup_installation import SetupInstallation
 from .setup_response import SetupResponse
@@ -299,6 +300,7 @@ __all__ = (
     "SettingsSummary",
     "SettingsSummaryTheme",
     "SetupForgejo",
+    "SetupForgejoChoices",
     "SetupGitHub",
     "SetupInstallation",
     "SetupResponse",
