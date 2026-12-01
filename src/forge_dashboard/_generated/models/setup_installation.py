@@ -23,13 +23,19 @@ class SetupInstallation:
     """ 
         Attributes:
             id (int):
-            account_login (str):
-            saved (bool): Whether this installation is the one the board reads.
+            account_login (str): The account or organization the App is installed on. It can be
+                empty when `installationsUnavailable` is true, for an installation
+                saved without its account name.
+            saved (bool): Whether this server has saved the installation.
+            suspended (bool): Whether GitHub has the installation suspended, as GitHub lists it
+                on this read. When `installationsUnavailable` is true, it is what
+                this server last stored.
      """
 
     id: int
     account_login: str
     saved: bool
+    suspended: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -43,6 +49,8 @@ class SetupInstallation:
 
         saved = self.saved
 
+        suspended = self.suspended
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -50,6 +58,7 @@ class SetupInstallation:
             "id": id,
             "accountLogin": account_login,
             "saved": saved,
+            "suspended": suspended,
         })
 
         return field_dict
@@ -65,10 +74,13 @@ class SetupInstallation:
 
         saved = d.pop("saved")
 
+        suspended = d.pop("suspended")
+
         setup_installation = cls(
             id=id,
             account_login=account_login,
             saved=saved,
+            suspended=suspended,
         )
 
 
