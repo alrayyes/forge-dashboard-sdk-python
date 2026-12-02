@@ -46,6 +46,12 @@ class Dashboard:
                 matched on `forge`, `fullName`, `number` and `mergedAt`.
             open_issue_count (int): How many of `issues` are real work: all of them except the
                 `housekeeping` ones. What the Issues badge shows.
+            hide_dependency_dashboard (bool): The signed-in user's own `hideDependencyDashboard` setting, so a
+                client knows whether the Dependency Dashboard issue is left out of
+                `issues` without reading GET /api/v1/settings. Always present.
+            ignored_titles_set (bool): True when the signed-in user's ignored-titles list has at least
+                one pattern, whether or not a pattern matches anything. Always
+                present.
             first_refresh_done (bool): False from process start until this viewer's first refresh has
                 finished, whether it succeeded or failed; true from then on,
                 including after later refreshes. Per viewer: another user's
@@ -128,6 +134,8 @@ class Dashboard:
     queued_actions: list[QueuedAction]
     auto_merged: list[AutoMergedPullRequest]
     open_issue_count: int
+    hide_dependency_dashboard: bool
+    ignored_titles_set: bool
     first_refresh_done: bool
     nav_counts: NavCounts
     main_branch_page: MainBranches
@@ -174,6 +182,10 @@ class Dashboard:
 
 
         open_issue_count = self.open_issue_count
+
+        hide_dependency_dashboard = self.hide_dependency_dashboard
+
+        ignored_titles_set = self.ignored_titles_set
 
         first_refresh_done = self.first_refresh_done
 
@@ -232,6 +244,8 @@ class Dashboard:
             "queuedActions": queued_actions,
             "autoMerged": auto_merged,
             "openIssueCount": open_issue_count,
+            "hideDependencyDashboard": hide_dependency_dashboard,
+            "ignoredTitlesSet": ignored_titles_set,
             "firstRefreshDone": first_refresh_done,
             "navCounts": nav_counts,
             "mainBranchPage": main_branch_page,
@@ -289,6 +303,10 @@ class Dashboard:
 
 
         open_issue_count = d.pop("openIssueCount")
+
+        hide_dependency_dashboard = d.pop("hideDependencyDashboard")
+
+        ignored_titles_set = d.pop("ignoredTitlesSet")
 
         first_refresh_done = d.pop("firstRefreshDone")
 
@@ -368,6 +386,8 @@ class Dashboard:
             queued_actions=queued_actions,
             auto_merged=auto_merged,
             open_issue_count=open_issue_count,
+            hide_dependency_dashboard=hide_dependency_dashboard,
+            ignored_titles_set=ignored_titles_set,
             first_refresh_done=first_refresh_done,
             nav_counts=nav_counts,
             main_branch_page=main_branch_page,
