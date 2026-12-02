@@ -2,7 +2,7 @@ pre-commit:
   parallel: false
   commands:
     gitleaks:
-      run: gitleaks git --staged --redact --no-banner
+      run: scripts/hook-tool.sh gitleaks git --staged --redact --no-banner
     ruff-format:
       glob: "*.py"
       run: uv run ruff format {staged_files}
@@ -27,7 +27,7 @@ pre-push:
   parallel: false
   commands:
     gitleaks:
-      run: gitleaks git --redact --no-banner
+      run: scripts/hook-tool.sh gitleaks git --redact --no-banner
     ruff-format-check:
       run: uv run ruff format --check .
     ruff-check:
