@@ -26,7 +26,8 @@ class ProviderStatus:
     """ 
         Attributes:
             indicator (ProviderStatusIndicator): The status page's overall level. It covers every GitHub component,
-                including ones the dashboard doesn't use, so read incidents and components for what concerns this service.
+                including ones the dashboard doesn't use, so read incidents and components for what concerns this service. A
+                word the page sends that isn't listed here is reported as `minor`.
             components (list[str] | Unset): The affected components the dashboard uses, as the page names them ("Pull
                 Requests").
             incidents (list[str] | Unset): Titles of the open incidents on those components.
