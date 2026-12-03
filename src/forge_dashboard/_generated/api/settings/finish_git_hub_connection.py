@@ -97,8 +97,8 @@ def sync_detailed(
     GitHub no longer lists as suspended is enabled again. When the
     installations can't be listed or saved, the account stays linked and
     the browser goes there with `installations_unavailable`; the next `GET
-    /api/v1/setup` that can list them saves them, unless the server has
-    restarted since.
+    /api/v1/setup` that can list them saves them. After a server restart
+    that read saves only installations no earlier listing had.
 
     Where the browser goes was fixed when the sign-in started
     (`returnTo`), held by the server with `state`; nothing in this request
@@ -163,8 +163,8 @@ def sync(
     GitHub no longer lists as suspended is enabled again. When the
     installations can't be listed or saved, the account stays linked and
     the browser goes there with `installations_unavailable`; the next `GET
-    /api/v1/setup` that can list them saves them, unless the server has
-    restarted since.
+    /api/v1/setup` that can list them saves them. After a server restart
+    that read saves only installations no earlier listing had.
 
     Where the browser goes was fixed when the sign-in started
     (`returnTo`), held by the server with `state`; nothing in this request
@@ -224,8 +224,8 @@ async def asyncio_detailed(
     GitHub no longer lists as suspended is enabled again. When the
     installations can't be listed or saved, the account stays linked and
     the browser goes there with `installations_unavailable`; the next `GET
-    /api/v1/setup` that can list them saves them, unless the server has
-    restarted since.
+    /api/v1/setup` that can list them saves them. After a server restart
+    that read saves only installations no earlier listing had.
 
     Where the browser goes was fixed when the sign-in started
     (`returnTo`), held by the server with `state`; nothing in this request
@@ -290,8 +290,8 @@ async def asyncio(
     GitHub no longer lists as suspended is enabled again. When the
     installations can't be listed or saved, the account stays linked and
     the browser goes there with `installations_unavailable`; the next `GET
-    /api/v1/setup` that can list them saves them, unless the server has
-    restarted since.
+    /api/v1/setup` that can list them saves them. After a server restart
+    that read saves only installations no earlier listing had.
 
     Where the browser goes was fixed when the sign-in started
     (`returnTo`), held by the server with `state`; nothing in this request
