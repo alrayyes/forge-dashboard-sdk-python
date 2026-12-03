@@ -78,9 +78,18 @@ def sync_detailed(
     be asked, `installationsUnavailable` is true and the list holds only
     the installations this server has saved, as it last stored them. It is
     empty without a linked account.
-    It stores nothing, with one exception: after a sign-in that ended in
-    `installations_unavailable`, the first read that lists them saves them
-    before answering.
+    Such a read can store installations before answering:
+
+    - A listed installation that no earlier listing had, and that was
+      never removed here, is saved as listed, a suspended one as
+      suspended, and the dashboard's sources are rebuilt. This is how one
+      an organization owner approved after the sign-in gets here. One
+      removed here stays removed, and the first listing a database ever
+      records saves nothing, since it can't tell a new installation from
+      one removed earlier.
+    - After a sign-in that ended in `installations_unavailable`, the first
+      read that lists them saves them all, as the sign-in would have.
+    - A saved installation takes the suspension GitHub lists for it.
     Repository counts come from the last refresh of the board, and
     `refreshed` says whether one has finished since this process started,
     so zero before that means "not known yet", not "none". It is also
@@ -120,9 +129,18 @@ def sync(
     be asked, `installationsUnavailable` is true and the list holds only
     the installations this server has saved, as it last stored them. It is
     empty without a linked account.
-    It stores nothing, with one exception: after a sign-in that ended in
-    `installations_unavailable`, the first read that lists them saves them
-    before answering.
+    Such a read can store installations before answering:
+
+    - A listed installation that no earlier listing had, and that was
+      never removed here, is saved as listed, a suspended one as
+      suspended, and the dashboard's sources are rebuilt. This is how one
+      an organization owner approved after the sign-in gets here. One
+      removed here stays removed, and the first listing a database ever
+      records saves nothing, since it can't tell a new installation from
+      one removed earlier.
+    - After a sign-in that ended in `installations_unavailable`, the first
+      read that lists them saves them all, as the sign-in would have.
+    - A saved installation takes the suspension GitHub lists for it.
     Repository counts come from the last refresh of the board, and
     `refreshed` says whether one has finished since this process started,
     so zero before that means "not known yet", not "none". It is also
@@ -157,9 +175,18 @@ async def asyncio_detailed(
     be asked, `installationsUnavailable` is true and the list holds only
     the installations this server has saved, as it last stored them. It is
     empty without a linked account.
-    It stores nothing, with one exception: after a sign-in that ended in
-    `installations_unavailable`, the first read that lists them saves them
-    before answering.
+    Such a read can store installations before answering:
+
+    - A listed installation that no earlier listing had, and that was
+      never removed here, is saved as listed, a suspended one as
+      suspended, and the dashboard's sources are rebuilt. This is how one
+      an organization owner approved after the sign-in gets here. One
+      removed here stays removed, and the first listing a database ever
+      records saves nothing, since it can't tell a new installation from
+      one removed earlier.
+    - After a sign-in that ended in `installations_unavailable`, the first
+      read that lists them saves them all, as the sign-in would have.
+    - A saved installation takes the suspension GitHub lists for it.
     Repository counts come from the last refresh of the board, and
     `refreshed` says whether one has finished since this process started,
     so zero before that means "not known yet", not "none". It is also
@@ -199,9 +226,18 @@ async def asyncio(
     be asked, `installationsUnavailable` is true and the list holds only
     the installations this server has saved, as it last stored them. It is
     empty without a linked account.
-    It stores nothing, with one exception: after a sign-in that ended in
-    `installations_unavailable`, the first read that lists them saves them
-    before answering.
+    Such a read can store installations before answering:
+
+    - A listed installation that no earlier listing had, and that was
+      never removed here, is saved as listed, a suspended one as
+      suspended, and the dashboard's sources are rebuilt. This is how one
+      an organization owner approved after the sign-in gets here. One
+      removed here stays removed, and the first listing a database ever
+      records saves nothing, since it can't tell a new installation from
+      one removed earlier.
+    - After a sign-in that ended in `installations_unavailable`, the first
+      read that lists them saves them all, as the sign-in would have.
+    - A saved installation takes the suspension GitHub lists for it.
     Repository counts come from the last refresh of the board, and
     `refreshed` says whether one has finished since this process started,
     so zero before that means "not known yet", not "none". It is also
