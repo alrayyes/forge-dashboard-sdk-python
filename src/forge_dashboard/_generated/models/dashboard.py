@@ -22,6 +22,7 @@ if TYPE_CHECKING:
   from ..models.pull_request import PullRequest
   from ..models.queued_action import QueuedAction
   from ..models.repo_status import RepoStatus
+  from ..models.shared_failure import SharedFailure
 
 
 
@@ -122,6 +123,8 @@ class Dashboard:
                 expired. Always present, so a client can render "Hidden (N)"
                 without a special case. With `includeHidden=true` they are in
                 `pullRequests`, marked `hidden`, and this still counts them.
+            shared_failure (SharedFailure | Unset): What every forge failing together says about where the fault is
+                (Dashboard.sharedFailure). Facts only, read from each forge's `failure` and never from error text.
             webhook_origin_problem (str | Unset): Why the automatic webhook pass creates no hook on any repo: the
                 dashboard's public origin (RP_ORIGIN) is not a full URL, is plain
                 HTTP, or points at localhost or a private address a forge can't
@@ -150,6 +153,7 @@ class Dashboard:
     repos: list[RepoStatus]
     settings_hidden_issue_count: int | Unset = UNSET
     hidden_pull_requests: int | Unset = UNSET
+    shared_failure: SharedFailure | Unset = UNSET
     webhook_origin_problem: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -167,6 +171,7 @@ class Dashboard:
         from ..models.pull_request import PullRequest # noqa: PLC0415
         from ..models.queued_action import QueuedAction # noqa: PLC0415
         from ..models.repo_status import RepoStatus # noqa: PLC0415
+        from ..models.shared_failure import SharedFailure # noqa: PLC0415
         queued_actions = []
         for queued_actions_item_data in self.queued_actions:
             queued_actions_item = queued_actions_item_data.to_dict()
@@ -235,6 +240,10 @@ class Dashboard:
 
         hidden_pull_requests = self.hidden_pull_requests
 
+        shared_failure: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.shared_failure, Unset):
+            shared_failure = self.shared_failure.to_dict()
+
         webhook_origin_problem = self.webhook_origin_problem
 
 
@@ -263,6 +272,8 @@ class Dashboard:
             field_dict["settingsHiddenIssueCount"] = settings_hidden_issue_count
         if hidden_pull_requests is not UNSET:
             field_dict["hiddenPullRequests"] = hidden_pull_requests
+        if shared_failure is not UNSET:
+            field_dict["sharedFailure"] = shared_failure
         if webhook_origin_problem is not UNSET:
             field_dict["webhookOriginProblem"] = webhook_origin_problem
 
@@ -281,6 +292,7 @@ class Dashboard:
         from ..models.pull_request import PullRequest # noqa: PLC0415
         from ..models.queued_action import QueuedAction # noqa: PLC0415
         from ..models.repo_status import RepoStatus # noqa: PLC0415
+        from ..models.shared_failure import SharedFailure # noqa: PLC0415
         d = dict(src_dict)
         queued_actions = []
         _queued_actions = d.pop("queuedActions")
@@ -380,6 +392,16 @@ class Dashboard:
 
         hidden_pull_requests = d.pop("hiddenPullRequests", UNSET)
 
+        _shared_failure = d.pop("sharedFailure", UNSET)
+        shared_failure: SharedFailure | Unset
+        if isinstance(_shared_failure,  Unset):
+            shared_failure = UNSET
+        else:
+            shared_failure = SharedFailure.from_dict(_shared_failure)
+
+
+
+
         webhook_origin_problem = d.pop("webhookOriginProblem", UNSET)
 
         dashboard = cls(
@@ -402,6 +424,7 @@ class Dashboard:
             repos=repos,
             settings_hidden_issue_count=settings_hidden_issue_count,
             hidden_pull_requests=hidden_pull_requests,
+            shared_failure=shared_failure,
             webhook_origin_problem=webhook_origin_problem,
         )
 

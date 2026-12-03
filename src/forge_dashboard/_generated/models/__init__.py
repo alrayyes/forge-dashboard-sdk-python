@@ -146,6 +146,8 @@ from .setup_forgejo_choices import SetupForgejoChoices
 from .setup_git_hub import SetupGitHub
 from .setup_installation import SetupInstallation
 from .setup_response import SetupResponse
+from .shared_failure import SharedFailure
+from .shared_failure_signals_item import SharedFailureSignalsItem
 from .sign_in_return_to import SignInReturnTo
 from .stack_position import StackPosition
 from .stack_ref import StackRef
@@ -312,6 +314,8 @@ __all__ = (
     "SetupGitHub",
     "SetupInstallation",
     "SetupResponse",
+    "SharedFailure",
+    "SharedFailureSignalsItem",
     "SignInReturnTo",
     "StackPosition",
     "StackRef",
