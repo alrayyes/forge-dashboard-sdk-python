@@ -18,6 +18,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.failed_installation import FailedInstallation
   from ..models.forge_capabilities import ForgeCapabilities
+  from ..models.forge_failure import ForgeFailure
   from ..models.provider_status import ProviderStatus
   from ..models.rate_limit import RateLimit
 
@@ -117,6 +118,8 @@ class ForgeHealth:
             upstream_status (int | Unset): The 5xx status the forge answered with, set only when errorKind is
                 upstream_error. The forge is not shown as down until three fetches in a row have failed, whatever the cause,
                 with the latest a 5xx; one failure among healthy ones changes nothing.
+            failure (ForgeFailure | Unset): The facts about a forge's last failed or missed refresh. What kind of error it
+                was is ForgeHealth.errorKind, once the forge is shown as down.
             rate_limit_graph_ql (RateLimit | Unset): One of a forge API's own request budgets for the credential the last
                 refresh used — see ForgeHealth.rateLimitGraphQL/rateLimitREST for which budget this is and when each is (or
                 isn't) reported.
@@ -152,6 +155,7 @@ class ForgeHealth:
     error: str | Unset = UNSET
     error_kind: ForgeErrorKind | Unset = UNSET
     upstream_status: int | Unset = UNSET
+    failure: ForgeFailure | Unset = UNSET
     rate_limit_graph_ql: RateLimit | Unset = UNSET
     rate_limit_rest: RateLimit | Unset = UNSET
     dependabot_commands_blocked: str | Unset = UNSET
@@ -167,6 +171,7 @@ class ForgeHealth:
     def to_dict(self) -> dict[str, Any]:
         from ..models.failed_installation import FailedInstallation # noqa: PLC0415
         from ..models.forge_capabilities import ForgeCapabilities # noqa: PLC0415
+        from ..models.forge_failure import ForgeFailure # noqa: PLC0415
         from ..models.provider_status import ProviderStatus # noqa: PLC0415
         from ..models.rate_limit import RateLimit # noqa: PLC0415
         forge = self.forge.value
@@ -200,6 +205,10 @@ class ForgeHealth:
 
 
         upstream_status = self.upstream_status
+
+        failure: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.failure, Unset):
+            failure = self.failure.to_dict()
 
         rate_limit_graph_ql: dict[str, Any] | Unset = UNSET
         if not isinstance(self.rate_limit_graph_ql, Unset):
@@ -249,6 +258,8 @@ class ForgeHealth:
             field_dict["errorKind"] = error_kind
         if upstream_status is not UNSET:
             field_dict["upstreamStatus"] = upstream_status
+        if failure is not UNSET:
+            field_dict["failure"] = failure
         if rate_limit_graph_ql is not UNSET:
             field_dict["rateLimitGraphQL"] = rate_limit_graph_ql
         if rate_limit_rest is not UNSET:
@@ -270,6 +281,7 @@ class ForgeHealth:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.failed_installation import FailedInstallation # noqa: PLC0415
         from ..models.forge_capabilities import ForgeCapabilities # noqa: PLC0415
+        from ..models.forge_failure import ForgeFailure # noqa: PLC0415
         from ..models.provider_status import ProviderStatus # noqa: PLC0415
         from ..models.rate_limit import RateLimit # noqa: PLC0415
         d = dict(src_dict)
@@ -333,6 +345,16 @@ class ForgeHealth:
 
         upstream_status = d.pop("upstreamStatus", UNSET)
 
+        _failure = d.pop("failure", UNSET)
+        failure: ForgeFailure | Unset
+        if isinstance(_failure,  Unset):
+            failure = UNSET
+        else:
+            failure = ForgeFailure.from_dict(_failure)
+
+
+
+
         _rate_limit_graph_ql = d.pop("rateLimitGraphQL", UNSET)
         rate_limit_graph_ql: RateLimit | Unset
         if isinstance(_rate_limit_graph_ql,  Unset):
@@ -391,6 +413,7 @@ class ForgeHealth:
             error=error,
             error_kind=error_kind,
             upstream_status=upstream_status,
+            failure=failure,
             rate_limit_graph_ql=rate_limit_graph_ql,
             rate_limit_rest=rate_limit_rest,
             dependabot_commands_blocked=dependabot_commands_blocked,
