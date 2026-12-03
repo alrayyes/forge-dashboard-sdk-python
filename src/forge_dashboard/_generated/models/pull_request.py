@@ -72,10 +72,11 @@ class PullRequest:
                 cancelled reads as cancelled in that fold. GitHub says `cancelled`
                 here too when cancelled runs are the only reason its rollup reads
                 failed (no failed check, no held run, nothing running). Forgejo's does
-                when every failure status is a cancelled Actions job and nothing waits. `cancelled` is not failing (the failing
-                filter and
-                the failed counts leave it out) and not a pass (merge rules that want a
-                pass still wait).
+                when every failure status is a cancelled Actions job and nothing
+                waits, and never says `success` while it counts a cancelled job.
+                `cancelled` is not failing (the failing filter and the failed counts
+                leave it out) and not a pass (merge rules that want a pass still
+                wait).
             checks (CheckCounts): How many checks are in each state, so a client can say how far a
                 pipeline is without opening it. It is on every pull request and on
                 every default branch, for a passed, a failed and a running pipeline
