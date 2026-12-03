@@ -101,12 +101,20 @@ class Check:
                 this and `completedAt`.
             completed_at (datetime.datetime | Unset): When the forge says the job finished. Absent while it runs, and
                 when the forge doesn't say.
-            run_attempt (int | Unset): Which attempt of its workflow run the job belongs to. Both
-                forges keep a run's id when it is retried, and Forgejo keeps the
-                job's id and page too, so this is what tells a retry's output
-                from the first attempt's. On GitHub it is absent for a check that
-                isn't an Actions job, and when neither the job's page address nor
-                the lookup of the commit's runs gives one.
+            run_attempt (int | Unset): Which attempt of its workflow run the job belongs to, on a forge
+                that numbers attempts per run. GitHub does, and keeps a run's id
+                when it is retried, so this is what tells a retry's output from
+                the first attempt's. Jobs are grouped into runs by it, and a later
+                attempt replaces an earlier one. Absent on Forgejo (see
+                jobAttempt), and on GitHub for a check that isn't an Actions job
+                and when neither the job's page address nor the lookup of the
+                commit's runs gives one.
+            job_attempt (int | Unset): Which attempt of this job alone it is, on a forge that numbers
+                attempts per job. Forgejo does: a rerun bumps only the job asked
+                for and those that need it, and keeps their ids and pages, so this
+                is what tells a rerun's output from the first attempt's. It says
+                nothing about the run: jobs of one run can differ, and none
+                replaces another. Absent on other forges.
             failed_step (str | Unset): The name of the step of a failed job that broke. Absent when
                 the check isn't a job the token can read (a third-party check,
                 a forge with no step data, a token without access).
@@ -140,6 +148,7 @@ class Check:
     started_at: datetime.datetime | Unset = UNSET
     completed_at: datetime.datetime | Unset = UNSET
     run_attempt: int | Unset = UNSET
+    job_attempt: int | Unset = UNSET
     failed_step: str | Unset = UNSET
     excerpt: str | Unset = UNSET
     not_reported: bool | Unset = UNSET
@@ -185,6 +194,8 @@ class Check:
 
         run_attempt = self.run_attempt
 
+        job_attempt = self.job_attempt
+
         failed_step = self.failed_step
 
         excerpt = self.excerpt
@@ -221,6 +232,8 @@ class Check:
             field_dict["completedAt"] = completed_at
         if run_attempt is not UNSET:
             field_dict["runAttempt"] = run_attempt
+        if job_attempt is not UNSET:
+            field_dict["jobAttempt"] = job_attempt
         if failed_step is not UNSET:
             field_dict["failedStep"] = failed_step
         if excerpt is not UNSET:
@@ -290,6 +303,8 @@ class Check:
 
         run_attempt = d.pop("runAttempt", UNSET)
 
+        job_attempt = d.pop("jobAttempt", UNSET)
+
         failed_step = d.pop("failedStep", UNSET)
 
         excerpt = d.pop("excerpt", UNSET)
@@ -311,6 +326,7 @@ class Check:
             started_at=started_at,
             completed_at=completed_at,
             run_attempt=run_attempt,
+            job_attempt=job_attempt,
             failed_step=failed_step,
             excerpt=excerpt,
             not_reported=not_reported,
