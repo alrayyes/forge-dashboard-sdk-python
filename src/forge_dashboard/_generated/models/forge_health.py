@@ -104,6 +104,17 @@ class ForgeHealth:
                 runs on up to that limit, and the forge is not asked again
                 meanwhile. A client can say "unreachable, showing
                 data from 3 minutes ago".
+            stale_repo_count (int | Unset): How many of the forge's repositories still show an earlier answer
+                (those whose own `staleSince` is set), while `staleSince` is set.
+                The rest were read since, by a webhook refresh. Omitted with
+                `staleSince`, so it never reads 0.
+            freshest_read_at (datetime.datetime | Unset): When anything of the forge last read fine: the newest of
+                `staleSince` and the last read of a single repository since, by a
+                webhook refresh. It is `staleSince` itself when no repository has
+                been read since. Set with `staleRepoCount`, and omitted with it.
+                With both a client can say "3 of 40 repositories are from 11:00,
+                the rest are current". Worked out from a repository's read, never
+                from an error.
             error (str | Unset): A human-readable explanation of the last failure, if reachable is false. Mapped from
                 errorKind, not the raw underlying error text. Omitted when reachable.
             error_kind (ForgeErrorKind | Unset): Why a forge is unreachable, or why a write to it was rejected, as
@@ -152,6 +163,8 @@ class ForgeHealth:
     cause: ForgeHealthCause | Unset = UNSET
     rows_read_at: datetime.datetime | Unset = UNSET
     stale_since: datetime.datetime | Unset = UNSET
+    stale_repo_count: int | Unset = UNSET
+    freshest_read_at: datetime.datetime | Unset = UNSET
     error: str | Unset = UNSET
     error_kind: ForgeErrorKind | Unset = UNSET
     upstream_status: int | Unset = UNSET
@@ -196,6 +209,12 @@ class ForgeHealth:
         stale_since: str | Unset = UNSET
         if not isinstance(self.stale_since, Unset):
             stale_since = self.stale_since.isoformat()
+
+        stale_repo_count = self.stale_repo_count
+
+        freshest_read_at: str | Unset = UNSET
+        if not isinstance(self.freshest_read_at, Unset):
+            freshest_read_at = self.freshest_read_at.isoformat()
 
         error = self.error
 
@@ -252,6 +271,10 @@ class ForgeHealth:
             field_dict["rowsReadAt"] = rows_read_at
         if stale_since is not UNSET:
             field_dict["staleSince"] = stale_since
+        if stale_repo_count is not UNSET:
+            field_dict["staleRepoCount"] = stale_repo_count
+        if freshest_read_at is not UNSET:
+            field_dict["freshestReadAt"] = freshest_read_at
         if error is not UNSET:
             field_dict["error"] = error
         if error_kind is not UNSET:
@@ -327,6 +350,18 @@ class ForgeHealth:
             stale_since = UNSET
         else:
             stale_since = datetime.datetime.fromisoformat(_stale_since)
+
+
+
+
+        stale_repo_count = d.pop("staleRepoCount", UNSET)
+
+        _freshest_read_at = d.pop("freshestReadAt", UNSET)
+        freshest_read_at: datetime.datetime | Unset
+        if isinstance(_freshest_read_at,  Unset):
+            freshest_read_at = UNSET
+        else:
+            freshest_read_at = datetime.datetime.fromisoformat(_freshest_read_at)
 
 
 
@@ -410,6 +445,8 @@ class ForgeHealth:
             cause=cause,
             rows_read_at=rows_read_at,
             stale_since=stale_since,
+            stale_repo_count=stale_repo_count,
+            freshest_read_at=freshest_read_at,
             error=error,
             error_kind=error_kind,
             upstream_status=upstream_status,
