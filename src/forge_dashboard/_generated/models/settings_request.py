@@ -26,20 +26,34 @@ class SettingsRequest:
     A blank `githubToken` or `forgejoToken` keeps whatever token is
     already saved for that forge rather than clearing it — this is
     the only way to update the username fields without having to
-    resubmit a token you don't want to re-paste. githubAppInstallationId
-    is different: not coalesced. 0 or omitted removes the installation
-    that SettingsResponse reports and no other, so with another enabled
-    one saved the response reports that next one. A new ID is rejected
-    (400) if the server has no GitHub App configured (see
+    resubmit a token you don't want to re-paste. A user can have several
+    GitHub App installations saved, and a client may not have read the
+    latest list, so a save says what it changes:
+    previousGithubAppInstallationId is the ID the client last saw saved,
+    and githubAppInstallationId the one it wants in its place. When the
+    two are equal, an omitted one counting as 0, no installation changes.
+    When they differ, the previous one is removed, if it is still saved,
+    and no other. Then the new one, unless it is 0 or already saved,
+    enabled or suspended, is added as the first. Sending the same save
+    again changes nothing more. Adding an installation is rejected (400)
+    if the server has no GitHub App configured (see
     SettingsResponse.githubAppConfigured). Theme isn't settable
     here at all — see PUT /api/v1/settings/theme.
 
         Attributes:
             github_token (str | Unset):
             github_username (str | Unset):
-            github_app_installation_id (int | Unset): 0 removes the reported installation. A negative or non-integer
-                value is a 400 naming this field, as is a value other than 0 or the
-                saved one on a server with no GitHub App configured.
+            github_app_installation_id (int | Unset): The installation wanted in place of
+                previousGithubAppInstallationId, 0 or omitted for none. On its own
+                0 removes nothing. A negative or non-integer value is a 400 naming
+                this field, as is one that would add an installation on a server
+                with no GitHub App configured.
+            previous_github_app_installation_id (int | Unset): The installation ID the client last saw saved, as
+                SettingsResponse.githubAppInstallationId reported it when the
+                client's value was set, 0 or omitted for none. It is the only
+                installation this save can remove, and only when
+                githubAppInstallationId differs from it. A negative or
+                non-integer value is a 400 naming this field.
             forgejo_url (str | Unset): Required, once the save is merged with what is already stored,
                 whenever a Forgejo token or username is set. That depends on
                 stored state, so a schema alone can't express it: a save that
@@ -70,6 +84,7 @@ class SettingsRequest:
     github_token: str | Unset = UNSET
     github_username: str | Unset = UNSET
     github_app_installation_id: int | Unset = UNSET
+    previous_github_app_installation_id: int | Unset = UNSET
     forgejo_url: str | Unset = UNSET
     forgejo_token: str | Unset = UNSET
     forgejo_username: str | Unset = UNSET
@@ -89,6 +104,8 @@ class SettingsRequest:
         github_username = self.github_username
 
         github_app_installation_id = self.github_app_installation_id
+
+        previous_github_app_installation_id = self.previous_github_app_installation_id
 
         forgejo_url = self.forgejo_url
 
@@ -123,6 +140,8 @@ class SettingsRequest:
             field_dict["githubUsername"] = github_username
         if github_app_installation_id is not UNSET:
             field_dict["githubAppInstallationId"] = github_app_installation_id
+        if previous_github_app_installation_id is not UNSET:
+            field_dict["previousGithubAppInstallationId"] = previous_github_app_installation_id
         if forgejo_url is not UNSET:
             field_dict["forgejoUrl"] = forgejo_url
         if forgejo_token is not UNSET:
@@ -151,6 +170,8 @@ class SettingsRequest:
 
         github_app_installation_id = d.pop("githubAppInstallationId", UNSET)
 
+        previous_github_app_installation_id = d.pop("previousGithubAppInstallationId", UNSET)
+
         forgejo_url = d.pop("forgejoUrl", UNSET)
 
         forgejo_token = d.pop("forgejoToken", UNSET)
@@ -171,6 +192,7 @@ class SettingsRequest:
             github_token=github_token,
             github_username=github_username,
             github_app_installation_id=github_app_installation_id,
+            previous_github_app_installation_id=previous_github_app_installation_id,
             forgejo_url=forgejo_url,
             forgejo_token=forgejo_token,
             forgejo_username=forgejo_username,
