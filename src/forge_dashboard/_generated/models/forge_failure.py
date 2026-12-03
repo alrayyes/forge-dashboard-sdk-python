@@ -8,7 +8,9 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.forge_failure_fault import ForgeFailureFault
 from ..models.forge_failure_path import ForgeFailurePath
+from ..models.forge_failure_request import ForgeFailureRequest
 from ..types import UNSET, Unset
 from typing import cast
 import datetime
@@ -34,15 +36,31 @@ class ForgeFailure:
                 that deadline, so the forge was not asked.
             at (datetime.datetime): When that failure or miss was recorded.
             consecutive (int): How many refreshes in a row have failed or missed, this one included. It starts again after a
-                full read that answers, and after a restart.
+                full read that answers. A restart or a change of settings rebuilds the aggregator, which clears both the count
+                and `failure` until the next failed refresh.
+            request (ForgeFailureRequest): What was being asked. "listing": which repositories the forge has.
+                "querying": the repositories themselves. "refresh": the whole
+                refresh, when no single request is known, which is always so for
+                a "deadline" or a "skipped" pass.
             last_read_at (datetime.datetime | Unset): About when the forge's rows were last read before this failure, worked
                 out as `staleSince` is, with the same limits. Omitted for a forge never read.
+            fault (ForgeFailureFault | Unset): For a request that got no response, how it came to none: "timeout"
+                (no answer in time), "dns" (the name did not resolve), "refused"
+                (nothing listening), "reset" (the connection was dropped), "tls"
+                (the secure handshake failed) or "resources" (this host ran out of
+                file handles, memory, buffers or local ports). Omitted when the
+                forge answered, when the failure is a "deadline" or a "skipped"
+                pass, and when none of these can be told. It is a class read from
+                the transport error, never the error's text, so it carries no
+                address or URL.
      """
 
     path: ForgeFailurePath
     at: datetime.datetime
     consecutive: int
+    request: ForgeFailureRequest
     last_read_at: datetime.datetime | Unset = UNSET
+    fault: ForgeFailureFault | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -56,9 +74,16 @@ class ForgeFailure:
 
         consecutive = self.consecutive
 
+        request = self.request.value
+
         last_read_at: str | Unset = UNSET
         if not isinstance(self.last_read_at, Unset):
             last_read_at = self.last_read_at.isoformat()
+
+        fault: str | Unset = UNSET
+        if not isinstance(self.fault, Unset):
+            fault = self.fault.value
+
 
 
         field_dict: dict[str, Any] = {}
@@ -67,9 +92,12 @@ class ForgeFailure:
             "path": path,
             "at": at,
             "consecutive": consecutive,
+            "request": request,
         })
         if last_read_at is not UNSET:
             field_dict["lastReadAt"] = last_read_at
+        if fault is not UNSET:
+            field_dict["fault"] = fault
 
         return field_dict
 
@@ -90,6 +118,11 @@ class ForgeFailure:
 
         consecutive = d.pop("consecutive")
 
+        request = ForgeFailureRequest(d.pop("request"))
+
+
+
+
         _last_read_at = d.pop("lastReadAt", UNSET)
         last_read_at: datetime.datetime | Unset
         if isinstance(_last_read_at,  Unset):
@@ -100,11 +133,23 @@ class ForgeFailure:
 
 
 
+        _fault = d.pop("fault", UNSET)
+        fault: ForgeFailureFault | Unset
+        if isinstance(_fault,  Unset):
+            fault = UNSET
+        else:
+            fault = ForgeFailureFault(_fault)
+
+
+
+
         forge_failure = cls(
             path=path,
             at=at,
             consecutive=consecutive,
+            request=request,
             last_read_at=last_read_at,
+            fault=fault,
         )
 
 
