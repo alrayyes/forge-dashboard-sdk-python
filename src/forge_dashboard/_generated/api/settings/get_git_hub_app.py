@@ -1,0 +1,292 @@
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx2
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.error import Error
+from ...models.git_hub_app_status import GitHubAppStatus
+from typing import cast
+
+
+
+def _get_kwargs(
+    
+) -> dict[str, Any]:
+    
+
+    
+
+    
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "/api/v1/connections/github/app",
+    }
+
+
+    return _kwargs
+
+
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | GitHubAppStatus | None:
+    if response.status_code == 200:
+        response_200 = GitHubAppStatus.from_dict(response.json())
+
+
+
+        return response_200
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+
+
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
+    if response.status_code == 500:
+        response_500 = Error.from_dict(response.json())
+
+
+
+        return response_500
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | GitHubAppStatus]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    *,
+    client: AuthenticatedClient,
+
+) -> Response[Error | GitHubAppStatus]:
+    """ The GitHub App in effect
+
+     Facts about the one GitHub App the board uses, never a verdict. An app
+    saved in the board comes first, then the server's `GITHUB_APP_*`
+    variables, then none (`app: null`). Nothing hardcodes an app.
+
+    No secret is ever returned: not the client secret, the private key or
+    the webhook secret, whichever way the app came. `app.source` says which
+    one is in effect. For a saved app, `app.fallback` is what removing it
+    leaves (`DELETE /api/v1/connections/github/app`), or `null` when the
+    server has no app either.
+
+    `app.active` is whether the running board reads with that app. An app
+    saved after the board started applies at the next start, so it reads
+    `false` until then; `source` alone doesn't say it is in use.
+
+    A saved app that can't be opened (the server has no `ENCRYPTION_KEY`,
+    or another one than the key it was saved with) is not an error here:
+    `savedUnreadable` is `true` and `app` is the server's app or `null`.
+    The board starts without the saved app. `DELETE` removes it, which
+    recovers; so does setting the key it was saved with.
+
+    `app.name` and `app.owner` are `""` when unknown: the server's own
+    variables carry no name, and GitHub's answer for them is not read. A
+    client decides the wording and never reads an unknown as a no.
+    `missingPermissions` is `null` because permissions are not checked
+    yet, and `webhook` is `unmanaged` for the same reason: the board has
+    not been asked to set one.
+
+    A signed-in browser session only: a personal API token is refused
+    with 403.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | GitHubAppStatus]
+     """
+
+
+    kwargs = _get_kwargs(
+        
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+def sync(
+    *,
+    client: AuthenticatedClient,
+
+) -> Error | GitHubAppStatus | None:
+    """ The GitHub App in effect
+
+     Facts about the one GitHub App the board uses, never a verdict. An app
+    saved in the board comes first, then the server's `GITHUB_APP_*`
+    variables, then none (`app: null`). Nothing hardcodes an app.
+
+    No secret is ever returned: not the client secret, the private key or
+    the webhook secret, whichever way the app came. `app.source` says which
+    one is in effect. For a saved app, `app.fallback` is what removing it
+    leaves (`DELETE /api/v1/connections/github/app`), or `null` when the
+    server has no app either.
+
+    `app.active` is whether the running board reads with that app. An app
+    saved after the board started applies at the next start, so it reads
+    `false` until then; `source` alone doesn't say it is in use.
+
+    A saved app that can't be opened (the server has no `ENCRYPTION_KEY`,
+    or another one than the key it was saved with) is not an error here:
+    `savedUnreadable` is `true` and `app` is the server's app or `null`.
+    The board starts without the saved app. `DELETE` removes it, which
+    recovers; so does setting the key it was saved with.
+
+    `app.name` and `app.owner` are `""` when unknown: the server's own
+    variables carry no name, and GitHub's answer for them is not read. A
+    client decides the wording and never reads an unknown as a no.
+    `missingPermissions` is `null` because permissions are not checked
+    yet, and `webhook` is `unmanaged` for the same reason: the board has
+    not been asked to set one.
+
+    A signed-in browser session only: a personal API token is refused
+    with 403.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | GitHubAppStatus
+     """
+
+
+    return sync_detailed(
+        client=client,
+
+    ).parsed
+
+async def asyncio_detailed(
+    *,
+    client: AuthenticatedClient,
+
+) -> Response[Error | GitHubAppStatus]:
+    """ The GitHub App in effect
+
+     Facts about the one GitHub App the board uses, never a verdict. An app
+    saved in the board comes first, then the server's `GITHUB_APP_*`
+    variables, then none (`app: null`). Nothing hardcodes an app.
+
+    No secret is ever returned: not the client secret, the private key or
+    the webhook secret, whichever way the app came. `app.source` says which
+    one is in effect. For a saved app, `app.fallback` is what removing it
+    leaves (`DELETE /api/v1/connections/github/app`), or `null` when the
+    server has no app either.
+
+    `app.active` is whether the running board reads with that app. An app
+    saved after the board started applies at the next start, so it reads
+    `false` until then; `source` alone doesn't say it is in use.
+
+    A saved app that can't be opened (the server has no `ENCRYPTION_KEY`,
+    or another one than the key it was saved with) is not an error here:
+    `savedUnreadable` is `true` and `app` is the server's app or `null`.
+    The board starts without the saved app. `DELETE` removes it, which
+    recovers; so does setting the key it was saved with.
+
+    `app.name` and `app.owner` are `""` when unknown: the server's own
+    variables carry no name, and GitHub's answer for them is not read. A
+    client decides the wording and never reads an unknown as a no.
+    `missingPermissions` is `null` because permissions are not checked
+    yet, and `webhook` is `unmanaged` for the same reason: the board has
+    not been asked to set one.
+
+    A signed-in browser session only: a personal API token is refused
+    with 403.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | GitHubAppStatus]
+     """
+
+
+    kwargs = _get_kwargs(
+        
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+
+async def asyncio(
+    *,
+    client: AuthenticatedClient,
+
+) -> Error | GitHubAppStatus | None:
+    """ The GitHub App in effect
+
+     Facts about the one GitHub App the board uses, never a verdict. An app
+    saved in the board comes first, then the server's `GITHUB_APP_*`
+    variables, then none (`app: null`). Nothing hardcodes an app.
+
+    No secret is ever returned: not the client secret, the private key or
+    the webhook secret, whichever way the app came. `app.source` says which
+    one is in effect. For a saved app, `app.fallback` is what removing it
+    leaves (`DELETE /api/v1/connections/github/app`), or `null` when the
+    server has no app either.
+
+    `app.active` is whether the running board reads with that app. An app
+    saved after the board started applies at the next start, so it reads
+    `false` until then; `source` alone doesn't say it is in use.
+
+    A saved app that can't be opened (the server has no `ENCRYPTION_KEY`,
+    or another one than the key it was saved with) is not an error here:
+    `savedUnreadable` is `true` and `app` is the server's app or `null`.
+    The board starts without the saved app. `DELETE` removes it, which
+    recovers; so does setting the key it was saved with.
+
+    `app.name` and `app.owner` are `""` when unknown: the server's own
+    variables carry no name, and GitHub's answer for them is not read. A
+    client decides the wording and never reads an unknown as a no.
+    `missingPermissions` is `null` because permissions are not checked
+    yet, and `webhook` is `unmanaged` for the same reason: the board has
+    not been asked to set one.
+
+    A signed-in browser session only: a personal API token is refused
+    with 403.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | GitHubAppStatus
+     """
+
+
+    return (await asyncio_detailed(
+        client=client,
+
+    )).parsed
