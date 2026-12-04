@@ -38,6 +38,10 @@ class ForgeCapabilities:
             advisory_source (str): Where the repository advisories come from. Open-ended, so a new source is not a breaking
                 change; today `dependabot` and `osv`. A client keys its advisory wording (notice text, unreadable reasons) by
                 this value, not by the forge's name, and says something neutral for a source it has no words for.
+            advisory_source_label (str): The advisory source's name as a person reads it, such as `Dependabot` or `OSV`. A
+                client names the source with it and needs no change for a new one. Empty when the server does not know the
+                forge, which says nothing about its advisories: a client shows no source name and never reads it as no
+                advisories.
             advisory_unknown_needs_reason (bool): True when an `unknown` advisory answer is worth showing only if the row
                 names a reason. Without one it usually means a repository with nothing to check. False when every `unknown`
                 answer is a failure to read.
@@ -82,6 +86,7 @@ class ForgeCapabilities:
     approval_gated_runs: bool
     dependabot_commands: bool
     advisory_source: str
+    advisory_source_label: str
     advisory_unknown_needs_reason: bool
     reports_repo_permissions: bool
     status_page_url: str
@@ -115,6 +120,8 @@ class ForgeCapabilities:
         dependabot_commands = self.dependabot_commands
 
         advisory_source = self.advisory_source
+
+        advisory_source_label = self.advisory_source_label
 
         advisory_unknown_needs_reason = self.advisory_unknown_needs_reason
 
@@ -158,6 +165,7 @@ class ForgeCapabilities:
             "approvalGatedRuns": approval_gated_runs,
             "dependabotCommands": dependabot_commands,
             "advisorySource": advisory_source,
+            "advisorySourceLabel": advisory_source_label,
             "advisoryUnknownNeedsReason": advisory_unknown_needs_reason,
             "reportsRepoPermissions": reports_repo_permissions,
             "statusPageUrl": status_page_url,
@@ -193,6 +201,8 @@ class ForgeCapabilities:
         dependabot_commands = d.pop("dependabotCommands")
 
         advisory_source = d.pop("advisorySource")
+
+        advisory_source_label = d.pop("advisorySourceLabel")
 
         advisory_unknown_needs_reason = d.pop("advisoryUnknownNeedsReason")
 
@@ -239,6 +249,7 @@ class ForgeCapabilities:
             approval_gated_runs=approval_gated_runs,
             dependabot_commands=dependabot_commands,
             advisory_source=advisory_source,
+            advisory_source_label=advisory_source_label,
             advisory_unknown_needs_reason=advisory_unknown_needs_reason,
             reports_repo_permissions=reports_repo_permissions,
             status_page_url=status_page_url,
