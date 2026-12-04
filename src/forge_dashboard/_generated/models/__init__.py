@@ -155,6 +155,8 @@ from .stack_ref import StackRef
 from .start_forgejo_connection_request import StartForgejoConnectionRequest
 from .start_git_hub_connection_request import StartGitHubConnectionRequest
 from .stream_watch_request import StreamWatchRequest
+from .subject_event import SubjectEvent
+from .subject_event_kind import SubjectEventKind
 from .theme_request import ThemeRequest
 from .theme_request_theme import ThemeRequestTheme
 from .theme_response import ThemeResponse
@@ -324,6 +326,8 @@ __all__ = (
     "StartForgejoConnectionRequest",
     "StartGitHubConnectionRequest",
     "StreamWatchRequest",
+    "SubjectEvent",
+    "SubjectEventKind",
     "ThemeRequest",
     "ThemeRequestTheme",
     "ThemeResponse",
