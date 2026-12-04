@@ -13,6 +13,8 @@ from ..types import UNSET, Unset
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.poll_cost import PollCost
 
 
 
@@ -32,6 +34,8 @@ class RateLimitBudget:
             remaining (int): Requests left in the current window.
             resets_at (datetime.datetime): When the window resets and remaining goes back to limit.
             help_url (str | Unset): The forge's published rules for this budget. Omitted when the forge has none.
+            poll_cost (PollCost | Unset): What one refresh of a GraphQL budget costs, in points. `unknown` means the backend
+                has no cost for it yet, which is not a cost of zero.
      """
 
     name: RateLimitBudgetName
@@ -39,6 +43,7 @@ class RateLimitBudget:
     remaining: int
     resets_at: datetime.datetime
     help_url: str | Unset = UNSET
+    poll_cost: PollCost | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -46,6 +51,7 @@ class RateLimitBudget:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.poll_cost import PollCost # noqa: PLC0415
         name = self.name.value
 
         limit = self.limit
@@ -55,6 +61,10 @@ class RateLimitBudget:
         resets_at = self.resets_at.isoformat()
 
         help_url = self.help_url
+
+        poll_cost: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.poll_cost, Unset):
+            poll_cost = self.poll_cost.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -67,6 +77,8 @@ class RateLimitBudget:
         })
         if help_url is not UNSET:
             field_dict["helpUrl"] = help_url
+        if poll_cost is not UNSET:
+            field_dict["pollCost"] = poll_cost
 
         return field_dict
 
@@ -74,6 +86,7 @@ class RateLimitBudget:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.poll_cost import PollCost # noqa: PLC0415
         d = dict(src_dict)
         name = RateLimitBudgetName(d.pop("name"))
 
@@ -91,12 +104,23 @@ class RateLimitBudget:
 
         help_url = d.pop("helpUrl", UNSET)
 
+        _poll_cost = d.pop("pollCost", UNSET)
+        poll_cost: PollCost | Unset
+        if isinstance(_poll_cost,  Unset):
+            poll_cost = UNSET
+        else:
+            poll_cost = PollCost.from_dict(_poll_cost)
+
+
+
+
         rate_limit_budget = cls(
             name=name,
             limit=limit,
             remaining=remaining,
             resets_at=resets_at,
             help_url=help_url,
+            poll_cost=poll_cost,
         )
 
 

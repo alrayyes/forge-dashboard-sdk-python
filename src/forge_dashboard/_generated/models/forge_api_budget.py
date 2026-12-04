@@ -14,6 +14,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.rate_limit import RateLimit
+  from ..models.rate_limit_budget import RateLimitBudget
 
 
 
@@ -28,6 +29,9 @@ class ForgeApiBudget:
     """ 
         Attributes:
             forge (Forge):
+            rate_limits (list[RateLimitBudget]): The forge's request budgets as last reported, one entry per budget, named
+                with the same tokens as `ForgeHealth.rateLimits`. Empty when the forge has no readable budget; nothing is
+                guessed.
             rate_limit_graph_ql (RateLimit | Unset): One of a forge API's own request budgets for the credential the last
                 refresh used — see ForgeHealth.rateLimitGraphQL/rateLimitREST for which budget this is and when each is (or
                 isn't) reported.
@@ -37,6 +41,7 @@ class ForgeApiBudget:
      """
 
     forge: Forge
+    rate_limits: list[RateLimitBudget]
     rate_limit_graph_ql: RateLimit | Unset = UNSET
     rate_limit_rest: RateLimit | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -47,7 +52,15 @@ class ForgeApiBudget:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.rate_limit import RateLimit # noqa: PLC0415
+        from ..models.rate_limit_budget import RateLimitBudget # noqa: PLC0415
         forge = self.forge.value
+
+        rate_limits = []
+        for rate_limits_item_data in self.rate_limits:
+            rate_limits_item = rate_limits_item_data.to_dict()
+            rate_limits.append(rate_limits_item)
+
+
 
         rate_limit_graph_ql: dict[str, Any] | Unset = UNSET
         if not isinstance(self.rate_limit_graph_ql, Unset):
@@ -62,6 +75,7 @@ class ForgeApiBudget:
         field_dict.update(self.additional_properties)
         field_dict.update({
             "forge": forge,
+            "rateLimits": rate_limits,
         })
         if rate_limit_graph_ql is not UNSET:
             field_dict["rateLimitGraphQL"] = rate_limit_graph_ql
@@ -75,10 +89,21 @@ class ForgeApiBudget:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.rate_limit import RateLimit # noqa: PLC0415
+        from ..models.rate_limit_budget import RateLimitBudget # noqa: PLC0415
         d = dict(src_dict)
         forge = Forge(d.pop("forge"))
 
 
+
+
+        rate_limits = []
+        _rate_limits = d.pop("rateLimits")
+        for rate_limits_item_data in (_rate_limits):
+            rate_limits_item = RateLimitBudget.from_dict(rate_limits_item_data)
+
+
+
+            rate_limits.append(rate_limits_item)
 
 
         _rate_limit_graph_ql = d.pop("rateLimitGraphQL", UNSET)
@@ -103,6 +128,7 @@ class ForgeApiBudget:
 
         forge_api_budget = cls(
             forge=forge,
+            rate_limits=rate_limits,
             rate_limit_graph_ql=rate_limit_graph_ql,
             rate_limit_rest=rate_limit_rest,
         )

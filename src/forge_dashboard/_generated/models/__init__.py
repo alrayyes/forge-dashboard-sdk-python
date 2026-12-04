@@ -71,6 +71,17 @@ from .get_image_forge import GetImageForge
 from .get_image_kind import GetImageKind
 from .get_image_width import GetImageWidth
 from .get_pull_request_rerunnable_response_200 import GetPullRequestRerunnableResponse200
+from .git_hub_app import GitHubApp
+from .git_hub_app_change import GitHubAppChange
+from .git_hub_app_fallback import GitHubAppFallback
+from .git_hub_app_fallback_source import GitHubAppFallbackSource
+from .git_hub_app_permission import GitHubAppPermission
+from .git_hub_app_permission_granted import GitHubAppPermissionGranted
+from .git_hub_app_permission_required import GitHubAppPermissionRequired
+from .git_hub_app_source import GitHubAppSource
+from .git_hub_app_status import GitHubAppStatus
+from .git_hub_app_status_urls import GitHubAppStatusUrls
+from .git_hub_app_webhook import GitHubAppWebhook
 from .health import Health
 from .hidden_draft_counts import HiddenDraftCounts
 from .issue import Issue
@@ -102,6 +113,8 @@ from .nav_counts import NavCounts
 from .nav_issue_count import NavIssueCount
 from .nav_pull_request_count import NavPullRequestCount
 from .person import Person
+from .poll_cost import PollCost
+from .poll_cost_state import PollCostState
 from .presence_answer import PresenceAnswer
 from .presence_report import PresenceReport
 from .provider_status import ProviderStatus
@@ -246,6 +259,17 @@ __all__ = (
     "GetImageKind",
     "GetImageWidth",
     "GetPullRequestRerunnableResponse200",
+    "GitHubApp",
+    "GitHubAppChange",
+    "GitHubAppFallback",
+    "GitHubAppFallbackSource",
+    "GitHubAppPermission",
+    "GitHubAppPermissionGranted",
+    "GitHubAppPermissionRequired",
+    "GitHubAppSource",
+    "GitHubAppStatus",
+    "GitHubAppStatusUrls",
+    "GitHubAppWebhook",
     "Health",
     "HiddenDraftCounts",
     "Issue",
@@ -277,6 +301,8 @@ __all__ = (
     "NavIssueCount",
     "NavPullRequestCount",
     "Person",
+    "PollCost",
+    "PollCostState",
     "PresenceAnswer",
     "PresenceReport",
     "ProviderStatus",
