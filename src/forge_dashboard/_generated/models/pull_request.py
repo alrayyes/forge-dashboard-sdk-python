@@ -420,6 +420,15 @@ class PullRequest:
                 Cancel clears both. Omitted means unknown: a client must not
                 guess it from other fields, and should treat a value it doesn't
                 know like an omitted one.
+            auto_merge_manager (str | Unset): Who manages auto-merge on this pull request, whether or not it
+                is armed, so a client words the control without knowing the
+                forge. `dashboard` means this app stores the intent and performs
+                the merge itself (Forgejo). `forge` means the forge's own
+                auto-merge does it (GitHub). Omitted means unknown: a client
+                must not guess it from the forge's name, must not say auto-merge
+                is unavailable, and should treat a value it doesn't know like an
+                omitted one. Unlike `autoMergeHeldBy`, it is not limited to an
+                armed pull request.
             base_requires_up_to_date (bool | Unset): Whether the base branch's protection requires a pull request to be
                 up to date before it merges: GitHub's branch protection "Require
                 branches to be up to date before merging" (`strict`), Forgejo's
@@ -522,6 +531,7 @@ class PullRequest:
     last_comment_at: datetime.datetime | Unset = UNSET
     auto_merge_enabled: bool | Unset = UNSET
     auto_merge_held_by: str | Unset = UNSET
+    auto_merge_manager: str | Unset = UNSET
     base_requires_up_to_date: bool | Unset = UNSET
     auto_merge_allowed: bool | Unset = UNSET
     review: ReviewState | Unset = UNSET
@@ -725,6 +735,8 @@ class PullRequest:
 
         auto_merge_held_by = self.auto_merge_held_by
 
+        auto_merge_manager = self.auto_merge_manager
+
         base_requires_up_to_date = self.base_requires_up_to_date
 
         auto_merge_allowed = self.auto_merge_allowed
@@ -810,6 +822,8 @@ class PullRequest:
             field_dict["autoMergeEnabled"] = auto_merge_enabled
         if auto_merge_held_by is not UNSET:
             field_dict["autoMergeHeldBy"] = auto_merge_held_by
+        if auto_merge_manager is not UNSET:
+            field_dict["autoMergeManager"] = auto_merge_manager
         if base_requires_up_to_date is not UNSET:
             field_dict["baseRequiresUpToDate"] = base_requires_up_to_date
         if auto_merge_allowed is not UNSET:
@@ -1134,6 +1148,8 @@ class PullRequest:
 
         auto_merge_held_by = d.pop("autoMergeHeldBy", UNSET)
 
+        auto_merge_manager = d.pop("autoMergeManager", UNSET)
+
         base_requires_up_to_date = d.pop("baseRequiresUpToDate", UNSET)
 
         auto_merge_allowed = d.pop("autoMergeAllowed", UNSET)
@@ -1224,6 +1240,7 @@ class PullRequest:
             last_comment_at=last_comment_at,
             auto_merge_enabled=auto_merge_enabled,
             auto_merge_held_by=auto_merge_held_by,
+            auto_merge_manager=auto_merge_manager,
             base_requires_up_to_date=base_requires_up_to_date,
             auto_merge_allowed=auto_merge_allowed,
             review=review,
