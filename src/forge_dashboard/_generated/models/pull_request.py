@@ -382,6 +382,12 @@ class PullRequest:
                 say "Update branch queued for 14:32" from `runAt` and offer
                 Cancel with `id`. A final outcome is not here: it is in the
                 dashboard's `queuedActions`.
+            rechecking (bool | Unset): True while `checks`, `ci` and `mergeStatus` were read before a
+                check delivery the server trusts said they moved, and the pull
+                request is being read again. Those values are not guessed from
+                the delivery; a client shouldn't present them as final. A fact
+                only; the client decides how to say it. Left out when false, and
+                ends when the read arrives or five minutes after the first delivery.
             pending_checks (list[str] | Unset): The checks the pull request waits on that no job in its pipeline
                 shows, by name: a pending commit status from an external CI, or a
                 check the base branch requires that nothing has reported yet. `ci`
@@ -537,6 +543,7 @@ class PullRequest:
     bot_request: BotRequest | None | Unset = UNSET
     update_request: None | Unset | UpdateRequest = UNSET
     queued: None | QueuedAction | Unset = UNSET
+    rechecking: bool | Unset = UNSET
     pending_checks: list[str] | Unset = UNSET
     last_comment_at: datetime.datetime | Unset = UNSET
     auto_merge_enabled: bool | Unset = UNSET
@@ -733,6 +740,8 @@ class PullRequest:
         else:
             queued = self.queued
 
+        rechecking = self.rechecking
+
         pending_checks: list[str] | Unset = UNSET
         if not isinstance(self.pending_checks, Unset):
             pending_checks = self.pending_checks
@@ -827,6 +836,8 @@ class PullRequest:
             field_dict["updateRequest"] = update_request
         if queued is not UNSET:
             field_dict["queued"] = queued
+        if rechecking is not UNSET:
+            field_dict["rechecking"] = rechecking
         if pending_checks is not UNSET:
             field_dict["pendingChecks"] = pending_checks
         if last_comment_at is not UNSET:
@@ -1149,6 +1160,8 @@ class PullRequest:
         queued = _parse_queued(d.pop("queued", UNSET))
 
 
+        rechecking = d.pop("rechecking", UNSET)
+
         pending_checks = cast(list[str], d.pop("pendingChecks", UNSET))
 
 
@@ -1255,6 +1268,7 @@ class PullRequest:
             bot_request=bot_request,
             update_request=update_request,
             queued=queued,
+            rechecking=rechecking,
             pending_checks=pending_checks,
             last_comment_at=last_comment_at,
             auto_merge_enabled=auto_merge_enabled,
