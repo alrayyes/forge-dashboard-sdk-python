@@ -56,6 +56,7 @@ from .forge_api_bucket import ForgeApiBucket
 from .forge_api_budget import ForgeApiBudget
 from .forge_api_stats import ForgeApiStats
 from .forge_capabilities import ForgeCapabilities
+from .forge_capabilities_badge_tone import ForgeCapabilitiesBadgeTone
 from .forge_error_kind import ForgeErrorKind
 from .forge_failure import ForgeFailure
 from .forge_failure_fault import ForgeFailureFault
@@ -224,6 +225,7 @@ __all__ = (
     "ForgeApiBudget",
     "ForgeApiStats",
     "ForgeCapabilities",
+    "ForgeCapabilitiesBadgeTone",
     "ForgeErrorKind",
     "ForgeFailure",
     "ForgeFailureFault",
