@@ -49,10 +49,6 @@ class ForgeCapabilities:
             advisory_unknown_needs_reason (bool): True when an `unknown` advisory answer is worth showing only if the row
                 names a reason. Without one it usually means a repository with nothing to check. False when every `unknown`
                 answer is a failure to read.
-            reports_repo_permissions (bool): Deprecated: no client should read it, and a later release removes it. True when
-                the forge sends the signed-in user's permissions with each repo it lists, so a repo that arrives without them is
-                the forge's omission and says nothing about the user's role. False when the dashboard finds out by trying the
-                endpoint instead.
             status_page_url (str): The forge's public status page, or an empty string when it has none.
             rate_limit_model (str): How the forge budgets requests. Open-ended; today `graphql_and_rest` (two separate
                 allowances) and `rest`.
@@ -92,7 +88,6 @@ class ForgeCapabilities:
     advisory_source: str
     advisory_source_label: str
     advisory_unknown_needs_reason: bool
-    reports_repo_permissions: bool
     status_page_url: str
     rate_limit_model: str
     rate_limit_docs_url: str
@@ -126,8 +121,6 @@ class ForgeCapabilities:
         advisory_source_label = self.advisory_source_label
 
         advisory_unknown_needs_reason = self.advisory_unknown_needs_reason
-
-        reports_repo_permissions = self.reports_repo_permissions
 
         status_page_url = self.status_page_url
 
@@ -168,7 +161,6 @@ class ForgeCapabilities:
             "advisorySource": advisory_source,
             "advisorySourceLabel": advisory_source_label,
             "advisoryUnknownNeedsReason": advisory_unknown_needs_reason,
-            "reportsRepoPermissions": reports_repo_permissions,
             "statusPageUrl": status_page_url,
             "rateLimitModel": rate_limit_model,
             "rateLimitDocsUrl": rate_limit_docs_url,
@@ -204,8 +196,6 @@ class ForgeCapabilities:
         advisory_source_label = d.pop("advisorySourceLabel")
 
         advisory_unknown_needs_reason = d.pop("advisoryUnknownNeedsReason")
-
-        reports_repo_permissions = d.pop("reportsRepoPermissions")
 
         status_page_url = d.pop("statusPageUrl")
 
@@ -249,7 +239,6 @@ class ForgeCapabilities:
             advisory_source=advisory_source,
             advisory_source_label=advisory_source_label,
             advisory_unknown_needs_reason=advisory_unknown_needs_reason,
-            reports_repo_permissions=reports_repo_permissions,
             status_page_url=status_page_url,
             rate_limit_model=rate_limit_model,
             rate_limit_docs_url=rate_limit_docs_url,
