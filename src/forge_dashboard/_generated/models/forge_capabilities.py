@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.forge_capabilities_badge_tone import ForgeCapabilitiesBadgeTone
 from typing import cast
 
 
@@ -62,6 +63,12 @@ class ForgeCapabilities:
             signed_attachment_prefix (str): The address prefix of an attachment the forge serves only at a signed link found
                 in the item's rendered body, such as `https://github.com/user-attachments/`. Empty when the forge has no such
                 links. Passing `fullName` with the item then lets the server find the signed link.
+            badge_tone (ForgeCapabilitiesBadgeTone): The tone the forge's badge takes, from a short fixed set. `slate` and
+                `orange` are two tones that pass the 4.5:1 contrast floor in light and dark, each with its own text and
+                background colour in the client's palette. `none` says the forge takes no tone, so its badge is neutral and
+                still names the forge. `unknown` says the server has no answer for this forge, which is not the same as `none`;
+                a client treats it like `none` and does not guess from the forge's identifier. A later release may add a tone,
+                and a client that doesn't know one shows the neutral badge.
      """
 
     auto_merge_held_by_app: bool
@@ -82,6 +89,7 @@ class ForgeCapabilities:
     image_hosts: list[str]
     avatar_hosts: list[str]
     signed_attachment_prefix: str
+    badge_tone: ForgeCapabilitiesBadgeTone
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -129,6 +137,8 @@ class ForgeCapabilities:
 
         signed_attachment_prefix = self.signed_attachment_prefix
 
+        badge_tone = self.badge_tone.value
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -151,6 +161,7 @@ class ForgeCapabilities:
             "imageHosts": image_hosts,
             "avatarHosts": avatar_hosts,
             "signedAttachmentPrefix": signed_attachment_prefix,
+            "badgeTone": badge_tone,
         })
 
         return field_dict
@@ -198,6 +209,11 @@ class ForgeCapabilities:
 
         signed_attachment_prefix = d.pop("signedAttachmentPrefix")
 
+        badge_tone = ForgeCapabilitiesBadgeTone(d.pop("badgeTone"))
+
+
+
+
         forge_capabilities = cls(
             auto_merge_held_by_app=auto_merge_held_by_app,
             checks_via_webhook=checks_via_webhook,
@@ -217,6 +233,7 @@ class ForgeCapabilities:
             image_hosts=image_hosts,
             avatar_hosts=avatar_hosts,
             signed_attachment_prefix=signed_attachment_prefix,
+            badge_tone=badge_tone,
         )
 
 
