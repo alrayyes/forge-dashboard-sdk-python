@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.check_log_availability import CheckLogAvailability
 from ..models.check_status import CheckStatus
 from ..models.check_waiting_for import CheckWaitingFor
 from ..types import UNSET, Unset
@@ -128,6 +129,20 @@ class Check:
                 while the list is built: ask for it through
                 GET /api/v1/checks/log with `excerpt=true`. The whole output is read
                 through GET /api/v1/checks/log.
+            log_available (CheckLogAvailability | Unset): Whether a check's log can be read now. "yes" is a log the forge
+                serves
+                for it. "no" is one it doesn't: the check has no job to read (a legacy
+                commit status, a workflow held for approval), hasn't started, was
+                skipped, or runs on a forge that serves a log only once the job
+                finishes. "unknown" is the server not knowing, and must never be shown
+                as "no". A newer field, so a client treats a missing one as "unknown".
+            excerpt_url (str | Unset): Where to read a failed job's excerpt from, as a path on this API
+                (GET /api/v1/checks/log with `excerpt=true`, its parameters already
+                filled in). Present only for a failed or timed-out job whose list
+                doesn't carry the `excerpt` itself, so a client asks for it without
+                choosing by forge. Absent otherwise, which means there is nothing
+                to ask for, not that the excerpt is missing. A newer field, so a
+                client treats a missing one as absent.
             not_reported (bool | Unset): Set on a required check the base branch names that nothing on the
                 head commit has reported: no job, no status. It is not a job. Its
                 `status` is "queued", `url` is empty, `required` is true, and it is
@@ -151,6 +166,8 @@ class Check:
     job_attempt: int | Unset = UNSET
     failed_step: str | Unset = UNSET
     excerpt: str | Unset = UNSET
+    log_available: CheckLogAvailability | Unset = UNSET
+    excerpt_url: str | Unset = UNSET
     not_reported: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -200,6 +217,13 @@ class Check:
 
         excerpt = self.excerpt
 
+        log_available: str | Unset = UNSET
+        if not isinstance(self.log_available, Unset):
+            log_available = self.log_available.value
+
+
+        excerpt_url = self.excerpt_url
+
         not_reported = self.not_reported
 
 
@@ -238,6 +262,10 @@ class Check:
             field_dict["failedStep"] = failed_step
         if excerpt is not UNSET:
             field_dict["excerpt"] = excerpt
+        if log_available is not UNSET:
+            field_dict["logAvailable"] = log_available
+        if excerpt_url is not UNSET:
+            field_dict["excerptUrl"] = excerpt_url
         if not_reported is not UNSET:
             field_dict["notReported"] = not_reported
 
@@ -309,6 +337,18 @@ class Check:
 
         excerpt = d.pop("excerpt", UNSET)
 
+        _log_available = d.pop("logAvailable", UNSET)
+        log_available: CheckLogAvailability | Unset
+        if isinstance(_log_available,  Unset):
+            log_available = UNSET
+        else:
+            log_available = CheckLogAvailability(_log_available)
+
+
+
+
+        excerpt_url = d.pop("excerptUrl", UNSET)
+
         not_reported = d.pop("notReported", UNSET)
 
         check = cls(
@@ -329,6 +369,8 @@ class Check:
             job_attempt=job_attempt,
             failed_step=failed_step,
             excerpt=excerpt,
+            log_available=log_available,
+            excerpt_url=excerpt_url,
             not_reported=not_reported,
         )
 
