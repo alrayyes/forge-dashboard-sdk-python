@@ -138,8 +138,8 @@ def sync_detailed(
     legacy status, an external CI) can't be rerun here and is skipped.
     Refusals are an `ActionError`; a 409 means the branch has no failed job
     to rerun, or that the forge is a Forgejo older than version 17, which
-    has no rerun route (`ForgeHealth.rerunChecksBlocked` says so
-    beforehand). On Forgejo the version is checked before the runs are
+    has no rerun route (`ForgeHealth.rerunChecksBlocked`, deprecated,
+    says so beforehand). On Forgejo the version is checked before the runs are
     looked up, as for a pull request, and a refusal that comes after some
     jobs restarted ends with which jobs restarted and which did not.
 
@@ -195,8 +195,8 @@ def sync(
     legacy status, an external CI) can't be rerun here and is skipped.
     Refusals are an `ActionError`; a 409 means the branch has no failed job
     to rerun, or that the forge is a Forgejo older than version 17, which
-    has no rerun route (`ForgeHealth.rerunChecksBlocked` says so
-    beforehand). On Forgejo the version is checked before the runs are
+    has no rerun route (`ForgeHealth.rerunChecksBlocked`, deprecated,
+    says so beforehand). On Forgejo the version is checked before the runs are
     looked up, as for a pull request, and a refusal that comes after some
     jobs restarted ends with which jobs restarted and which did not.
 
@@ -247,8 +247,8 @@ async def asyncio_detailed(
     legacy status, an external CI) can't be rerun here and is skipped.
     Refusals are an `ActionError`; a 409 means the branch has no failed job
     to rerun, or that the forge is a Forgejo older than version 17, which
-    has no rerun route (`ForgeHealth.rerunChecksBlocked` says so
-    beforehand). On Forgejo the version is checked before the runs are
+    has no rerun route (`ForgeHealth.rerunChecksBlocked`, deprecated,
+    says so beforehand). On Forgejo the version is checked before the runs are
     looked up, as for a pull request, and a refusal that comes after some
     jobs restarted ends with which jobs restarted and which did not.
 
@@ -304,8 +304,8 @@ async def asyncio(
     legacy status, an external CI) can't be rerun here and is skipped.
     Refusals are an `ActionError`; a 409 means the branch has no failed job
     to rerun, or that the forge is a Forgejo older than version 17, which
-    has no rerun route (`ForgeHealth.rerunChecksBlocked` says so
-    beforehand). On Forgejo the version is checked before the runs are
+    has no rerun route (`ForgeHealth.rerunChecksBlocked`, deprecated,
+    says so beforehand). On Forgejo the version is checked before the runs are
     looked up, as for a pull request, and a refusal that comes after some
     jobs restarted ends with which jobs restarted and which did not.
 
