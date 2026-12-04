@@ -16,6 +16,7 @@ from .allowed_action_blocked import AllowedActionBlocked
 from .api_token import APIToken
 from .api_token_create_request import APITokenCreateRequest
 from .api_token_create_response import APITokenCreateResponse
+from .approval_wait import ApprovalWait
 from .auto_merge_status import AutoMergeStatus
 from .auto_merge_status_state import AutoMergeStatusState
 from .auto_merged_pull_request import AutoMergedPullRequest
@@ -190,6 +191,7 @@ __all__ = (
     "APIToken",
     "APITokenCreateRequest",
     "APITokenCreateResponse",
+    "ApprovalWait",
     "AutoMergedPullRequest",
     "AutoMergeStatus",
     "AutoMergeStatusState",
