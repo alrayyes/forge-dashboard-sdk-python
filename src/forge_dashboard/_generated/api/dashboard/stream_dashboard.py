@@ -8,9 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.dashboard import Dashboard
 from ...models.error import Error
-from ...models.run_event import RunEvent
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -50,31 +48,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Dashboard | RunEvent | Error | None:
-    if response.status_code == 200:
-        def _parse_response_200(data: object) -> Dashboard | RunEvent:
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                response_200_type_0 = Dashboard.from_dict(data)
-
-
-
-                return response_200_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            if not isinstance(data, dict):
-                raise TypeError()
-            response_200_type_1 = RunEvent.from_dict(data)
-
-
-
-            return response_200_type_1
-
-        response_200 = _parse_response_200(response.text)
-
-        return response_200
-
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | None:
     if response.status_code == 401:
         response_401 = Error.from_dict(response.json())
 
@@ -95,7 +69,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Dashboard | RunEvent | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -111,7 +85,7 @@ def sync_detailed(
     include_hidden: bool | Unset = False,
     sid: str | Unset = UNSET,
 
-) -> Response[Dashboard | RunEvent | Error]:
+) -> Response[Error]:
     """ Server-Sent Events stream of the signed-in user's own dashboard
 
      Pushes a fresh snapshot every time this user's background
@@ -119,6 +93,27 @@ def sync_detailed(
     webhook delivery (see the webhooks tag) triggers an immediate
     one, which is what turns that into a live update instead of
     something only the next scheduled refresh picks up.
+
+    The whole snapshot is the first message on every connection, so a
+    client that connects or reconnects starts from the full board. After
+    each snapshot, the stream sends what changed as named events, in the
+    shape GET /api/v1/dashboard lists the same things in:
+
+    - A `subject` event for each pull request, issue or main branch that
+      is new, changed, or no longer listed (`removed`). One event changes
+      one subject, so a change to several sends several. A subject that
+      stops matching this connection's `includeDrafts` or
+      `includeHidden` is sent as removed, and one that starts matching
+      is sent as changed.
+    - A `board` event when something that belongs to no single subject
+      changed: forge health, counts, repositories, rate limits, queued
+      actions, auto-merged pull requests.
+
+    Each connection is told what differs from what it was last sent, not
+    from the previous snapshot. A client that reads slowly may miss whole
+    snapshots, but never a change: the next events carry every difference.
+    The default message stays, so a client that listens only for it keeps
+    working; it can stop doing so once a client follows the named events.
 
     The frontend's own 30-second poll against GET /api/v1/dashboard
     keeps running unconditionally, connected or not — a browser or
@@ -148,7 +143,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Dashboard | RunEvent | Error]
+        Response[Error]
      """
 
 
@@ -172,7 +167,7 @@ def sync(
     include_hidden: bool | Unset = False,
     sid: str | Unset = UNSET,
 
-) -> Dashboard | RunEvent | Error | None:
+) -> Error | None:
     """ Server-Sent Events stream of the signed-in user's own dashboard
 
      Pushes a fresh snapshot every time this user's background
@@ -180,6 +175,27 @@ def sync(
     webhook delivery (see the webhooks tag) triggers an immediate
     one, which is what turns that into a live update instead of
     something only the next scheduled refresh picks up.
+
+    The whole snapshot is the first message on every connection, so a
+    client that connects or reconnects starts from the full board. After
+    each snapshot, the stream sends what changed as named events, in the
+    shape GET /api/v1/dashboard lists the same things in:
+
+    - A `subject` event for each pull request, issue or main branch that
+      is new, changed, or no longer listed (`removed`). One event changes
+      one subject, so a change to several sends several. A subject that
+      stops matching this connection's `includeDrafts` or
+      `includeHidden` is sent as removed, and one that starts matching
+      is sent as changed.
+    - A `board` event when something that belongs to no single subject
+      changed: forge health, counts, repositories, rate limits, queued
+      actions, auto-merged pull requests.
+
+    Each connection is told what differs from what it was last sent, not
+    from the previous snapshot. A client that reads slowly may miss whole
+    snapshots, but never a change: the next events carry every difference.
+    The default message stays, so a client that listens only for it keeps
+    working; it can stop doing so once a client follows the named events.
 
     The frontend's own 30-second poll against GET /api/v1/dashboard
     keeps running unconditionally, connected or not — a browser or
@@ -209,7 +225,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Dashboard | RunEvent | Error
+        Error
      """
 
 
@@ -228,7 +244,7 @@ async def asyncio_detailed(
     include_hidden: bool | Unset = False,
     sid: str | Unset = UNSET,
 
-) -> Response[Dashboard | RunEvent | Error]:
+) -> Response[Error]:
     """ Server-Sent Events stream of the signed-in user's own dashboard
 
      Pushes a fresh snapshot every time this user's background
@@ -236,6 +252,27 @@ async def asyncio_detailed(
     webhook delivery (see the webhooks tag) triggers an immediate
     one, which is what turns that into a live update instead of
     something only the next scheduled refresh picks up.
+
+    The whole snapshot is the first message on every connection, so a
+    client that connects or reconnects starts from the full board. After
+    each snapshot, the stream sends what changed as named events, in the
+    shape GET /api/v1/dashboard lists the same things in:
+
+    - A `subject` event for each pull request, issue or main branch that
+      is new, changed, or no longer listed (`removed`). One event changes
+      one subject, so a change to several sends several. A subject that
+      stops matching this connection's `includeDrafts` or
+      `includeHidden` is sent as removed, and one that starts matching
+      is sent as changed.
+    - A `board` event when something that belongs to no single subject
+      changed: forge health, counts, repositories, rate limits, queued
+      actions, auto-merged pull requests.
+
+    Each connection is told what differs from what it was last sent, not
+    from the previous snapshot. A client that reads slowly may miss whole
+    snapshots, but never a change: the next events carry every difference.
+    The default message stays, so a client that listens only for it keeps
+    working; it can stop doing so once a client follows the named events.
 
     The frontend's own 30-second poll against GET /api/v1/dashboard
     keeps running unconditionally, connected or not — a browser or
@@ -265,7 +302,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Dashboard | RunEvent | Error]
+        Response[Error]
      """
 
 
@@ -289,7 +326,7 @@ async def asyncio(
     include_hidden: bool | Unset = False,
     sid: str | Unset = UNSET,
 
-) -> Dashboard | RunEvent | Error | None:
+) -> Error | None:
     """ Server-Sent Events stream of the signed-in user's own dashboard
 
      Pushes a fresh snapshot every time this user's background
@@ -297,6 +334,27 @@ async def asyncio(
     webhook delivery (see the webhooks tag) triggers an immediate
     one, which is what turns that into a live update instead of
     something only the next scheduled refresh picks up.
+
+    The whole snapshot is the first message on every connection, so a
+    client that connects or reconnects starts from the full board. After
+    each snapshot, the stream sends what changed as named events, in the
+    shape GET /api/v1/dashboard lists the same things in:
+
+    - A `subject` event for each pull request, issue or main branch that
+      is new, changed, or no longer listed (`removed`). One event changes
+      one subject, so a change to several sends several. A subject that
+      stops matching this connection's `includeDrafts` or
+      `includeHidden` is sent as removed, and one that starts matching
+      is sent as changed.
+    - A `board` event when something that belongs to no single subject
+      changed: forge health, counts, repositories, rate limits, queued
+      actions, auto-merged pull requests.
+
+    Each connection is told what differs from what it was last sent, not
+    from the previous snapshot. A client that reads slowly may miss whole
+    snapshots, but never a change: the next events carry every difference.
+    The default message stays, so a client that listens only for it keeps
+    working; it can stop doing so once a client follows the named events.
 
     The frontend's own 30-second poll against GET /api/v1/dashboard
     keeps running unconditionally, connected or not — a browser or
@@ -326,7 +384,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Dashboard | RunEvent | Error
+        Error
      """
 
 
