@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.issue_pull_request_state import IssuePullRequestState
+from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
@@ -32,11 +33,17 @@ class IssuePullRequest:
             title (str): The pull request's title, as the forge has it now.
             state (IssuePullRequestState): Where the pull request stands. `closed` means closed without merging.
             author (None | Person): Who opened it. Null for a deleted account.
+            url (str | Unset): The pull request's own web address on the forge, built here so the
+                page needs no forge's path segment. Absent when the server can't
+                tell where the forge's web UI lives (the board holds no item of
+                that forge yet): unknown, never a guess. A client then keeps the
+                address it already has.
      """
 
     title: str
     state: IssuePullRequestState
     author: None | Person
+    url: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -55,6 +62,8 @@ class IssuePullRequest:
         else:
             author = self.author
 
+        url = self.url
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -63,6 +72,8 @@ class IssuePullRequest:
             "state": state,
             "author": author,
         })
+        if url is not UNSET:
+            field_dict["url"] = url
 
         return field_dict
 
@@ -97,10 +108,13 @@ class IssuePullRequest:
         author = _parse_author(d.pop("author"))
 
 
+        url = d.pop("url", UNSET)
+
         issue_pull_request = cls(
             title=title,
             state=state,
             author=author,
+            url=url,
         )
 
 

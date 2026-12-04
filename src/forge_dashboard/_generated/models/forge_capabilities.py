@@ -55,6 +55,10 @@ class ForgeCapabilities:
                 request's number, such as `pull` on GitHub and `pulls` on Forgejo. A client swaps it for an issue's `issues`
                 segment to reach the pull request behind a reference.
             label (str): The forge's name as a person reads it, such as `GitHub`.
+            brand_mark (None | str): Which logo the forge has, as a stable slug. Open-ended, so a new mark is not a breaking
+                change; today `github` and `forgejo`. A client draws the mark it has for the slug and shows none for a slug it
+                doesn't know. Null when the forge has no known mark. It is a different fact from the forge's name, so a client
+                keys its logo by this value, not by the forge's id or `label`.
             image_hosts (list[str]): The fixed public hosts an image embedded in the forge's text may come from, each
                 matched by its exact name, over https on the default port. Empty means the forge's own saved instance. See `GET
                 /api/v1/images`.
@@ -86,6 +90,7 @@ class ForgeCapabilities:
     issue_ref_syntax: str
     pull_request_path_segment: str
     label: str
+    brand_mark: None | str
     image_hosts: list[str]
     avatar_hosts: list[str]
     signed_attachment_prefix: str
@@ -127,6 +132,9 @@ class ForgeCapabilities:
 
         label = self.label
 
+        brand_mark: None | str
+        brand_mark = self.brand_mark
+
         image_hosts = self.image_hosts
 
 
@@ -158,6 +166,7 @@ class ForgeCapabilities:
             "issueRefSyntax": issue_ref_syntax,
             "pullRequestPathSegment": pull_request_path_segment,
             "label": label,
+            "brandMark": brand_mark,
             "imageHosts": image_hosts,
             "avatarHosts": avatar_hosts,
             "signedAttachmentPrefix": signed_attachment_prefix,
@@ -201,6 +210,14 @@ class ForgeCapabilities:
 
         label = d.pop("label")
 
+        def _parse_brand_mark(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        brand_mark = _parse_brand_mark(d.pop("brandMark"))
+
+
         image_hosts = cast(list[str], d.pop("imageHosts"))
 
 
@@ -230,6 +247,7 @@ class ForgeCapabilities:
             issue_ref_syntax=issue_ref_syntax,
             pull_request_path_segment=pull_request_path_segment,
             label=label,
+            brand_mark=brand_mark,
             image_hosts=image_hosts,
             avatar_hosts=avatar_hosts,
             signed_attachment_prefix=signed_attachment_prefix,
