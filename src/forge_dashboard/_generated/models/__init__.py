@@ -34,6 +34,7 @@ from .cancel_run_request import CancelRunRequest
 from .check import Check
 from .check_counts import CheckCounts
 from .check_log import CheckLog
+from .check_log_availability import CheckLogAvailability
 from .check_status import CheckStatus
 from .check_subject import CheckSubject
 from .check_subject_kind import CheckSubjectKind
@@ -205,6 +206,7 @@ __all__ = (
     "Check",
     "CheckCounts",
     "CheckLog",
+    "CheckLogAvailability",
     "CheckStatus",
     "CheckSubject",
     "CheckSubjectKind",
