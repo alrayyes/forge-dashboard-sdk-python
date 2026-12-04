@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.approval_wait import ApprovalWait
 from ..models.ci_status import CIStatus
 from ..models.forge import Forge
 from ..models.merge_status import MergeStatus
@@ -220,6 +221,13 @@ class PullRequest:
                 `ci` is pending (other runs are going) or failing for another
                 reason too. Always present; false on Forgejo, which has no
                 such state.
+            run_awaiting_approval (ApprovalWait): Whether a workflow run on a pull request's head commit waits for
+                someone to approve it. "yes" and "no" are answers; "unknown" is no
+                answer (the forge's rollup was of an earlier commit, or was not
+                read), and a client must show it as neither waiting nor approved.
+                Always present. Forgejo has no such state and says "no". The server
+                sends no text: the client words it. `awaitingWorkflowApproval` is the
+                older boolean and reads false for "unknown".
             checks_incomplete (bool): True while the forge has not yet listed every check of the head
                 commit, so `checks` counts some of them and the rest will arrive:
                 a client shouldn't present the counts as final. A fact only; the
@@ -505,6 +513,7 @@ class PullRequest:
     stack_children: list[int]
     requested_reviewer_logins: list[str]
     awaiting_workflow_approval: bool
+    run_awaiting_approval: ApprovalWait
     checks_incomplete: bool
     review_comments: int
     conversation_comments: int
@@ -629,6 +638,8 @@ class PullRequest:
 
 
         awaiting_workflow_approval = self.awaiting_workflow_approval
+
+        run_awaiting_approval = self.run_awaiting_approval.value
 
         checks_incomplete = self.checks_incomplete
 
@@ -786,6 +797,7 @@ class PullRequest:
             "stackChildren": stack_children,
             "requestedReviewerLogins": requested_reviewer_logins,
             "awaitingWorkflowApproval": awaiting_workflow_approval,
+            "runAwaitingApproval": run_awaiting_approval,
             "checksIncomplete": checks_incomplete,
             "reviewComments": review_comments,
             "conversationComments": conversation_comments,
@@ -974,6 +986,11 @@ class PullRequest:
 
 
         awaiting_workflow_approval = d.pop("awaitingWorkflowApproval")
+
+        run_awaiting_approval = ApprovalWait(d.pop("runAwaitingApproval"))
+
+
+
 
         checks_incomplete = d.pop("checksIncomplete")
 
@@ -1214,6 +1231,7 @@ class PullRequest:
             stack_children=stack_children,
             requested_reviewer_logins=requested_reviewer_logins,
             awaiting_workflow_approval=awaiting_workflow_approval,
+            run_awaiting_approval=run_awaiting_approval,
             checks_incomplete=checks_incomplete,
             review_comments=review_comments,
             conversation_comments=conversation_comments,
