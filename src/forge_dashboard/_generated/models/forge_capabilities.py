@@ -27,14 +27,18 @@ class ForgeCapabilities:
 
         Attributes:
             auto_merge_held_by_app (bool): True when this app holds an armed auto-merge and merges the pull request itself
-                once its checks pass. False when the forge holds it and merges on its own.
-            checks_via_webhook (bool): True when the forge reports check results by webhook, so a pending run is polled only
-                when no event arrived. False when results are found by polling.
+                once its checks pass. False when the forge holds it and merges on its own. Deprecated: read `autoMergeManager`,
+                which can also say it doesn't know, where this flag can only say no.
+            auto_merge_manager (str): Who manages auto-merge on this forge, for wording that has no pull request at hand
+                (the group callout, the Settings cards). `app` means this app stores the intent and merges the pull request
+                itself. `forge` means the forge's own auto-merge does it. `unknown` says the server has no answer for this
+                forge, which is not the same as `forge`: a client keeps cautious wording, never says auto-merge is unavailable,
+                and doesn't guess from the forge's identifier. A client treats a value it doesn't know like `unknown`. For one
+                pull request, read its `autoMergeManager`.
             serves_running_log (bool): True when a job's log can be read while the job runs.
             server_log_excerpts (bool): True when a failed job's excerpt is read from the log endpoint (`excerpt=true`).
                 False when the check list already carries it.
             approval_gated_runs (bool): True when a run can be held until a person approves it.
-            dependabot_commands (bool): True when a `@dependabot` comment does anything on this forge.
             advisory_source (str): Where the repository advisories come from. Open-ended, so a new source is not a breaking
                 change; today `dependabot` and `osv`. A client keys its advisory wording (notice text, unreadable reasons) by
                 this value, not by the forge's name, and says something neutral for a source it has no words for.
@@ -45,9 +49,10 @@ class ForgeCapabilities:
             advisory_unknown_needs_reason (bool): True when an `unknown` advisory answer is worth showing only if the row
                 names a reason. Without one it usually means a repository with nothing to check. False when every `unknown`
                 answer is a failure to read.
-            reports_repo_permissions (bool): True when the forge sends the signed-in user's permissions with each repo it
-                lists, so a repo that arrives without them is the forge's omission and says nothing about the user's role. False
-                when the dashboard finds out by trying the endpoint instead.
+            reports_repo_permissions (bool): Deprecated: no client should read it, and a later release removes it. True when
+                the forge sends the signed-in user's permissions with each repo it lists, so a repo that arrives without them is
+                the forge's omission and says nothing about the user's role. False when the dashboard finds out by trying the
+                endpoint instead.
             status_page_url (str): The forge's public status page, or an empty string when it has none.
             rate_limit_model (str): How the forge budgets requests. Open-ended; today `graphql_and_rest` (two separate
                 allowances) and `rest`.
@@ -80,11 +85,10 @@ class ForgeCapabilities:
      """
 
     auto_merge_held_by_app: bool
-    checks_via_webhook: bool
+    auto_merge_manager: str
     serves_running_log: bool
     server_log_excerpts: bool
     approval_gated_runs: bool
-    dependabot_commands: bool
     advisory_source: str
     advisory_source_label: str
     advisory_unknown_needs_reason: bool
@@ -109,15 +113,13 @@ class ForgeCapabilities:
     def to_dict(self) -> dict[str, Any]:
         auto_merge_held_by_app = self.auto_merge_held_by_app
 
-        checks_via_webhook = self.checks_via_webhook
+        auto_merge_manager = self.auto_merge_manager
 
         serves_running_log = self.serves_running_log
 
         server_log_excerpts = self.server_log_excerpts
 
         approval_gated_runs = self.approval_gated_runs
-
-        dependabot_commands = self.dependabot_commands
 
         advisory_source = self.advisory_source
 
@@ -159,11 +161,10 @@ class ForgeCapabilities:
         field_dict.update(self.additional_properties)
         field_dict.update({
             "autoMergeHeldByApp": auto_merge_held_by_app,
-            "checksViaWebhook": checks_via_webhook,
+            "autoMergeManager": auto_merge_manager,
             "servesRunningLog": serves_running_log,
             "serverLogExcerpts": server_log_excerpts,
             "approvalGatedRuns": approval_gated_runs,
-            "dependabotCommands": dependabot_commands,
             "advisorySource": advisory_source,
             "advisorySourceLabel": advisory_source_label,
             "advisoryUnknownNeedsReason": advisory_unknown_needs_reason,
@@ -190,15 +191,13 @@ class ForgeCapabilities:
         d = dict(src_dict)
         auto_merge_held_by_app = d.pop("autoMergeHeldByApp")
 
-        checks_via_webhook = d.pop("checksViaWebhook")
+        auto_merge_manager = d.pop("autoMergeManager")
 
         serves_running_log = d.pop("servesRunningLog")
 
         server_log_excerpts = d.pop("serverLogExcerpts")
 
         approval_gated_runs = d.pop("approvalGatedRuns")
-
-        dependabot_commands = d.pop("dependabotCommands")
 
         advisory_source = d.pop("advisorySource")
 
@@ -243,11 +242,10 @@ class ForgeCapabilities:
 
         forge_capabilities = cls(
             auto_merge_held_by_app=auto_merge_held_by_app,
-            checks_via_webhook=checks_via_webhook,
+            auto_merge_manager=auto_merge_manager,
             serves_running_log=serves_running_log,
             server_log_excerpts=server_log_excerpts,
             approval_gated_runs=approval_gated_runs,
-            dependabot_commands=dependabot_commands,
             advisory_source=advisory_source,
             advisory_source_label=advisory_source_label,
             advisory_unknown_needs_reason=advisory_unknown_needs_reason,
