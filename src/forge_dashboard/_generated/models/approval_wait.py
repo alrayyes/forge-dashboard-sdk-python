@@ -1,9 +1,9 @@
 from enum import StrEnum
 
 class ApprovalWait(StrEnum):
-    NO = "no"
+    NOT_WAITING = "not_waiting"
     UNKNOWN = "unknown"
-    YES = "yes"
+    WAITING = "waiting"
 
     def __str__(self) -> str:
         return str(self.value)
