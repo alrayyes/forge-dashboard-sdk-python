@@ -95,6 +95,7 @@ from .issue_details_state import IssueDetailsState
 from .issue_pull_request import IssuePullRequest
 from .issue_pull_request_state import IssuePullRequestState
 from .issue_relation import IssueRelation
+from .issue_state import IssueState
 from .item_reference import ItemReference
 from .item_reference_direction import ItemReferenceDirection
 from .item_reference_kind import ItemReferenceKind
@@ -286,6 +287,7 @@ __all__ = (
     "IssuePullRequest",
     "IssuePullRequestState",
     "IssueRelation",
+    "IssueState",
     "ItemReference",
     "ItemReferenceDirection",
     "ItemReferenceKind",
