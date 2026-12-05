@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.issue_relation import IssueRelation
+from ..models.issue_state import IssueState
 from ..types import UNSET, Unset
 
 
@@ -30,6 +31,11 @@ class ClosingIssue:
                 works on an issue that stays open) or `mentions` (the issue is named
                 in passing). A pull request holds an issue under one relation, closes
                 first.
+            state (IssueState): Whether the issue is open or closed on its forge. `unknown` means the
+                dashboard did not read it (Forgejo and text mentions carry no state in
+                the data already fetched, and an extra call per pull request is not
+                made). It is its own value: a client draws it as neither open nor
+                closed.
             repo (str): The issue's repository as `owner/name`, which is not always the pull request's own.
             number (int):
             url (str): The issue's page on its forge.
@@ -47,6 +53,7 @@ class ClosingIssue:
      """
 
     relation: IssueRelation
+    state: IssueState
     repo: str
     number: int
     url: str
@@ -60,6 +67,8 @@ class ClosingIssue:
 
     def to_dict(self) -> dict[str, Any]:
         relation = self.relation.value
+
+        state = self.state.value
 
         repo = self.repo
 
@@ -76,6 +85,7 @@ class ClosingIssue:
         field_dict.update(self.additional_properties)
         field_dict.update({
             "relation": relation,
+            "state": state,
             "repo": repo,
             "number": number,
             "url": url,
@@ -96,6 +106,11 @@ class ClosingIssue:
 
 
 
+        state = IssueState(d.pop("state"))
+
+
+
+
         repo = d.pop("repo")
 
         number = d.pop("number")
@@ -108,6 +123,7 @@ class ClosingIssue:
 
         closing_issue = cls(
             relation=relation,
+            state=state,
             repo=repo,
             number=number,
             url=url,
