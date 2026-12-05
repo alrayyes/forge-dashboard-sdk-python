@@ -40,7 +40,8 @@ class GitHubApp:
                 unknown.
             fallback (GitHubAppFallback | None): What removing a saved app leaves. Null for a server app, or when the server
                 has none.
-            missing_permissions (list[GitHubAppPermission] | None): Null means they could not be checked.
+            missing_permissions (list[GitHubAppPermission] | None): Null means they could not be checked; an empty list
+                means nothing is missing.
             webhook (GitHubAppWebhook): `unmanaged`: the board was not asked to set it.
      """
 
