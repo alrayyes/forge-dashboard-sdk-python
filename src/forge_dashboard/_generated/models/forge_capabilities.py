@@ -35,9 +35,6 @@ class ForgeCapabilities:
                 forge, which is not the same as `forge`: a client keeps cautious wording, never says auto-merge is unavailable,
                 and doesn't guess from the forge's identifier. A client treats a value it doesn't know like `unknown`. For one
                 pull request, read its `autoMergeManager`.
-            serves_running_log (bool): True when a job's log can be read while the job runs.
-            server_log_excerpts (bool): True when a failed job's excerpt is read from the log endpoint (`excerpt=true`).
-                False when the check list already carries it.
             approval_gated_runs (bool): True when a run can be held until a person approves it.
             advisory_source (str): Where the repository advisories come from. Open-ended, so a new source is not a breaking
                 change; today `dependabot` and `osv`. A client keys its advisory wording (notice text, unreadable reasons) by
@@ -82,8 +79,6 @@ class ForgeCapabilities:
 
     auto_merge_held_by_app: bool
     auto_merge_manager: str
-    serves_running_log: bool
-    server_log_excerpts: bool
     approval_gated_runs: bool
     advisory_source: str
     advisory_source_label: str
@@ -109,10 +104,6 @@ class ForgeCapabilities:
         auto_merge_held_by_app = self.auto_merge_held_by_app
 
         auto_merge_manager = self.auto_merge_manager
-
-        serves_running_log = self.serves_running_log
-
-        server_log_excerpts = self.server_log_excerpts
 
         approval_gated_runs = self.approval_gated_runs
 
@@ -155,8 +146,6 @@ class ForgeCapabilities:
         field_dict.update({
             "autoMergeHeldByApp": auto_merge_held_by_app,
             "autoMergeManager": auto_merge_manager,
-            "servesRunningLog": serves_running_log,
-            "serverLogExcerpts": server_log_excerpts,
             "approvalGatedRuns": approval_gated_runs,
             "advisorySource": advisory_source,
             "advisorySourceLabel": advisory_source_label,
@@ -184,10 +173,6 @@ class ForgeCapabilities:
         auto_merge_held_by_app = d.pop("autoMergeHeldByApp")
 
         auto_merge_manager = d.pop("autoMergeManager")
-
-        serves_running_log = d.pop("servesRunningLog")
-
-        server_log_excerpts = d.pop("serverLogExcerpts")
 
         approval_gated_runs = d.pop("approvalGatedRuns")
 
@@ -233,8 +218,6 @@ class ForgeCapabilities:
         forge_capabilities = cls(
             auto_merge_held_by_app=auto_merge_held_by_app,
             auto_merge_manager=auto_merge_manager,
-            serves_running_log=serves_running_log,
-            server_log_excerpts=server_log_excerpts,
             approval_gated_runs=approval_gated_runs,
             advisory_source=advisory_source,
             advisory_source_label=advisory_source_label,
