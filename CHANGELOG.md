@@ -1,5 +1,12 @@
 # Changelog
 
+## [21.0.5](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v21.0.4...v21.0.5) (2026-12-05)
+
+
+### Bug Fixes
+
+* **ci:** inline property refs so regeneration keeps BoardFacts ([#748](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/748)) ([82570cd](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/82570cd410d53b18c1e1fd9bd6a12853b5761372))
+
 ## [21.0.4](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v21.0.3...v21.0.4) (2026-12-05)
 
 
