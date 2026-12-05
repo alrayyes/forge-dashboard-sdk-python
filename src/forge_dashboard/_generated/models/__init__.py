@@ -77,6 +77,7 @@ from .git_hub_app import GitHubApp
 from .git_hub_app_change import GitHubAppChange
 from .git_hub_app_fallback import GitHubAppFallback
 from .git_hub_app_fallback_source import GitHubAppFallbackSource
+from .git_hub_app_input import GitHubAppInput
 from .git_hub_app_permission import GitHubAppPermission
 from .git_hub_app_permission_granted import GitHubAppPermissionGranted
 from .git_hub_app_permission_required import GitHubAppPermissionRequired
@@ -268,6 +269,7 @@ __all__ = (
     "GitHubAppChange",
     "GitHubAppFallback",
     "GitHubAppFallbackSource",
+    "GitHubAppInput",
     "GitHubAppPermission",
     "GitHubAppPermissionGranted",
     "GitHubAppPermissionRequired",
