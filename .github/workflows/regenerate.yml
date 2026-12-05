@@ -79,9 +79,10 @@ jobs:
 
       - name: Regenerate the client
         if: steps.bump.outputs.changed == 'true'
-        run: >-
-          uv run openapi-python-client generate --path openapi/openapi.yaml
-          --meta none --output-path src/forge_dashboard/_generated --overwrite
+        # hack/generate.sh inlines the spec's property-level $refs first and
+        # fails if the generator logs "Unable to process schema", which it
+        # otherwise reports as a green run.
+        run: ./hack/generate.sh
 
       - name: Build the commit/PR message from oasdiff's classification
         if: steps.bump.outputs.changed == 'true'

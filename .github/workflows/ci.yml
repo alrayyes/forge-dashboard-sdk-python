@@ -175,8 +175,7 @@ jobs:
       - name: Regenerating from the pinned spec reproduces the committed client
         run: |
           ./hack/fetch-spec.sh
-          uv run openapi-python-client generate --path openapi/openapi.yaml \
-            --meta none --output-path src/forge_dashboard/_generated --overwrite
+          ./hack/generate.sh
           git diff --exit-code openapi/openapi.yaml src/forge_dashboard/_generated
 
   # Contract-test the client against a mock server built from the same pinned
