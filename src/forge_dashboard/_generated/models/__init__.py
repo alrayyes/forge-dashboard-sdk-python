@@ -65,6 +65,7 @@ from .forge_failure_fault import ForgeFailureFault
 from .forge_failure_path import ForgeFailurePath
 from .forge_failure_request import ForgeFailureRequest
 from .forge_health import ForgeHealth
+from .forge_health_blocks_item import ForgeHealthBlocksItem
 from .forge_health_cause import ForgeHealthCause
 from .forgejo_instance_check import ForgejoInstanceCheck
 from .get_image_forge import GetImageForge
@@ -254,6 +255,7 @@ __all__ = (
     "ForgeFailurePath",
     "ForgeFailureRequest",
     "ForgeHealth",
+    "ForgeHealthBlocksItem",
     "ForgeHealthCause",
     "ForgejoInstanceCheck",
     "GetImageForge",
