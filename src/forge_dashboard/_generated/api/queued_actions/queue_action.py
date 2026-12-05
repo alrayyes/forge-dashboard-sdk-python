@@ -120,8 +120,8 @@ def sync_detailed(
     the limit lifts, use the forge's own auto-merge.
 
     The forge must be rate limited right now (a spent budget in
-    `forges[].rateLimitRest` or `rateLimitGraphql` whose `resetsAt` is
-    ahead), otherwise there is nothing to wait for and the action
+    a `forges[].rateLimits` entry with none remaining and a `resetsAt`
+    that is ahead), otherwise there is nothing to wait for and the action
     should be taken directly: 409 `not_rate_limited`. The pull request
     must be on the signed-in user's board and offer the action
     (`allowedActions`) and be behind its base branch, with the same
@@ -173,8 +173,8 @@ def sync(
     the limit lifts, use the forge's own auto-merge.
 
     The forge must be rate limited right now (a spent budget in
-    `forges[].rateLimitRest` or `rateLimitGraphql` whose `resetsAt` is
-    ahead), otherwise there is nothing to wait for and the action
+    a `forges[].rateLimits` entry with none remaining and a `resetsAt`
+    that is ahead), otherwise there is nothing to wait for and the action
     should be taken directly: 409 `not_rate_limited`. The pull request
     must be on the signed-in user's board and offer the action
     (`allowedActions`) and be behind its base branch, with the same
@@ -221,8 +221,8 @@ async def asyncio_detailed(
     the limit lifts, use the forge's own auto-merge.
 
     The forge must be rate limited right now (a spent budget in
-    `forges[].rateLimitRest` or `rateLimitGraphql` whose `resetsAt` is
-    ahead), otherwise there is nothing to wait for and the action
+    a `forges[].rateLimits` entry with none remaining and a `resetsAt`
+    that is ahead), otherwise there is nothing to wait for and the action
     should be taken directly: 409 `not_rate_limited`. The pull request
     must be on the signed-in user's board and offer the action
     (`allowedActions`) and be behind its base branch, with the same
@@ -274,8 +274,8 @@ async def asyncio(
     the limit lifts, use the forge's own auto-merge.
 
     The forge must be rate limited right now (a spent budget in
-    `forges[].rateLimitRest` or `rateLimitGraphql` whose `resetsAt` is
-    ahead), otherwise there is nothing to wait for and the action
+    a `forges[].rateLimits` entry with none remaining and a `resetsAt`
+    that is ahead), otherwise there is nothing to wait for and the action
     should be taken directly: 409 `not_rate_limited`. The pull request
     must be on the signed-in user's board and offer the action
     (`allowedActions`) and be behind its base branch, with the same

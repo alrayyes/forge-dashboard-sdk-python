@@ -21,7 +21,6 @@ if TYPE_CHECKING:
   from ..models.forge_failure import ForgeFailure
   from ..models.forge_health_blocks_item import ForgeHealthBlocksItem
   from ..models.provider_status import ProviderStatus
-  from ..models.rate_limit import RateLimit
   from ..models.rate_limit_budget import RateLimitBudget
 
 
@@ -140,32 +139,12 @@ class ForgeHealth:
                 was is ForgeHealth.errorKind, once the forge is shown as down.
             rate_limits (list[RateLimitBudget] | Unset): The request budgets this forge reported on the last refresh, each
                 named, so the page shows one entry per budget without knowing which forge has which. Omitted when none was
-                reported. Replaces `rateLimitGraphQL` and `rateLimitREST`, which stay for now.
-            rate_limit_graph_ql (RateLimit | Unset): One of a forge API's own request budgets for the credential the last
-                refresh used — see ForgeHealth.rateLimitGraphQL/rateLimitREST for which budget this is and when each is (or
-                isn't) reported.
-            rate_limit_rest (RateLimit | Unset): One of a forge API's own request budgets for the credential the last
-                refresh used — see ForgeHealth.rateLimitGraphQL/rateLimitREST for which budget this is and when each is (or
-                isn't) reported.
+                reported.
             blocks (list[ForgeHealthBlocksItem] | Unset): What this forge's credential can't do, whether or not a pull
                 request is on the board. `dependabot_unavailable` is listed when a "@dependabot" comment sent through the
                 credential would be refused (a GitHub App with no personal access token saved), with the same `message` as the
                 block on a pull request's `dependabot_rebase` and `dependabot_recreate`. Each host carries its own, and it
                 reflects the credential, not whether the forge answered. Omitted when there is none.
-            dependabot_commands_blocked (str | Unset): Deprecated: read the `dependabot_unavailable` block on a pull
-                request's `dependabot_rebase` and `dependabot_recreate` in `allowedActions`. Why a "@dependabot" comment sent
-                through this forge's credential would be refused. Dependabot only honours commands from a user with push access
-                and ignores GitHub App accounts whatever permissions the App holds. Set only for GitHub when the connected
-                credential is an App with no personal access token saved to send commands as. The Dependabot buttons lock with
-                this text, auto-update-branch skips Dependabot pull requests, and the dependabot-action endpoint answers 409
-                with it. Omitted when commands work.
-            rerun_checks_blocked (str | Unset): Deprecated: read the `rerun_unsupported` block on a pull request's
-                `rerun_checks` in `allowedActions`. Why this forge can't rerun checks. Set only for a Forgejo whose version is 7
-                to 16, which has no API route for it. A version below 7 is left to the forge, because a Gitea numbers itself
-                that way. The version is read in the background, read again after an hour while it blocks, and retried after a
-                failed read or one that gives no number. A block that has gone stale is dropped when the read fails. Rerun
-                failed checks is not offered for the forge, and the page shows this text where the button would be. Omitted when
-                rerunning works or the version could not be read.
             provider_status (ProviderStatus | Unset):
             failed_installations (list[FailedInstallation] | Unset): The GitHub App installations that did not answer this
                 refresh while the forge itself did (reachable is true). Each one's pull requests and issues keep the last rows
@@ -188,11 +167,7 @@ class ForgeHealth:
     upstream_status: int | Unset = UNSET
     failure: ForgeFailure | Unset = UNSET
     rate_limits: list[RateLimitBudget] | Unset = UNSET
-    rate_limit_graph_ql: RateLimit | Unset = UNSET
-    rate_limit_rest: RateLimit | Unset = UNSET
     blocks: list[ForgeHealthBlocksItem] | Unset = UNSET
-    dependabot_commands_blocked: str | Unset = UNSET
-    rerun_checks_blocked: str | Unset = UNSET
     provider_status: ProviderStatus | Unset = UNSET
     failed_installations: list[FailedInstallation] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -207,7 +182,6 @@ class ForgeHealth:
         from ..models.forge_failure import ForgeFailure # noqa: PLC0415
         from ..models.forge_health_blocks_item import ForgeHealthBlocksItem # noqa: PLC0415
         from ..models.provider_status import ProviderStatus # noqa: PLC0415
-        from ..models.rate_limit import RateLimit # noqa: PLC0415
         from ..models.rate_limit_budget import RateLimitBudget # noqa: PLC0415
         forge = self.forge.value
 
@@ -260,14 +234,6 @@ class ForgeHealth:
 
 
 
-        rate_limit_graph_ql: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.rate_limit_graph_ql, Unset):
-            rate_limit_graph_ql = self.rate_limit_graph_ql.to_dict()
-
-        rate_limit_rest: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.rate_limit_rest, Unset):
-            rate_limit_rest = self.rate_limit_rest.to_dict()
-
         blocks: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.blocks, Unset):
             blocks = []
@@ -276,10 +242,6 @@ class ForgeHealth:
                 blocks.append(blocks_item)
 
 
-
-        dependabot_commands_blocked = self.dependabot_commands_blocked
-
-        rerun_checks_blocked = self.rerun_checks_blocked
 
         provider_status: dict[str, Any] | Unset = UNSET
         if not isinstance(self.provider_status, Unset):
@@ -325,16 +287,8 @@ class ForgeHealth:
             field_dict["failure"] = failure
         if rate_limits is not UNSET:
             field_dict["rateLimits"] = rate_limits
-        if rate_limit_graph_ql is not UNSET:
-            field_dict["rateLimitGraphQL"] = rate_limit_graph_ql
-        if rate_limit_rest is not UNSET:
-            field_dict["rateLimitREST"] = rate_limit_rest
         if blocks is not UNSET:
             field_dict["blocks"] = blocks
-        if dependabot_commands_blocked is not UNSET:
-            field_dict["dependabotCommandsBlocked"] = dependabot_commands_blocked
-        if rerun_checks_blocked is not UNSET:
-            field_dict["rerunChecksBlocked"] = rerun_checks_blocked
         if provider_status is not UNSET:
             field_dict["providerStatus"] = provider_status
         if failed_installations is not UNSET:
@@ -351,7 +305,6 @@ class ForgeHealth:
         from ..models.forge_failure import ForgeFailure # noqa: PLC0415
         from ..models.forge_health_blocks_item import ForgeHealthBlocksItem # noqa: PLC0415
         from ..models.provider_status import ProviderStatus # noqa: PLC0415
-        from ..models.rate_limit import RateLimit # noqa: PLC0415
         from ..models.rate_limit_budget import RateLimitBudget # noqa: PLC0415
         d = dict(src_dict)
         forge = Forge(d.pop("forge"))
@@ -448,26 +401,6 @@ class ForgeHealth:
                 rate_limits.append(rate_limits_item)
 
 
-        _rate_limit_graph_ql = d.pop("rateLimitGraphQL", UNSET)
-        rate_limit_graph_ql: RateLimit | Unset
-        if isinstance(_rate_limit_graph_ql,  Unset):
-            rate_limit_graph_ql = UNSET
-        else:
-            rate_limit_graph_ql = RateLimit.from_dict(_rate_limit_graph_ql)
-
-
-
-
-        _rate_limit_rest = d.pop("rateLimitREST", UNSET)
-        rate_limit_rest: RateLimit | Unset
-        if isinstance(_rate_limit_rest,  Unset):
-            rate_limit_rest = UNSET
-        else:
-            rate_limit_rest = RateLimit.from_dict(_rate_limit_rest)
-
-
-
-
         _blocks = d.pop("blocks", UNSET)
         blocks: list[ForgeHealthBlocksItem] | Unset = UNSET
         if _blocks is not UNSET:
@@ -479,10 +412,6 @@ class ForgeHealth:
 
                 blocks.append(blocks_item)
 
-
-        dependabot_commands_blocked = d.pop("dependabotCommandsBlocked", UNSET)
-
-        rerun_checks_blocked = d.pop("rerunChecksBlocked", UNSET)
 
         _provider_status = d.pop("providerStatus", UNSET)
         provider_status: ProviderStatus | Unset
@@ -522,11 +451,7 @@ class ForgeHealth:
             upstream_status=upstream_status,
             failure=failure,
             rate_limits=rate_limits,
-            rate_limit_graph_ql=rate_limit_graph_ql,
-            rate_limit_rest=rate_limit_rest,
             blocks=blocks,
-            dependabot_commands_blocked=dependabot_commands_blocked,
-            rerun_checks_blocked=rerun_checks_blocked,
             provider_status=provider_status,
             failed_installations=failed_installations,
         )
