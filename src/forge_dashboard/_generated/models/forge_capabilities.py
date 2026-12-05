@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.forge_capabilities_badge_tone import ForgeCapabilitiesBadgeTone
+from ..types import UNSET, Unset
 from typing import cast
 
 
@@ -72,6 +73,9 @@ class ForgeCapabilities:
                 still names the forge. `unknown` says the server has no answer for this forge, which is not the same as `none`;
                 a client treats it like `none` and does not guess from the forge's identifier. A later release may add a tone,
                 and a client that doesn't know one shows the neutral badge.
+            short_label (str | Unset): The forge's abbreviation for a tight header, such as `GH`. Empty when the server does
+                not know the forge: a client then shows `label` and never derives an abbreviation from the forge's identifier.
+                Optional so a client written before it still reads the object; the server always sends it.
      """
 
     auto_merge_manager: str
@@ -90,6 +94,7 @@ class ForgeCapabilities:
     avatar_hosts: list[str]
     signed_attachment_prefix: str
     badge_tone: ForgeCapabilitiesBadgeTone
+    short_label: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -134,6 +139,8 @@ class ForgeCapabilities:
 
         badge_tone = self.badge_tone.value
 
+        short_label = self.short_label
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -155,6 +162,8 @@ class ForgeCapabilities:
             "signedAttachmentPrefix": signed_attachment_prefix,
             "badgeTone": badge_tone,
         })
+        if short_label is not UNSET:
+            field_dict["shortLabel"] = short_label
 
         return field_dict
 
@@ -206,6 +215,8 @@ class ForgeCapabilities:
 
 
 
+        short_label = d.pop("shortLabel", UNSET)
+
         forge_capabilities = cls(
             auto_merge_manager=auto_merge_manager,
             approval_gated_runs=approval_gated_runs,
@@ -223,6 +234,7 @@ class ForgeCapabilities:
             avatar_hosts=avatar_hosts,
             signed_attachment_prefix=signed_attachment_prefix,
             badge_tone=badge_tone,
+            short_label=short_label,
         )
 
 
