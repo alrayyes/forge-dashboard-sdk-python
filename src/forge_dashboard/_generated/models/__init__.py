@@ -149,6 +149,7 @@ from .release_details import ReleaseDetails
 from .rename_credential_request import RenameCredentialRequest
 from .repo_ignore_request import RepoIgnoreRequest
 from .repo_status import RepoStatus
+from .restarting_event import RestartingEvent
 from .review_state import ReviewState
 from .review_state_decision import ReviewStateDecision
 from .run_event import RunEvent
@@ -337,6 +338,7 @@ __all__ = (
     "RenameCredentialRequest",
     "RepoIgnoreRequest",
     "RepoStatus",
+    "RestartingEvent",
     "ReviewState",
     "ReviewStateDecision",
     "RunEvent",

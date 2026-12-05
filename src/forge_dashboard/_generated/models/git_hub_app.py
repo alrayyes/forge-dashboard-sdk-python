@@ -29,8 +29,8 @@ class GitHubApp:
     """ 
         Attributes:
             source (GitHubAppSource):
-            active (bool): Whether the running board reads with this app. A saved app applies at the next start, so it is
-                false until then.
+            active (bool): Whether the running board reads with this app now. Saving or removing an app applies at once, so
+                a saved app is active as soon as it is saved.
             app_id (int): GitHub's numeric App ID. Always set; an app with no ID is not an app.
             client_id (str): Public by design. The client secret is never returned.
             slug (str): The app's URL name; empty when unknown.

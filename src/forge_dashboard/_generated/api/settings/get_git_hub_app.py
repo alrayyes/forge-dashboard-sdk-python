@@ -94,9 +94,12 @@ def sync_detailed(
     leaves (`DELETE /api/v1/connections/github/app`), or `null` when the
     server has no app either.
 
-    `app.active` is whether the running board reads with that app. An app
-    saved after the board started applies at the next start, so it reads
-    `false` until then; `source` alone doesn't say it is in use.
+    `app.active` is whether the running board reads with that app. A saved
+    or removed app applies at once, with no restart: the reads, installation
+    tokens and sign-ins after the change use the app now in effect, and
+    nothing cached for the old one is used again. `active` is `false` for
+    an app that is not in effect, such as a saved app whose secrets could
+    not be opened.
 
     A saved app that can't be opened (the server has no `ENCRYPTION_KEY`,
     or another one than the key it was saved with) is not an error here:
@@ -150,9 +153,12 @@ def sync(
     leaves (`DELETE /api/v1/connections/github/app`), or `null` when the
     server has no app either.
 
-    `app.active` is whether the running board reads with that app. An app
-    saved after the board started applies at the next start, so it reads
-    `false` until then; `source` alone doesn't say it is in use.
+    `app.active` is whether the running board reads with that app. A saved
+    or removed app applies at once, with no restart: the reads, installation
+    tokens and sign-ins after the change use the app now in effect, and
+    nothing cached for the old one is used again. `active` is `false` for
+    an app that is not in effect, such as a saved app whose secrets could
+    not be opened.
 
     A saved app that can't be opened (the server has no `ENCRYPTION_KEY`,
     or another one than the key it was saved with) is not an error here:
@@ -201,9 +207,12 @@ async def asyncio_detailed(
     leaves (`DELETE /api/v1/connections/github/app`), or `null` when the
     server has no app either.
 
-    `app.active` is whether the running board reads with that app. An app
-    saved after the board started applies at the next start, so it reads
-    `false` until then; `source` alone doesn't say it is in use.
+    `app.active` is whether the running board reads with that app. A saved
+    or removed app applies at once, with no restart: the reads, installation
+    tokens and sign-ins after the change use the app now in effect, and
+    nothing cached for the old one is used again. `active` is `false` for
+    an app that is not in effect, such as a saved app whose secrets could
+    not be opened.
 
     A saved app that can't be opened (the server has no `ENCRYPTION_KEY`,
     or another one than the key it was saved with) is not an error here:
@@ -257,9 +266,12 @@ async def asyncio(
     leaves (`DELETE /api/v1/connections/github/app`), or `null` when the
     server has no app either.
 
-    `app.active` is whether the running board reads with that app. An app
-    saved after the board started applies at the next start, so it reads
-    `false` until then; `source` alone doesn't say it is in use.
+    `app.active` is whether the running board reads with that app. A saved
+    or removed app applies at once, with no restart: the reads, installation
+    tokens and sign-ins after the change use the app now in effect, and
+    nothing cached for the old one is used again. `active` is `false` for
+    an app that is not in effect, such as a saved app whose secrets could
+    not be opened.
 
     A saved app that can't be opened (the server has no `ENCRYPTION_KEY`,
     or another one than the key it was saved with) is not an error here:
