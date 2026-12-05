@@ -59,14 +59,6 @@ class ForgeCapabilities:
                 change; today `github` and `forgejo`. A client draws the mark it has for the slug and shows none for a slug it
                 doesn't know. Null when the forge has no known mark. It is a different fact from the forge's name, so a client
                 keys its logo by this value, not by the forge's id or `label`.
-            image_hosts (list[str]): The fixed public hosts an image embedded in the forge's text may come from, each
-                matched by its exact name, over https on the default port. Empty means the forge's own saved instance. See `GET
-                /api/v1/images`.
-            avatar_hosts (list[str]): Further fixed hosts that only avatars and repository logos load from. Empty when they
-                live on the forge's own instance.
-            signed_attachment_prefix (str): The address prefix of an attachment the forge serves only at a signed link found
-                in the item's rendered body, such as `https://github.com/user-attachments/`. Empty when the forge has no such
-                links. Passing `fullName` with the item then lets the server find the signed link.
             badge_tone (ForgeCapabilitiesBadgeTone): The tone the forge's badge takes, from a short fixed set. `slate` and
                 `orange` are two tones that pass the 4.5:1 contrast floor in light and dark, each with its own text and
                 background colour in the client's palette. `none` says the forge takes no tone, so its badge is neutral and
@@ -90,9 +82,6 @@ class ForgeCapabilities:
     pull_request_path_segment: str
     label: str
     brand_mark: None | str
-    image_hosts: list[str]
-    avatar_hosts: list[str]
-    signed_attachment_prefix: str
     badge_tone: ForgeCapabilitiesBadgeTone
     short_label: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -127,16 +116,6 @@ class ForgeCapabilities:
         brand_mark: None | str
         brand_mark = self.brand_mark
 
-        image_hosts = self.image_hosts
-
-
-
-        avatar_hosts = self.avatar_hosts
-
-
-
-        signed_attachment_prefix = self.signed_attachment_prefix
-
         badge_tone = self.badge_tone.value
 
         short_label = self.short_label
@@ -157,9 +136,6 @@ class ForgeCapabilities:
             "pullRequestPathSegment": pull_request_path_segment,
             "label": label,
             "brandMark": brand_mark,
-            "imageHosts": image_hosts,
-            "avatarHosts": avatar_hosts,
-            "signedAttachmentPrefix": signed_attachment_prefix,
             "badgeTone": badge_tone,
         })
         if short_label is not UNSET:
@@ -202,14 +178,6 @@ class ForgeCapabilities:
         brand_mark = _parse_brand_mark(d.pop("brandMark"))
 
 
-        image_hosts = cast(list[str], d.pop("imageHosts"))
-
-
-        avatar_hosts = cast(list[str], d.pop("avatarHosts"))
-
-
-        signed_attachment_prefix = d.pop("signedAttachmentPrefix")
-
         badge_tone = ForgeCapabilitiesBadgeTone(d.pop("badgeTone"))
 
 
@@ -230,9 +198,6 @@ class ForgeCapabilities:
             pull_request_path_segment=pull_request_path_segment,
             label=label,
             brand_mark=brand_mark,
-            image_hosts=image_hosts,
-            avatar_hosts=avatar_hosts,
-            signed_attachment_prefix=signed_attachment_prefix,
             badge_tone=badge_tone,
             short_label=short_label,
         )
