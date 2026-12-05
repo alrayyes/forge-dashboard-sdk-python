@@ -116,7 +116,8 @@ def sync_detailed(
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
     checked: for the server's own app, or when GitHub could not be asked.
-    `webhook` is `unmanaged`: the board has not been asked to set one.
+    `webhook` says whether the board was asked to set the app's webhook, and whether that worked (see
+    `GitHubApp.webhook`).
 
     A signed-in browser session only: a personal API token is refused
     with 403.
@@ -179,7 +180,8 @@ def sync(
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
     checked: for the server's own app, or when GitHub could not be asked.
-    `webhook` is `unmanaged`: the board has not been asked to set one.
+    `webhook` says whether the board was asked to set the app's webhook, and whether that worked (see
+    `GitHubApp.webhook`).
 
     A signed-in browser session only: a personal API token is refused
     with 403.
@@ -237,7 +239,8 @@ async def asyncio_detailed(
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
     checked: for the server's own app, or when GitHub could not be asked.
-    `webhook` is `unmanaged`: the board has not been asked to set one.
+    `webhook` says whether the board was asked to set the app's webhook, and whether that worked (see
+    `GitHubApp.webhook`).
 
     A signed-in browser session only: a personal API token is refused
     with 403.
@@ -300,7 +303,8 @@ async def asyncio(
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
     checked: for the server's own app, or when GitHub could not be asked.
-    `webhook` is `unmanaged`: the board has not been asked to set one.
+    `webhook` says whether the board was asked to set the app's webhook, and whether that worked (see
+    `GitHubApp.webhook`).
 
     A signed-in browser session only: a personal API token is refused
     with 403.

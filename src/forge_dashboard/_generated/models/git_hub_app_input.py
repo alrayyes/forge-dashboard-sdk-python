@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 
 
 
@@ -26,12 +27,20 @@ class GitHubAppInput:
             client_id (str): The Client ID, which is not the App ID.
             client_secret (str):
             private_key (str): The `.pem` file's text.
+            webhook (bool | Unset): Whether to point the app's webhook at this board
+                (`PATCH /app/hook/config`) with the board's own webhook secret.
+                Left out or false, nothing changes on GitHub. With a board
+                address GitHub can't reach (`publicAddress` false) nothing is
+                sent and the app reports `webhook: not_set`. The app's "Active"
+                switch is not part of that API: the person ticks it on GitHub.
+                 Default: False.
      """
 
     app_id: int
     client_id: str
     client_secret: str
     private_key: str
+    webhook: bool | Unset = False
 
 
 
@@ -46,6 +55,8 @@ class GitHubAppInput:
 
         private_key = self.private_key
 
+        webhook = self.webhook
+
 
         field_dict: dict[str, Any] = {}
 
@@ -55,6 +66,8 @@ class GitHubAppInput:
             "clientSecret": client_secret,
             "privateKey": private_key,
         })
+        if webhook is not UNSET:
+            field_dict["webhook"] = webhook
 
         return field_dict
 
@@ -71,11 +84,14 @@ class GitHubAppInput:
 
         private_key = d.pop("privateKey")
 
+        webhook = d.pop("webhook", UNSET)
+
         git_hub_app_input = cls(
             app_id=app_id,
             client_id=client_id,
             client_secret=client_secret,
             private_key=private_key,
+            webhook=webhook,
         )
 
         return git_hub_app_input
