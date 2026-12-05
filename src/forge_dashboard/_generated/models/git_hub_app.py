@@ -42,7 +42,17 @@ class GitHubApp:
                 has none.
             missing_permissions (list[GitHubAppPermission] | None): Null means they could not be checked; an empty list
                 means nothing is missing.
-            webhook (GitHubAppWebhook): `unmanaged`: the board was not asked to set it.
+            webhook (GitHubAppWebhook): `unmanaged`: the board was never asked to set it. `set`: it was
+                asked, and GitHub took the address and secret; `set` can now appear
+                on `GET`, for an app entered by hand as well as one the board
+                created. `not_set`: it was asked and could not: GitHub refused or
+                could not be reached, or the board's address is not public.
+                `not_set` comes from a `PUT` with `webhook: true` that failed or
+                was sent with a non-public address, and from the manifest flow's
+                redirect when its webhook failed (`?webhook=not_set`). Both leave
+                the app saved and in effect, and a repeat `PUT` with
+                `webhook: true` retries. Saving the same app again without
+                `webhook` keeps the state.
      """
 
     source: GitHubAppSource

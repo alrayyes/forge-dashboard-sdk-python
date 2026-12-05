@@ -127,6 +127,12 @@ def sync_detailed(
     a missing or malformed field. GitHub can't check the client secret
     from here: a wrong one shows up at sign-in.
 
+    With `webhook: true` and a public board address, the server then
+    sends the webhook URL, its secret and `content_type: json` to
+    `PATCH /app/hook/config`. If that fails the app stays saved and in
+    effect, and the answer reports `webhook: not_set` until a repeat
+    request succeeds.
+
     The answer is `GitHubAppChange`, as for `DELETE`. When `appId` differs
     from the app in use, the linked GitHub sign-in and the installations
     belonged to the old app and are removed with it, after GitHub is asked
@@ -189,6 +195,12 @@ def sync(
     a missing or malformed field. GitHub can't check the client secret
     from here: a wrong one shows up at sign-in.
 
+    With `webhook: true` and a public board address, the server then
+    sends the webhook URL, its secret and `content_type: json` to
+    `PATCH /app/hook/config`. If that fails the app stays saved and in
+    effect, and the answer reports `webhook: not_set` until a repeat
+    request succeeds.
+
     The answer is `GitHubAppChange`, as for `DELETE`. When `appId` differs
     from the app in use, the linked GitHub sign-in and the installations
     belonged to the old app and are removed with it, after GitHub is asked
@@ -245,6 +257,12 @@ async def asyncio_detailed(
     `clientId` that is not the app's, is a 400 naming the field, and so is
     a missing or malformed field. GitHub can't check the client secret
     from here: a wrong one shows up at sign-in.
+
+    With `webhook: true` and a public board address, the server then
+    sends the webhook URL, its secret and `content_type: json` to
+    `PATCH /app/hook/config`. If that fails the app stays saved and in
+    effect, and the answer reports `webhook: not_set` until a repeat
+    request succeeds.
 
     The answer is `GitHubAppChange`, as for `DELETE`. When `appId` differs
     from the app in use, the linked GitHub sign-in and the installations
@@ -307,6 +325,12 @@ async def asyncio(
     `clientId` that is not the app's, is a 400 naming the field, and so is
     a missing or malformed field. GitHub can't check the client secret
     from here: a wrong one shows up at sign-in.
+
+    With `webhook: true` and a public board address, the server then
+    sends the webhook URL, its secret and `content_type: json` to
+    `PATCH /app/hook/config`. If that fails the app stays saved and in
+    effect, and the answer reports `webhook: not_set` until a repeat
+    request succeeds.
 
     The answer is `GitHubAppChange`, as for `DELETE`. When `appId` differs
     from the app in use, the linked GitHub sign-in and the installations
