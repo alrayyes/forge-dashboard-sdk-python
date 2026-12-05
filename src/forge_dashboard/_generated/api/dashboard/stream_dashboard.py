@@ -8,7 +8,12 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.board_facts import BoardFacts
+from ...models.dashboard import Dashboard
 from ...models.error import Error
+from ...models.restarting_event import RestartingEvent
+from ...models.run_event import RunEvent
+from ...models.subject_event import SubjectEvent
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -48,7 +53,61 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> BoardFacts | Dashboard | RestartingEvent | RunEvent | SubjectEvent | Error | None:
+    if response.status_code == 200:
+        def _parse_response_200(data: object) -> BoardFacts | Dashboard | RestartingEvent | RunEvent | SubjectEvent:
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                response_200_type_0 = Dashboard.from_dict(data)
+
+
+
+                return response_200_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                response_200_type_1 = SubjectEvent.from_dict(data)
+
+
+
+                return response_200_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                response_200_type_2 = BoardFacts.from_dict(data)
+
+
+
+                return response_200_type_2
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                response_200_type_3 = RunEvent.from_dict(data)
+
+
+
+                return response_200_type_3
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            if not isinstance(data, dict):
+                raise TypeError()
+            response_200_type_4 = RestartingEvent.from_dict(data)
+
+
+
+            return response_200_type_4
+
+        response_200 = _parse_response_200(response.text)
+
+        return response_200
+
     if response.status_code == 401:
         response_401 = Error.from_dict(response.json())
 
@@ -69,7 +128,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[BoardFacts | Dashboard | RestartingEvent | RunEvent | SubjectEvent | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -85,7 +144,7 @@ def sync_detailed(
     include_hidden: bool | Unset = False,
     sid: str | Unset = UNSET,
 
-) -> Response[Error]:
+) -> Response[BoardFacts | Dashboard | RestartingEvent | RunEvent | SubjectEvent | Error]:
     """ Server-Sent Events stream of the signed-in user's own dashboard
 
      Pushes a fresh snapshot every time this user's background
@@ -143,7 +202,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error]
+        Response[BoardFacts | Dashboard | RestartingEvent | RunEvent | SubjectEvent | Error]
      """
 
 
@@ -167,7 +226,7 @@ def sync(
     include_hidden: bool | Unset = False,
     sid: str | Unset = UNSET,
 
-) -> Error | None:
+) -> BoardFacts | Dashboard | RestartingEvent | RunEvent | SubjectEvent | Error | None:
     """ Server-Sent Events stream of the signed-in user's own dashboard
 
      Pushes a fresh snapshot every time this user's background
@@ -225,7 +284,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error
+        BoardFacts | Dashboard | RestartingEvent | RunEvent | SubjectEvent | Error
      """
 
 
@@ -244,7 +303,7 @@ async def asyncio_detailed(
     include_hidden: bool | Unset = False,
     sid: str | Unset = UNSET,
 
-) -> Response[Error]:
+) -> Response[BoardFacts | Dashboard | RestartingEvent | RunEvent | SubjectEvent | Error]:
     """ Server-Sent Events stream of the signed-in user's own dashboard
 
      Pushes a fresh snapshot every time this user's background
@@ -302,7 +361,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error]
+        Response[BoardFacts | Dashboard | RestartingEvent | RunEvent | SubjectEvent | Error]
      """
 
 
@@ -326,7 +385,7 @@ async def asyncio(
     include_hidden: bool | Unset = False,
     sid: str | Unset = UNSET,
 
-) -> Error | None:
+) -> BoardFacts | Dashboard | RestartingEvent | RunEvent | SubjectEvent | Error | None:
     """ Server-Sent Events stream of the signed-in user's own dashboard
 
      Pushes a fresh snapshot every time this user's background
@@ -384,7 +443,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error
+        BoardFacts | Dashboard | RestartingEvent | RunEvent | SubjectEvent | Error
      """
 
 

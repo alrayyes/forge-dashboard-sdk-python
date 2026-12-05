@@ -42,9 +42,20 @@ moved. To do it by hand:
 
 ```sh
 ./hack/fetch-spec.sh
-uv run openapi-python-client generate --path openapi/openapi.yaml \
-  --meta none --output-path src/forge_dashboard/_generated --overwrite
+./hack/generate.sh
 ```
+
+`hack/generate.sh` runs the spec through `hack/inline_refs.py` before
+openapi-python-client. forge-dashboard's `BoardFacts` takes each property from
+`Dashboard` with a `$ref` such as `#/components/schemas/Dashboard/properties/forges`,
+and the generator can't follow a ref that points inside a schema: it drops
+`BoardFacts` and the `GET /api/v1/dashboard/stream` response, logs
+`Unable to process schema`, and exits 0. The step replaces each such ref with a
+copy of its target, so `BoardFacts` gets a typed attribute per property;
+`openapi/openapi.yaml` itself stays the unmodified upstream file. The script
+also fails the run if the generator still logs that warning. Other generator
+warnings, such as the unsupported image content types on `GET /api/v1/images`,
+don't fail it.
 
 Diff `openapi/openapi.yaml` (not the generated Python) to decide whether a
 change needs a major, minor or patch bump — see the "Versioning tracks the

@@ -24,6 +24,7 @@ from .auto_update import AutoUpdate
 from .auto_update_source import AutoUpdateSource
 from .auto_update_unavailable import AutoUpdateUnavailable
 from .auto_update_unavailable_code import AutoUpdateUnavailableCode
+from .board_facts import BoardFacts
 from .bot_request import BotRequest
 from .bot_request_action import BotRequestAction
 from .bot_request_bot import BotRequestBot
@@ -216,6 +217,7 @@ __all__ = (
     "AutoUpdateSource",
     "AutoUpdateUnavailable",
     "AutoUpdateUnavailableCode",
+    "BoardFacts",
     "BotRequest",
     "BotRequestAction",
     "BotRequestBot",

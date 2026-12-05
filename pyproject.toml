@@ -30,7 +30,9 @@ dev = [
   "pip-audit==2.10.1",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
+  "pyyaml==6.0.3",
   "ruff==0.17.6",
+  "types-pyyaml==6.0.12.20250915",
 ]
 docs = [
   "mkdocs==1.6.1",
@@ -88,6 +90,8 @@ also_copy = [
   "src/forge_dashboard/_generated/",
   # tests/test_reports.py loads hack/reports.py from here.
   "hack/",
+  # tests/test_generated_board_facts.py reads the pinned spec from here.
+  "openapi/",
   # tests/test_auto_merge_workflows.py runs the merge steps from here.
   ".github/workflows/",
   "pyproject.toml",
