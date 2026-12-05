@@ -26,8 +26,8 @@ class GitHubAppChange:
     """ 
         Attributes:
             status (GitHubAppStatus):
-            sign_in_removed (bool): The app ID changed, so the linked sign-in and installations were removed.
-            revoked (bool | None): Whether the old grant was revoked; null when there was nothing to revoke.
+            sign_in_removed (bool): A linked sign-in existed and was removed with the old app's installations.
+            revoked (bool | None): Whether the old grant was revoked; null when no revocation was tried.
      """
 
     status: GitHubAppStatus
