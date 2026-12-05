@@ -26,9 +26,6 @@ class ForgeCapabilities:
     talk to is one more set of values here, so a client that reads these needs no change for it.
 
         Attributes:
-            auto_merge_held_by_app (bool): True when this app holds an armed auto-merge and merges the pull request itself
-                once its checks pass. False when the forge holds it and merges on its own. Deprecated: read `autoMergeManager`,
-                which can also say it doesn't know, where this flag can only say no.
             auto_merge_manager (str): Who manages auto-merge on this forge, for wording that has no pull request at hand
                 (the group callout, the Settings cards). `app` means this app stores the intent and merges the pull request
                 itself. `forge` means the forge's own auto-merge does it. `unknown` says the server has no answer for this
@@ -77,7 +74,6 @@ class ForgeCapabilities:
                 and a client that doesn't know one shows the neutral badge.
      """
 
-    auto_merge_held_by_app: bool
     auto_merge_manager: str
     approval_gated_runs: bool
     advisory_source: str
@@ -101,8 +97,6 @@ class ForgeCapabilities:
 
 
     def to_dict(self) -> dict[str, Any]:
-        auto_merge_held_by_app = self.auto_merge_held_by_app
-
         auto_merge_manager = self.auto_merge_manager
 
         approval_gated_runs = self.approval_gated_runs
@@ -144,7 +138,6 @@ class ForgeCapabilities:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
-            "autoMergeHeldByApp": auto_merge_held_by_app,
             "autoMergeManager": auto_merge_manager,
             "approvalGatedRuns": approval_gated_runs,
             "advisorySource": advisory_source,
@@ -170,8 +163,6 @@ class ForgeCapabilities:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        auto_merge_held_by_app = d.pop("autoMergeHeldByApp")
-
         auto_merge_manager = d.pop("autoMergeManager")
 
         approval_gated_runs = d.pop("approvalGatedRuns")
@@ -216,7 +207,6 @@ class ForgeCapabilities:
 
 
         forge_capabilities = cls(
-            auto_merge_held_by_app=auto_merge_held_by_app,
             auto_merge_manager=auto_merge_manager,
             approval_gated_runs=approval_gated_runs,
             advisory_source=advisory_source,

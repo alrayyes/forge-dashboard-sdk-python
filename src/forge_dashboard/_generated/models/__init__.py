@@ -139,7 +139,6 @@ from .queued_action_action import QueuedActionAction
 from .queued_action_request import QueuedActionRequest
 from .queued_action_request_action import QueuedActionRequestAction
 from .queued_action_status import QueuedActionStatus
-from .rate_limit import RateLimit
 from .rate_limit_budget import RateLimitBudget
 from .rate_limit_budget_name import RateLimitBudgetName
 from .rate_limited_error import RateLimitedError
@@ -332,7 +331,6 @@ __all__ = (
     "QueuedActionRequest",
     "QueuedActionRequestAction",
     "QueuedActionStatus",
-    "RateLimit",
     "RateLimitBudget",
     "RateLimitBudgetName",
     "RateLimitedError",
