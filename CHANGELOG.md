@@ -1,5 +1,19 @@
 # Changelog
 
+## [21.0.0](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v20.0.2...v21.0.0) (2026-12-05)
+
+
+### ⚠ BREAKING CHANGES
+
+* regenerate client from updated forge-dashboard spec ([#741](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/741))
+
+### Bug Fixes
+
+* bump httpx2 from 2.16.2 to 2.17.0 ([#739](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/739)) ([f9b3025](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/f9b3025298c50e57ff913532f56ba0c87e4edc67))
+* bump mutmut from 3.8.1 to 3.9.0 ([#740](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/740)) ([2691e0c](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/2691e0c3f2967dfbe81c40227ab50688709e3997))
+* bump the uv group across 1 directory with 2 updates ([#735](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/735)) ([d6ddef8](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/d6ddef88a1c8dc21f4b20411a0ca7f88e6612392))
+* regenerate client from updated forge-dashboard spec ([#741](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/741)) ([b394f6c](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/b394f6c8afcc01f316d3384a009bfc2a45fa0ea6))
+
 ## [20.0.2](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v20.0.1...v20.0.2) (2026-12-04)
 
 
