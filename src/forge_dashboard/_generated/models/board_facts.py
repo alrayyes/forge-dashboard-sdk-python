@@ -103,8 +103,8 @@ class BoardFacts:
                 present, empty when there are none. A client shows each one once,
                 matched on `forge`, `fullName`, `number` and `mergedAt`.
             queued_actions (list[QueuedAction]): The signed-in user's queued actions, waiting and finished in the
-                last 24 hours (GET /api/v1/queued-actions), so a client lists them in
-                its Activity panel and learns an outcome from the stream it
+                last 24 hours (GET /api/v1/queued-actions), so a client shows them on
+                its rows and learns an outcome from the stream it
                 already reads. Always present, empty when there are none.
             read_interval_seconds (int): How often, in seconds, a client should re-read GET
                 /api/v1/dashboard. The server's advice, so a client needs no

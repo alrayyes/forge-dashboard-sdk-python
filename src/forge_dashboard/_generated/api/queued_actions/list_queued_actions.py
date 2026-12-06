@@ -78,7 +78,7 @@ def sync_detailed(
      Every action the user queued to run when a rate-limited forge
     resets, oldest first: the ones still `queued`, and the
     final ones (`done`, `skipped`, `failed`) kept for 24 hours so a
-    client can show the outcome in its Activity list. The same list
+    client can show the outcome. The same list
     rides along on GET /api/v1/dashboard as `queuedActions`.
 
     Raises:
@@ -110,7 +110,7 @@ def sync(
      Every action the user queued to run when a rate-limited forge
     resets, oldest first: the ones still `queued`, and the
     final ones (`done`, `skipped`, `failed`) kept for 24 hours so a
-    client can show the outcome in its Activity list. The same list
+    client can show the outcome. The same list
     rides along on GET /api/v1/dashboard as `queuedActions`.
 
     Raises:
@@ -137,7 +137,7 @@ async def asyncio_detailed(
      Every action the user queued to run when a rate-limited forge
     resets, oldest first: the ones still `queued`, and the
     final ones (`done`, `skipped`, `failed`) kept for 24 hours so a
-    client can show the outcome in its Activity list. The same list
+    client can show the outcome. The same list
     rides along on GET /api/v1/dashboard as `queuedActions`.
 
     Raises:
@@ -169,7 +169,7 @@ async def asyncio(
      Every action the user queued to run when a rate-limited forge
     resets, oldest first: the ones still `queued`, and the
     final ones (`done`, `skipped`, `failed`) kept for 24 hours so a
-    client can show the outcome in its Activity list. The same list
+    client can show the outcome. The same list
     rides along on GET /api/v1/dashboard as `queuedActions`.
 
     Raises:

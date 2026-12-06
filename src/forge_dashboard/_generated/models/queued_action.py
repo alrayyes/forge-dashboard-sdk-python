@@ -28,7 +28,7 @@ T = TypeVar("T", bound="QueuedAction")
 class QueuedAction:
     """ A safe action queued to run when a rate-limited forge resets. A
     client shows a `queued` one as "Update branch queued for 14:32"
-    with Cancel, and a final one in its Activity list.
+    with Cancel, and a final one as a toast.
 
         Attributes:
             id (str): Opaque. What DELETE /api/v1/queued-actions/{id} takes.
