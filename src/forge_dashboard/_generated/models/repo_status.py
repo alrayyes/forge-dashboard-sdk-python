@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.forge import Forge
+from ..models.repo_status_visibility import RepoStatusVisibility
 from ..types import UNSET, Unset
 from typing import cast
 import datetime
@@ -86,6 +87,13 @@ class RepoStatus:
                 not a square logo.
                 Absent for a repository reached through an unauthenticated,
                 username-only listing, since that listing carries no image.
+            visibility (RepoStatusVisibility | Unset): Who can see the repository on its forge, as the forge states it.
+                `internal` exists on GitHub (organisation members only) and on
+                Forgejo (signed-in users only); a Forgejo repository that is
+                neither private nor internal is `public`, and so is one on an old
+                server that sends no `internal` field. Forgejo always answers, so
+                only a GitHub repository whose listing carried no visibility has
+                none: absent, and a client must not read absence as `public`.
             webhook_locked_by_connection (bool | Unset): Present and true when canManageWebhooks is false because the
                 connection itself can't manage webhooks on this repo (GitHub
                 refused the hooks listing: a GitHub App without the Webhooks
@@ -153,6 +161,7 @@ class RepoStatus:
     rebase_bots: bool
     auto_update_branch: bool
     logo_url: str | Unset = UNSET
+    visibility: RepoStatusVisibility | Unset = UNSET
     webhook_locked_by_connection: bool | Unset = UNSET
     webhook_needs_token: bool | Unset = UNSET
     webhook_reason: str | Unset = UNSET
@@ -189,6 +198,11 @@ class RepoStatus:
 
         logo_url = self.logo_url
 
+        visibility: str | Unset = UNSET
+        if not isinstance(self.visibility, Unset):
+            visibility = self.visibility.value
+
+
         webhook_locked_by_connection = self.webhook_locked_by_connection
 
         webhook_needs_token = self.webhook_needs_token
@@ -224,6 +238,8 @@ class RepoStatus:
         })
         if logo_url is not UNSET:
             field_dict["logoUrl"] = logo_url
+        if visibility is not UNSET:
+            field_dict["visibility"] = visibility
         if webhook_locked_by_connection is not UNSET:
             field_dict["webhookLockedByConnection"] = webhook_locked_by_connection
         if webhook_needs_token is not UNSET:
@@ -271,6 +287,16 @@ class RepoStatus:
 
         logo_url = d.pop("logoUrl", UNSET)
 
+        _visibility = d.pop("visibility", UNSET)
+        visibility: RepoStatusVisibility | Unset
+        if isinstance(_visibility,  Unset):
+            visibility = UNSET
+        else:
+            visibility = RepoStatusVisibility(_visibility)
+
+
+
+
         webhook_locked_by_connection = d.pop("webhookLockedByConnection", UNSET)
 
         webhook_needs_token = d.pop("webhookNeedsToken", UNSET)
@@ -313,6 +339,7 @@ class RepoStatus:
             rebase_bots=rebase_bots,
             auto_update_branch=auto_update_branch,
             logo_url=logo_url,
+            visibility=visibility,
             webhook_locked_by_connection=webhook_locked_by_connection,
             webhook_needs_token=webhook_needs_token,
             webhook_reason=webhook_reason,
