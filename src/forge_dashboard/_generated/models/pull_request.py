@@ -395,11 +395,14 @@ class PullRequest:
                 Cancel with `id`. A final outcome is not here: it is in the
                 dashboard's `queuedActions`.
             rechecking (bool | Unset): True while `checks`, `ci` and `mergeStatus` were read before a
-                check delivery the server trusts said they moved, and the pull
-                request is being read again. Those values are not guessed from
-                the delivery; a client shouldn't present them as final. A fact
-                only; the client decides how to say it. Left out when false, and
-                ends when the read arrives or five minutes after the first delivery.
+                delivery the server trusts said they moved, and the pull request
+                is being read again. A check delivery sets it, and so does a push
+                to the pull request's head branch or a review that states a
+                verdict, once the forge's comparisons of that kind are proven.
+                Those values are not guessed from the delivery; a client
+                shouldn't present them as final. A fact only; the client decides
+                how to say it. Left out when false, and ends when the read
+                arrives or five minutes after the first delivery.
             pending_checks (list[str] | Unset): The checks the pull request waits on that no job in its pipeline
                 shows, by name: a pending commit status from an external CI, or a
                 check the base branch requires that nothing has reported yet. `ci`
