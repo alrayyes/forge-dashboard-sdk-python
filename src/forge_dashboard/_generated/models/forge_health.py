@@ -134,7 +134,8 @@ class ForgeHealth:
                 service doesn't recognize, rather than a guessed-at specific cause.
             upstream_status (int | Unset): The 5xx status the forge answered with, set only when errorKind is
                 upstream_error. The forge is not shown as down until three fetches in a row have failed, whatever the cause,
-                with the latest a 5xx; one failure among healthy ones changes nothing.
+                with the latest a 5xx, a timeout, a reset or a host resource fault; one failure among healthy ones changes
+                nothing.
             failure (ForgeFailure | Unset): The facts about a forge's last failed or missed refresh. What kind of error it
                 was is ForgeHealth.errorKind, once the forge is shown as down.
             rate_limits (list[RateLimitBudget] | Unset): The request budgets this forge reported on the last refresh, each
