@@ -26,7 +26,8 @@ class SettingsRequest:
     A blank `githubToken` or `forgejoToken` keeps whatever token is
     already saved for that forge rather than clearing it — this is
     the only way to update the username fields without having to
-    resubmit a token you don't want to re-paste. A user can have several
+    resubmit a token you don't want to re-paste. An omitted
+    `renovateAuthors` keeps the saved list too. A user can have several
     GitHub App installations saved, and a client may not have read the
     latest list, so a save says what it changes:
     previousGithubAppInstallationId is the ID the client last saw saved,
@@ -67,10 +68,11 @@ class SettingsRequest:
             forgejo_token (str | Unset):
             forgejo_username (str | Unset):
             renovate_rebase_label (str | Unset):
-            renovate_authors (list[str] | Unset): Replaces the saved list. Entries are trimmed; blanks and
-                repeats (ignoring case) are dropped. Omitted or empty clears it.
-            hide_dependency_dashboard (bool | Unset): Replaces the saved choice; omitted means false, like
-                `renovateAuthors`, so a form sends it on every save. See
+            renovate_authors (list[str] | Unset): Replaces the saved list; an empty one clears it, and omitting the
+                property keeps it. Entries are trimmed; blanks and repeats
+                (ignoring case) are dropped.
+            hide_dependency_dashboard (bool | Unset): Replaces the saved choice; omitted means false, so a form sends
+                it on every save. See
                 SettingsResponse.hideDependencyDashboard.
             ignored_titles (list[str] | Unset): Replaces the saved list; omitted or empty clears it. Entries are
                 trimmed; blanks and repeats (ignoring case) are dropped. Each
