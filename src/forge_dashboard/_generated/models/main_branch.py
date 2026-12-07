@@ -63,7 +63,9 @@ class MainBranch:
                 Always present and empty unless `status` is "failed".
             finished_at (datetime.datetime | None): When the pipeline's last job finished. Null while anything is
                 running or waiting, even when `status` is already "failed", or
-                when the forge didn't say.
+                when the forge didn't say. On GitHub that includes an unfinished
+                Actions run with no check yet, such as one waiting on its
+                concurrency group, which `status` and `checks` don't count.
             duration_seconds (int | None): How long the pipeline ran, from its first job starting to its last
                 finishing. On GitHub it is the run that finished last, alone, since
                 a commit's workflows run on their own schedules and days can pass
