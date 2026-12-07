@@ -61,13 +61,14 @@ class MainBranch:
             failing_jobs (list[str]): The names of the failed jobs (GitHub checks, Forgejo Actions
                 jobs), or of the failed workflow when its jobs couldn't be read.
                 Always present and empty unless `status` is "failed".
-            finished_at (datetime.datetime | None): When the pipeline's last job finished. Null while it runs, or when the
-                forge didn't say.
+            finished_at (datetime.datetime | None): When the pipeline's last job finished. Null while anything is
+                running or waiting, even when `status` is already "failed", or
+                when the forge didn't say.
             duration_seconds (int | None): How long the pipeline ran, from its first job starting to its last
                 finishing. On GitHub it is the run that finished last, alone, since
                 a commit's workflows run on their own schedules and days can pass
-                between two of them. Null while it runs, or when the forge didn't
-                say.
+                between two of them. Null while anything is running or waiting, or
+                when the forge didn't say.
             run_url (str): Where to see the run on the forge: the failed job's page for a
                 failed pipeline, else the run's, else the commit's. Falls back to
                 the repository's `url`.
