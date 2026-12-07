@@ -92,6 +92,12 @@ class Check:
                 address. It tells two runs of one workflow apart. Present with
                 `runId` when the forge says it; on GitHub it can be absent when
                 the lookup of the commit's runs failed or didn't list the run.
+            workflow (str | Unset): The workflow the check belongs to, for a client to tell two checks
+                of one name apart. GitHub sends the workflow's name; Forgejo sends
+                its file without the extension ("ci" for ci.yaml). Unlike
+                `runName`, it is never a run's own title. Absent for a check with
+                no workflow (another app's check, a commit status, a required
+                check nothing reported), and when the forge didn't say.
             required (bool | Unset): Whether the base branch's protection makes this check block the
                 merge (GitHub required status checks and rulesets, Forgejo
                 `status_check_contexts`). Absent when the forge can't tell — a
@@ -163,6 +169,7 @@ class Check:
     run_id: int | Unset = UNSET
     run_name: str | Unset = UNSET
     run_number: int | Unset = UNSET
+    workflow: str | Unset = UNSET
     required: bool | Unset = UNSET
     started_at: datetime.datetime | Unset = UNSET
     completed_at: datetime.datetime | Unset = UNSET
@@ -202,6 +209,8 @@ class Check:
         run_name = self.run_name
 
         run_number = self.run_number
+
+        workflow = self.workflow
 
         required = self.required
 
@@ -252,6 +261,8 @@ class Check:
             field_dict["runName"] = run_name
         if run_number is not UNSET:
             field_dict["runNumber"] = run_number
+        if workflow is not UNSET:
+            field_dict["workflow"] = workflow
         if required is not UNSET:
             field_dict["required"] = required
         if started_at is not UNSET:
@@ -311,6 +322,8 @@ class Check:
 
         run_number = d.pop("runNumber", UNSET)
 
+        workflow = d.pop("workflow", UNSET)
+
         required = d.pop("required", UNSET)
 
         _started_at = d.pop("startedAt", UNSET)
@@ -366,6 +379,7 @@ class Check:
             run_id=run_id,
             run_name=run_name,
             run_number=run_number,
+            workflow=workflow,
             required=required,
             started_at=started_at,
             completed_at=completed_at,
