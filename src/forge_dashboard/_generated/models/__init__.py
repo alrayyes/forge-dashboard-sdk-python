@@ -194,6 +194,9 @@ from .verify_forgejo_instance_request import VerifyForgejoInstanceRequest
 from .version import Version
 from .web_authn_ceremony_options import WebAuthnCeremonyOptions
 from .webhook_ensure_request import WebhookEnsureRequest
+from .webhook_fact_comparison import WebhookFactComparison
+from .webhook_fact_field_difference import WebhookFactFieldDifference
+from .webhook_fact_stats import WebhookFactStats
 
 __all__ = (
     "ActionError",
@@ -390,4 +393,7 @@ __all__ = (
     "Version",
     "WebAuthnCeremonyOptions",
     "WebhookEnsureRequest",
+    "WebhookFactComparison",
+    "WebhookFactFieldDifference",
+    "WebhookFactStats",
 )
