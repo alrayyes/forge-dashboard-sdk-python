@@ -119,9 +119,13 @@ class Check:
             failed_step (str | Unset): The name of the step of a failed job that broke. Absent when
                 the check isn't a job the token can read (a third-party check,
                 a forge with no step data, a token without access).
-            excerpt (str | Unset): The tail of the failed job's log as plain text: the last lines,
-                with per-line timestamps and colour codes removed, at most 2,000
-                characters. Never markup, and a client must render it as text.
+            excerpt (str | Unset): Part of the failed job's log as plain text: up to 20 lines, with
+                per-line timestamps and colour codes removed, at most 2,000
+                characters. They lead up to the runner's last error line before
+                post-job cleanup (or its last one anywhere, if only the cleanup
+                failed), with the rest of a multi-line error after it; with no
+                error line they end where cleanup starts. Never markup, and a
+                client must render it as text.
                 Whatever the forge already masks stays masked. Absent when the
                 log can't be read or has expired. GitHub fills it for at most
                 the first five failed jobs of a list, in the list's order.
