@@ -194,6 +194,12 @@ class MainBranch:
                 answer, such as alerts switched off or a token without the
                 `security_events` scope, gives `state` "unknown", never a count of
                 zero.
+            rechecking (bool | Unset): True while `status` and `checks` were read before a check delivery
+                the server trusts said they moved, and the branch is being read
+                again. Those values are not guessed from the delivery; a client
+                shouldn't present them as final. A fact only; the client decides
+                how to say it. Left out when false, and ends when the read arrives
+                or five minutes after the first delivery.
      """
 
     forge: Forge
@@ -211,6 +217,7 @@ class MainBranch:
     stale_since: datetime.datetime | None
     runs: list[MainBranchRun] | Unset = UNSET
     advisories: Advisories | Unset = UNSET
+    rechecking: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -281,6 +288,8 @@ class MainBranch:
         if not isinstance(self.advisories, Unset):
             advisories = self.advisories.to_dict()
 
+        rechecking = self.rechecking
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -303,6 +312,8 @@ class MainBranch:
             field_dict["runs"] = runs
         if advisories is not UNSET:
             field_dict["advisories"] = advisories
+        if rechecking is not UNSET:
+            field_dict["rechecking"] = rechecking
 
         return field_dict
 
@@ -444,6 +455,8 @@ class MainBranch:
 
 
 
+        rechecking = d.pop("rechecking", UNSET)
+
         main_branch = cls(
             forge=forge,
             full_name=full_name,
@@ -460,6 +473,7 @@ class MainBranch:
             stale_since=stale_since,
             runs=runs,
             advisories=advisories,
+            rechecking=rechecking,
         )
 
 
