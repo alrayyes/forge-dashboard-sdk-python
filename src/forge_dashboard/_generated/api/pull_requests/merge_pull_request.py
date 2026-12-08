@@ -149,6 +149,11 @@ def sync_detailed(
     `already_merged` / `already_closed`. If the re-read itself fails,
     the original forge error is returned with `code: unknown`.
 
+    `expectedHeadSha` pins the merge to the commit the caller looked at:
+    GitHub gets it as `sha`, Forgejo as `head_commit_id`. When the head
+    is a different commit, nothing is merged and the answer is 409
+    `head_moved`. Without the field the current head is merged.
+
     An empty pull request, whose branch is already on the target, has no
     `merge` in `allowedActions`. A Merge posted for one anyway
     gets 409 `already_up_to_date` from this server, which never asks the
@@ -208,6 +213,11 @@ def sync(
     `already_merged` / `already_closed`. If the re-read itself fails,
     the original forge error is returned with `code: unknown`.
 
+    `expectedHeadSha` pins the merge to the commit the caller looked at:
+    GitHub gets it as `sha`, Forgejo as `head_commit_id`. When the head
+    is a different commit, nothing is merged and the answer is 409
+    `head_moved`. Without the field the current head is merged.
+
     An empty pull request, whose branch is already on the target, has no
     `merge` in `allowedActions`. A Merge posted for one anyway
     gets 409 `already_up_to_date` from this server, which never asks the
@@ -261,6 +271,11 @@ async def asyncio_detailed(
     pull request that is already merged or closed answers
     `already_merged` / `already_closed`. If the re-read itself fails,
     the original forge error is returned with `code: unknown`.
+
+    `expectedHeadSha` pins the merge to the commit the caller looked at:
+    GitHub gets it as `sha`, Forgejo as `head_commit_id`. When the head
+    is a different commit, nothing is merged and the answer is 409
+    `head_moved`. Without the field the current head is merged.
 
     An empty pull request, whose branch is already on the target, has no
     `merge` in `allowedActions`. A Merge posted for one anyway
@@ -320,6 +335,11 @@ async def asyncio(
     pull request that is already merged or closed answers
     `already_merged` / `already_closed`. If the re-read itself fails,
     the original forge error is returned with `code: unknown`.
+
+    `expectedHeadSha` pins the merge to the commit the caller looked at:
+    GitHub gets it as `sha`, Forgejo as `head_commit_id`. When the head
+    is a different commit, nothing is merged and the answer is 409
+    `head_moved`. Without the field the current head is merged.
 
     An empty pull request, whose branch is already on the target, has no
     `merge` in `allowedActions`. A Merge posted for one anyway
