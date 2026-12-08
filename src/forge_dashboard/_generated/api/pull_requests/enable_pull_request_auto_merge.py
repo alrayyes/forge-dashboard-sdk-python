@@ -127,7 +127,9 @@ def sync_detailed(
 
      Forgejo: this app keeps the intent itself and merges the pull
     request from its background pass once its checks pass (Forgejo's
-    own scheduled merge has no way to read its state back). Nothing is
+    own scheduled merge has no way to read its state back). That merge
+    names the head whose checks it read, so a push in between is not
+    merged unchecked: the pass tries again later. Nothing is
     sent to the forge now. The intent is stored per signed-in user and
     pull request, and the pull request then reports
     `autoMergeEnabled: true` and offers `cancel_auto_merge`. A repeat
@@ -195,7 +197,9 @@ def sync(
 
      Forgejo: this app keeps the intent itself and merges the pull
     request from its background pass once its checks pass (Forgejo's
-    own scheduled merge has no way to read its state back). Nothing is
+    own scheduled merge has no way to read its state back). That merge
+    names the head whose checks it read, so a push in between is not
+    merged unchecked: the pass tries again later. Nothing is
     sent to the forge now. The intent is stored per signed-in user and
     pull request, and the pull request then reports
     `autoMergeEnabled: true` and offers `cancel_auto_merge`. A repeat
@@ -258,7 +262,9 @@ async def asyncio_detailed(
 
      Forgejo: this app keeps the intent itself and merges the pull
     request from its background pass once its checks pass (Forgejo's
-    own scheduled merge has no way to read its state back). Nothing is
+    own scheduled merge has no way to read its state back). That merge
+    names the head whose checks it read, so a push in between is not
+    merged unchecked: the pass tries again later. Nothing is
     sent to the forge now. The intent is stored per signed-in user and
     pull request, and the pull request then reports
     `autoMergeEnabled: true` and offers `cancel_auto_merge`. A repeat
@@ -326,7 +332,9 @@ async def asyncio(
 
      Forgejo: this app keeps the intent itself and merges the pull
     request from its background pass once its checks pass (Forgejo's
-    own scheduled merge has no way to read its state back). Nothing is
+    own scheduled merge has no way to read its state back). That merge
+    names the head whose checks it read, so a push in between is not
+    merged unchecked: the pass tries again later. Nothing is
     sent to the forge now. The intent is stored per signed-in user and
     pull request, and the pull request then reports
     `autoMergeEnabled: true` and offers `cancel_auto_merge`. A repeat
