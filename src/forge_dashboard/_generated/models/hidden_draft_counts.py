@@ -20,7 +20,10 @@ T = TypeVar("T", bound="HiddenDraftCounts")
 
 @_attrs_define
 class HiddenDraftCounts:
-    """ How many draft pull requests the board left out, per page that lists
+    """ `hiddenDraftsByKind` under older names, kept while an open page still
+    reads them. A new client reads `hiddenDraftsByKind`.
+
+    How many draft pull requests the board left out, per page that lists
     them: release pull requests under `releases`, Dependabot and Renovate
     under `bots`, the rest under `pullRequests`, the same split as
     `navCounts`. A page shows its Show drafts button only when its own

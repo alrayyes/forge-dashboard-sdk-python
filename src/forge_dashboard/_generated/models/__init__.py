@@ -45,6 +45,7 @@ from .check_waiting_for import CheckWaitingFor
 from .ci_status import CIStatus
 from .closing_issue import ClosingIssue
 from .connection_authorize_response import ConnectionAuthorizeResponse
+from .counts_by_kind import CountsByKind
 from .credential import Credential
 from .dashboard import Dashboard
 from .details_body import DetailsBody
@@ -91,6 +92,7 @@ from .git_hub_app_status_urls import GitHubAppStatusUrls
 from .git_hub_app_webhook import GitHubAppWebhook
 from .health import Health
 from .hidden_draft_counts import HiddenDraftCounts
+from .hidden_drafts_by_kind import HiddenDraftsByKind
 from .issue import Issue
 from .issue_action_request import IssueActionRequest
 from .issue_comment_request import IssueCommentRequest
@@ -247,6 +249,7 @@ __all__ = (
     "CIStatus",
     "ClosingIssue",
     "ConnectionAuthorizeResponse",
+    "CountsByKind",
     "Credential",
     "Dashboard",
     "DetailsBody",
@@ -293,6 +296,7 @@ __all__ = (
     "GitHubAppWebhook",
     "Health",
     "HiddenDraftCounts",
+    "HiddenDraftsByKind",
     "Issue",
     "IssueActionRequest",
     "IssueCommentRequest",
