@@ -114,6 +114,9 @@ def sync_detailed(
      Reopens the named issue: the undo the dialog offers right after a
     close. Reopening one that is already open is not refused.
 
+    Once the forge accepts, the dashboard reads the issue's repository
+    again. That read runs after this answers.
+
     A refusal is an `ActionError`, classified as for Close.
 
     Closing, reopening and commenting change the issue, so they need write
@@ -157,6 +160,9 @@ def sync(
      Reopens the named issue: the undo the dialog offers right after a
     close. Reopening one that is already open is not refused.
 
+    Once the forge accepts, the dashboard reads the issue's repository
+    again. That read runs after this answers.
+
     A refusal is an `ActionError`, classified as for Close.
 
     Closing, reopening and commenting change the issue, so they need write
@@ -194,6 +200,9 @@ async def asyncio_detailed(
 
      Reopens the named issue: the undo the dialog offers right after a
     close. Reopening one that is already open is not refused.
+
+    Once the forge accepts, the dashboard reads the issue's repository
+    again. That read runs after this answers.
 
     A refusal is an `ActionError`, classified as for Close.
 
@@ -237,6 +246,9 @@ async def asyncio(
 
      Reopens the named issue: the undo the dialog offers right after a
     close. Reopening one that is already open is not refused.
+
+    Once the forge accepts, the dashboard reads the issue's repository
+    again. That read runs after this answers.
 
     A refusal is an `ActionError`, classified as for Close.
 
