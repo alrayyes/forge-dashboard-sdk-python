@@ -1,0 +1,143 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from typing import cast
+
+if TYPE_CHECKING:
+  from ..models.nav_issue_count import NavIssueCount
+  from ..models.nav_pull_request_count import NavPullRequestCount
+
+
+
+
+
+T = TypeVar("T", bound="CountsByKind")
+
+
+
+@_attrs_define
+class CountsByKind:
+    """ The board's numbers by the data they count, so a client decides where
+    each is shown. Pull requests are grouped by their `kind`, and leave out
+    ignored repos, drafts and hidden pull requests whatever `includeDrafts`
+    and `includeHidden` ask for. Always present, with zeros when there is
+    nothing. Main branches aren't counted: a client counts the rows.
+
+        Attributes:
+            regular (NavPullRequestCount): The numbers for one group of pull requests. `running`, `failed`,
+                `passed` and
+                `cancelled` count the pull requests whose CI is pending, failing,
+                succeeded and cancelled, and `noChecks` those with no checks at all.
+                One held for workflow approval is in `total` only, so the numbers
+                need not add up. `behind` is not a part of `total` at all: it is a note
+                on `passed`. All seven are always present.
+            dependency (NavPullRequestCount): The numbers for one group of pull requests. `running`, `failed`,
+                `passed` and
+                `cancelled` count the pull requests whose CI is pending, failing,
+                succeeded and cancelled, and `noChecks` those with no checks at all.
+                One held for workflow approval is in `total` only, so the numbers
+                need not add up. `behind` is not a part of `total` at all: it is a note
+                on `passed`. All seven are always present.
+            release (NavPullRequestCount): The numbers for one group of pull requests. `running`, `failed`,
+                `passed` and
+                `cancelled` count the pull requests whose CI is pending, failing,
+                succeeded and cancelled, and `noChecks` those with no checks at all.
+                One held for workflow approval is in `total` only, so the numbers
+                need not add up. `behind` is not a part of `total` at all: it is a note
+                on `passed`. All seven are always present.
+            issues (NavIssueCount):
+     """
+
+    regular: NavPullRequestCount
+    dependency: NavPullRequestCount
+    release: NavPullRequestCount
+    issues: NavIssueCount
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.nav_issue_count import NavIssueCount # noqa: PLC0415
+        from ..models.nav_pull_request_count import NavPullRequestCount # noqa: PLC0415
+        regular = self.regular.to_dict()
+
+        dependency = self.dependency.to_dict()
+
+        release = self.release.to_dict()
+
+        issues = self.issues.to_dict()
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+            "regular": regular,
+            "dependency": dependency,
+            "release": release,
+            "issues": issues,
+        })
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.nav_issue_count import NavIssueCount # noqa: PLC0415
+        from ..models.nav_pull_request_count import NavPullRequestCount # noqa: PLC0415
+        d = dict(src_dict)
+        regular = NavPullRequestCount.from_dict(d.pop("regular"))
+
+
+
+
+        dependency = NavPullRequestCount.from_dict(d.pop("dependency"))
+
+
+
+
+        release = NavPullRequestCount.from_dict(d.pop("release"))
+
+
+
+
+        issues = NavIssueCount.from_dict(d.pop("issues"))
+
+
+
+
+        counts_by_kind = cls(
+            regular=regular,
+            dependency=dependency,
+            release=release,
+            issues=issues,
+        )
+
+
+        counts_by_kind.additional_properties = d
+        return counts_by_kind
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

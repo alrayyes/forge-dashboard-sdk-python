@@ -20,7 +20,8 @@ T = TypeVar("T", bound="NavPullRequestCount")
 
 @_attrs_define
 class NavPullRequestCount:
-    """ A pull request page's numbers. `running`, `failed`, `passed` and
+    """ The numbers for one group of pull requests. `running`, `failed`,
+    `passed` and
     `cancelled` count the pull requests whose CI is pending, failing,
     succeeded and cancelled, and `noChecks` those with no checks at all.
     One held for workflow approval is in `total` only, so the numbers
@@ -28,7 +29,7 @@ class NavPullRequestCount:
     on `passed`. All seven are always present.
 
         Attributes:
-            total (int): How many pull requests the page lists.
+            total (int): How many pull requests are in the group.
             running (int): How many of them have CI that is still pending.
             failed (int): How many of them have failing CI. A pull request whose only
                 failure is workflow runs held until someone approves them
@@ -42,8 +43,8 @@ class NavPullRequestCount:
                 running: nothing is pending, so there is nothing to wait for
                 that the pull request itself can show.
             behind (int): How many of the `passed` ones are behind their base branch, with
-                something left to merge. Counted on the Bots page only, so
-                `0` on the others. Beside `passed`, not part of the sum.
+                something left to merge. Counted for `dependency` pull
+                requests only, so `0` for the other kinds. Beside `passed`, not part of the sum.
      """
 
     total: int

@@ -24,7 +24,10 @@ T = TypeVar("T", bound="NavCounts")
 
 @_attrs_define
 class NavCounts:
-    """ The numbers behind the navigation badges, counted from what the
+    """ `countsByKind` under older names, kept while an open page still reads
+    them. A new client reads `countsByKind`.
+
+    The numbers behind the navigation badges, counted from what the
     board shows by default, so they match each page when it opens. Pull
     requests leave out ignored repos, draft pull requests and hidden pull
     requests whatever `includeDrafts` and `includeHidden` ask for, so the
@@ -38,20 +41,23 @@ class NavCounts:
     client counts the rows of `mainBranchPage`.
 
         Attributes:
-            pull_requests (NavPullRequestCount): A pull request page's numbers. `running`, `failed`, `passed` and
+            pull_requests (NavPullRequestCount): The numbers for one group of pull requests. `running`, `failed`,
+                `passed` and
                 `cancelled` count the pull requests whose CI is pending, failing,
                 succeeded and cancelled, and `noChecks` those with no checks at all.
                 One held for workflow approval is in `total` only, so the numbers
                 need not add up. `behind` is not a part of `total` at all: it is a note
                 on `passed`. All seven are always present.
             issues (NavIssueCount):
-            releases (NavPullRequestCount): A pull request page's numbers. `running`, `failed`, `passed` and
+            releases (NavPullRequestCount): The numbers for one group of pull requests. `running`, `failed`,
+                `passed` and
                 `cancelled` count the pull requests whose CI is pending, failing,
                 succeeded and cancelled, and `noChecks` those with no checks at all.
                 One held for workflow approval is in `total` only, so the numbers
                 need not add up. `behind` is not a part of `total` at all: it is a note
                 on `passed`. All seven are always present.
-            bots (NavPullRequestCount): A pull request page's numbers. `running`, `failed`, `passed` and
+            bots (NavPullRequestCount): The numbers for one group of pull requests. `running`, `failed`,
+                `passed` and
                 `cancelled` count the pull requests whose CI is pending, failing,
                 succeeded and cancelled, and `noChecks` those with no checks at all.
                 One held for workflow approval is in `total` only, so the numbers
