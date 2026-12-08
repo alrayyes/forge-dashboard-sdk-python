@@ -119,6 +119,9 @@ def sync_detailed(
     token saved, a `body` starting with `@dependabot ` is posted as the
     linked GitHub account, and any other comment as the App.
 
+    Once the forge accepts, the dashboard reads the issue's repository
+    again. That read runs after this answers.
+
     A refusal is an `ActionError`, classified as for Close.
 
     Closing, reopening and commenting change the issue, so they need write
@@ -167,6 +170,9 @@ def sync(
     token saved, a `body` starting with `@dependabot ` is posted as the
     linked GitHub account, and any other comment as the App.
 
+    Once the forge accepts, the dashboard reads the issue's repository
+    again. That read runs after this answers.
+
     A refusal is an `ActionError`, classified as for Close.
 
     Closing, reopening and commenting change the issue, so they need write
@@ -209,6 +215,9 @@ async def asyncio_detailed(
     token saved beside it, the comment is posted as that person. With no
     token saved, a `body` starting with `@dependabot ` is posted as the
     linked GitHub account, and any other comment as the App.
+
+    Once the forge accepts, the dashboard reads the issue's repository
+    again. That read runs after this answers.
 
     A refusal is an `ActionError`, classified as for Close.
 
@@ -257,6 +266,9 @@ async def asyncio(
     token saved beside it, the comment is posted as that person. With no
     token saved, a `body` starting with `@dependabot ` is posted as the
     linked GitHub account, and any other comment as the App.
+
+    Once the forge accepts, the dashboard reads the issue's repository
+    again. That read runs after this answers.
 
     A refusal is an `ActionError`, classified as for Close.
 

@@ -116,6 +116,10 @@ def sync_detailed(
     issue that is already closed is not refused: both forges treat it as
     done, so the call succeeds and there is no `already_closed` answer.
 
+    Once the forge accepts, the issue leaves the dashboard and its counts
+    before this answers, and the stream says so. A read of the forge that
+    began earlier doesn't bring it back.
+
     A refusal is an `ActionError` classified from the forge's own answer:
     `permission`, `rate_limited`, `forge_error`, or `unknown` with a
     plain-words `message`. An issue has no allowed-actions list and no
@@ -164,6 +168,10 @@ def sync(
     issue that is already closed is not refused: both forges treat it as
     done, so the call succeeds and there is no `already_closed` answer.
 
+    Once the forge accepts, the issue leaves the dashboard and its counts
+    before this answers, and the stream says so. A read of the forge that
+    began earlier doesn't bring it back.
+
     A refusal is an `ActionError` classified from the forge's own answer:
     `permission`, `rate_limited`, `forge_error`, or `unknown` with a
     plain-words `message`. An issue has no allowed-actions list and no
@@ -206,6 +214,10 @@ async def asyncio_detailed(
     or after posting a comment with `POST /api/v1/issues/comment`. Closing an
     issue that is already closed is not refused: both forges treat it as
     done, so the call succeeds and there is no `already_closed` answer.
+
+    Once the forge accepts, the issue leaves the dashboard and its counts
+    before this answers, and the stream says so. A read of the forge that
+    began earlier doesn't bring it back.
 
     A refusal is an `ActionError` classified from the forge's own answer:
     `permission`, `rate_limited`, `forge_error`, or `unknown` with a
@@ -254,6 +266,10 @@ async def asyncio(
     or after posting a comment with `POST /api/v1/issues/comment`. Closing an
     issue that is already closed is not refused: both forges treat it as
     done, so the call succeeds and there is no `already_closed` answer.
+
+    Once the forge accepts, the issue leaves the dashboard and its counts
+    before this answers, and the stream says so. A read of the forge that
+    began earlier doesn't bring it back.
 
     A refusal is an `ActionError` classified from the forge's own answer:
     `permission`, `rate_limited`, `forge_error`, or `unknown` with a
