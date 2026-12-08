@@ -26,7 +26,7 @@ T = TypeVar("T", bound="WebhookFactStats")
 class WebhookFactStats:
     """ 
         Attributes:
-            since (datetime.datetime): When counting began, which is when the server last started.
+            since (datetime.datetime): When the oldest count reported began, or when the server started if there is none.
             comparisons (list[WebhookFactComparison]): One row per forge and kind that has been compared, ordered by forge
                 and kind.
      """
