@@ -87,7 +87,7 @@ def sync_detailed(
     """ Save the signed-in user's own time zone
 
      A dedicated, instant save, not routed through PUT /api/v1/settings,
-    which replaces every other field. Exists for browsers that report
+    which doesn't take the time zone. Exists for browsers that report
     UTC to every page, such as Firefox with fingerprint resistance.
 
     Args:
@@ -122,7 +122,7 @@ def sync(
     """ Save the signed-in user's own time zone
 
      A dedicated, instant save, not routed through PUT /api/v1/settings,
-    which replaces every other field. Exists for browsers that report
+    which doesn't take the time zone. Exists for browsers that report
     UTC to every page, such as Firefox with fingerprint resistance.
 
     Args:
@@ -152,7 +152,7 @@ async def asyncio_detailed(
     """ Save the signed-in user's own time zone
 
      A dedicated, instant save, not routed through PUT /api/v1/settings,
-    which replaces every other field. Exists for browsers that report
+    which doesn't take the time zone. Exists for browsers that report
     UTC to every page, such as Firefox with fingerprint resistance.
 
     Args:
@@ -187,7 +187,7 @@ async def asyncio(
     """ Save the signed-in user's own time zone
 
      A dedicated, instant save, not routed through PUT /api/v1/settings,
-    which replaces every other field. Exists for browsers that report
+    which doesn't take the time zone. Exists for browsers that report
     UTC to every page, such as Firefox with fingerprint resistance.
 
     Args:

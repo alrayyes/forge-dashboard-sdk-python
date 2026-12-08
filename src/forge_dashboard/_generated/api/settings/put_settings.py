@@ -93,15 +93,25 @@ def sync_detailed(
 ) -> Response[Error | SettingsResponse]:
     """ Save the signed-in user's forge configuration
 
-     Replaces every field, with these exceptions. A blank token means
-    "keep whatever's already saved" rather than "clear it" — the only
-    sensible behavior for a field the browser is never shown the
-    current value of. An omitted `renovateAuthors` keeps the saved
-    list. The GitHub App installations change only when
-    `githubAppInstallationId` differs from
-    `previousGithubAppInstallationId`. Saving triggers that user's
-    dashboard to start refreshing from the new configuration. The
-    response holds what is saved afterwards, as a following
+     Changes only the fields the request sends. An omitted field, or one
+    sent as `null`, keeps what is saved; an empty string, an empty list
+    or `false` clears it. A blank token is the exception: it keeps the
+    saved one too, since the browser is never shown the current value.
+    The GitHub App installations change only when
+    `githubAppInstallationId` is sent and differs from
+    `previousGithubAppInstallationId`.
+
+    When the save changes a token, a username, `forgejoUrl` or an
+    installation, the dashboard rebuilds its forge connections and
+    starts refreshing from them. Any other save keeps the running
+    connections, and open dashboard streams are told the new choices.
+    Two saves rebuild without such a change. One comes after any rebuild
+    that failed, whatever asked for it. The other sends a token, a
+    username, `forgejoUrl` or `githubAppInstallationId` while a GitHub
+    App installation is in use, so a permission accepted on GitHub is
+    read at once.
+
+    The response holds what is saved afterwards, as a following
     `GET /api/v1/settings` reports it, so `githubAppInstallationId` can
     differ from the one sent.
 
@@ -117,17 +127,15 @@ def sync_detailed(
     never touched.
 
     Args:
-        body (SettingsRequest): Replaces the signed-in user's saved GitHub/Forgejo configuration.
-            A blank `githubToken` or `forgejoToken` keeps whatever token is
-            already saved for that forge rather than clearing it — this is
-            the only way to update the username fields without having to
-            resubmit a token you don't want to re-paste. An omitted
-            `renovateAuthors` keeps the saved list too. A user can have several
-            GitHub App installations saved, and a client may not have read the
-            latest list, so a save says what it changes:
-            previousGithubAppInstallationId is the ID the client last saw saved,
-            and githubAppInstallationId the one it wants in its place. When the
-            two are equal, an omitted one counting as 0, no installation changes.
+        body (SettingsRequest): Changes the signed-in user's saved GitHub/Forgejo configuration. A
+            property left out keeps what is saved, and an empty value clears it,
+            except a blank `githubToken` or `forgejoToken`, which keeps the
+            saved token. A user can have several GitHub App installations saved,
+            and a client may not have read the latest list, so a save says what
+            it changes: previousGithubAppInstallationId is the ID the client
+            last saw saved, and githubAppInstallationId the one it wants in its
+            place. When githubAppInstallationId is omitted, or the two are equal
+            (an omitted previous one counting as 0), no installation changes.
             When they differ, the previous one is removed, if it is still saved,
             and no other. Then the new one, unless it is 0 or already saved,
             enabled or suspended, is added as the first. Sending the same save
@@ -164,15 +172,25 @@ def sync(
 ) -> Error | SettingsResponse | None:
     """ Save the signed-in user's forge configuration
 
-     Replaces every field, with these exceptions. A blank token means
-    "keep whatever's already saved" rather than "clear it" — the only
-    sensible behavior for a field the browser is never shown the
-    current value of. An omitted `renovateAuthors` keeps the saved
-    list. The GitHub App installations change only when
-    `githubAppInstallationId` differs from
-    `previousGithubAppInstallationId`. Saving triggers that user's
-    dashboard to start refreshing from the new configuration. The
-    response holds what is saved afterwards, as a following
+     Changes only the fields the request sends. An omitted field, or one
+    sent as `null`, keeps what is saved; an empty string, an empty list
+    or `false` clears it. A blank token is the exception: it keeps the
+    saved one too, since the browser is never shown the current value.
+    The GitHub App installations change only when
+    `githubAppInstallationId` is sent and differs from
+    `previousGithubAppInstallationId`.
+
+    When the save changes a token, a username, `forgejoUrl` or an
+    installation, the dashboard rebuilds its forge connections and
+    starts refreshing from them. Any other save keeps the running
+    connections, and open dashboard streams are told the new choices.
+    Two saves rebuild without such a change. One comes after any rebuild
+    that failed, whatever asked for it. The other sends a token, a
+    username, `forgejoUrl` or `githubAppInstallationId` while a GitHub
+    App installation is in use, so a permission accepted on GitHub is
+    read at once.
+
+    The response holds what is saved afterwards, as a following
     `GET /api/v1/settings` reports it, so `githubAppInstallationId` can
     differ from the one sent.
 
@@ -188,17 +206,15 @@ def sync(
     never touched.
 
     Args:
-        body (SettingsRequest): Replaces the signed-in user's saved GitHub/Forgejo configuration.
-            A blank `githubToken` or `forgejoToken` keeps whatever token is
-            already saved for that forge rather than clearing it — this is
-            the only way to update the username fields without having to
-            resubmit a token you don't want to re-paste. An omitted
-            `renovateAuthors` keeps the saved list too. A user can have several
-            GitHub App installations saved, and a client may not have read the
-            latest list, so a save says what it changes:
-            previousGithubAppInstallationId is the ID the client last saw saved,
-            and githubAppInstallationId the one it wants in its place. When the
-            two are equal, an omitted one counting as 0, no installation changes.
+        body (SettingsRequest): Changes the signed-in user's saved GitHub/Forgejo configuration. A
+            property left out keeps what is saved, and an empty value clears it,
+            except a blank `githubToken` or `forgejoToken`, which keeps the
+            saved token. A user can have several GitHub App installations saved,
+            and a client may not have read the latest list, so a save says what
+            it changes: previousGithubAppInstallationId is the ID the client
+            last saw saved, and githubAppInstallationId the one it wants in its
+            place. When githubAppInstallationId is omitted, or the two are equal
+            (an omitted previous one counting as 0), no installation changes.
             When they differ, the previous one is removed, if it is still saved,
             and no other. Then the new one, unless it is 0 or already saved,
             enabled or suspended, is added as the first. Sending the same save
@@ -230,15 +246,25 @@ async def asyncio_detailed(
 ) -> Response[Error | SettingsResponse]:
     """ Save the signed-in user's forge configuration
 
-     Replaces every field, with these exceptions. A blank token means
-    "keep whatever's already saved" rather than "clear it" — the only
-    sensible behavior for a field the browser is never shown the
-    current value of. An omitted `renovateAuthors` keeps the saved
-    list. The GitHub App installations change only when
-    `githubAppInstallationId` differs from
-    `previousGithubAppInstallationId`. Saving triggers that user's
-    dashboard to start refreshing from the new configuration. The
-    response holds what is saved afterwards, as a following
+     Changes only the fields the request sends. An omitted field, or one
+    sent as `null`, keeps what is saved; an empty string, an empty list
+    or `false` clears it. A blank token is the exception: it keeps the
+    saved one too, since the browser is never shown the current value.
+    The GitHub App installations change only when
+    `githubAppInstallationId` is sent and differs from
+    `previousGithubAppInstallationId`.
+
+    When the save changes a token, a username, `forgejoUrl` or an
+    installation, the dashboard rebuilds its forge connections and
+    starts refreshing from them. Any other save keeps the running
+    connections, and open dashboard streams are told the new choices.
+    Two saves rebuild without such a change. One comes after any rebuild
+    that failed, whatever asked for it. The other sends a token, a
+    username, `forgejoUrl` or `githubAppInstallationId` while a GitHub
+    App installation is in use, so a permission accepted on GitHub is
+    read at once.
+
+    The response holds what is saved afterwards, as a following
     `GET /api/v1/settings` reports it, so `githubAppInstallationId` can
     differ from the one sent.
 
@@ -254,17 +280,15 @@ async def asyncio_detailed(
     never touched.
 
     Args:
-        body (SettingsRequest): Replaces the signed-in user's saved GitHub/Forgejo configuration.
-            A blank `githubToken` or `forgejoToken` keeps whatever token is
-            already saved for that forge rather than clearing it — this is
-            the only way to update the username fields without having to
-            resubmit a token you don't want to re-paste. An omitted
-            `renovateAuthors` keeps the saved list too. A user can have several
-            GitHub App installations saved, and a client may not have read the
-            latest list, so a save says what it changes:
-            previousGithubAppInstallationId is the ID the client last saw saved,
-            and githubAppInstallationId the one it wants in its place. When the
-            two are equal, an omitted one counting as 0, no installation changes.
+        body (SettingsRequest): Changes the signed-in user's saved GitHub/Forgejo configuration. A
+            property left out keeps what is saved, and an empty value clears it,
+            except a blank `githubToken` or `forgejoToken`, which keeps the
+            saved token. A user can have several GitHub App installations saved,
+            and a client may not have read the latest list, so a save says what
+            it changes: previousGithubAppInstallationId is the ID the client
+            last saw saved, and githubAppInstallationId the one it wants in its
+            place. When githubAppInstallationId is omitted, or the two are equal
+            (an omitted previous one counting as 0), no installation changes.
             When they differ, the previous one is removed, if it is still saved,
             and no other. Then the new one, unless it is 0 or already saved,
             enabled or suspended, is added as the first. Sending the same save
@@ -301,15 +325,25 @@ async def asyncio(
 ) -> Error | SettingsResponse | None:
     """ Save the signed-in user's forge configuration
 
-     Replaces every field, with these exceptions. A blank token means
-    "keep whatever's already saved" rather than "clear it" — the only
-    sensible behavior for a field the browser is never shown the
-    current value of. An omitted `renovateAuthors` keeps the saved
-    list. The GitHub App installations change only when
-    `githubAppInstallationId` differs from
-    `previousGithubAppInstallationId`. Saving triggers that user's
-    dashboard to start refreshing from the new configuration. The
-    response holds what is saved afterwards, as a following
+     Changes only the fields the request sends. An omitted field, or one
+    sent as `null`, keeps what is saved; an empty string, an empty list
+    or `false` clears it. A blank token is the exception: it keeps the
+    saved one too, since the browser is never shown the current value.
+    The GitHub App installations change only when
+    `githubAppInstallationId` is sent and differs from
+    `previousGithubAppInstallationId`.
+
+    When the save changes a token, a username, `forgejoUrl` or an
+    installation, the dashboard rebuilds its forge connections and
+    starts refreshing from them. Any other save keeps the running
+    connections, and open dashboard streams are told the new choices.
+    Two saves rebuild without such a change. One comes after any rebuild
+    that failed, whatever asked for it. The other sends a token, a
+    username, `forgejoUrl` or `githubAppInstallationId` while a GitHub
+    App installation is in use, so a permission accepted on GitHub is
+    read at once.
+
+    The response holds what is saved afterwards, as a following
     `GET /api/v1/settings` reports it, so `githubAppInstallationId` can
     differ from the one sent.
 
@@ -325,17 +359,15 @@ async def asyncio(
     never touched.
 
     Args:
-        body (SettingsRequest): Replaces the signed-in user's saved GitHub/Forgejo configuration.
-            A blank `githubToken` or `forgejoToken` keeps whatever token is
-            already saved for that forge rather than clearing it — this is
-            the only way to update the username fields without having to
-            resubmit a token you don't want to re-paste. An omitted
-            `renovateAuthors` keeps the saved list too. A user can have several
-            GitHub App installations saved, and a client may not have read the
-            latest list, so a save says what it changes:
-            previousGithubAppInstallationId is the ID the client last saw saved,
-            and githubAppInstallationId the one it wants in its place. When the
-            two are equal, an omitted one counting as 0, no installation changes.
+        body (SettingsRequest): Changes the signed-in user's saved GitHub/Forgejo configuration. A
+            property left out keeps what is saved, and an empty value clears it,
+            except a blank `githubToken` or `forgejoToken`, which keeps the
+            saved token. A user can have several GitHub App installations saved,
+            and a client may not have read the latest list, so a save says what
+            it changes: previousGithubAppInstallationId is the ID the client
+            last saw saved, and githubAppInstallationId the one it wants in its
+            place. When githubAppInstallationId is omitted, or the two are equal
+            (an omitted previous one counting as 0), no installation changes.
             When they differ, the previous one is removed, if it is still saved,
             and no other. Then the new one, unless it is 0 or already saved,
             enabled or suspended, is added as the first. Sending the same save
