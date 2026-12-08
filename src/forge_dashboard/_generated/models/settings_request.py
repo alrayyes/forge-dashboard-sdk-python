@@ -22,17 +22,15 @@ T = TypeVar("T", bound="SettingsRequest")
 
 @_attrs_define
 class SettingsRequest:
-    """ Replaces the signed-in user's saved GitHub/Forgejo configuration.
-    A blank `githubToken` or `forgejoToken` keeps whatever token is
-    already saved for that forge rather than clearing it — this is
-    the only way to update the username fields without having to
-    resubmit a token you don't want to re-paste. An omitted
-    `renovateAuthors` keeps the saved list too. A user can have several
-    GitHub App installations saved, and a client may not have read the
-    latest list, so a save says what it changes:
-    previousGithubAppInstallationId is the ID the client last saw saved,
-    and githubAppInstallationId the one it wants in its place. When the
-    two are equal, an omitted one counting as 0, no installation changes.
+    """ Changes the signed-in user's saved GitHub/Forgejo configuration. A
+    property left out keeps what is saved, and an empty value clears it,
+    except a blank `githubToken` or `forgejoToken`, which keeps the
+    saved token. A user can have several GitHub App installations saved,
+    and a client may not have read the latest list, so a save says what
+    it changes: previousGithubAppInstallationId is the ID the client
+    last saw saved, and githubAppInstallationId the one it wants in its
+    place. When githubAppInstallationId is omitted, or the two are equal
+    (an omitted previous one counting as 0), no installation changes.
     When they differ, the previous one is removed, if it is still saved,
     and no other. Then the new one, unless it is 0 or already saved,
     enabled or suspended, is added as the first. Sending the same save
@@ -42,20 +40,20 @@ class SettingsRequest:
     here at all — see PUT /api/v1/settings/theme.
 
         Attributes:
-            github_token (str | Unset):
-            github_username (str | Unset):
-            github_app_installation_id (int | Unset): The installation wanted in place of
-                previousGithubAppInstallationId, 0 or omitted for none. On its own
-                0 removes nothing. A negative or non-integer value is a 400 naming
+            github_token (None | str | Unset):
+            github_username (None | str | Unset):
+            github_app_installation_id (int | None | Unset): The installation wanted in place of
+                previousGithubAppInstallationId, 0 for none. Omitted changes no
+                installation. On its own 0 removes nothing. A negative or non-integer value is a 400 naming
                 this field, as is one that would add an installation on a server
                 with no GitHub App configured.
-            previous_github_app_installation_id (int | Unset): The installation ID the client last saw saved, as
+            previous_github_app_installation_id (int | None | Unset): The installation ID the client last saw saved, as
                 SettingsResponse.githubAppInstallationId reported it when the
                 client's value was set, 0 or omitted for none. It is the only
                 installation this save can remove, and only when
                 githubAppInstallationId differs from it. A negative or
                 non-integer value is a 400 naming this field.
-            forgejo_url (str | Unset): Required, once the save is merged with what is already stored,
+            forgejo_url (None | str | Unset): Required, once the save is merged with what is already stored,
                 whenever a Forgejo token or username is set. That depends on
                 stored state, so a schema alone can't express it: a save that
                 breaks it is a 400 naming `forgejoUrl`.
@@ -65,17 +63,16 @@ class SettingsRequest:
                 password, query string or fragment, or has another scheme, is a
                 400 naming `forgejoUrl`, and nothing is saved. The error never
                 repeats the URL.
-            forgejo_token (str | Unset):
-            forgejo_username (str | Unset):
-            renovate_rebase_label (str | Unset):
-            renovate_authors (list[str] | Unset): Replaces the saved list; an empty one clears it, and omitting the
+            forgejo_token (None | str | Unset):
+            forgejo_username (None | str | Unset):
+            renovate_rebase_label (None | str | Unset):
+            renovate_authors (list[str] | None | Unset): Replaces the saved list; an empty one clears it, and omitting the
                 property keeps it. Entries are trimmed; blanks and repeats
                 (ignoring case) are dropped.
-            hide_dependency_dashboard (bool | Unset): Replaces the saved choice; omitted means false, so a form sends
-                it on every save. See
+            hide_dependency_dashboard (bool | None | Unset): Replaces the saved choice; omitting the property keeps it. See
                 SettingsResponse.hideDependencyDashboard.
-            ignored_titles (list[str] | Unset): Replaces the saved list; omitted or empty clears it. Entries are
-                trimmed; blanks and repeats (ignoring case) are dropped. Each
+            ignored_titles (list[str] | None | Unset): Replaces the saved list; an empty one clears it, and omitting the
+                property keeps it. Entries are trimmed; blanks and repeats (ignoring case) are dropped. Each
                 must compile as a Go RE2 regular expression: one that does not
                 is a 400 naming `ignoredTitles` and the entry, with the reason in
                 plain words ("ignoredTitles entry 2, "(": missing closing )"),
@@ -83,17 +80,17 @@ class SettingsRequest:
                 characters, is a 400 too. See SettingsResponse.ignoredTitles.
      """
 
-    github_token: str | Unset = UNSET
-    github_username: str | Unset = UNSET
-    github_app_installation_id: int | Unset = UNSET
-    previous_github_app_installation_id: int | Unset = UNSET
-    forgejo_url: str | Unset = UNSET
-    forgejo_token: str | Unset = UNSET
-    forgejo_username: str | Unset = UNSET
-    renovate_rebase_label: str | Unset = UNSET
-    renovate_authors: list[str] | Unset = UNSET
-    hide_dependency_dashboard: bool | Unset = UNSET
-    ignored_titles: list[str] | Unset = UNSET
+    github_token: None | str | Unset = UNSET
+    github_username: None | str | Unset = UNSET
+    github_app_installation_id: int | None | Unset = UNSET
+    previous_github_app_installation_id: int | None | Unset = UNSET
+    forgejo_url: None | str | Unset = UNSET
+    forgejo_token: None | str | Unset = UNSET
+    forgejo_username: None | str | Unset = UNSET
+    renovate_rebase_label: None | str | Unset = UNSET
+    renovate_authors: list[str] | None | Unset = UNSET
+    hide_dependency_dashboard: bool | None | Unset = UNSET
+    ignored_titles: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -101,35 +98,79 @@ class SettingsRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        github_token = self.github_token
+        github_token: None | str | Unset
+        if isinstance(self.github_token, Unset):
+            github_token = UNSET
+        else:
+            github_token = self.github_token
 
-        github_username = self.github_username
+        github_username: None | str | Unset
+        if isinstance(self.github_username, Unset):
+            github_username = UNSET
+        else:
+            github_username = self.github_username
 
-        github_app_installation_id = self.github_app_installation_id
+        github_app_installation_id: int | None | Unset
+        if isinstance(self.github_app_installation_id, Unset):
+            github_app_installation_id = UNSET
+        else:
+            github_app_installation_id = self.github_app_installation_id
 
-        previous_github_app_installation_id = self.previous_github_app_installation_id
+        previous_github_app_installation_id: int | None | Unset
+        if isinstance(self.previous_github_app_installation_id, Unset):
+            previous_github_app_installation_id = UNSET
+        else:
+            previous_github_app_installation_id = self.previous_github_app_installation_id
 
-        forgejo_url = self.forgejo_url
+        forgejo_url: None | str | Unset
+        if isinstance(self.forgejo_url, Unset):
+            forgejo_url = UNSET
+        else:
+            forgejo_url = self.forgejo_url
 
-        forgejo_token = self.forgejo_token
+        forgejo_token: None | str | Unset
+        if isinstance(self.forgejo_token, Unset):
+            forgejo_token = UNSET
+        else:
+            forgejo_token = self.forgejo_token
 
-        forgejo_username = self.forgejo_username
+        forgejo_username: None | str | Unset
+        if isinstance(self.forgejo_username, Unset):
+            forgejo_username = UNSET
+        else:
+            forgejo_username = self.forgejo_username
 
-        renovate_rebase_label = self.renovate_rebase_label
+        renovate_rebase_label: None | str | Unset
+        if isinstance(self.renovate_rebase_label, Unset):
+            renovate_rebase_label = UNSET
+        else:
+            renovate_rebase_label = self.renovate_rebase_label
 
-        renovate_authors: list[str] | Unset = UNSET
-        if not isinstance(self.renovate_authors, Unset):
+        renovate_authors: list[str] | None | Unset
+        if isinstance(self.renovate_authors, Unset):
+            renovate_authors = UNSET
+        elif isinstance(self.renovate_authors, list):
             renovate_authors = self.renovate_authors
 
 
+        else:
+            renovate_authors = self.renovate_authors
 
-        hide_dependency_dashboard = self.hide_dependency_dashboard
+        hide_dependency_dashboard: bool | None | Unset
+        if isinstance(self.hide_dependency_dashboard, Unset):
+            hide_dependency_dashboard = UNSET
+        else:
+            hide_dependency_dashboard = self.hide_dependency_dashboard
 
-        ignored_titles: list[str] | Unset = UNSET
-        if not isinstance(self.ignored_titles, Unset):
+        ignored_titles: list[str] | None | Unset
+        if isinstance(self.ignored_titles, Unset):
+            ignored_titles = UNSET
+        elif isinstance(self.ignored_titles, list):
             ignored_titles = self.ignored_titles
 
 
+        else:
+            ignored_titles = self.ignored_titles
 
 
         field_dict: dict[str, Any] = {}
@@ -166,28 +207,130 @@ class SettingsRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        github_token = d.pop("githubToken", UNSET)
+        def _parse_github_token(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        github_username = d.pop("githubUsername", UNSET)
-
-        github_app_installation_id = d.pop("githubAppInstallationId", UNSET)
-
-        previous_github_app_installation_id = d.pop("previousGithubAppInstallationId", UNSET)
-
-        forgejo_url = d.pop("forgejoUrl", UNSET)
-
-        forgejo_token = d.pop("forgejoToken", UNSET)
-
-        forgejo_username = d.pop("forgejoUsername", UNSET)
-
-        renovate_rebase_label = d.pop("renovateRebaseLabel", UNSET)
-
-        renovate_authors = cast(list[str], d.pop("renovateAuthors", UNSET))
+        github_token = _parse_github_token(d.pop("githubToken", UNSET))
 
 
-        hide_dependency_dashboard = d.pop("hideDependencyDashboard", UNSET)
+        def _parse_github_username(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        ignored_titles = cast(list[str], d.pop("ignoredTitles", UNSET))
+        github_username = _parse_github_username(d.pop("githubUsername", UNSET))
+
+
+        def _parse_github_app_installation_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        github_app_installation_id = _parse_github_app_installation_id(d.pop("githubAppInstallationId", UNSET))
+
+
+        def _parse_previous_github_app_installation_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        previous_github_app_installation_id = _parse_previous_github_app_installation_id(d.pop("previousGithubAppInstallationId", UNSET))
+
+
+        def _parse_forgejo_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        forgejo_url = _parse_forgejo_url(d.pop("forgejoUrl", UNSET))
+
+
+        def _parse_forgejo_token(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        forgejo_token = _parse_forgejo_token(d.pop("forgejoToken", UNSET))
+
+
+        def _parse_forgejo_username(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        forgejo_username = _parse_forgejo_username(d.pop("forgejoUsername", UNSET))
+
+
+        def _parse_renovate_rebase_label(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        renovate_rebase_label = _parse_renovate_rebase_label(d.pop("renovateRebaseLabel", UNSET))
+
+
+        def _parse_renovate_authors(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                renovate_authors_type_0 = cast(list[str], data)
+
+                return renovate_authors_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        renovate_authors = _parse_renovate_authors(d.pop("renovateAuthors", UNSET))
+
+
+        def _parse_hide_dependency_dashboard(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        hide_dependency_dashboard = _parse_hide_dependency_dashboard(d.pop("hideDependencyDashboard", UNSET))
+
+
+        def _parse_ignored_titles(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                ignored_titles_type_0 = cast(list[str], data)
+
+                return ignored_titles_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        ignored_titles = _parse_ignored_titles(d.pop("ignoredTitles", UNSET))
 
 
         settings_request = cls(
