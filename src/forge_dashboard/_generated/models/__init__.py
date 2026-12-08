@@ -1,6 +1,7 @@
 """ Contains all the data models used in inputs/outputs """
 
 from .action_error import ActionError
+from .action_lock import ActionLock
 from .advisories import Advisories
 from .advisory_cvss import AdvisoryCVSS
 from .advisory_epss import AdvisoryEPSS
@@ -202,6 +203,7 @@ from .webhook_fact_stats import WebhookFactStats
 
 __all__ = (
     "ActionError",
+    "ActionLock",
     "Advisories",
     "AdvisoryCVSS",
     "AdvisoryEPSS",
