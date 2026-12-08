@@ -128,8 +128,8 @@ def sync_detailed(
      Asks the forge to rerun the failed jobs of the Actions workflow
     runs on the pull request's head commit, and nothing that passed. It
     answers once the forge has queued them, not when they finish, so a
-    client shows a queued state and lets the next refresh carry the
-    result.
+    client shows a queued state. The server marks the pull request
+    `rechecking` and reads it again.
 
     A pull request offers it as a `rerun_checks` entry in
     `allowedActions`, on GitHub and Forgejo, when its CI is failing. A
@@ -206,8 +206,8 @@ def sync(
      Asks the forge to rerun the failed jobs of the Actions workflow
     runs on the pull request's head commit, and nothing that passed. It
     answers once the forge has queued them, not when they finish, so a
-    client shows a queued state and lets the next refresh carry the
-    result.
+    client shows a queued state. The server marks the pull request
+    `rechecking` and reads it again.
 
     A pull request offers it as a `rerun_checks` entry in
     `allowedActions`, on GitHub and Forgejo, when its CI is failing. A
@@ -279,8 +279,8 @@ async def asyncio_detailed(
      Asks the forge to rerun the failed jobs of the Actions workflow
     runs on the pull request's head commit, and nothing that passed. It
     answers once the forge has queued them, not when they finish, so a
-    client shows a queued state and lets the next refresh carry the
-    result.
+    client shows a queued state. The server marks the pull request
+    `rechecking` and reads it again.
 
     A pull request offers it as a `rerun_checks` entry in
     `allowedActions`, on GitHub and Forgejo, when its CI is failing. A
@@ -357,8 +357,8 @@ async def asyncio(
      Asks the forge to rerun the failed jobs of the Actions workflow
     runs on the pull request's head commit, and nothing that passed. It
     answers once the forge has queued them, not when they finish, so a
-    client shows a queued state and lets the next refresh carry the
-    result.
+    client shows a queued state. The server marks the pull request
+    `rechecking` and reads it again.
 
     A pull request offers it as a `rerun_checks` entry in
     `allowedActions`, on GitHub and Forgejo, when its CI is failing. A

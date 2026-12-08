@@ -86,7 +86,15 @@ class Dashboard:
                 zero total, and a state's number at zero. Every page except Issues also
                 carries `running`, `passed` and `cancelled`. The Branches badge isn't here: a
                 client counts the rows of `mainBranchPage`.
+            counts_by_kind (CountsByKind): The board's numbers by the data they count, so a client decides where
+                each is shown. Pull requests are grouped by their `kind`, and leave out
+                ignored repos, drafts and hidden pull requests whatever `includeDrafts`
+                and `includeHidden` ask for. Always present, with zeros when there is
+                nothing. Main branches aren't counted: a client counts the rows.
             main_branch_page (MainBranches): Every default branch the page lists, in no particular order. There is
+                no tally: a client counts the rows it holds, so the filter pills and
+                the navigation badge always agree with the list.
+            main_branches (MainBranches): Every default branch the page lists, in no particular order. There is
                 no tally: a client counts the rows it holds, so the filter pills and
                 the navigation badge always agree with the list.
             generated_at (datetime.datetime): When this snapshot was refreshed, not when it was requested.
@@ -117,6 +125,9 @@ class Dashboard:
                 number is above zero, so the button never appears on a page where it
                 would reveal nothing. Always present, with zeros when there is nothing
                 hidden or the request set `includeDrafts=true`.
+            hidden_drafts_by_kind (HiddenDraftsByKind): How many draft pull requests the board left out, by `kind`. Always
+                present, with zeros when there is nothing hidden or the request set
+                `includeDrafts=true`.
             forges (list[ForgeHealth]):
             pull_requests (list[PullRequest]):
             issues (list[Issue]):
@@ -127,18 +138,6 @@ class Dashboard:
                 "N hidden by your settings" and link to Settings; it cannot work
                 that out, the issues are not sent. Always present once the
                 server applies the settings; 0 when none are hidden.
-            counts_by_kind (CountsByKind | Unset): The board's numbers by the data they count, so a client decides where
-                each is shown. Pull requests are grouped by their `kind`, and leave out
-                ignored repos, drafts and hidden pull requests whatever `includeDrafts`
-                and `includeHidden` ask for. Always present, with zeros when there is
-                nothing. Main branches aren't counted: a client counts the rows.
-            main_branches (MainBranches | Unset): Every default branch the page lists, in no particular order. There is
-                no tally: a client counts the rows it holds, so the filter pills and
-                the navigation badge always agree with the list.
-            hidden_drafts_by_kind (HiddenDraftsByKind | Unset): How many draft pull requests the board left out, by `kind`.
-                Always
-                present, with zeros when there is nothing hidden or the request set
-                `includeDrafts=true`.
             hidden_pull_requests (int | Unset): How many pull requests the user hid that are still open and not
                 expired. Always present, so a client can render "Hidden (N)"
                 without a special case. With `includeHidden=true` they are in
@@ -161,20 +160,20 @@ class Dashboard:
     ignored_titles_set: bool
     first_refresh_done: bool
     nav_counts: NavCounts
+    counts_by_kind: CountsByKind
     main_branch_page: MainBranches
+    main_branches: MainBranches
     generated_at: datetime.datetime
     recently_started: bool
     read_interval_seconds: int
     hidden_drafts: int
     hidden_drafts_by_page: HiddenDraftCounts
+    hidden_drafts_by_kind: HiddenDraftsByKind
     forges: list[ForgeHealth]
     pull_requests: list[PullRequest]
     issues: list[Issue]
     repos: list[RepoStatus]
     settings_hidden_issue_count: int | Unset = UNSET
-    counts_by_kind: CountsByKind | Unset = UNSET
-    main_branches: MainBranches | Unset = UNSET
-    hidden_drafts_by_kind: HiddenDraftsByKind | Unset = UNSET
     hidden_pull_requests: int | Unset = UNSET
     shared_failure: SharedFailure | Unset = UNSET
     webhook_origin_problem: str | Unset = UNSET
@@ -221,7 +220,11 @@ class Dashboard:
 
         nav_counts = self.nav_counts.to_dict()
 
+        counts_by_kind = self.counts_by_kind.to_dict()
+
         main_branch_page = self.main_branch_page.to_dict()
+
+        main_branches = self.main_branches.to_dict()
 
         generated_at = self.generated_at.isoformat()
 
@@ -232,6 +235,8 @@ class Dashboard:
         hidden_drafts = self.hidden_drafts
 
         hidden_drafts_by_page = self.hidden_drafts_by_page.to_dict()
+
+        hidden_drafts_by_kind = self.hidden_drafts_by_kind.to_dict()
 
         forges = []
         for forges_item_data in self.forges:
@@ -263,18 +268,6 @@ class Dashboard:
 
         settings_hidden_issue_count = self.settings_hidden_issue_count
 
-        counts_by_kind: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.counts_by_kind, Unset):
-            counts_by_kind = self.counts_by_kind.to_dict()
-
-        main_branches: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.main_branches, Unset):
-            main_branches = self.main_branches.to_dict()
-
-        hidden_drafts_by_kind: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.hidden_drafts_by_kind, Unset):
-            hidden_drafts_by_kind = self.hidden_drafts_by_kind.to_dict()
-
         hidden_pull_requests = self.hidden_pull_requests
 
         shared_failure: dict[str, Any] | Unset = UNSET
@@ -294,12 +287,15 @@ class Dashboard:
             "ignoredTitlesSet": ignored_titles_set,
             "firstRefreshDone": first_refresh_done,
             "navCounts": nav_counts,
+            "countsByKind": counts_by_kind,
             "mainBranchPage": main_branch_page,
+            "mainBranches": main_branches,
             "generatedAt": generated_at,
             "recentlyStarted": recently_started,
             "readIntervalSeconds": read_interval_seconds,
             "hiddenDrafts": hidden_drafts,
             "hiddenDraftsByPage": hidden_drafts_by_page,
+            "hiddenDraftsByKind": hidden_drafts_by_kind,
             "forges": forges,
             "pullRequests": pull_requests,
             "issues": issues,
@@ -307,12 +303,6 @@ class Dashboard:
         })
         if settings_hidden_issue_count is not UNSET:
             field_dict["settingsHiddenIssueCount"] = settings_hidden_issue_count
-        if counts_by_kind is not UNSET:
-            field_dict["countsByKind"] = counts_by_kind
-        if main_branches is not UNSET:
-            field_dict["mainBranches"] = main_branches
-        if hidden_drafts_by_kind is not UNSET:
-            field_dict["hiddenDraftsByKind"] = hidden_drafts_by_kind
         if hidden_pull_requests is not UNSET:
             field_dict["hiddenPullRequests"] = hidden_pull_requests
         if shared_failure is not UNSET:
@@ -372,7 +362,17 @@ class Dashboard:
 
 
 
+        counts_by_kind = CountsByKind.from_dict(d.pop("countsByKind"))
+
+
+
+
         main_branch_page = MainBranches.from_dict(d.pop("mainBranchPage"))
+
+
+
+
+        main_branches = MainBranches.from_dict(d.pop("mainBranches"))
 
 
 
@@ -389,6 +389,11 @@ class Dashboard:
         hidden_drafts = d.pop("hiddenDrafts")
 
         hidden_drafts_by_page = HiddenDraftCounts.from_dict(d.pop("hiddenDraftsByPage"))
+
+
+
+
+        hidden_drafts_by_kind = HiddenDraftsByKind.from_dict(d.pop("hiddenDraftsByKind"))
 
 
 
@@ -435,36 +440,6 @@ class Dashboard:
 
         settings_hidden_issue_count = d.pop("settingsHiddenIssueCount", UNSET)
 
-        _counts_by_kind = d.pop("countsByKind", UNSET)
-        counts_by_kind: CountsByKind | Unset
-        if isinstance(_counts_by_kind,  Unset):
-            counts_by_kind = UNSET
-        else:
-            counts_by_kind = CountsByKind.from_dict(_counts_by_kind)
-
-
-
-
-        _main_branches = d.pop("mainBranches", UNSET)
-        main_branches: MainBranches | Unset
-        if isinstance(_main_branches,  Unset):
-            main_branches = UNSET
-        else:
-            main_branches = MainBranches.from_dict(_main_branches)
-
-
-
-
-        _hidden_drafts_by_kind = d.pop("hiddenDraftsByKind", UNSET)
-        hidden_drafts_by_kind: HiddenDraftsByKind | Unset
-        if isinstance(_hidden_drafts_by_kind,  Unset):
-            hidden_drafts_by_kind = UNSET
-        else:
-            hidden_drafts_by_kind = HiddenDraftsByKind.from_dict(_hidden_drafts_by_kind)
-
-
-
-
         hidden_pull_requests = d.pop("hiddenPullRequests", UNSET)
 
         _shared_failure = d.pop("sharedFailure", UNSET)
@@ -487,20 +462,20 @@ class Dashboard:
             ignored_titles_set=ignored_titles_set,
             first_refresh_done=first_refresh_done,
             nav_counts=nav_counts,
+            counts_by_kind=counts_by_kind,
             main_branch_page=main_branch_page,
+            main_branches=main_branches,
             generated_at=generated_at,
             recently_started=recently_started,
             read_interval_seconds=read_interval_seconds,
             hidden_drafts=hidden_drafts,
             hidden_drafts_by_page=hidden_drafts_by_page,
+            hidden_drafts_by_kind=hidden_drafts_by_kind,
             forges=forges,
             pull_requests=pull_requests,
             issues=issues,
             repos=repos,
             settings_hidden_issue_count=settings_hidden_issue_count,
-            counts_by_kind=counts_by_kind,
-            main_branches=main_branches,
-            hidden_drafts_by_kind=hidden_drafts_by_kind,
             hidden_pull_requests=hidden_pull_requests,
             shared_failure=shared_failure,
             webhook_origin_problem=webhook_origin_problem,
