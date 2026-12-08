@@ -72,7 +72,7 @@ def sync_detailed(
 
      What a webhook delivery says is compared with a later read of the
     forge before anything is shown from it. This reports those
-    comparisons since `since`, which is when the server last started: for
+    comparisons for the connections in use, since `since`: for
     each forge and `kind` of fact, how many agreed, how many differed and
     which fields differed. A forge and kind never compared has no row,
     which is not agreement.
@@ -80,8 +80,10 @@ def sync_detailed(
     A check fact is counted as agreeing once however many reads meet it,
     and counts as differing only against a read of the same run attempt,
     once for each such read. A comment on an issue is `issueComment`,
-    apart from `comment` on a pull request. Saving settings keeps the
-    counts. They live in memory, and reading them calls no forge.
+    apart from `comment` on a pull request. The counts are saved, so a
+    restart keeps them. Another connection to a forge starts from zero, and
+    so does a kind whose comparison a release changed. Reading them calls
+    no forge.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -111,7 +113,7 @@ def sync(
 
      What a webhook delivery says is compared with a later read of the
     forge before anything is shown from it. This reports those
-    comparisons since `since`, which is when the server last started: for
+    comparisons for the connections in use, since `since`: for
     each forge and `kind` of fact, how many agreed, how many differed and
     which fields differed. A forge and kind never compared has no row,
     which is not agreement.
@@ -119,8 +121,10 @@ def sync(
     A check fact is counted as agreeing once however many reads meet it,
     and counts as differing only against a read of the same run attempt,
     once for each such read. A comment on an issue is `issueComment`,
-    apart from `comment` on a pull request. Saving settings keeps the
-    counts. They live in memory, and reading them calls no forge.
+    apart from `comment` on a pull request. The counts are saved, so a
+    restart keeps them. Another connection to a forge starts from zero, and
+    so does a kind whose comparison a release changed. Reading them calls
+    no forge.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -145,7 +149,7 @@ async def asyncio_detailed(
 
      What a webhook delivery says is compared with a later read of the
     forge before anything is shown from it. This reports those
-    comparisons since `since`, which is when the server last started: for
+    comparisons for the connections in use, since `since`: for
     each forge and `kind` of fact, how many agreed, how many differed and
     which fields differed. A forge and kind never compared has no row,
     which is not agreement.
@@ -153,8 +157,10 @@ async def asyncio_detailed(
     A check fact is counted as agreeing once however many reads meet it,
     and counts as differing only against a read of the same run attempt,
     once for each such read. A comment on an issue is `issueComment`,
-    apart from `comment` on a pull request. Saving settings keeps the
-    counts. They live in memory, and reading them calls no forge.
+    apart from `comment` on a pull request. The counts are saved, so a
+    restart keeps them. Another connection to a forge starts from zero, and
+    so does a kind whose comparison a release changed. Reading them calls
+    no forge.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -184,7 +190,7 @@ async def asyncio(
 
      What a webhook delivery says is compared with a later read of the
     forge before anything is shown from it. This reports those
-    comparisons since `since`, which is when the server last started: for
+    comparisons for the connections in use, since `since`: for
     each forge and `kind` of fact, how many agreed, how many differed and
     which fields differed. A forge and kind never compared has no row,
     which is not agreement.
@@ -192,8 +198,10 @@ async def asyncio(
     A check fact is counted as agreeing once however many reads meet it,
     and counts as differing only against a read of the same run attempt,
     once for each such read. A comment on an issue is `issueComment`,
-    apart from `comment` on a pull request. Saving settings keeps the
-    counts. They live in memory, and reading them calls no forge.
+    apart from `comment` on a pull request. The counts are saved, so a
+    restart keeps them. Another connection to a forge starts from zero, and
+    so does a kind whose comparison a release changed. Reading them calls
+    no forge.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

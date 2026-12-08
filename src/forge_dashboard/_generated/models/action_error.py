@@ -74,6 +74,10 @@ class ActionError:
             upstream_status (int | Unset): Only with `forge_error`. The HTTP status the forge answered with.
             request_id (str | Unset): Only with `forge_error`, and only when the forge sent one (GitHub's `X-GitHub-Request-
                 Id`). What the forge's support asks for.
+            merged_by (str | Unset): Only with `already_merged`, and only when the forge said. The login of whoever merged
+                the pull request, from the same re-read that answered the code.
+            merged_at (datetime.datetime | Unset): Only with `already_merged`, and only when the forge said. When the pull
+                request was merged. Either of `mergedBy` and `mergedAt` can come without the other, and `message` names neither.
      """
 
     error: str
@@ -82,6 +86,8 @@ class ActionError:
     resets_at: datetime.datetime | Unset = UNSET
     upstream_status: int | Unset = UNSET
     request_id: str | Unset = UNSET
+    merged_by: str | Unset = UNSET
+    merged_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -103,6 +109,12 @@ class ActionError:
 
         request_id = self.request_id
 
+        merged_by = self.merged_by
+
+        merged_at: str | Unset = UNSET
+        if not isinstance(self.merged_at, Unset):
+            merged_at = self.merged_at.isoformat()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -117,6 +129,10 @@ class ActionError:
             field_dict["upstreamStatus"] = upstream_status
         if request_id is not UNSET:
             field_dict["requestId"] = request_id
+        if merged_by is not UNSET:
+            field_dict["mergedBy"] = merged_by
+        if merged_at is not UNSET:
+            field_dict["mergedAt"] = merged_at
 
         return field_dict
 
@@ -145,6 +161,18 @@ class ActionError:
 
         request_id = d.pop("requestId", UNSET)
 
+        merged_by = d.pop("mergedBy", UNSET)
+
+        _merged_at = d.pop("mergedAt", UNSET)
+        merged_at: datetime.datetime | Unset
+        if isinstance(_merged_at,  Unset):
+            merged_at = UNSET
+        else:
+            merged_at = datetime.datetime.fromisoformat(_merged_at)
+
+
+
+
         action_error = cls(
             error=error,
             code=code,
@@ -152,6 +180,8 @@ class ActionError:
             resets_at=resets_at,
             upstream_status=upstream_status,
             request_id=request_id,
+            merged_by=merged_by,
+            merged_at=merged_at,
         )
 
 
