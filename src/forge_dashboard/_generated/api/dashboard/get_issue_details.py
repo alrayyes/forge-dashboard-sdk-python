@@ -135,7 +135,10 @@ def sync_detailed(
     GitHub answers with one GraphQL query. Forgejo costs one call for the
     issue, one for its comments, one for the description's reactions and
     one for each comment's reactions (up to 50), so the reaction calls run
-    at most eight at a time and stop at the first rate limit.
+    at most eight at a time and stop at the first rate limit. A number
+    that is a pull request costs Forgejo one more per page of its reviews,
+    whose line comment counts are added up
+    (`pullRequest.reviewCommentCount`).
 
     `references` lists the items that refer to the issue. GitHub adds
     them to the same query; Forgejo reads the issue's timeline once more, one
@@ -208,7 +211,10 @@ def sync(
     GitHub answers with one GraphQL query. Forgejo costs one call for the
     issue, one for its comments, one for the description's reactions and
     one for each comment's reactions (up to 50), so the reaction calls run
-    at most eight at a time and stop at the first rate limit.
+    at most eight at a time and stop at the first rate limit. A number
+    that is a pull request costs Forgejo one more per page of its reviews,
+    whose line comment counts are added up
+    (`pullRequest.reviewCommentCount`).
 
     `references` lists the items that refer to the issue. GitHub adds
     them to the same query; Forgejo reads the issue's timeline once more, one
@@ -276,7 +282,10 @@ async def asyncio_detailed(
     GitHub answers with one GraphQL query. Forgejo costs one call for the
     issue, one for its comments, one for the description's reactions and
     one for each comment's reactions (up to 50), so the reaction calls run
-    at most eight at a time and stop at the first rate limit.
+    at most eight at a time and stop at the first rate limit. A number
+    that is a pull request costs Forgejo one more per page of its reviews,
+    whose line comment counts are added up
+    (`pullRequest.reviewCommentCount`).
 
     `references` lists the items that refer to the issue. GitHub adds
     them to the same query; Forgejo reads the issue's timeline once more, one
@@ -349,7 +358,10 @@ async def asyncio(
     GitHub answers with one GraphQL query. Forgejo costs one call for the
     issue, one for its comments, one for the description's reactions and
     one for each comment's reactions (up to 50), so the reaction calls run
-    at most eight at a time and stop at the first rate limit.
+    at most eight at a time and stop at the first rate limit. A number
+    that is a pull request costs Forgejo one more per page of its reviews,
+    whose line comment counts are added up
+    (`pullRequest.reviewCommentCount`).
 
     `references` lists the items that refer to the issue. GitHub adds
     them to the same query; Forgejo reads the issue's timeline once more, one
