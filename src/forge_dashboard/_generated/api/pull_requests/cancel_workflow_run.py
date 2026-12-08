@@ -136,6 +136,10 @@ def sync_detailed(
     status too) still offers it, and the checks list then has no `runId`
     to send.
 
+    On success the server reads again what the repository shows as
+    running or waiting, marking those pull requests `rechecking`, or
+    the whole repository when it shows nothing running.
+
     It is never queued for a rate-limit reset. After the reset the run may
     be a different one, started by a newer push, and a cancel can't be
     undone. A rate limit arrives as a 429 and the person decides again.
@@ -196,6 +200,10 @@ def sync(
     status too) still offers it, and the checks list then has no `runId`
     to send.
 
+    On success the server reads again what the repository shows as
+    running or waiting, marking those pull requests `rechecking`, or
+    the whole repository when it shows nothing running.
+
     It is never queued for a rate-limit reset. After the reset the run may
     be a different one, started by a newer push, and a cancel can't be
     undone. A rate limit arrives as a 429 and the person decides again.
@@ -250,6 +258,10 @@ async def asyncio_detailed(
     only running check is an external one (on Forgejo, a pending commit
     status too) still offers it, and the checks list then has no `runId`
     to send.
+
+    On success the server reads again what the repository shows as
+    running or waiting, marking those pull requests `rechecking`, or
+    the whole repository when it shows nothing running.
 
     It is never queued for a rate-limit reset. After the reset the run may
     be a different one, started by a newer push, and a cancel can't be
@@ -310,6 +322,10 @@ async def asyncio(
     only running check is an external one (on Forgejo, a pending commit
     status too) still offers it, and the checks list then has no `runId`
     to send.
+
+    On success the server reads again what the repository shows as
+    running or waiting, marking those pull requests `rechecking`, or
+    the whole repository when it shows nothing running.
 
     It is never queued for a rate-limit reset. After the reset the run may
     be a different one, started by a newer push, and a cancel can't be

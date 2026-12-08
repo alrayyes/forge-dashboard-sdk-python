@@ -140,8 +140,8 @@ def sync_detailed(
     after the close. Both are a 409 with a plain-words `message` that
     says what to do next.
 
-    On success the pull request is listed on the board again from the
-    next refresh.
+    On success the server reads the repository again, which lists the
+    pull request on the board.
 
     Args:
         body (PullRequestActionRequest): Which pull request to act on.
@@ -189,8 +189,8 @@ def sync(
     after the close. Both are a 409 with a plain-words `message` that
     says what to do next.
 
-    On success the pull request is listed on the board again from the
-    next refresh.
+    On success the server reads the repository again, which lists the
+    pull request on the board.
 
     Args:
         body (PullRequestActionRequest): Which pull request to act on.
@@ -233,8 +233,8 @@ async def asyncio_detailed(
     after the close. Both are a 409 with a plain-words `message` that
     says what to do next.
 
-    On success the pull request is listed on the board again from the
-    next refresh.
+    On success the server reads the repository again, which lists the
+    pull request on the board.
 
     Args:
         body (PullRequestActionRequest): Which pull request to act on.
@@ -282,8 +282,8 @@ async def asyncio(
     after the close. Both are a 409 with a plain-words `message` that
     says what to do next.
 
-    On success the pull request is listed on the board again from the
-    next refresh.
+    On success the server reads the repository again, which lists the
+    pull request on the board.
 
     Args:
         body (PullRequestActionRequest): Which pull request to act on.

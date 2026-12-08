@@ -85,6 +85,11 @@ class BoardFacts:
                 zero total, and a state's number at zero. Every page except Issues also
                 carries `running`, `passed` and `cancelled`. The Branches badge isn't here: a
                 client counts the rows of `mainBranchPage`.
+            counts_by_kind (CountsByKind): The board's numbers by the data they count, so a client decides where
+                each is shown. Pull requests are grouped by their `kind`, and leave out
+                ignored repos, drafts and hidden pull requests whatever `includeDrafts`
+                and `includeHidden` ask for. Always present, with zeros when there is
+                nothing. Main branches aren't counted: a client counts the rows.
             repos (list[RepoStatus]):
             hidden_drafts (int): How many draft pull requests `pullRequests` leaves out. Always
                 present, and `0` when the request set `includeDrafts=true`, so
@@ -101,6 +106,9 @@ class BoardFacts:
                 number is above zero, so the button never appears on a page where it
                 would reveal nothing. Always present, with zeros when there is nothing
                 hidden or the request set `includeDrafts=true`.
+            hidden_drafts_by_kind (HiddenDraftsByKind): How many draft pull requests the board left out, by `kind`. Always
+                present, with zeros when there is nothing hidden or the request set
+                `includeDrafts=true`.
             hidden_pull_requests (int): How many pull requests the user hid that are still open and not
                 expired. Always present, so a client can render "Hidden (N)"
                 without a special case. With `includeHidden=true` they are in
@@ -128,11 +136,6 @@ class BoardFacts:
                 starting up while this is true. Always present.
             shared_failure (SharedFailure | Unset): What every forge failing together says about where the fault is
                 (Dashboard.sharedFailure). Facts only, read from each forge's `failure` and never from error text.
-            counts_by_kind (CountsByKind | Unset): The board's numbers by the data they count, so a client decides where
-                each is shown. Pull requests are grouped by their `kind`, and leave out
-                ignored repos, drafts and hidden pull requests whatever `includeDrafts`
-                and `includeHidden` ask for. Always present, with zeros when there is
-                nothing. Main branches aren't counted: a client counts the rows.
             webhook_origin_problem (str | Unset): Why the automatic webhook pass creates no hook on any repo: the
                 dashboard's public origin (RP_ORIGIN) is not a full URL, is plain
                 HTTP, or points at localhost or a private address a forge can't
@@ -140,10 +143,6 @@ class BoardFacts:
                 it once and not on each row. Present only while at least one repo
                 has no hook and the credential could create one; absent when
                 the origin is fine or there is nothing to create.
-            hidden_drafts_by_kind (HiddenDraftsByKind | Unset): How many draft pull requests the board left out, by `kind`.
-                Always
-                present, with zeros when there is nothing hidden or the request set
-                `includeDrafts=true`.
      """
 
     generated_at: datetime.datetime
@@ -154,18 +153,18 @@ class BoardFacts:
     hide_dependency_dashboard: bool
     ignored_titles_set: bool
     nav_counts: NavCounts
+    counts_by_kind: CountsByKind
     repos: list[RepoStatus]
     hidden_drafts: int
     hidden_drafts_by_page: HiddenDraftCounts
+    hidden_drafts_by_kind: HiddenDraftsByKind
     hidden_pull_requests: int
     auto_merged: list[AutoMergedPullRequest]
     queued_actions: list[QueuedAction]
     read_interval_seconds: int
     recently_started: bool
     shared_failure: SharedFailure | Unset = UNSET
-    counts_by_kind: CountsByKind | Unset = UNSET
     webhook_origin_problem: str | Unset = UNSET
-    hidden_drafts_by_kind: HiddenDraftsByKind | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -203,6 +202,8 @@ class BoardFacts:
 
         nav_counts = self.nav_counts.to_dict()
 
+        counts_by_kind = self.counts_by_kind.to_dict()
+
         repos = []
         for repos_item_data in self.repos:
             repos_item = repos_item_data.to_dict()
@@ -213,6 +214,8 @@ class BoardFacts:
         hidden_drafts = self.hidden_drafts
 
         hidden_drafts_by_page = self.hidden_drafts_by_page.to_dict()
+
+        hidden_drafts_by_kind = self.hidden_drafts_by_kind.to_dict()
 
         hidden_pull_requests = self.hidden_pull_requests
 
@@ -238,15 +241,7 @@ class BoardFacts:
         if not isinstance(self.shared_failure, Unset):
             shared_failure = self.shared_failure.to_dict()
 
-        counts_by_kind: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.counts_by_kind, Unset):
-            counts_by_kind = self.counts_by_kind.to_dict()
-
         webhook_origin_problem = self.webhook_origin_problem
-
-        hidden_drafts_by_kind: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.hidden_drafts_by_kind, Unset):
-            hidden_drafts_by_kind = self.hidden_drafts_by_kind.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -260,9 +255,11 @@ class BoardFacts:
             "hideDependencyDashboard": hide_dependency_dashboard,
             "ignoredTitlesSet": ignored_titles_set,
             "navCounts": nav_counts,
+            "countsByKind": counts_by_kind,
             "repos": repos,
             "hiddenDrafts": hidden_drafts,
             "hiddenDraftsByPage": hidden_drafts_by_page,
+            "hiddenDraftsByKind": hidden_drafts_by_kind,
             "hiddenPullRequests": hidden_pull_requests,
             "autoMerged": auto_merged,
             "queuedActions": queued_actions,
@@ -271,12 +268,8 @@ class BoardFacts:
         })
         if shared_failure is not UNSET:
             field_dict["sharedFailure"] = shared_failure
-        if counts_by_kind is not UNSET:
-            field_dict["countsByKind"] = counts_by_kind
         if webhook_origin_problem is not UNSET:
             field_dict["webhookOriginProblem"] = webhook_origin_problem
-        if hidden_drafts_by_kind is not UNSET:
-            field_dict["hiddenDraftsByKind"] = hidden_drafts_by_kind
 
         return field_dict
 
@@ -324,6 +317,11 @@ class BoardFacts:
 
 
 
+        counts_by_kind = CountsByKind.from_dict(d.pop("countsByKind"))
+
+
+
+
         repos = []
         _repos = d.pop("repos")
         for repos_item_data in (_repos):
@@ -337,6 +335,11 @@ class BoardFacts:
         hidden_drafts = d.pop("hiddenDrafts")
 
         hidden_drafts_by_page = HiddenDraftCounts.from_dict(d.pop("hiddenDraftsByPage"))
+
+
+
+
+        hidden_drafts_by_kind = HiddenDraftsByKind.from_dict(d.pop("hiddenDraftsByKind"))
 
 
 
@@ -377,27 +380,7 @@ class BoardFacts:
 
 
 
-        _counts_by_kind = d.pop("countsByKind", UNSET)
-        counts_by_kind: CountsByKind | Unset
-        if isinstance(_counts_by_kind,  Unset):
-            counts_by_kind = UNSET
-        else:
-            counts_by_kind = CountsByKind.from_dict(_counts_by_kind)
-
-
-
-
         webhook_origin_problem = d.pop("webhookOriginProblem", UNSET)
-
-        _hidden_drafts_by_kind = d.pop("hiddenDraftsByKind", UNSET)
-        hidden_drafts_by_kind: HiddenDraftsByKind | Unset
-        if isinstance(_hidden_drafts_by_kind,  Unset):
-            hidden_drafts_by_kind = UNSET
-        else:
-            hidden_drafts_by_kind = HiddenDraftsByKind.from_dict(_hidden_drafts_by_kind)
-
-
-
 
         board_facts = cls(
             generated_at=generated_at,
@@ -408,18 +391,18 @@ class BoardFacts:
             hide_dependency_dashboard=hide_dependency_dashboard,
             ignored_titles_set=ignored_titles_set,
             nav_counts=nav_counts,
+            counts_by_kind=counts_by_kind,
             repos=repos,
             hidden_drafts=hidden_drafts,
             hidden_drafts_by_page=hidden_drafts_by_page,
+            hidden_drafts_by_kind=hidden_drafts_by_kind,
             hidden_pull_requests=hidden_pull_requests,
             auto_merged=auto_merged,
             queued_actions=queued_actions,
             read_interval_seconds=read_interval_seconds,
             recently_started=recently_started,
             shared_failure=shared_failure,
-            counts_by_kind=counts_by_kind,
             webhook_origin_problem=webhook_origin_problem,
-            hidden_drafts_by_kind=hidden_drafts_by_kind,
         )
 
 

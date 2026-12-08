@@ -409,6 +409,7 @@ class PullRequest:
                 is being read again. A check delivery sets it, and so does a push
                 to the pull request's head or base branch or a review that states
                 a verdict, once the forge's comparisons of that kind are proven.
+                A rerun or cancel accepted from this app sets it too.
                 Those values are not guessed from the delivery; a client
                 shouldn't present them as final. A fact only; the client decides
                 how to say it. Left out when false, and ends when the read
