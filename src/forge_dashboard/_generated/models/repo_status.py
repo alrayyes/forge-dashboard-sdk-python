@@ -94,6 +94,10 @@ class RepoStatus:
                 server that sends no `internal` field. Forgejo always answers, so
                 only a GitHub repository whose listing carried no visibility has
                 none: absent, and a client must not read absence as `public`.
+                Once the server has seen GitHub's deliveries agree with its reads
+                often enough, one that makes a repository private changes this at
+                once, told in a `board` event. One that makes it public waits for
+                a read.
             webhook_locked_by_connection (bool | Unset): Present and true when canManageWebhooks is false because the
                 connection itself can't manage webhooks on this repo (GitHub
                 refused the hooks listing: a GitHub App without the Webhooks
