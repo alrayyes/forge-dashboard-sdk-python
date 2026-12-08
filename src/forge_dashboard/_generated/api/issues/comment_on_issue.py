@@ -115,7 +115,9 @@ def sync_detailed(
     a comment" calls this first and Close second, so when the second call
     fails the page knows the comment is already there and offers only the
     close again. On GitHub, with the App as the credential and a personal
-    token saved beside it, the comment is posted as that person.
+    token saved beside it, the comment is posted as that person. With no
+    token saved, a `body` starting with `@dependabot ` is posted as the
+    linked GitHub account, and any other comment as the App.
 
     A refusal is an `ActionError`, classified as for Close.
 
@@ -161,7 +163,9 @@ def sync(
     a comment" calls this first and Close second, so when the second call
     fails the page knows the comment is already there and offers only the
     close again. On GitHub, with the App as the credential and a personal
-    token saved beside it, the comment is posted as that person.
+    token saved beside it, the comment is posted as that person. With no
+    token saved, a `body` starting with `@dependabot ` is posted as the
+    linked GitHub account, and any other comment as the App.
 
     A refusal is an `ActionError`, classified as for Close.
 
@@ -202,7 +206,9 @@ async def asyncio_detailed(
     a comment" calls this first and Close second, so when the second call
     fails the page knows the comment is already there and offers only the
     close again. On GitHub, with the App as the credential and a personal
-    token saved beside it, the comment is posted as that person.
+    token saved beside it, the comment is posted as that person. With no
+    token saved, a `body` starting with `@dependabot ` is posted as the
+    linked GitHub account, and any other comment as the App.
 
     A refusal is an `ActionError`, classified as for Close.
 
@@ -248,7 +254,9 @@ async def asyncio(
     a comment" calls this first and Close second, so when the second call
     fails the page knows the comment is already there and offers only the
     close again. On GitHub, with the App as the credential and a personal
-    token saved beside it, the comment is posted as that person.
+    token saved beside it, the comment is posted as that person. With no
+    token saved, a `body` starting with `@dependabot ` is posted as the
+    linked GitHub account, and any other comment as the App.
 
     A refusal is an `ActionError`, classified as for Close.
 
