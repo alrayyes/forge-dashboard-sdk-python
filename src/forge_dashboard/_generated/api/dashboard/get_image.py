@@ -195,7 +195,10 @@ def sync_detailed(
     with no token and only at a public address, and a redirect off that list
     is refused. Without `kind=avatar` they answer 403 like any other host.
     An avatar link on an allowed host that redirects to one of the four is
-    followed there under the same rules.
+    followed there under the same rules. All of this is on by default. With
+    the server's `FEDERATED_AVATARS=off`, no request goes to the four hosts
+    and such an avatar answers 403, except that a saved instance on one of
+    them still serves its own images.
 
     The body must be a PNG, JPEG, GIF or WebP by its own bytes, not by the
     host's `Content-Type`, and at most 8 MiB (512 KiB with `kind=avatar`).
@@ -298,7 +301,10 @@ def sync(
     with no token and only at a public address, and a redirect off that list
     is refused. Without `kind=avatar` they answer 403 like any other host.
     An avatar link on an allowed host that redirects to one of the four is
-    followed there under the same rules.
+    followed there under the same rules. All of this is on by default. With
+    the server's `FEDERATED_AVATARS=off`, no request goes to the four hosts
+    and such an avatar answers 403, except that a saved instance on one of
+    them still serves its own images.
 
     The body must be a PNG, JPEG, GIF or WebP by its own bytes, not by the
     host's `Content-Type`, and at most 8 MiB (512 KiB with `kind=avatar`).
@@ -396,7 +402,10 @@ async def asyncio_detailed(
     with no token and only at a public address, and a redirect off that list
     is refused. Without `kind=avatar` they answer 403 like any other host.
     An avatar link on an allowed host that redirects to one of the four is
-    followed there under the same rules.
+    followed there under the same rules. All of this is on by default. With
+    the server's `FEDERATED_AVATARS=off`, no request goes to the four hosts
+    and such an avatar answers 403, except that a saved instance on one of
+    them still serves its own images.
 
     The body must be a PNG, JPEG, GIF or WebP by its own bytes, not by the
     host's `Content-Type`, and at most 8 MiB (512 KiB with `kind=avatar`).
@@ -499,7 +508,10 @@ async def asyncio(
     with no token and only at a public address, and a redirect off that list
     is refused. Without `kind=avatar` they answer 403 like any other host.
     An avatar link on an allowed host that redirects to one of the four is
-    followed there under the same rules.
+    followed there under the same rules. All of this is on by default. With
+    the server's `FEDERATED_AVATARS=off`, no request goes to the four hosts
+    and such an avatar answers 403, except that a saved instance on one of
+    them still serves its own images.
 
     The body must be a PNG, JPEG, GIF or WebP by its own bytes, not by the
     host's `Content-Type`, and at most 8 MiB (512 KiB with `kind=avatar`).
