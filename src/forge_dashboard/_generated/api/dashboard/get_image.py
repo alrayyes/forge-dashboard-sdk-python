@@ -194,6 +194,8 @@ def sync_detailed(
     `cdn.libravatar.org`. They are fetched over https only, by exact name,
     with no token and only at a public address, and a redirect off that list
     is refused. Without `kind=avatar` they answer 403 like any other host.
+    An avatar link on an allowed host that redirects to one of the four is
+    followed there under the same rules.
 
     The body must be a PNG, JPEG, GIF or WebP by its own bytes, not by the
     host's `Content-Type`, and at most 8 MiB (512 KiB with `kind=avatar`).
@@ -295,6 +297,8 @@ def sync(
     `cdn.libravatar.org`. They are fetched over https only, by exact name,
     with no token and only at a public address, and a redirect off that list
     is refused. Without `kind=avatar` they answer 403 like any other host.
+    An avatar link on an allowed host that redirects to one of the four is
+    followed there under the same rules.
 
     The body must be a PNG, JPEG, GIF or WebP by its own bytes, not by the
     host's `Content-Type`, and at most 8 MiB (512 KiB with `kind=avatar`).
@@ -391,6 +395,8 @@ async def asyncio_detailed(
     `cdn.libravatar.org`. They are fetched over https only, by exact name,
     with no token and only at a public address, and a redirect off that list
     is refused. Without `kind=avatar` they answer 403 like any other host.
+    An avatar link on an allowed host that redirects to one of the four is
+    followed there under the same rules.
 
     The body must be a PNG, JPEG, GIF or WebP by its own bytes, not by the
     host's `Content-Type`, and at most 8 MiB (512 KiB with `kind=avatar`).
@@ -492,6 +498,8 @@ async def asyncio(
     `cdn.libravatar.org`. They are fetched over https only, by exact name,
     with no token and only at a public address, and a redirect off that list
     is refused. Without `kind=avatar` they answer 403 like any other host.
+    An avatar link on an allowed host that redirects to one of the four is
+    followed there under the same rules.
 
     The body must be a PNG, JPEG, GIF or WebP by its own bytes, not by the
     host's `Content-Type`, and at most 8 MiB (512 KiB with `kind=avatar`).
