@@ -16,6 +16,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.action_lock import ActionLock
   from ..models.failed_installation import FailedInstallation
   from ..models.forge_capabilities import ForgeCapabilities
   from ..models.forge_failure import ForgeFailure
@@ -151,6 +152,24 @@ class ForgeHealth:
                 refresh while the forge itself did (reachable is true). Each one's pull requests and issues keep the last rows
                 read, and the other installations load as usual. Set only for GitHub, and only when more than one installation
                 is read. Omitted when every installation answered.
+            action_lock (ActionLock | Unset): Which of the forge's actions can't run when this response is built,
+                and why. Omitted when none are locked. It comes from the same rule as
+                each pull request's `allowedActions`, so a client locks by this and
+                not by `reachable`, which only says whether the last refresh
+                succeeded.
+
+                A refresh refused as `rate_limited` that reports its budgets locks
+                only what the spent ones block, and the rows stay marked as an earlier
+                answer by `staleSince`. A forge that did not answer, or refused
+                without reporting a budget, locks everything.
+
+                This is the forge as a whole. After a refresh that failed for an
+                unknown reason it stays `all`, while a pull request in a repository
+                read since (no `staleSince`) is not locked in its `allowedActions`.
+
+                It is per entry in `forges`, which is one per host. A pull request
+                names only its forge kind, so an action in `allowedActions` is locked
+                only when every host of the kind locks it.
      """
 
     forge: Forge
@@ -171,6 +190,7 @@ class ForgeHealth:
     blocks: list[ForgeHealthBlocksItem] | Unset = UNSET
     provider_status: ProviderStatus | Unset = UNSET
     failed_installations: list[FailedInstallation] | Unset = UNSET
+    action_lock: ActionLock | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -178,6 +198,7 @@ class ForgeHealth:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.action_lock import ActionLock # noqa: PLC0415
         from ..models.failed_installation import FailedInstallation # noqa: PLC0415
         from ..models.forge_capabilities import ForgeCapabilities # noqa: PLC0415
         from ..models.forge_failure import ForgeFailure # noqa: PLC0415
@@ -257,6 +278,10 @@ class ForgeHealth:
 
 
 
+        action_lock: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.action_lock, Unset):
+            action_lock = self.action_lock.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -294,6 +319,8 @@ class ForgeHealth:
             field_dict["providerStatus"] = provider_status
         if failed_installations is not UNSET:
             field_dict["failedInstallations"] = failed_installations
+        if action_lock is not UNSET:
+            field_dict["actionLock"] = action_lock
 
         return field_dict
 
@@ -301,6 +328,7 @@ class ForgeHealth:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.action_lock import ActionLock # noqa: PLC0415
         from ..models.failed_installation import FailedInstallation # noqa: PLC0415
         from ..models.forge_capabilities import ForgeCapabilities # noqa: PLC0415
         from ..models.forge_failure import ForgeFailure # noqa: PLC0415
@@ -436,6 +464,16 @@ class ForgeHealth:
                 failed_installations.append(failed_installations_item)
 
 
+        _action_lock = d.pop("actionLock", UNSET)
+        action_lock: ActionLock | Unset
+        if isinstance(_action_lock,  Unset):
+            action_lock = UNSET
+        else:
+            action_lock = ActionLock.from_dict(_action_lock)
+
+
+
+
         forge_health = cls(
             forge=forge,
             reachable=reachable,
@@ -455,6 +493,7 @@ class ForgeHealth:
             blocks=blocks,
             provider_status=provider_status,
             failed_installations=failed_installations,
+            action_lock=action_lock,
         )
 
 

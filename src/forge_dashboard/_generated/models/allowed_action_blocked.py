@@ -54,6 +54,9 @@ class AllowedActionBlocked:
                 isn't known yet (its version unread) sets neither: the action
                 stays open and the forge's own refusal answers a click. An action
                 already blocked for its own reason keeps that reason.
+
+                `rate_limited` is on an action that spends a budget which is
+                used up (see `ForgeHealth.actionLock`).
             message (str): Plain words, safe to show a person.
             next_ (str | Unset): What unlocks it, when something does.
             since (datetime.datetime | Unset): Only with `forge_unreachable`: when the rows on show were

@@ -167,9 +167,12 @@ class MainBranch:
                 are drafts or pre-releases, and for every Forgejo repository,
                 whose latest release is a separate read per repository that the
                 refresh does not make.
-            stale_since (datetime.datetime | None): Set when this row is the last known one because its forge couldn't
-                be read or its rate limit is spent: the time it was last fetched.
-                Null otherwise. A client offers no write on a stale row.
+            stale_since (datetime.datetime | None): Set when this row is the last known one because its forge, its
+                installation or its repository couldn't be read, or the rate limit
+                is spent: the time it was last fetched. Null otherwise. The forge's
+                `actionLock` covers the forge as a whole. A row can be stale while
+                `actionLock` is absent, such as when one installation failed, so its
+                absence is not permission to write to a stale row's repository.
             runs (list[MainBranchRun] | Unset): What each workflow run attempt on the newest commit did, the
                 facts `status`, `failingJobs` and `checks` were worked out from,
                 in the order the forge listed them. A client can fold them into
