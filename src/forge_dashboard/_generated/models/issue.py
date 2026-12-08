@@ -15,6 +15,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.label import Label
   from ..models.linked_pull_request import LinkedPullRequest
+  from ..models.milestone import Milestone
 
 
 
@@ -70,6 +71,8 @@ class Issue:
             author_url (str): The author's profile page on the forge, built by the server from the forge's own web address.
                 Empty when there is nothing to link to, such as a deleted account.
             labels (list[Label]):
+            milestone (Milestone | None): The milestone the issue is in, or null when it is in none. It comes
+                with the issue list, so it costs the forge no request per issue.
             created_at (datetime.datetime):
             updated_at (datetime.datetime):
      """
@@ -87,6 +90,7 @@ class Issue:
     author_avatar_url: str
     author_url: str
     labels: list[Label]
+    milestone: Milestone | None
     created_at: datetime.datetime
     updated_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -98,6 +102,7 @@ class Issue:
     def to_dict(self) -> dict[str, Any]:
         from ..models.label import Label # noqa: PLC0415
         from ..models.linked_pull_request import LinkedPullRequest # noqa: PLC0415
+        from ..models.milestone import Milestone # noqa: PLC0415
         forge = self.forge.value
 
         repo = self.repo
@@ -144,6 +149,12 @@ class Issue:
 
 
 
+        milestone: dict[str, Any] | None
+        if isinstance(self.milestone, Milestone):
+            milestone = self.milestone.to_dict()
+        else:
+            milestone = self.milestone
+
         created_at = self.created_at.isoformat()
 
         updated_at = self.updated_at.isoformat()
@@ -165,6 +176,7 @@ class Issue:
             "authorAvatarUrl": author_avatar_url,
             "authorUrl": author_url,
             "labels": labels,
+            "milestone": milestone,
             "createdAt": created_at,
             "updatedAt": updated_at,
         })
@@ -177,6 +189,7 @@ class Issue:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.label import Label # noqa: PLC0415
         from ..models.linked_pull_request import LinkedPullRequest # noqa: PLC0415
+        from ..models.milestone import Milestone # noqa: PLC0415
         d = dict(src_dict)
         forge = Forge(d.pop("forge"))
 
@@ -239,6 +252,24 @@ class Issue:
             labels.append(labels_item)
 
 
+        def _parse_milestone(data: object) -> Milestone | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                milestone_type_0 = Milestone.from_dict(data)
+
+
+
+                return milestone_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(Milestone | None, data)
+
+        milestone = _parse_milestone(d.pop("milestone"))
+
+
         created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
 
@@ -263,6 +294,7 @@ class Issue:
             author_avatar_url=author_avatar_url,
             author_url=author_url,
             labels=labels,
+            milestone=milestone,
             created_at=created_at,
             updated_at=updated_at,
         )

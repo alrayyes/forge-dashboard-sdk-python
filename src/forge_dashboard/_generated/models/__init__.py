@@ -116,6 +116,8 @@ from .main_branch_status import MainBranchStatus
 from .main_branches import MainBranches
 from .mentioned_issue import MentionedIssue
 from .merge_status import MergeStatus
+from .milestone import Milestone
+from .milestone_state import MilestoneState
 from .nav_counts import NavCounts
 from .nav_issue_count import NavIssueCount
 from .nav_pull_request_count import NavPullRequestCount
@@ -315,6 +317,8 @@ __all__ = (
     "MainBranchStatus",
     "MentionedIssue",
     "MergeStatus",
+    "Milestone",
+    "MilestoneState",
     "NavCounts",
     "NavIssueCount",
     "NavPullRequestCount",

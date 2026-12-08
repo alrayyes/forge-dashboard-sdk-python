@@ -29,12 +29,17 @@ class PullRequestMergeRequest:
             full_name (str): "owner/repo", matching a Repo.fullName from GET /api/v1/dashboard.
             number (int): Matching a PullRequest.number from GET /api/v1/dashboard.
             delete_branch (bool | Unset): Delete the source branch once the merge has landed. Default: False.
+            expected_head_sha (str | Unset): The `PullRequest.headSha` the caller looked at, in full. When
+                the head is a different commit, nothing is merged and the
+                answer is 409 `head_moved`. Left out or empty, the current
+                head is merged.
      """
 
     forge: Forge
     full_name: str
     number: int
     delete_branch: bool | Unset = False
+    expected_head_sha: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -50,6 +55,8 @@ class PullRequestMergeRequest:
 
         delete_branch = self.delete_branch
 
+        expected_head_sha = self.expected_head_sha
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -60,6 +67,8 @@ class PullRequestMergeRequest:
         })
         if delete_branch is not UNSET:
             field_dict["deleteBranch"] = delete_branch
+        if expected_head_sha is not UNSET:
+            field_dict["expectedHeadSha"] = expected_head_sha
 
         return field_dict
 
@@ -79,11 +88,14 @@ class PullRequestMergeRequest:
 
         delete_branch = d.pop("deleteBranch", UNSET)
 
+        expected_head_sha = d.pop("expectedHeadSha", UNSET)
+
         pull_request_merge_request = cls(
             forge=forge,
             full_name=full_name,
             number=number,
             delete_branch=delete_branch,
+            expected_head_sha=expected_head_sha,
         )
 
 
