@@ -99,6 +99,13 @@ class SettingsResponse:
                 Only this viewer's issues are counted. On GET and on the PUT
                 response alike: a PUT returns the counts for the list it just
                 saved, worked out from the issues the viewer had before the save.
+            forgejo_o_auth_needs_sign_in (bool | Unset): True when the linked Forgejo account is still on file but the
+                instance rejected its refresh token (revoked, expired or access
+                removed), so only signing in again revives it. Absent otherwise.
+                Never set because the instance was unreachable, rate limited or
+                failing: those say nothing about the link. Cleared by a new sign-in
+                or a disconnect.
+            github_o_auth_needs_sign_in (bool | Unset): `forgejoOAuthNeedsSignIn` for the linked GitHub account.
             timezone (str | Unset): The signed-in user's own time zone as an IANA name such as
                 `Europe/Amsterdam`. Empty means the browser's own zone. Set only
                 from Settings (PUT /api/v1/settings/timezone); every other page reads
@@ -134,6 +141,8 @@ class SettingsResponse:
     forgejo_skipped_avatar_hosts: list[str]
     theme: SettingsResponseTheme
     ignored_title_counts: list[int | None]
+    forgejo_o_auth_needs_sign_in: bool | Unset = UNSET
+    github_o_auth_needs_sign_in: bool | Unset = UNSET
     timezone: str | Unset = UNSET
     hide_dependency_dashboard: bool | Unset = UNSET
     ignored_titles: list[str] | Unset = UNSET
@@ -188,6 +197,10 @@ class SettingsResponse:
 
 
 
+        forgejo_o_auth_needs_sign_in = self.forgejo_o_auth_needs_sign_in
+
+        github_o_auth_needs_sign_in = self.github_o_auth_needs_sign_in
+
         timezone = self.timezone
 
         hide_dependency_dashboard = self.hide_dependency_dashboard
@@ -220,6 +233,10 @@ class SettingsResponse:
             "theme": theme,
             "ignoredTitleCounts": ignored_title_counts,
         })
+        if forgejo_o_auth_needs_sign_in is not UNSET:
+            field_dict["forgejoOAuthNeedsSignIn"] = forgejo_o_auth_needs_sign_in
+        if github_o_auth_needs_sign_in is not UNSET:
+            field_dict["githubOAuthNeedsSignIn"] = github_o_auth_needs_sign_in
         if timezone is not UNSET:
             field_dict["timezone"] = timezone
         if hide_dependency_dashboard is not UNSET:
@@ -284,6 +301,10 @@ class SettingsResponse:
             ignored_title_counts.append(ignored_title_counts_item)
 
 
+        forgejo_o_auth_needs_sign_in = d.pop("forgejoOAuthNeedsSignIn", UNSET)
+
+        github_o_auth_needs_sign_in = d.pop("githubOAuthNeedsSignIn", UNSET)
+
         timezone = d.pop("timezone", UNSET)
 
         hide_dependency_dashboard = d.pop("hideDependencyDashboard", UNSET)
@@ -309,6 +330,8 @@ class SettingsResponse:
             forgejo_skipped_avatar_hosts=forgejo_skipped_avatar_hosts,
             theme=theme,
             ignored_title_counts=ignored_title_counts,
+            forgejo_o_auth_needs_sign_in=forgejo_o_auth_needs_sign_in,
+            github_o_auth_needs_sign_in=github_o_auth_needs_sign_in,
             timezone=timezone,
             hide_dependency_dashboard=hide_dependency_dashboard,
             ignored_titles=ignored_titles,
