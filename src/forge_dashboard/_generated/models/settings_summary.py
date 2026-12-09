@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.settings_summary_theme import SettingsSummaryTheme
+from ..types import UNSET, Unset
 from typing import cast
 
 
@@ -60,6 +61,8 @@ class SettingsSummary:
                 empty when nothing is skipped. Held in memory: a restart empties it.
             theme (SettingsSummaryTheme):
             timezone (str):
+            forgejo_o_auth_needs_sign_in (bool | Unset):
+            github_o_auth_needs_sign_in (bool | Unset):
      """
 
     github_username: str
@@ -83,6 +86,8 @@ class SettingsSummary:
     forgejo_skipped_avatar_hosts: list[str]
     theme: SettingsSummaryTheme
     timezone: str
+    forgejo_o_auth_needs_sign_in: bool | Unset = UNSET
+    github_o_auth_needs_sign_in: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -144,6 +149,10 @@ class SettingsSummary:
 
         timezone = self.timezone
 
+        forgejo_o_auth_needs_sign_in = self.forgejo_o_auth_needs_sign_in
+
+        github_o_auth_needs_sign_in = self.github_o_auth_needs_sign_in
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -170,6 +179,10 @@ class SettingsSummary:
             "theme": theme,
             "timezone": timezone,
         })
+        if forgejo_o_auth_needs_sign_in is not UNSET:
+            field_dict["forgejoOAuthNeedsSignIn"] = forgejo_o_auth_needs_sign_in
+        if github_o_auth_needs_sign_in is not UNSET:
+            field_dict["githubOAuthNeedsSignIn"] = github_o_auth_needs_sign_in
 
         return field_dict
 
@@ -237,6 +250,10 @@ class SettingsSummary:
 
         timezone = d.pop("timezone")
 
+        forgejo_o_auth_needs_sign_in = d.pop("forgejoOAuthNeedsSignIn", UNSET)
+
+        github_o_auth_needs_sign_in = d.pop("githubOAuthNeedsSignIn", UNSET)
+
         settings_summary = cls(
             github_username=github_username,
             github_token_set=github_token_set,
@@ -259,6 +276,8 @@ class SettingsSummary:
             forgejo_skipped_avatar_hosts=forgejo_skipped_avatar_hosts,
             theme=theme,
             timezone=timezone,
+            forgejo_o_auth_needs_sign_in=forgejo_o_auth_needs_sign_in,
+            github_o_auth_needs_sign_in=github_o_auth_needs_sign_in,
         )
 
 
