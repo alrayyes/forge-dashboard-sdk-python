@@ -71,6 +71,13 @@ class IssueDetails:
                 the content is the last read, kept from before. The same for every
                 forge. A client shows the content with a "may be out of date" notice
                 built from this, and drops the notice when a later read succeeds.
+            current (bool | Unset): Set only on a `cached=true` answer, when the server can vouch that
+                nothing shown has changed since the read: no comment, review, label,
+                edit or state delivery named this item since the read began, the
+                read is under a minute old (a reaction sends no event) and the forge
+                sends those events as webhooks. A client may then skip the live
+                read. Absent means read live. Always absent on Forgejo and after a
+                restart.
             pull_request (IssuePullRequest | Unset): Present only when `kind` is `pullRequest`: what the header of a pull
                 request needs when the board has no row for it, because it is closed,
                 merged or in a repository the board doesn't track. The dialog words it.
@@ -85,6 +92,7 @@ class IssueDetails:
     references: list[ItemReference]
     read_at: datetime.datetime | Unset = UNSET
     stale: DetailsStale | Unset = UNSET
+    current: bool | Unset = UNSET
     pull_request: IssuePullRequest | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -130,6 +138,8 @@ class IssueDetails:
         if not isinstance(self.stale, Unset):
             stale = self.stale.to_dict()
 
+        current = self.current
+
         pull_request: dict[str, Any] | Unset = UNSET
         if not isinstance(self.pull_request, Unset):
             pull_request = self.pull_request.to_dict()
@@ -150,6 +160,8 @@ class IssueDetails:
             field_dict["readAt"] = read_at
         if stale is not UNSET:
             field_dict["stale"] = stale
+        if current is not UNSET:
+            field_dict["current"] = current
         if pull_request is not UNSET:
             field_dict["pullRequest"] = pull_request
 
@@ -224,6 +236,8 @@ class IssueDetails:
 
 
 
+        current = d.pop("current", UNSET)
+
         _pull_request = d.pop("pullRequest", UNSET)
         pull_request: IssuePullRequest | Unset
         if isinstance(_pull_request,  Unset):
@@ -244,6 +258,7 @@ class IssueDetails:
             references=references,
             read_at=read_at,
             stale=stale,
+            current=current,
             pull_request=pull_request,
         )
 
