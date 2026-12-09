@@ -121,6 +121,10 @@ from .main_branch_run import MainBranchRun
 from .main_branch_status import MainBranchStatus
 from .main_branches import MainBranches
 from .mentioned_issue import MentionedIssue
+from .merge_stack_job import MergeStackJob
+from .merge_stack_job_phase import MergeStackJobPhase
+from .merge_stack_job_request import MergeStackJobRequest
+from .merge_stack_job_status import MergeStackJobStatus
 from .merge_status import MergeStatus
 from .milestone import Milestone
 from .milestone_state import MilestoneState
@@ -328,6 +332,10 @@ __all__ = (
     "MainBranchRun",
     "MainBranchStatus",
     "MentionedIssue",
+    "MergeStackJob",
+    "MergeStackJobPhase",
+    "MergeStackJobRequest",
+    "MergeStackJobStatus",
     "MergeStatus",
     "Milestone",
     "MilestoneState",
