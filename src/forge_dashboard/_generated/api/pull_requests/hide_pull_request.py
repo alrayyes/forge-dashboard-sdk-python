@@ -103,6 +103,10 @@ def sync_detailed(
     without end. The pull request need not be on the board yet: hiding
     one the user can't see is still a 204.
 
+    A hidden pull request is left out of the periodic refresh's reads of
+    reviews and checks (Forgejo), so its row is as of the last webhook or
+    read. Webhooks still update it, and restoring it reads it again.
+
     Args:
         body (PullRequestHideRequest): Which pull request to hide, and for how long. Without
             `days` it stays
@@ -150,6 +154,10 @@ def sync(
     without end. The pull request need not be on the board yet: hiding
     one the user can't see is still a 204.
 
+    A hidden pull request is left out of the periodic refresh's reads of
+    reviews and checks (Forgejo), so its row is as of the last webhook or
+    read. Webhooks still update it, and restoring it reads it again.
+
     Args:
         body (PullRequestHideRequest): Which pull request to hide, and for how long. Without
             `days` it stays
@@ -191,6 +199,10 @@ async def asyncio_detailed(
     once the pull request is no longer open, so the list never grows
     without end. The pull request need not be on the board yet: hiding
     one the user can't see is still a 204.
+
+    A hidden pull request is left out of the periodic refresh's reads of
+    reviews and checks (Forgejo), so its row is as of the last webhook or
+    read. Webhooks still update it, and restoring it reads it again.
 
     Args:
         body (PullRequestHideRequest): Which pull request to hide, and for how long. Without
@@ -238,6 +250,10 @@ async def asyncio(
     once the pull request is no longer open, so the list never grows
     without end. The pull request need not be on the board yet: hiding
     one the user can't see is still a 204.
+
+    A hidden pull request is left out of the periodic refresh's reads of
+    reviews and checks (Forgejo), so its row is as of the last webhook or
+    read. Webhooks still update it, and restoring it reads it again.
 
     Args:
         body (PullRequestHideRequest): Which pull request to hide, and for how long. Without
