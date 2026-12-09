@@ -8,11 +8,14 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
+import datetime
 
 if TYPE_CHECKING:
   from ..models.details_body import DetailsBody
   from ..models.details_comment import DetailsComment
+  from ..models.details_stale import DetailsStale
 
 
 
@@ -47,6 +50,12 @@ class PullRequestDetails:
                 release-please pull request's description is its changelog). Null
                 for any other pull request, and for a release pull request this
                 app can't identify. Never an empty string.
+            read_at (datetime.datetime | Unset): When the forge was last read for this content. On a `stale` answer
+                this is the earlier read being shown, not now.
+            stale (DetailsStale | Unset): Set on a details answer when the forge couldn't be read just now and
+                the content is the last read, kept from before. The same for every
+                forge. A client shows the content with a "may be out of date" notice
+                built from this, and drops the notice when a later read succeeds.
      """
 
     description: DetailsBody
@@ -56,6 +65,8 @@ class PullRequestDetails:
     review_comment_count: int
     review_comments_truncated: bool
     release_notes: DetailsBody | None
+    read_at: datetime.datetime | Unset = UNSET
+    stale: DetailsStale | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -65,6 +76,7 @@ class PullRequestDetails:
     def to_dict(self) -> dict[str, Any]:
         from ..models.details_body import DetailsBody # noqa: PLC0415
         from ..models.details_comment import DetailsComment # noqa: PLC0415
+        from ..models.details_stale import DetailsStale # noqa: PLC0415
         description = self.description.to_dict()
 
         comments = []
@@ -88,6 +100,14 @@ class PullRequestDetails:
         else:
             release_notes = self.release_notes
 
+        read_at: str | Unset = UNSET
+        if not isinstance(self.read_at, Unset):
+            read_at = self.read_at.isoformat()
+
+        stale: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.stale, Unset):
+            stale = self.stale.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -100,6 +120,10 @@ class PullRequestDetails:
             "reviewCommentsTruncated": review_comments_truncated,
             "releaseNotes": release_notes,
         })
+        if read_at is not UNSET:
+            field_dict["readAt"] = read_at
+        if stale is not UNSET:
+            field_dict["stale"] = stale
 
         return field_dict
 
@@ -109,6 +133,7 @@ class PullRequestDetails:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.details_body import DetailsBody # noqa: PLC0415
         from ..models.details_comment import DetailsComment # noqa: PLC0415
+        from ..models.details_stale import DetailsStale # noqa: PLC0415
         d = dict(src_dict)
         description = DetailsBody.from_dict(d.pop("description"))
 
@@ -151,6 +176,26 @@ class PullRequestDetails:
         release_notes = _parse_release_notes(d.pop("releaseNotes"))
 
 
+        _read_at = d.pop("readAt", UNSET)
+        read_at: datetime.datetime | Unset
+        if isinstance(_read_at,  Unset):
+            read_at = UNSET
+        else:
+            read_at = datetime.datetime.fromisoformat(_read_at)
+
+
+
+
+        _stale = d.pop("stale", UNSET)
+        stale: DetailsStale | Unset
+        if isinstance(_stale,  Unset):
+            stale = UNSET
+        else:
+            stale = DetailsStale.from_dict(_stale)
+
+
+
+
         pull_request_details = cls(
             description=description,
             comments=comments,
@@ -159,6 +204,8 @@ class PullRequestDetails:
             review_comment_count=review_comment_count,
             review_comments_truncated=review_comments_truncated,
             release_notes=release_notes,
+            read_at=read_at,
+            stale=stale,
         )
 
 

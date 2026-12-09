@@ -12,10 +12,12 @@ from ..models.issue_details_kind import IssueDetailsKind
 from ..models.issue_details_state import IssueDetailsState
 from ..types import UNSET, Unset
 from typing import cast
+import datetime
 
 if TYPE_CHECKING:
   from ..models.details_body import DetailsBody
   from ..models.details_comment import DetailsComment
+  from ..models.details_stale import DetailsStale
   from ..models.issue_pull_request import IssuePullRequest
   from ..models.item_reference import ItemReference
 
@@ -63,6 +65,12 @@ class IssueDetails:
                 the outgoing entries out without failing the read. A closing
                 keyword counts as `closes` only in a pull request, and the base
                 branch isn't checked; in an issue it is a `mentions`.
+            read_at (datetime.datetime | Unset): When the forge was last read for this content. On a `stale` answer
+                this is the earlier read being shown, not now.
+            stale (DetailsStale | Unset): Set on a details answer when the forge couldn't be read just now and
+                the content is the last read, kept from before. The same for every
+                forge. A client shows the content with a "may be out of date" notice
+                built from this, and drops the notice when a later read succeeds.
             pull_request (IssuePullRequest | Unset): Present only when `kind` is `pullRequest`: what the header of a pull
                 request needs when the board has no row for it, because it is closed,
                 merged or in a repository the board doesn't track. The dialog words it.
@@ -75,6 +83,8 @@ class IssueDetails:
     comment_count: int
     comments_truncated: bool
     references: list[ItemReference]
+    read_at: datetime.datetime | Unset = UNSET
+    stale: DetailsStale | Unset = UNSET
     pull_request: IssuePullRequest | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -85,6 +95,7 @@ class IssueDetails:
     def to_dict(self) -> dict[str, Any]:
         from ..models.details_body import DetailsBody # noqa: PLC0415
         from ..models.details_comment import DetailsComment # noqa: PLC0415
+        from ..models.details_stale import DetailsStale # noqa: PLC0415
         from ..models.issue_pull_request import IssuePullRequest # noqa: PLC0415
         from ..models.item_reference import ItemReference # noqa: PLC0415
         kind = self.kind.value
@@ -111,6 +122,14 @@ class IssueDetails:
 
 
 
+        read_at: str | Unset = UNSET
+        if not isinstance(self.read_at, Unset):
+            read_at = self.read_at.isoformat()
+
+        stale: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.stale, Unset):
+            stale = self.stale.to_dict()
+
         pull_request: dict[str, Any] | Unset = UNSET
         if not isinstance(self.pull_request, Unset):
             pull_request = self.pull_request.to_dict()
@@ -127,6 +146,10 @@ class IssueDetails:
             "commentsTruncated": comments_truncated,
             "references": references,
         })
+        if read_at is not UNSET:
+            field_dict["readAt"] = read_at
+        if stale is not UNSET:
+            field_dict["stale"] = stale
         if pull_request is not UNSET:
             field_dict["pullRequest"] = pull_request
 
@@ -138,6 +161,7 @@ class IssueDetails:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.details_body import DetailsBody # noqa: PLC0415
         from ..models.details_comment import DetailsComment # noqa: PLC0415
+        from ..models.details_stale import DetailsStale # noqa: PLC0415
         from ..models.issue_pull_request import IssuePullRequest # noqa: PLC0415
         from ..models.item_reference import ItemReference # noqa: PLC0415
         d = dict(src_dict)
@@ -180,6 +204,26 @@ class IssueDetails:
             references.append(references_item)
 
 
+        _read_at = d.pop("readAt", UNSET)
+        read_at: datetime.datetime | Unset
+        if isinstance(_read_at,  Unset):
+            read_at = UNSET
+        else:
+            read_at = datetime.datetime.fromisoformat(_read_at)
+
+
+
+
+        _stale = d.pop("stale", UNSET)
+        stale: DetailsStale | Unset
+        if isinstance(_stale,  Unset):
+            stale = UNSET
+        else:
+            stale = DetailsStale.from_dict(_stale)
+
+
+
+
         _pull_request = d.pop("pullRequest", UNSET)
         pull_request: IssuePullRequest | Unset
         if isinstance(_pull_request,  Unset):
@@ -198,6 +242,8 @@ class IssueDetails:
             comment_count=comment_count,
             comments_truncated=comments_truncated,
             references=references,
+            read_at=read_at,
+            stale=stale,
             pull_request=pull_request,
         )
 

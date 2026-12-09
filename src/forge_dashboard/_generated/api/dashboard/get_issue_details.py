@@ -12,6 +12,7 @@ from ...models.error import Error
 from ...models.forge import Forge
 from ...models.issue_details import IssueDetails
 from ...models.rate_limited_error import RateLimitedError
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -21,6 +22,7 @@ def _get_kwargs(
     forge: Forge,
     full_name: str,
     number: int,
+    cached: bool | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -35,6 +37,8 @@ def _get_kwargs(
     params["fullName"] = full_name
 
     params["number"] = number
+
+    params["cached"] = cached
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -122,6 +126,7 @@ def sync_detailed(
     forge: Forge,
     full_name: str,
     number: int,
+    cached: bool | Unset = UNSET,
 
 ) -> Response[Error | IssueDetails | RateLimitedError]:
     """ Read an issue's description, comments and reactions, on demand
@@ -169,6 +174,7 @@ def sync_detailed(
         forge (Forge):
         full_name (str):
         number (int):
+        cached (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -183,6 +189,7 @@ def sync_detailed(
         forge=forge,
 full_name=full_name,
 number=number,
+cached=cached,
 
     )
 
@@ -198,6 +205,7 @@ def sync(
     forge: Forge,
     full_name: str,
     number: int,
+    cached: bool | Unset = UNSET,
 
 ) -> Error | IssueDetails | RateLimitedError | None:
     """ Read an issue's description, comments and reactions, on demand
@@ -245,6 +253,7 @@ def sync(
         forge (Forge):
         full_name (str):
         number (int):
+        cached (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -260,6 +269,7 @@ def sync(
 forge=forge,
 full_name=full_name,
 number=number,
+cached=cached,
 
     ).parsed
 
@@ -269,6 +279,7 @@ async def asyncio_detailed(
     forge: Forge,
     full_name: str,
     number: int,
+    cached: bool | Unset = UNSET,
 
 ) -> Response[Error | IssueDetails | RateLimitedError]:
     """ Read an issue's description, comments and reactions, on demand
@@ -316,6 +327,7 @@ async def asyncio_detailed(
         forge (Forge):
         full_name (str):
         number (int):
+        cached (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -330,6 +342,7 @@ async def asyncio_detailed(
         forge=forge,
 full_name=full_name,
 number=number,
+cached=cached,
 
     )
 
@@ -345,6 +358,7 @@ async def asyncio(
     forge: Forge,
     full_name: str,
     number: int,
+    cached: bool | Unset = UNSET,
 
 ) -> Error | IssueDetails | RateLimitedError | None:
     """ Read an issue's description, comments and reactions, on demand
@@ -392,6 +406,7 @@ async def asyncio(
         forge (Forge):
         full_name (str):
         number (int):
+        cached (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -407,5 +422,6 @@ async def asyncio(
 forge=forge,
 full_name=full_name,
 number=number,
+cached=cached,
 
     )).parsed
