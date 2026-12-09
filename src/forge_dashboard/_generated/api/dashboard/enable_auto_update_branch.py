@@ -93,7 +93,8 @@ def sync_detailed(
     behind its base branch gets updated automatically from then on, the same as clicking
     "Update branch" would, except that a Dependabot pull request gets
     its rebase comment and a Renovate one its rebase label instead, and
-    a release-please pull request is skipped. Idempotent: enabling an already-enabled repo
+    a release-please pull request follows only its own switch. Idempotent: enabling an already-enabled
+    repo
     is a no-op, not an error.
 
     Args:
@@ -131,7 +132,8 @@ def sync(
     behind its base branch gets updated automatically from then on, the same as clicking
     "Update branch" would, except that a Dependabot pull request gets
     its rebase comment and a Renovate one its rebase label instead, and
-    a release-please pull request is skipped. Idempotent: enabling an already-enabled repo
+    a release-please pull request follows only its own switch. Idempotent: enabling an already-enabled
+    repo
     is a no-op, not an error.
 
     Args:
@@ -164,7 +166,8 @@ async def asyncio_detailed(
     behind its base branch gets updated automatically from then on, the same as clicking
     "Update branch" would, except that a Dependabot pull request gets
     its rebase comment and a Renovate one its rebase label instead, and
-    a release-please pull request is skipped. Idempotent: enabling an already-enabled repo
+    a release-please pull request follows only its own switch. Idempotent: enabling an already-enabled
+    repo
     is a no-op, not an error.
 
     Args:
@@ -202,7 +205,8 @@ async def asyncio(
     behind its base branch gets updated automatically from then on, the same as clicking
     "Update branch" would, except that a Dependabot pull request gets
     its rebase comment and a Renovate one its rebase label instead, and
-    a release-please pull request is skipped. Idempotent: enabling an already-enabled repo
+    a release-please pull request follows only its own switch. Idempotent: enabling an already-enabled
+    repo
     is a no-op, not an error.
 
     Args:

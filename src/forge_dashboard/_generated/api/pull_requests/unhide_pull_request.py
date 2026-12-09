@@ -90,7 +90,9 @@ def sync_detailed(
     """ Bring a hidden pull request back onto the signed-in user's dashboard
 
      The reverse of POST /api/v1/pull-requests/hide. Idempotent: restoring a
-    pull request that isn't hidden is a 204 too.
+    pull request that isn't hidden is a 204 too. The pull request's repo is
+    read again in the background, so its row is current without waiting for
+    the next refresh.
 
     Args:
         body (PullRequestActionRequest): Which pull request to act on.
@@ -124,7 +126,9 @@ def sync(
     """ Bring a hidden pull request back onto the signed-in user's dashboard
 
      The reverse of POST /api/v1/pull-requests/hide. Idempotent: restoring a
-    pull request that isn't hidden is a 204 too.
+    pull request that isn't hidden is a 204 too. The pull request's repo is
+    read again in the background, so its row is current without waiting for
+    the next refresh.
 
     Args:
         body (PullRequestActionRequest): Which pull request to act on.
@@ -153,7 +157,9 @@ async def asyncio_detailed(
     """ Bring a hidden pull request back onto the signed-in user's dashboard
 
      The reverse of POST /api/v1/pull-requests/hide. Idempotent: restoring a
-    pull request that isn't hidden is a 204 too.
+    pull request that isn't hidden is a 204 too. The pull request's repo is
+    read again in the background, so its row is current without waiting for
+    the next refresh.
 
     Args:
         body (PullRequestActionRequest): Which pull request to act on.
@@ -187,7 +193,9 @@ async def asyncio(
     """ Bring a hidden pull request back onto the signed-in user's dashboard
 
      The reverse of POST /api/v1/pull-requests/hide. Idempotent: restoring a
-    pull request that isn't hidden is a 204 too.
+    pull request that isn't hidden is a 204 too. The pull request's repo is
+    read again in the background, so its row is current without waiting for
+    the next refresh.
 
     Args:
         body (PullRequestActionRequest): Which pull request to act on.
