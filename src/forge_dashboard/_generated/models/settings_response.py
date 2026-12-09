@@ -73,7 +73,8 @@ class SettingsResponse:
                 A Forgejo or GitLab instance has no App: Renovate runs there as
                 an ordinary account with whatever name the instance gave it, so
                 the user lists it here. A pull request by one of these gets
-                Renovate's own rebase, not Update branch, and is a `dependency`.
+                Renovate's own rebase, with Update branch listed beside it, and is a
+                `dependency`.
                 Matched case-insensitively. Empty means only the GitHub slugs.
             forgejo_skipped_avatar_hosts (list[str]): Other hosts a Forgejo avatar was refused for lately: the image
                 proxy fetches from the saved instance and from Gravatar and
