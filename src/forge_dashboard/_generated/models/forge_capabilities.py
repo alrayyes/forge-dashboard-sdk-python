@@ -33,7 +33,6 @@ class ForgeCapabilities:
                 forge, which is not the same as `forge`: a client keeps cautious wording, never says auto-merge is unavailable,
                 and doesn't guess from the forge's identifier. A client treats a value it doesn't know like `unknown`. For one
                 pull request, read its `autoMergeManager`.
-            approval_gated_runs (bool): True when a run can be held until a person approves it.
             advisory_source (str): Where the repository advisories come from. Open-ended, so a new source is not a breaking
                 change; today `dependabot` and `osv`. A client keys its advisory wording (notice text, unreadable reasons) by
                 this value, not by the forge's name, and says something neutral for a source it has no words for.
@@ -45,15 +44,6 @@ class ForgeCapabilities:
                 names a reason. Without one it usually means a repository with nothing to check. False when every `unknown`
                 answer is a failure to read.
             status_page_url (str): The forge's public status page, or an empty string when it has none.
-            rate_limit_model (str): How the forge budgets requests. Open-ended; today `graphql_and_rest` (two separate
-                allowances) and `rest`.
-            rate_limit_docs_url (str): The forge's published rules for its request budget, or an empty string when it has
-                none. A client links to it from the rate limit explanation and shows no link when it is empty.
-            issue_ref_syntax (str): The forms the forge's text uses to reference an issue. Open-ended; today
-                `hash_or_gh_prefix` (a hash sign or a `GH-` prefix before the number) and `hash` (the hash sign only).
-            pull_request_path_segment (str): The path segment the forge's web address puts between a repository and a pull
-                request's number, such as `pull` on GitHub and `pulls` on Forgejo. A client swaps it for an issue's `issues`
-                segment to reach the pull request behind a reference.
             label (str): The forge's name as a person reads it, such as `GitHub`.
             brand_mark (None | str): Which logo the forge has, as a stable slug. Open-ended, so a new mark is not a breaking
                 change; today `github` and `forgejo`. A client draws the mark it has for the slug and shows none for a slug it
@@ -71,15 +61,10 @@ class ForgeCapabilities:
      """
 
     auto_merge_manager: str
-    approval_gated_runs: bool
     advisory_source: str
     advisory_source_label: str
     advisory_unknown_needs_reason: bool
     status_page_url: str
-    rate_limit_model: str
-    rate_limit_docs_url: str
-    issue_ref_syntax: str
-    pull_request_path_segment: str
     label: str
     brand_mark: None | str
     badge_tone: ForgeCapabilitiesBadgeTone
@@ -93,8 +78,6 @@ class ForgeCapabilities:
     def to_dict(self) -> dict[str, Any]:
         auto_merge_manager = self.auto_merge_manager
 
-        approval_gated_runs = self.approval_gated_runs
-
         advisory_source = self.advisory_source
 
         advisory_source_label = self.advisory_source_label
@@ -102,14 +85,6 @@ class ForgeCapabilities:
         advisory_unknown_needs_reason = self.advisory_unknown_needs_reason
 
         status_page_url = self.status_page_url
-
-        rate_limit_model = self.rate_limit_model
-
-        rate_limit_docs_url = self.rate_limit_docs_url
-
-        issue_ref_syntax = self.issue_ref_syntax
-
-        pull_request_path_segment = self.pull_request_path_segment
 
         label = self.label
 
@@ -125,15 +100,10 @@ class ForgeCapabilities:
         field_dict.update(self.additional_properties)
         field_dict.update({
             "autoMergeManager": auto_merge_manager,
-            "approvalGatedRuns": approval_gated_runs,
             "advisorySource": advisory_source,
             "advisorySourceLabel": advisory_source_label,
             "advisoryUnknownNeedsReason": advisory_unknown_needs_reason,
             "statusPageUrl": status_page_url,
-            "rateLimitModel": rate_limit_model,
-            "rateLimitDocsUrl": rate_limit_docs_url,
-            "issueRefSyntax": issue_ref_syntax,
-            "pullRequestPathSegment": pull_request_path_segment,
             "label": label,
             "brandMark": brand_mark,
             "badgeTone": badge_tone,
@@ -150,8 +120,6 @@ class ForgeCapabilities:
         d = dict(src_dict)
         auto_merge_manager = d.pop("autoMergeManager")
 
-        approval_gated_runs = d.pop("approvalGatedRuns")
-
         advisory_source = d.pop("advisorySource")
 
         advisory_source_label = d.pop("advisorySourceLabel")
@@ -159,14 +127,6 @@ class ForgeCapabilities:
         advisory_unknown_needs_reason = d.pop("advisoryUnknownNeedsReason")
 
         status_page_url = d.pop("statusPageUrl")
-
-        rate_limit_model = d.pop("rateLimitModel")
-
-        rate_limit_docs_url = d.pop("rateLimitDocsUrl")
-
-        issue_ref_syntax = d.pop("issueRefSyntax")
-
-        pull_request_path_segment = d.pop("pullRequestPathSegment")
 
         label = d.pop("label")
 
@@ -187,15 +147,10 @@ class ForgeCapabilities:
 
         forge_capabilities = cls(
             auto_merge_manager=auto_merge_manager,
-            approval_gated_runs=approval_gated_runs,
             advisory_source=advisory_source,
             advisory_source_label=advisory_source_label,
             advisory_unknown_needs_reason=advisory_unknown_needs_reason,
             status_page_url=status_page_url,
-            rate_limit_model=rate_limit_model,
-            rate_limit_docs_url=rate_limit_docs_url,
-            issue_ref_syntax=issue_ref_syntax,
-            pull_request_path_segment=pull_request_path_segment,
             label=label,
             brand_mark=brand_mark,
             badge_tone=badge_tone,

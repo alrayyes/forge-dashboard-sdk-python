@@ -137,7 +137,8 @@ def sync_detailed(
     to send.
 
     On success the server reads again what the repository shows as
-    running or waiting, marking those pull requests `rechecking`, or
+    running or waiting, and the pull request named by `number`, marking
+    those pull requests `rechecking`, or
     the whole repository when it shows nothing running.
 
     It is never queued for a rate-limit reset. After the reset the run may
@@ -201,7 +202,8 @@ def sync(
     to send.
 
     On success the server reads again what the repository shows as
-    running or waiting, marking those pull requests `rechecking`, or
+    running or waiting, and the pull request named by `number`, marking
+    those pull requests `rechecking`, or
     the whole repository when it shows nothing running.
 
     It is never queued for a rate-limit reset. After the reset the run may
@@ -260,7 +262,8 @@ async def asyncio_detailed(
     to send.
 
     On success the server reads again what the repository shows as
-    running or waiting, marking those pull requests `rechecking`, or
+    running or waiting, and the pull request named by `number`, marking
+    those pull requests `rechecking`, or
     the whole repository when it shows nothing running.
 
     It is never queued for a rate-limit reset. After the reset the run may
@@ -324,7 +327,8 @@ async def asyncio(
     to send.
 
     On success the server reads again what the repository shows as
-    running or waiting, marking those pull requests `rechecking`, or
+    running or waiting, and the pull request named by `number`, marking
+    those pull requests `rechecking`, or
     the whole repository when it shows nothing running.
 
     It is never queued for a rate-limit reset. After the reset the run may
