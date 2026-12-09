@@ -94,6 +94,8 @@ from .git_hub_app_webhook import GitHubAppWebhook
 from .health import Health
 from .hidden_draft_counts import HiddenDraftCounts
 from .hidden_drafts_by_kind import HiddenDraftsByKind
+from .installation_show_request import InstallationShowRequest
+from .installation_show_response import InstallationShowResponse
 from .issue import Issue
 from .issue_action_request import IssueActionRequest
 from .issue_comment_request import IssueCommentRequest
@@ -299,6 +301,8 @@ __all__ = (
     "Health",
     "HiddenDraftCounts",
     "HiddenDraftsByKind",
+    "InstallationShowRequest",
+    "InstallationShowResponse",
     "Issue",
     "IssueActionRequest",
     "IssueCommentRequest",
