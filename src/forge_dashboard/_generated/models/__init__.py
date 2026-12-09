@@ -52,6 +52,7 @@ from .details_body import DetailsBody
 from .details_body_format import DetailsBodyFormat
 from .details_comment import DetailsComment
 from .details_comment_format import DetailsCommentFormat
+from .details_stale import DetailsStale
 from .disconnect_git_hub_response_200 import DisconnectGitHubResponse200
 from .error import Error
 from .failed_installation import FailedInstallation
@@ -256,6 +257,7 @@ __all__ = (
     "DetailsBodyFormat",
     "DetailsComment",
     "DetailsCommentFormat",
+    "DetailsStale",
     "DisconnectGitHubResponse200",
     "Error",
     "FailedInstallation",
