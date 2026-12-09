@@ -56,6 +56,13 @@ class PullRequestDetails:
                 the content is the last read, kept from before. The same for every
                 forge. A client shows the content with a "may be out of date" notice
                 built from this, and drops the notice when a later read succeeds.
+            current (bool | Unset): Set only on a `cached=true` answer, when the server can vouch that
+                nothing shown has changed since the read: no comment, review, label,
+                edit or state delivery named this item since the read began, the
+                read is under a minute old (a reaction sends no event) and the forge
+                sends those events as webhooks. A client may then skip the live
+                read. Absent means read live. Always absent on Forgejo and after a
+                restart.
      """
 
     description: DetailsBody
@@ -67,6 +74,7 @@ class PullRequestDetails:
     release_notes: DetailsBody | None
     read_at: datetime.datetime | Unset = UNSET
     stale: DetailsStale | Unset = UNSET
+    current: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -108,6 +116,8 @@ class PullRequestDetails:
         if not isinstance(self.stale, Unset):
             stale = self.stale.to_dict()
 
+        current = self.current
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -124,6 +134,8 @@ class PullRequestDetails:
             field_dict["readAt"] = read_at
         if stale is not UNSET:
             field_dict["stale"] = stale
+        if current is not UNSET:
+            field_dict["current"] = current
 
         return field_dict
 
@@ -196,6 +208,8 @@ class PullRequestDetails:
 
 
 
+        current = d.pop("current", UNSET)
+
         pull_request_details = cls(
             description=description,
             comments=comments,
@@ -206,6 +220,7 @@ class PullRequestDetails:
             release_notes=release_notes,
             read_at=read_at,
             stale=stale,
+            current=current,
         )
 
 
