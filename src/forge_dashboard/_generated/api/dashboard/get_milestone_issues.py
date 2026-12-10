@@ -169,7 +169,9 @@ def sync_detailed(
     page holds at most `limit` issues. When more remain, `nextCursor` is the cursor for
     the next page and `moreUrl` is the milestone's issue list on the
     forge. `moreUrl` is null when nothing is cut off, which is when
-    `nextCursor` is null.
+    `nextCursor` is null. A cursor that lands past the last issue,
+    because issues closed while a client was paging, answers 200 with
+    empty `items` and a null `nextCursor`, and is not saved.
 
     Each item is the Issues overview row (see `MilestoneIssue`) with its
     `state`, `closedAt` and `closedBy`. The pull requests that link to an
@@ -267,7 +269,9 @@ def sync(
     page holds at most `limit` issues. When more remain, `nextCursor` is the cursor for
     the next page and `moreUrl` is the milestone's issue list on the
     forge. `moreUrl` is null when nothing is cut off, which is when
-    `nextCursor` is null.
+    `nextCursor` is null. A cursor that lands past the last issue,
+    because issues closed while a client was paging, answers 200 with
+    empty `items` and a null `nextCursor`, and is not saved.
 
     Each item is the Issues overview row (see `MilestoneIssue`) with its
     `state`, `closedAt` and `closedBy`. The pull requests that link to an
@@ -360,7 +364,9 @@ async def asyncio_detailed(
     page holds at most `limit` issues. When more remain, `nextCursor` is the cursor for
     the next page and `moreUrl` is the milestone's issue list on the
     forge. `moreUrl` is null when nothing is cut off, which is when
-    `nextCursor` is null.
+    `nextCursor` is null. A cursor that lands past the last issue,
+    because issues closed while a client was paging, answers 200 with
+    empty `items` and a null `nextCursor`, and is not saved.
 
     Each item is the Issues overview row (see `MilestoneIssue`) with its
     `state`, `closedAt` and `closedBy`. The pull requests that link to an
@@ -458,7 +464,9 @@ async def asyncio(
     page holds at most `limit` issues. When more remain, `nextCursor` is the cursor for
     the next page and `moreUrl` is the milestone's issue list on the
     forge. `moreUrl` is null when nothing is cut off, which is when
-    `nextCursor` is null.
+    `nextCursor` is null. A cursor that lands past the last issue,
+    because issues closed while a client was paging, answers 200 with
+    empty `items` and a null `nextCursor`, and is not saved.
 
     Each item is the Issues overview row (see `MilestoneIssue`) with its
     `state`, `closedAt` and `closedBy`. The pull requests that link to an
