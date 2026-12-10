@@ -18,6 +18,10 @@ from .api_token import APIToken
 from .api_token_create_request import APITokenCreateRequest
 from .api_token_create_response import APITokenCreateResponse
 from .approval_wait import ApprovalWait
+from .auth_method_forge import AuthMethodForge
+from .auth_method_forge_forge import AuthMethodForgeForge
+from .auth_method_forge_icon import AuthMethodForgeIcon
+from .auth_methods import AuthMethods
 from .auto_merge_status import AutoMergeStatus
 from .auto_merge_status_state import AutoMergeStatusState
 from .auto_merged_pull_request import AutoMergedPullRequest
@@ -230,6 +234,10 @@ __all__ = (
     "APITokenCreateRequest",
     "APITokenCreateResponse",
     "ApprovalWait",
+    "AuthMethodForge",
+    "AuthMethodForgeForge",
+    "AuthMethodForgeIcon",
+    "AuthMethods",
     "AutoMergedPullRequest",
     "AutoMergeStatus",
     "AutoMergeStatusState",
