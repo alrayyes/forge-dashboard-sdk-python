@@ -79,6 +79,7 @@ from .forgejo_instance_check import ForgejoInstanceCheck
 from .get_image_forge import GetImageForge
 from .get_image_kind import GetImageKind
 from .get_image_width import GetImageWidth
+from .get_milestone_issues_state import GetMilestoneIssuesState
 from .get_pull_request_rerunnable_response_200 import GetPullRequestRerunnableResponse200
 from .git_hub_app import GitHubApp
 from .git_hub_app_change import GitHubAppChange
@@ -131,6 +132,15 @@ from .merge_stack_job_request import MergeStackJobRequest
 from .merge_stack_job_status import MergeStackJobStatus
 from .merge_status import MergeStatus
 from .milestone import Milestone
+from .milestone_issue import MilestoneIssue
+from .milestone_issue_closed_by import MilestoneIssueClosedBy
+from .milestone_issue_link import MilestoneIssueLink
+from .milestone_issue_link_relation import MilestoneIssueLinkRelation
+from .milestone_issue_state import MilestoneIssueState
+from .milestone_issues import MilestoneIssues
+from .milestone_issues_milestone import MilestoneIssuesMilestone
+from .milestone_issues_milestone_state import MilestoneIssuesMilestoneState
+from .milestone_issues_pull_requests import MilestoneIssuesPullRequests
 from .milestone_state import MilestoneState
 from .nav_counts import NavCounts
 from .nav_issue_count import NavIssueCount
@@ -297,6 +307,7 @@ __all__ = (
     "GetImageForge",
     "GetImageKind",
     "GetImageWidth",
+    "GetMilestoneIssuesState",
     "GetPullRequestRerunnableResponse200",
     "GitHubApp",
     "GitHubAppChange",
@@ -349,6 +360,15 @@ __all__ = (
     "MergeStackJobStatus",
     "MergeStatus",
     "Milestone",
+    "MilestoneIssue",
+    "MilestoneIssueClosedBy",
+    "MilestoneIssueLink",
+    "MilestoneIssueLinkRelation",
+    "MilestoneIssues",
+    "MilestoneIssuesMilestone",
+    "MilestoneIssuesMilestoneState",
+    "MilestoneIssuesPullRequests",
+    "MilestoneIssueState",
     "MilestoneState",
     "NavCounts",
     "NavIssueCount",
