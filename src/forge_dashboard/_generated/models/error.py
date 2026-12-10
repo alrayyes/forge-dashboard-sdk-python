@@ -27,10 +27,14 @@ class Error:
             field (str | Unset): Present when the rejection is about one field of the request
                 body (a settings save, for instance), named as it appears there,
                 so a client can mark that input without parsing `error`.
+            code (str | Unset): A stable name for the refusal, present where a client acts on it.
+                `passkey_required` means the session began with a forge sign-in,
+                which can't add a passkey or disconnect a forge.
      """
 
     error: str
     field: str | Unset = UNSET
+    code: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -42,6 +46,8 @@ class Error:
 
         field = self.field
 
+        code = self.code
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -50,6 +56,8 @@ class Error:
         })
         if field is not UNSET:
             field_dict["field"] = field
+        if code is not UNSET:
+            field_dict["code"] = code
 
         return field_dict
 
@@ -62,9 +70,12 @@ class Error:
 
         field = d.pop("field", UNSET)
 
+        code = d.pop("code", UNSET)
+
         error = cls(
             error=error,
             field=field,
+            code=code,
         )
 
 
