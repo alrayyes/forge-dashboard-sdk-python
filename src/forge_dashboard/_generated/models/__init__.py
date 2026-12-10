@@ -130,6 +130,8 @@ from .main_branch_run import MainBranchRun
 from .main_branch_status import MainBranchStatus
 from .main_branches import MainBranches
 from .mentioned_issue import MentionedIssue
+from .merge_facts import MergeFacts
+from .merge_facts_state import MergeFactsState
 from .merge_stack_job import MergeStackJob
 from .merge_stack_job_phase import MergeStackJobPhase
 from .merge_stack_job_request import MergeStackJobRequest
@@ -364,6 +366,8 @@ __all__ = (
     "MainBranchRun",
     "MainBranchStatus",
     "MentionedIssue",
+    "MergeFacts",
+    "MergeFactsState",
     "MergeStackJob",
     "MergeStackJobPhase",
     "MergeStackJobRequest",
