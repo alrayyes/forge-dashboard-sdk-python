@@ -110,8 +110,9 @@ def sync_detailed(
     linked for that forge. Off for every new link, and reset when
     the forge is linked again. Turning it on needs the account id recorded
     at link time; a link from before that was recorded answers 409 and
-    needs reconnecting. A browser session only: a personal API token is
-    refused with 403.
+    needs reconnecting. Turning it off answers 409 while it is the only way
+    in: no other forge is on and no passkey is registered. A browser session
+    only: a personal API token is refused with 403.
 
     Args:
         forge (SetConnectionSignInForge):
@@ -151,8 +152,9 @@ def sync(
     linked for that forge. Off for every new link, and reset when
     the forge is linked again. Turning it on needs the account id recorded
     at link time; a link from before that was recorded answers 409 and
-    needs reconnecting. A browser session only: a personal API token is
-    refused with 403.
+    needs reconnecting. Turning it off answers 409 while it is the only way
+    in: no other forge is on and no passkey is registered. A browser session
+    only: a personal API token is refused with 403.
 
     Args:
         forge (SetConnectionSignInForge):
@@ -187,8 +189,9 @@ async def asyncio_detailed(
     linked for that forge. Off for every new link, and reset when
     the forge is linked again. Turning it on needs the account id recorded
     at link time; a link from before that was recorded answers 409 and
-    needs reconnecting. A browser session only: a personal API token is
-    refused with 403.
+    needs reconnecting. Turning it off answers 409 while it is the only way
+    in: no other forge is on and no passkey is registered. A browser session
+    only: a personal API token is refused with 403.
 
     Args:
         forge (SetConnectionSignInForge):
@@ -228,8 +231,9 @@ async def asyncio(
     linked for that forge. Off for every new link, and reset when
     the forge is linked again. Turning it on needs the account id recorded
     at link time; a link from before that was recorded answers 409 and
-    needs reconnecting. A browser session only: a personal API token is
-    refused with 403.
+    needs reconnecting. Turning it off answers 409 while it is the only way
+    in: no other forge is on and no passkey is registered. A browser session
+    only: a personal API token is refused with 403.
 
     Args:
         forge (SetConnectionSignInForge):
