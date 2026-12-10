@@ -22,6 +22,8 @@ from .auth_method_forge import AuthMethodForge
 from .auth_method_forge_forge import AuthMethodForgeForge
 from .auth_method_forge_icon import AuthMethodForgeIcon
 from .auth_methods import AuthMethods
+from .auth_o_auth_begin_request import AuthOAuthBeginRequest
+from .auth_o_auth_begin_response import AuthOAuthBeginResponse
 from .auto_merge_status import AutoMergeStatus
 from .auto_merge_status_state import AutoMergeStatusState
 from .auto_merged_pull_request import AutoMergedPullRequest
@@ -29,6 +31,7 @@ from .auto_update import AutoUpdate
 from .auto_update_source import AutoUpdateSource
 from .auto_update_unavailable import AutoUpdateUnavailable
 from .auto_update_unavailable_code import AutoUpdateUnavailableCode
+from .begin_auth_o_auth_forge import BeginAuthOAuthForge
 from .board_facts import BoardFacts
 from .bot_request import BotRequest
 from .bot_request_action import BotRequestAction
@@ -252,6 +255,8 @@ __all__ = (
     "AuthMethodForgeForge",
     "AuthMethodForgeIcon",
     "AuthMethods",
+    "AuthOAuthBeginRequest",
+    "AuthOAuthBeginResponse",
     "AutoMergedPullRequest",
     "AutoMergeStatus",
     "AutoMergeStatusState",
@@ -259,6 +264,7 @@ __all__ = (
     "AutoUpdateSource",
     "AutoUpdateUnavailable",
     "AutoUpdateUnavailableCode",
+    "BeginAuthOAuthForge",
     "BoardFacts",
     "BotRequest",
     "BotRequestAction",
