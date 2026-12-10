@@ -154,6 +154,13 @@ class LinkedPullRequest:
                 can't tell.
             title (str | Unset): The pull request's title, so a client can show it on hover. Text,
                 never markup. Left out when empty.
+            queued_only (bool | Unset): The same fact as `PullRequest.queuedOnly`, so a pill can say a
+                pipeline waits for a runner without opening the pull request: true
+                when `ci` reads `pending`, no check runs, and every unfinished
+                check is known to be queued. False when anything runs, when a run
+                is held for approval, and when the forge does not say which waits
+                are queued. `ci` is unchanged beside it. Always sent; a client that
+                may talk to an older server reads a missing one as false.
      """
 
     forge: Forge
@@ -166,6 +173,7 @@ class LinkedPullRequest:
     awaiting_workflow_approval: bool
     checks_incomplete: bool
     title: str | Unset = UNSET
+    queued_only: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -194,6 +202,8 @@ class LinkedPullRequest:
 
         title = self.title
 
+        queued_only = self.queued_only
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -210,6 +220,8 @@ class LinkedPullRequest:
         })
         if title is not UNSET:
             field_dict["title"] = title
+        if queued_only is not UNSET:
+            field_dict["queuedOnly"] = queued_only
 
         return field_dict
 
@@ -248,6 +260,8 @@ class LinkedPullRequest:
 
         title = d.pop("title", UNSET)
 
+        queued_only = d.pop("queuedOnly", UNSET)
+
         linked_pull_request = cls(
             forge=forge,
             repo=repo,
@@ -259,6 +273,7 @@ class LinkedPullRequest:
             awaiting_workflow_approval=awaiting_workflow_approval,
             checks_incomplete=checks_incomplete,
             title=title,
+            queued_only=queued_only,
         )
 
 
