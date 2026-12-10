@@ -72,8 +72,9 @@ def sync_detailed(
 
      The tag goreleaser stamped the running binary with ("dev" for a
     build outside the release pipeline). Needs a session or an API
-    token: a signed-out visitor learns nothing about the release,
-    since a version tells an attacker which known weaknesses to try.
+    token. It also says which major API version the server speaks. The
+    release tag alone is public, on `GET /api/v1/status`, because a page
+    that lost its connection has to compare it with its own.
     The footer of every signed-in page reads it. It stays at this
     address, outside `/api/v1`, because it says which major versions
     the server speaks.
@@ -106,8 +107,9 @@ def sync(
 
      The tag goreleaser stamped the running binary with ("dev" for a
     build outside the release pipeline). Needs a session or an API
-    token: a signed-out visitor learns nothing about the release,
-    since a version tells an attacker which known weaknesses to try.
+    token. It also says which major API version the server speaks. The
+    release tag alone is public, on `GET /api/v1/status`, because a page
+    that lost its connection has to compare it with its own.
     The footer of every signed-in page reads it. It stays at this
     address, outside `/api/v1`, because it says which major versions
     the server speaks.
@@ -135,8 +137,9 @@ async def asyncio_detailed(
 
      The tag goreleaser stamped the running binary with ("dev" for a
     build outside the release pipeline). Needs a session or an API
-    token: a signed-out visitor learns nothing about the release,
-    since a version tells an attacker which known weaknesses to try.
+    token. It also says which major API version the server speaks. The
+    release tag alone is public, on `GET /api/v1/status`, because a page
+    that lost its connection has to compare it with its own.
     The footer of every signed-in page reads it. It stays at this
     address, outside `/api/v1`, because it says which major versions
     the server speaks.
@@ -169,8 +172,9 @@ async def asyncio(
 
      The tag goreleaser stamped the running binary with ("dev" for a
     build outside the release pipeline). Needs a session or an API
-    token: a signed-out visitor learns nothing about the release,
-    since a version tells an attacker which known weaknesses to try.
+    token. It also says which major API version the server speaks. The
+    release tag alone is public, on `GET /api/v1/status`, because a page
+    that lost its connection has to compare it with its own.
     The footer of every signed-in page reads it. It stays at this
     address, outside `/api/v1`, because it says which major versions
     the server speaks.
