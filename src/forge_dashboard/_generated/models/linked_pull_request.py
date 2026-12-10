@@ -26,7 +26,9 @@ T = TypeVar("T", bound="LinkedPullRequest")
 
 @_attrs_define
 class LinkedPullRequest:
-    """ One open pull request that will close an issue when it merges.
+    """ One open pull request that relates to an issue: it will close it when it
+    merges, or it references it, or it mentions it. The relation is named
+    where the pull request is listed against the issue.
 
         Attributes:
             forge (Forge):

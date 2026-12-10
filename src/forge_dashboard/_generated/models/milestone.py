@@ -33,13 +33,13 @@ class Milestone:
             due_on (datetime.date | None): The due date as a calendar date, or null when there is none. It is
                 the date the forge holds, so show it as it is and don't convert it
                 to another timezone.
-            open_count (int): Open items in the milestone. The forge counts pull requests as well
-                as issues, so it can be more than the issues listed. Both counts
+            open_count (int): Open issues in the milestone, pull requests not counted, so it
+                agrees with the issues the milestone's dialog lists. Both counts
                 are as of the last time one of the milestone's issues was read. A
                 GitHub poll between full reads asks only for changed issues, so a
                 pull request joining, leaving or closing moves the counts only once
                 one of those issues is read again.
-            closed_count (int): Closed items in the milestone, pull requests included.
+            closed_count (int): Closed issues in the milestone, pull requests not counted.
             url (str): The milestone's page on its forge.
      """
 
