@@ -173,6 +173,17 @@ class MainBranch:
                 `actionLock` covers the forge as a whole. A row can be stale while
                 `actionLock` is absent, such as when one installation failed, so its
                 absence is not permission to write to a stale row's repository.
+            queued_only (bool | Unset): True when the pipeline is waiting for a runner and nothing has
+                started: `status` reads "running", no check is running, every check
+                that has not finished is known to be queued (`checks.queued` equals
+                `checks.waiting`, and is above 0), and none is held for approval or
+                ungradable. Checks that already finished may sit beside the queued
+                ones. False when anything runs, when a workflow is held for
+                approval (`status` reads "awaiting_approval", or `checks.held` is above 0), and when the
+                forge does not say which waiting checks are queued, as with a
+                pending commit status. It is a fact beside `status`, not a new value of
+                it, so `status` reads exactly as before. Always sent; a client that
+                may talk to an older server reads a missing one as false.
             runs (list[MainBranchRun] | Unset): What each workflow run attempt on the newest commit did, the
                 facts `status`, `failingJobs` and `checks` were worked out from,
                 in the order the forge listed them. A client can fold them into
@@ -215,6 +226,7 @@ class MainBranch:
     checks: CheckCounts
     latest_release: MainBranchRelease | None
     stale_since: datetime.datetime | None
+    queued_only: bool | Unset = UNSET
     runs: list[MainBranchRun] | Unset = UNSET
     advisories: Advisories | Unset = UNSET
     rechecking: bool | Unset = UNSET
@@ -275,6 +287,8 @@ class MainBranch:
         else:
             stale_since = self.stale_since
 
+        queued_only = self.queued_only
+
         runs: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.runs, Unset):
             runs = []
@@ -308,6 +322,8 @@ class MainBranch:
             "latestRelease": latest_release,
             "staleSince": stale_since,
         })
+        if queued_only is not UNSET:
+            field_dict["queuedOnly"] = queued_only
         if runs is not UNSET:
             field_dict["runs"] = runs
         if advisories is not UNSET:
@@ -433,6 +449,8 @@ class MainBranch:
         stale_since = _parse_stale_since(d.pop("staleSince"))
 
 
+        queued_only = d.pop("queuedOnly", UNSET)
+
         _runs = d.pop("runs", UNSET)
         runs: list[MainBranchRun] | Unset = UNSET
         if _runs is not UNSET:
@@ -471,6 +489,7 @@ class MainBranch:
             checks=checks,
             latest_release=latest_release,
             stale_since=stale_since,
+            queued_only=queued_only,
             runs=runs,
             advisories=advisories,
             rechecking=rechecking,

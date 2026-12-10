@@ -18,6 +18,10 @@ from .api_token import APIToken
 from .api_token_create_request import APITokenCreateRequest
 from .api_token_create_response import APITokenCreateResponse
 from .approval_wait import ApprovalWait
+from .auth_method_forge import AuthMethodForge
+from .auth_method_forge_forge import AuthMethodForgeForge
+from .auth_method_forge_icon import AuthMethodForgeIcon
+from .auth_methods import AuthMethods
 from .auto_merge_status import AutoMergeStatus
 from .auto_merge_status_state import AutoMergeStatusState
 from .auto_merged_pull_request import AutoMergedPullRequest
@@ -192,6 +196,8 @@ from .stack_position import StackPosition
 from .stack_ref import StackRef
 from .start_forgejo_connection_request import StartForgejoConnectionRequest
 from .start_git_hub_connection_request import StartGitHubConnectionRequest
+from .status import Status
+from .status_phase import StatusPhase
 from .stream_watch_request import StreamWatchRequest
 from .subject_event import SubjectEvent
 from .subject_event_kind import SubjectEventKind
@@ -230,6 +236,10 @@ __all__ = (
     "APITokenCreateRequest",
     "APITokenCreateResponse",
     "ApprovalWait",
+    "AuthMethodForge",
+    "AuthMethodForgeForge",
+    "AuthMethodForgeIcon",
+    "AuthMethods",
     "AutoMergedPullRequest",
     "AutoMergeStatus",
     "AutoMergeStatusState",
@@ -404,6 +414,8 @@ __all__ = (
     "StackRef",
     "StartForgejoConnectionRequest",
     "StartGitHubConnectionRequest",
+    "Status",
+    "StatusPhase",
     "StreamWatchRequest",
     "SubjectEvent",
     "SubjectEventKind",
