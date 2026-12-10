@@ -7,7 +7,6 @@ is skipped and its required check passes.
 from __future__ import annotations
 
 import os
-import re
 import subprocess
 from pathlib import Path
 
@@ -18,17 +17,21 @@ WORKFLOW = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "c
 
 
 def run_diff_step(tmp_path: Path, git: str) -> tuple[int, str]:
-    """Run the step as GitHub would: ``bash -e``, with its expressions filled in."""
+    """Run the step as GitHub would: ``bash -e``, with the env: values it is given."""
     steps = yaml.safe_load(WORKFLOW.read_text())["jobs"]["audit"]["steps"]
     script = next(step["run"] for step in steps if "git diff" in step.get("run", ""))
-    script = script.replace("${{ github.event_name }}", "pull_request")
-    script = re.sub(r"\$\{\{[^}]*\}\}", "base", script)
     stub = tmp_path / "git"
     stub.write_text(f"#!/bin/sh\n{git}\n")
     stub.chmod(0o755)
     output = tmp_path / "output"
     output.write_text("")
-    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(output)}
+    env = {
+        **os.environ,
+        "PATH": f"{tmp_path}:{os.environ['PATH']}",
+        "GITHUB_OUTPUT": str(output),
+        "EVENT_NAME": "pull_request",
+        "BASE_SHA": "base",
+    }
     done = subprocess.run(["bash", "-e", "-c", script], env=env, check=False)  # noqa: S603, S607
     return done.returncode, output.read_text()
 
