@@ -94,11 +94,12 @@ jobs:
       - run: uv lock
       - env:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          RUN_ID: ${{ github.run_id }}
         run: |
           if git diff --quiet -- uv.lock; then
             exit 0
           fi
-          branch="fix/uv-lock-post-release-${{ github.run_id }}"
+          branch="fix/uv-lock-post-release-$RUN_ID"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
