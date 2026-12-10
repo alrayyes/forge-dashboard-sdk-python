@@ -1,5 +1,12 @@
 # Changelog
 
+## [25.0.16](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v25.0.15...v25.0.16) (2026-12-10)
+
+
+### Bug Fixes
+
+* **ci:** pass step outputs and event text to run scripts through env ([#856](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/856)) ([84a48f1](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/84a48f19a33c5313f67da0a28371c538484b25c6))
+
 ## [25.0.15](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v25.0.14...v25.0.15) (2026-12-10)
 
 
