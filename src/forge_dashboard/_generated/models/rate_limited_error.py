@@ -30,6 +30,9 @@ class RateLimitedError:
             field (str | Unset): Present when the rejection is about one field of the request
                 body (a settings save, for instance), named as it appears there,
                 so a client can mark that input without parsing `error`.
+            code (str | Unset): A stable name for the refusal, present where a client acts on it.
+                `passkey_required` means the session began with a forge sign-in,
+                which can't add a passkey or disconnect a forge.
             resets_at (datetime.datetime | Unset): When the exhausted budget comes back. Absent when the forge didn't say,
                 and when it limited the request with budget still left (GitHub's secondary limit), since no reset time is known
                 then. On Forgejo it comes from the `Retry-After` header.
@@ -37,6 +40,7 @@ class RateLimitedError:
 
     error: str
     field: str | Unset = UNSET
+    code: str | Unset = UNSET
     resets_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -48,6 +52,8 @@ class RateLimitedError:
         error = self.error
 
         field = self.field
+
+        code = self.code
 
         resets_at: str | Unset = UNSET
         if not isinstance(self.resets_at, Unset):
@@ -61,6 +67,8 @@ class RateLimitedError:
         })
         if field is not UNSET:
             field_dict["field"] = field
+        if code is not UNSET:
+            field_dict["code"] = code
         if resets_at is not UNSET:
             field_dict["resetsAt"] = resets_at
 
@@ -75,6 +83,8 @@ class RateLimitedError:
 
         field = d.pop("field", UNSET)
 
+        code = d.pop("code", UNSET)
+
         _resets_at = d.pop("resetsAt", UNSET)
         resets_at: datetime.datetime | Unset
         if isinstance(_resets_at,  Unset):
@@ -88,6 +98,7 @@ class RateLimitedError:
         rate_limited_error = cls(
             error=error,
             field=field,
+            code=code,
             resets_at=resets_at,
         )
 

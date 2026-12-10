@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.session_user_kind import SessionUserKind
 
 
 
@@ -24,10 +25,15 @@ class SessionUser:
         Attributes:
             username (str):
             display_name (str):
+            kind (SessionUserKind): How the session began. A `forge` session started with a connected
+                forge account and can't add a passkey or disconnect a forge. A
+                request with a personal API token and no cookie reports `passkey`,
+                since a token can do both.
      """
 
     username: str
     display_name: str
+    kind: SessionUserKind
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -39,12 +45,15 @@ class SessionUser:
 
         display_name = self.display_name
 
+        kind = self.kind.value
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
             "username": username,
             "displayName": display_name,
+            "kind": kind,
         })
 
         return field_dict
@@ -58,9 +67,15 @@ class SessionUser:
 
         display_name = d.pop("displayName")
 
+        kind = SessionUserKind(d.pop("kind"))
+
+
+
+
         session_user = cls(
             username=username,
             display_name=display_name,
+            kind=kind,
         )
 
 

@@ -192,6 +192,7 @@ from .review_state import ReviewState
 from .review_state_decision import ReviewStateDecision
 from .run_event import RunEvent
 from .session_user import SessionUser
+from .session_user_kind import SessionUserKind
 from .set_connection_sign_in_forge import SetConnectionSignInForge
 from .set_filter_state_response_200 import SetFilterStateResponse200
 from .settings_request import SettingsRequest
@@ -425,6 +426,7 @@ __all__ = (
     "ReviewStateDecision",
     "RunEvent",
     "SessionUser",
+    "SessionUserKind",
     "SetConnectionSignInForge",
     "SetFilterStateResponse200",
     "SettingsRequest",
