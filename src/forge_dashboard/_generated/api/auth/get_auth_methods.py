@@ -79,10 +79,9 @@ def sync_detailed(
     passkey.
 
     `oauth` lists the forges the owner can sign in with: linked, with the
-    account recorded, and opted in to sign-in. The per-forge opt-in in
-    Settings does not exist yet, so no forge is opted in and `oauth` is
-    always empty for now. It carries no host, login or
-    account id, only what the page needs to draw a button.
+    account recorded, and opted in to sign-in
+    (`PUT /api/v1/connections/{forge}/sign-in`, off by default). It carries
+    no host, login or account id, only what the page needs to draw a button.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -119,10 +118,9 @@ def sync(
     passkey.
 
     `oauth` lists the forges the owner can sign in with: linked, with the
-    account recorded, and opted in to sign-in. The per-forge opt-in in
-    Settings does not exist yet, so no forge is opted in and `oauth` is
-    always empty for now. It carries no host, login or
-    account id, only what the page needs to draw a button.
+    account recorded, and opted in to sign-in
+    (`PUT /api/v1/connections/{forge}/sign-in`, off by default). It carries
+    no host, login or account id, only what the page needs to draw a button.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -154,10 +152,9 @@ async def asyncio_detailed(
     passkey.
 
     `oauth` lists the forges the owner can sign in with: linked, with the
-    account recorded, and opted in to sign-in. The per-forge opt-in in
-    Settings does not exist yet, so no forge is opted in and `oauth` is
-    always empty for now. It carries no host, login or
-    account id, only what the page needs to draw a button.
+    account recorded, and opted in to sign-in
+    (`PUT /api/v1/connections/{forge}/sign-in`, off by default). It carries
+    no host, login or account id, only what the page needs to draw a button.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -194,10 +191,9 @@ async def asyncio(
     passkey.
 
     `oauth` lists the forges the owner can sign in with: linked, with the
-    account recorded, and opted in to sign-in. The per-forge opt-in in
-    Settings does not exist yet, so no forge is opted in and `oauth` is
-    always empty for now. It carries no host, login or
-    account id, only what the page needs to draw a button.
+    account recorded, and opted in to sign-in
+    (`PUT /api/v1/connections/{forge}/sign-in`, off by default). It carries
+    no host, login or account id, only what the page needs to draw a button.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
