@@ -378,6 +378,17 @@ class PullRequest:
                 itself: the pull request's own choice when it has one
                 (`POST /api/v1/pull-requests/auto-update`), else its repo's
                 auto-update setting. Always present.
+            queued_only (bool | Unset): True when the pipeline is waiting for a runner and nothing has
+                started: `ci` reads `pending`, no check is running, every check that has
+                not finished is known to be queued (`checks.queued` equals
+                `checks.waiting`, and is above 0), and none is held for approval or
+                ungradable. Checks that already finished may sit beside the queued
+                ones. False when anything runs, when a workflow is held for
+                approval (`awaitingWorkflowApproval`, `checks.held`), and when the
+                forge does not say which waiting checks are queued, as with a
+                pending commit status. It is a fact beside `ci`, not a new value of
+                it, so `ci` reads exactly as before. Always sent; a client that
+                may talk to an older server reads a missing one as false.
             conflict_confirmed (bool | Unset): Forgejo only, and only with mergeStatus "conflicting". True when a
                 merge or update of this pull request was refused naming a
                 conflict. False when no refusal has, and the status is only the
@@ -578,6 +589,7 @@ class PullRequest:
     green_behind_base: bool
     needs_review: bool
     auto_update: AutoUpdate
+    queued_only: bool | Unset = UNSET
     conflict_confirmed: bool | Unset = UNSET
     conflict_files: list[str] | Unset = UNSET
     bot_request: BotRequest | None | Unset = UNSET
@@ -749,6 +761,8 @@ class PullRequest:
 
         auto_update = self.auto_update.to_dict()
 
+        queued_only = self.queued_only
+
         conflict_confirmed = self.conflict_confirmed
 
         conflict_files: list[str] | Unset = UNSET
@@ -869,6 +883,8 @@ class PullRequest:
             "needsReview": needs_review,
             "autoUpdate": auto_update,
         })
+        if queued_only is not UNSET:
+            field_dict["queuedOnly"] = queued_only
         if conflict_confirmed is not UNSET:
             field_dict["conflictConfirmed"] = conflict_confirmed
         if conflict_files is not UNSET:
@@ -1140,6 +1156,8 @@ class PullRequest:
 
 
 
+        queued_only = d.pop("queuedOnly", UNSET)
+
         conflict_confirmed = d.pop("conflictConfirmed", UNSET)
 
         conflict_files = cast(list[str], d.pop("conflictFiles", UNSET))
@@ -1310,6 +1328,7 @@ class PullRequest:
             green_behind_base=green_behind_base,
             needs_review=needs_review,
             auto_update=auto_update,
+            queued_only=queued_only,
             conflict_confirmed=conflict_confirmed,
             conflict_files=conflict_files,
             bot_request=bot_request,
