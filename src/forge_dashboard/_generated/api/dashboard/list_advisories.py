@@ -163,8 +163,7 @@ def sync_detailed(
     out. A Forgejo advisory leaves out what OSV does not state: `epss`,
     `relationship`, `scope` and `vulnerableVersions`.
 
-    The same answer is the `get_repository_advisories` tool, over MCP and
-    WebMCP.
+    The same answer is the `get_repository_advisories` tool, over MCP.
 
     Args:
         forge (Forge):
@@ -240,8 +239,7 @@ def sync(
     out. A Forgejo advisory leaves out what OSV does not state: `epss`,
     `relationship`, `scope` and `vulnerableVersions`.
 
-    The same answer is the `get_repository_advisories` tool, over MCP and
-    WebMCP.
+    The same answer is the `get_repository_advisories` tool, over MCP.
 
     Args:
         forge (Forge):
@@ -312,8 +310,7 @@ async def asyncio_detailed(
     out. A Forgejo advisory leaves out what OSV does not state: `epss`,
     `relationship`, `scope` and `vulnerableVersions`.
 
-    The same answer is the `get_repository_advisories` tool, over MCP and
-    WebMCP.
+    The same answer is the `get_repository_advisories` tool, over MCP.
 
     Args:
         forge (Forge):
@@ -389,8 +386,7 @@ async def asyncio(
     out. A Forgejo advisory leaves out what OSV does not state: `epss`,
     `relationship`, `scope` and `vulnerableVersions`.
 
-    The same answer is the `get_repository_advisories` tool, over MCP and
-    WebMCP.
+    The same answer is the `get_repository_advisories` tool, over MCP.
 
     Args:
         forge (Forge):
