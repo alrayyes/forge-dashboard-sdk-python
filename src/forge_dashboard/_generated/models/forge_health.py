@@ -131,8 +131,11 @@ class ForgeHealth:
                 status is in ForgeHealth.upstreamStatus. "unauthorized" covers both a
                 bad token and a forbidden request; "not_found" usually means a wrong
                 instance URL. "conflict" is only ever returned from a pull-request
-                write — the forge reports the PR itself isn't currently mergeable. "unknown" covers a signal this
-                service doesn't recognize, rather than a guessed-at specific cause.
+                write — the forge reports the PR itself isn't currently mergeable.
+                "signin_expired" is a read that needed the connected user's sign-in
+                and had no usable token, so the person has to sign in again.
+                "unknown" covers a signal this service doesn't recognize, rather than
+                a guessed-at specific cause.
             upstream_status (int | Unset): The 5xx status the forge answered with, set only when errorKind is
                 upstream_error. The forge is not shown as down until three fetches in a row have failed, whatever the cause,
                 with the latest a 5xx, a timeout, a reset or a host resource fault; one failure among healthy ones changes

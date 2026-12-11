@@ -4,6 +4,7 @@ class ForgeErrorKind(StrEnum):
     CONFLICT = "conflict"
     NOT_FOUND = "not_found"
     RATE_LIMITED = "rate_limited"
+    SIGNIN_EXPIRED = "signin_expired"
     UNAUTHORIZED = "unauthorized"
     UNKNOWN = "unknown"
     UNREACHABLE = "unreachable"
