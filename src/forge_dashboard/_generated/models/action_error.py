@@ -41,6 +41,10 @@ class ActionError:
                 mean the dashboard's row was stale: the pull request has
                 nothing left to merge.
 
+                `unsupported` belongs to the dependency-bot actions: the bot has
+                no such action (Renovate has no recreate) or doesn't run on that
+                forge (Dependabot on Forgejo). Nothing was sent to the forge.
+
                 `not_reopenable` belongs to Reopen: the pull request is still
                 closed and the forge won't reopen it, usually because its
                 branch was deleted or rewritten after the close.
