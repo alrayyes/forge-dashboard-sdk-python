@@ -139,13 +139,14 @@ class Check:
                 while the list is built: ask for it through
                 GET /api/v1/checks/log with `excerpt=true`. The whole output is read
                 through GET /api/v1/checks/log.
-            log_available (CheckLogAvailability | Unset): Whether a check's log can be read now. "yes" is a log the forge
-                serves
-                for it. "no" is one it doesn't: the check has no job to read (a legacy
-                commit status, a workflow held for approval), hasn't started, was
-                skipped, or runs on a forge that serves a log only once the job
-                finishes. "unknown" is the server not knowing, and must never be shown
-                as "no". A newer field, so a client treats a missing one as "unknown".
+            log_available (CheckLogAvailability | Unset): Whether a check's log can be read now. "available" is a log the
+                forge
+                serves for it. "unavailable" is one it doesn't: the check has no job to
+                read (a legacy commit status, a workflow held for approval), hasn't
+                started, was skipped, or runs on a forge that serves a log only once
+                the job finishes. "unknown" is the server not knowing, and must never
+                be shown as "unavailable". A newer field, so a client treats a missing
+                one as "unknown".
             excerpt_url (str | Unset): Where to read a failed job's excerpt from, as a path on this API
                 (GET /api/v1/checks/log with `excerpt=true`, its parameters already
                 filled in). Present only for a failed or timed-out job whose list
