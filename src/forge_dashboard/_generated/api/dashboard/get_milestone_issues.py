@@ -159,6 +159,13 @@ def sync_detailed(
     or a 404, and a 429 or 502 from the forge answers 200 with the saved
     read and `stale` set. Without a saved read those are errors.
 
+    Where `cached=true` finds nothing saved, a first-page read of `open` or
+    `all` issues of a milestone the dashboard holds an open issue of is not
+    a 404: it answers 200 from those open issues, newest first, with
+    `complete` false and `closedCount` null. The client draws it and then
+    asks again without `cached`. Closed issues, a `cursor` and a milestone
+    with no open issue stay the 404.
+
     `state` picks which issues are listed: `open`, `closed` or `all`
     (the default). A dialog that shows an Open group and then a Closed
     group asks for each with its own `state`, and keeps one cursor for
@@ -259,6 +266,13 @@ def sync(
     or a 404, and a 429 or 502 from the forge answers 200 with the saved
     read and `stale` set. Without a saved read those are errors.
 
+    Where `cached=true` finds nothing saved, a first-page read of `open` or
+    `all` issues of a milestone the dashboard holds an open issue of is not
+    a 404: it answers 200 from those open issues, newest first, with
+    `complete` false and `closedCount` null. The client draws it and then
+    asks again without `cached`. Closed issues, a `cursor` and a milestone
+    with no open issue stay the 404.
+
     `state` picks which issues are listed: `open`, `closed` or `all`
     (the default). A dialog that shows an Open group and then a Closed
     group asks for each with its own `state`, and keeps one cursor for
@@ -353,6 +367,13 @@ async def asyncio_detailed(
     GET /api/v1/issues/details: `cached=true` answers with the saved read
     or a 404, and a 429 or 502 from the forge answers 200 with the saved
     read and `stale` set. Without a saved read those are errors.
+
+    Where `cached=true` finds nothing saved, a first-page read of `open` or
+    `all` issues of a milestone the dashboard holds an open issue of is not
+    a 404: it answers 200 from those open issues, newest first, with
+    `complete` false and `closedCount` null. The client draws it and then
+    asks again without `cached`. Closed issues, a `cursor` and a milestone
+    with no open issue stay the 404.
 
     `state` picks which issues are listed: `open`, `closed` or `all`
     (the default). A dialog that shows an Open group and then a Closed
@@ -453,6 +474,13 @@ async def asyncio(
     GET /api/v1/issues/details: `cached=true` answers with the saved read
     or a 404, and a 429 or 502 from the forge answers 200 with the saved
     read and `stale` set. Without a saved read those are errors.
+
+    Where `cached=true` finds nothing saved, a first-page read of `open` or
+    `all` issues of a milestone the dashboard holds an open issue of is not
+    a 404: it answers 200 from those open issues, newest first, with
+    `complete` false and `closedCount` null. The client draws it and then
+    asks again without `cached`. Closed issues, a `cursor` and a milestone
+    with no open issue stay the 404.
 
     `state` picks which issues are listed: `open`, `closed` or `all`
     (the default). A dialog that shows an Open group and then a Closed
