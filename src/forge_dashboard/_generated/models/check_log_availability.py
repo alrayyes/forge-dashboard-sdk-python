@@ -1,9 +1,9 @@
 from enum import StrEnum
 
 class CheckLogAvailability(StrEnum):
-    NO = "no"
+    AVAILABLE = "available"
+    UNAVAILABLE = "unavailable"
     UNKNOWN = "unknown"
-    YES = "yes"
 
     def __str__(self) -> str:
         return str(self.value)
