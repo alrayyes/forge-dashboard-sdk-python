@@ -14,6 +14,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.git_hub_app_fallback import GitHubAppFallback
+  from ..models.git_hub_app_installation import GitHubAppInstallation
   from ..models.git_hub_app_permission import GitHubAppPermission
 
 
@@ -42,6 +43,12 @@ class GitHubApp:
                 has none.
             missing_permissions (list[GitHubAppPermission] | None): Null means they could not be checked; an empty list
                 means nothing is missing.
+            installations (list[GitHubAppInstallation]): Each saved installation with the permissions it has not accepted.
+                GitHub holds a permission the app gained later until an owner of
+                the installation accepts it, so `missingPermissions` can be empty
+                while one organization still lacks a permission. Empty for a
+                server app, and in the answer to a save, which does not read
+                installations.
             webhook (GitHubAppWebhook): `unmanaged`: the board was never asked to set it. `set`: it was
                 asked, and GitHub took the address and secret; `set` can now appear
                 on `GET`, for an app entered by hand as well as one the board
@@ -65,6 +72,7 @@ class GitHubApp:
     settings_url: str
     fallback: GitHubAppFallback | None
     missing_permissions: list[GitHubAppPermission] | None
+    installations: list[GitHubAppInstallation]
     webhook: GitHubAppWebhook
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -74,6 +82,7 @@ class GitHubApp:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.git_hub_app_fallback import GitHubAppFallback # noqa: PLC0415
+        from ..models.git_hub_app_installation import GitHubAppInstallation # noqa: PLC0415
         from ..models.git_hub_app_permission import GitHubAppPermission # noqa: PLC0415
         source = self.source.value
 
@@ -108,6 +117,13 @@ class GitHubApp:
         else:
             missing_permissions = self.missing_permissions
 
+        installations = []
+        for installations_item_data in self.installations:
+            installations_item = installations_item_data.to_dict()
+            installations.append(installations_item)
+
+
+
         webhook = self.webhook.value
 
 
@@ -124,6 +140,7 @@ class GitHubApp:
             "settingsUrl": settings_url,
             "fallback": fallback,
             "missingPermissions": missing_permissions,
+            "installations": installations,
             "webhook": webhook,
         })
 
@@ -134,6 +151,7 @@ class GitHubApp:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.git_hub_app_fallback import GitHubAppFallback # noqa: PLC0415
+        from ..models.git_hub_app_installation import GitHubAppInstallation # noqa: PLC0415
         from ..models.git_hub_app_permission import GitHubAppPermission # noqa: PLC0415
         d = dict(src_dict)
         source = GitHubAppSource(d.pop("source"))
@@ -196,6 +214,16 @@ class GitHubApp:
         missing_permissions = _parse_missing_permissions(d.pop("missingPermissions"))
 
 
+        installations = []
+        _installations = d.pop("installations")
+        for installations_item_data in (_installations):
+            installations_item = GitHubAppInstallation.from_dict(installations_item_data)
+
+
+
+            installations.append(installations_item)
+
+
         webhook = GitHubAppWebhook(d.pop("webhook"))
 
 
@@ -212,6 +240,7 @@ class GitHubApp:
             settings_url=settings_url,
             fallback=fallback,
             missing_permissions=missing_permissions,
+            installations=installations,
             webhook=webhook,
         )
 
