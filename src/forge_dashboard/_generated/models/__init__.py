@@ -90,6 +90,7 @@ from .git_hub_app_change import GitHubAppChange
 from .git_hub_app_fallback import GitHubAppFallback
 from .git_hub_app_fallback_source import GitHubAppFallbackSource
 from .git_hub_app_input import GitHubAppInput
+from .git_hub_app_installation import GitHubAppInstallation
 from .git_hub_app_manifest_request import GitHubAppManifestRequest
 from .git_hub_app_manifest_start import GitHubAppManifestStart
 from .git_hub_app_manifest_start_manifest import GitHubAppManifestStartManifest
@@ -326,6 +327,7 @@ __all__ = (
     "GitHubAppFallback",
     "GitHubAppFallbackSource",
     "GitHubAppInput",
+    "GitHubAppInstallation",
     "GitHubAppManifestRequest",
     "GitHubAppManifestStart",
     "GitHubAppManifestStartManifest",
