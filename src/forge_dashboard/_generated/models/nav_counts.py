@@ -42,27 +42,27 @@ class NavCounts:
 
         Attributes:
             pull_requests (NavPullRequestCount): The numbers for one group of pull requests. `running`, `failed`,
-                `passed` and
-                `cancelled` count the pull requests whose CI is pending, failing,
-                succeeded and cancelled, and `noChecks` those with no checks at all.
-                One held for workflow approval is in `total` only, so the numbers
-                need not add up. `behind` is not a part of `total` at all: it is a note
-                on `passed`. All seven are always present.
+                `passed`, `cancelled`, `noChecks` and `awaitingApproval` split `total`:
+                each pull request is in exactly one of them, so they add up to it.
+                `behindBase` and `inConflict` are not parts of `total`. They are facts
+                about the same pull requests, so a client can mark the group that holds
+                one. A draft, a hidden pull request and an empty one (behind only) are
+                counted nowhere. All nine are always present.
             issues (NavIssueCount):
             releases (NavPullRequestCount): The numbers for one group of pull requests. `running`, `failed`,
-                `passed` and
-                `cancelled` count the pull requests whose CI is pending, failing,
-                succeeded and cancelled, and `noChecks` those with no checks at all.
-                One held for workflow approval is in `total` only, so the numbers
-                need not add up. `behind` is not a part of `total` at all: it is a note
-                on `passed`. All seven are always present.
+                `passed`, `cancelled`, `noChecks` and `awaitingApproval` split `total`:
+                each pull request is in exactly one of them, so they add up to it.
+                `behindBase` and `inConflict` are not parts of `total`. They are facts
+                about the same pull requests, so a client can mark the group that holds
+                one. A draft, a hidden pull request and an empty one (behind only) are
+                counted nowhere. All nine are always present.
             bots (NavPullRequestCount): The numbers for one group of pull requests. `running`, `failed`,
-                `passed` and
-                `cancelled` count the pull requests whose CI is pending, failing,
-                succeeded and cancelled, and `noChecks` those with no checks at all.
-                One held for workflow approval is in `total` only, so the numbers
-                need not add up. `behind` is not a part of `total` at all: it is a note
-                on `passed`. All seven are always present.
+                `passed`, `cancelled`, `noChecks` and `awaitingApproval` split `total`:
+                each pull request is in exactly one of them, so they add up to it.
+                `behindBase` and `inConflict` are not parts of `total`. They are facts
+                about the same pull requests, so a client can mark the group that holds
+                one. A draft, a hidden pull request and an empty one (behind only) are
+                counted nowhere. All nine are always present.
      """
 
     pull_requests: NavPullRequestCount

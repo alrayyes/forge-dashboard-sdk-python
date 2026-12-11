@@ -21,12 +21,12 @@ T = TypeVar("T", bound="NavPullRequestCount")
 @_attrs_define
 class NavPullRequestCount:
     """ The numbers for one group of pull requests. `running`, `failed`,
-    `passed` and
-    `cancelled` count the pull requests whose CI is pending, failing,
-    succeeded and cancelled, and `noChecks` those with no checks at all.
-    One held for workflow approval is in `total` only, so the numbers
-    need not add up. `behind` is not a part of `total` at all: it is a note
-    on `passed`. All seven are always present.
+    `passed`, `cancelled`, `noChecks` and `awaitingApproval` split `total`:
+    each pull request is in exactly one of them, so they add up to it.
+    `behindBase` and `inConflict` are not parts of `total`. They are facts
+    about the same pull requests, so a client can mark the group that holds
+    one. A draft, a hidden pull request and an empty one (behind only) are
+    counted nowhere. All nine are always present.
 
         Attributes:
             total (int): How many pull requests are in the group.
@@ -42,9 +42,16 @@ class NavPullRequestCount:
             no_checks (int): How many of them have no checks (CI `none`). Not counted as
                 running: nothing is pending, so there is nothing to wait for
                 that the pull request itself can show.
-            behind (int): How many of the `passed` ones are behind their base branch, with
-                something left to merge. Counted for `dependency` pull
-                requests only, so `0` for the other kinds. Beside `passed`, not part of the sum.
+            awaiting_approval (int): How many of them failed only because workflow runs wait for
+                someone to approve them (`awaitingWorkflowApproval`). Nothing
+                failed, so they are not in `failed`.
+            behind_base (int): How many of them are behind their base branch with something left
+                to merge (`outOfDate`) and have CI that is not failing. Any kind of
+                pull request counts, on every page. Not a part of `total`: it is
+                the sum of the pull requests' `navBehind`.
+            in_conflict (int): How many of them are in conflict with their base branch, whatever
+                their CI. Not a part of `total`: it is the sum of the pull requests'
+                `navConflict`.
      """
 
     total: int
@@ -53,7 +60,9 @@ class NavPullRequestCount:
     passed: int
     cancelled: int
     no_checks: int
-    behind: int
+    awaiting_approval: int
+    behind_base: int
+    in_conflict: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -73,7 +82,11 @@ class NavPullRequestCount:
 
         no_checks = self.no_checks
 
-        behind = self.behind
+        awaiting_approval = self.awaiting_approval
+
+        behind_base = self.behind_base
+
+        in_conflict = self.in_conflict
 
 
         field_dict: dict[str, Any] = {}
@@ -85,7 +98,9 @@ class NavPullRequestCount:
             "passed": passed,
             "cancelled": cancelled,
             "noChecks": no_checks,
-            "behind": behind,
+            "awaitingApproval": awaiting_approval,
+            "behindBase": behind_base,
+            "inConflict": in_conflict,
         })
 
         return field_dict
@@ -107,7 +122,11 @@ class NavPullRequestCount:
 
         no_checks = d.pop("noChecks")
 
-        behind = d.pop("behind")
+        awaiting_approval = d.pop("awaitingApproval")
+
+        behind_base = d.pop("behindBase")
+
+        in_conflict = d.pop("inConflict")
 
         nav_pull_request_count = cls(
             total=total,
@@ -116,7 +135,9 @@ class NavPullRequestCount:
             passed=passed,
             cancelled=cancelled,
             no_checks=no_checks,
-            behind=behind,
+            awaiting_approval=awaiting_approval,
+            behind_base=behind_base,
+            in_conflict=in_conflict,
         )
 
 

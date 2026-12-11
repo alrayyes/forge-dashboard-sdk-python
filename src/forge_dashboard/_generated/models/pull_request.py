@@ -367,8 +367,14 @@ class PullRequest:
                 update, so it is false. Always present.
             green_behind_base (bool): True when this is a green dependency pull request that is behind
                 its base branch with something left to merge, and isn't a draft or
-                hidden: what the "behind the base branch" chip lists, and what the
-                Bots menu pill's `behind` number counts. Always present.
+                hidden: what the "behind the base branch" chip lists. Always
+                present.
+            nav_behind (bool): True when this pull request is in its page's `behindBase` nav
+                count: behind its base branch with something left to merge, CI not
+                failing, not a draft, not hidden. Always present.
+            nav_conflict (bool): True when this pull request is in its page's `inConflict` nav
+                count: in conflict with its base branch at any CI state, not a
+                draft, not hidden. Always present.
             needs_review (bool): True when a review is outstanding: the forge requires one, or a
                 reviewer was asked and hasn't answered, and the pull request
                 isn't a draft. Unreviewed with nobody asked, approved, changes
@@ -587,6 +593,8 @@ class PullRequest:
     failing_ci: bool
     out_of_date: bool
     green_behind_base: bool
+    nav_behind: bool
+    nav_conflict: bool
     needs_review: bool
     auto_update: AutoUpdate
     queued_only: bool | Unset = UNSET
@@ -757,6 +765,10 @@ class PullRequest:
 
         green_behind_base = self.green_behind_base
 
+        nav_behind = self.nav_behind
+
+        nav_conflict = self.nav_conflict
+
         needs_review = self.needs_review
 
         auto_update = self.auto_update.to_dict()
@@ -880,6 +892,8 @@ class PullRequest:
             "failingCi": failing_ci,
             "outOfDate": out_of_date,
             "greenBehindBase": green_behind_base,
+            "navBehind": nav_behind,
+            "navConflict": nav_conflict,
             "needsReview": needs_review,
             "autoUpdate": auto_update,
         })
@@ -1149,6 +1163,10 @@ class PullRequest:
 
         green_behind_base = d.pop("greenBehindBase")
 
+        nav_behind = d.pop("navBehind")
+
+        nav_conflict = d.pop("navConflict")
+
         needs_review = d.pop("needsReview")
 
         auto_update = AutoUpdate.from_dict(d.pop("autoUpdate"))
@@ -1326,6 +1344,8 @@ class PullRequest:
             failing_ci=failing_ci,
             out_of_date=out_of_date,
             green_behind_base=green_behind_base,
+            nav_behind=nav_behind,
+            nav_conflict=nav_conflict,
             needs_review=needs_review,
             auto_update=auto_update,
             queued_only=queued_only,
