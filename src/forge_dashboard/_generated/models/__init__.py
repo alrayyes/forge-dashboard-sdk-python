@@ -162,6 +162,9 @@ from .provider_status_indicator import ProviderStatusIndicator
 from .pull_request import PullRequest
 from .pull_request_action_request import PullRequestActionRequest
 from .pull_request_auto_update_request import PullRequestAutoUpdateRequest
+from .pull_request_bot_cancel_request import PullRequestBotCancelRequest
+from .pull_request_bot_rebase_request import PullRequestBotRebaseRequest
+from .pull_request_bot_rebase_request_action import PullRequestBotRebaseRequestAction
 from .pull_request_checks import PullRequestChecks
 from .pull_request_dependabot_action_request import PullRequestDependabotActionRequest
 from .pull_request_dependabot_action_request_action import PullRequestDependabotActionRequestAction
@@ -399,6 +402,9 @@ __all__ = (
     "PullRequest",
     "PullRequestActionRequest",
     "PullRequestAutoUpdateRequest",
+    "PullRequestBotCancelRequest",
+    "PullRequestBotRebaseRequest",
+    "PullRequestBotRebaseRequestAction",
     "PullRequestChecks",
     "PullRequestDependabotActionRequest",
     "PullRequestDependabotActionRequestAction",
