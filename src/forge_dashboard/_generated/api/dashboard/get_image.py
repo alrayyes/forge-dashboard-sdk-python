@@ -173,7 +173,8 @@ def sync_detailed(
     instance, with the saved token sent to that host only. GitHub:
     `github.com` and its user-content hosts (`user-images`,
     `private-user-images`, `raw`, `gist`, `avatars` and `repository-images`
-    under `githubusercontent.com`), without a
+    under `githubusercontent.com`, and GitHub's user-asset storage host
+    that `user-attachments` links redirect to), without a
     token, since its attachment links are signed. A
     `github.com/user-attachments/...` link in a private repository is not
     served unsigned, so when `fullName` and `number` (or `tag`, or the
@@ -279,7 +280,8 @@ def sync(
     instance, with the saved token sent to that host only. GitHub:
     `github.com` and its user-content hosts (`user-images`,
     `private-user-images`, `raw`, `gist`, `avatars` and `repository-images`
-    under `githubusercontent.com`), without a
+    under `githubusercontent.com`, and GitHub's user-asset storage host
+    that `user-attachments` links redirect to), without a
     token, since its attachment links are signed. A
     `github.com/user-attachments/...` link in a private repository is not
     served unsigned, so when `fullName` and `number` (or `tag`, or the
@@ -380,7 +382,8 @@ async def asyncio_detailed(
     instance, with the saved token sent to that host only. GitHub:
     `github.com` and its user-content hosts (`user-images`,
     `private-user-images`, `raw`, `gist`, `avatars` and `repository-images`
-    under `githubusercontent.com`), without a
+    under `githubusercontent.com`, and GitHub's user-asset storage host
+    that `user-attachments` links redirect to), without a
     token, since its attachment links are signed. A
     `github.com/user-attachments/...` link in a private repository is not
     served unsigned, so when `fullName` and `number` (or `tag`, or the
@@ -486,7 +489,8 @@ async def asyncio(
     instance, with the saved token sent to that host only. GitHub:
     `github.com` and its user-content hosts (`user-images`,
     `private-user-images`, `raw`, `gist`, `avatars` and `repository-images`
-    under `githubusercontent.com`), without a
+    under `githubusercontent.com`, and GitHub's user-asset storage host
+    that `user-attachments` links redirect to), without a
     token, since its attachment links are signed. A
     `github.com/user-attachments/...` link in a private repository is not
     served unsigned, so when `fullName` and `number` (or `tag`, or the
