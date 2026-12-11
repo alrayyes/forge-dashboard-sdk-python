@@ -34,7 +34,15 @@ class MilestoneIssues:
             repo (str): The repository's full name, "owner/repo".
             milestone (MilestoneIssuesMilestone): The milestone's header.
             open_count (int): Open issues in the milestone, pull requests not counted.
-            closed_count (int): Closed issues in the milestone, pull requests not counted.
+            closed_count (int | None): Closed issues in the milestone, pull requests not counted. Null
+                while `complete` is false: the board holds no closed issue, so the
+                count is not known until the forge is read.
+            complete (bool): False for the answer to a `cached` read that nothing was kept for,
+                built from the open issues the dashboard already holds: it lists
+                the open issues of the first page only, `closedCount` is null and
+                `nextCursor` is null although more may follow. A client draws it,
+                then asks again without `cached` for the forge's read. True for
+                every read of the forge, kept or live.
             read_at (datetime.datetime): When the forge was last read for this content. On a `stale` answer
                 this is the earlier read being shown, not now.
             items (list[MilestoneIssue]): This page's issues of this repository, newest first by issue
@@ -60,7 +68,8 @@ class MilestoneIssues:
     repo: str
     milestone: MilestoneIssuesMilestone
     open_count: int
-    closed_count: int
+    closed_count: int | None
+    complete: bool
     read_at: datetime.datetime
     items: list[MilestoneIssue]
     pull_requests: MilestoneIssuesPullRequests
@@ -84,7 +93,10 @@ class MilestoneIssues:
 
         open_count = self.open_count
 
+        closed_count: int | None
         closed_count = self.closed_count
+
+        complete = self.complete
 
         read_at = self.read_at.isoformat()
 
@@ -115,6 +127,7 @@ class MilestoneIssues:
             "milestone": milestone,
             "openCount": open_count,
             "closedCount": closed_count,
+            "complete": complete,
             "readAt": read_at,
             "items": items,
             "pullRequests": pull_requests,
@@ -144,7 +157,15 @@ class MilestoneIssues:
 
         open_count = d.pop("openCount")
 
-        closed_count = d.pop("closedCount")
+        def _parse_closed_count(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        closed_count = _parse_closed_count(d.pop("closedCount"))
+
+
+        complete = d.pop("complete")
 
         read_at = datetime.datetime.fromisoformat(d.pop("readAt"))
 
@@ -197,6 +218,7 @@ class MilestoneIssues:
             milestone=milestone,
             open_count=open_count,
             closed_count=closed_count,
+            complete=complete,
             read_at=read_at,
             items=items,
             pull_requests=pull_requests,
