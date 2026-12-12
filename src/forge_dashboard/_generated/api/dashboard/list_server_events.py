@@ -163,14 +163,18 @@ def sync_detailed(
     instead.
 
     A `webhook` event with `hook` as its `subject` is a repository's webhook
-    the server couldn't create or bring up to date on its own. Its `code`
-    is `unavailable` (the forge was rate limited, unreachable or failing,
-    so the server tries again), `refused` or `failed`. `attrs` names the
-    forge, the repository, the `operation` (`create`, `upgrade` or
-    `rewrite_secret`) and, when the forge gave one, the `errorKind`.
-    `status` is set when the forge itself failed. The error's own text is
-    left out. The same failure, with the same `code` and `errorKind`, is
-    recorded once an hour at most.
+    the server couldn't check during a refresh, or create or bring up to
+    date on its own. Its `code` is `unavailable` (the forge was rate
+    limited, unreachable or failing, so the server tries again), `refused`
+    or `failed`. `attrs` names the forge, the repository, the `operation`
+    (`check`, `create`, `upgrade` or `rewrite_secret`) and, when the forge
+    gave one, the `errorKind`. `status` is set when the forge itself
+    failed. It is also the server failing to use its own storage while
+    maintaining the hooks: then `code` is `failed`, `operation` is
+    `load_credentials`, `read_secret_record` or `save_secret_record`, and
+    no forge or repository is named. The error's own text is left out. The
+    same failure, with the same `code` and `errorKind`, is recorded once an
+    hour at most.
 
     A successful read of this route is not itself recorded.
 
@@ -252,14 +256,18 @@ def sync(
     instead.
 
     A `webhook` event with `hook` as its `subject` is a repository's webhook
-    the server couldn't create or bring up to date on its own. Its `code`
-    is `unavailable` (the forge was rate limited, unreachable or failing,
-    so the server tries again), `refused` or `failed`. `attrs` names the
-    forge, the repository, the `operation` (`create`, `upgrade` or
-    `rewrite_secret`) and, when the forge gave one, the `errorKind`.
-    `status` is set when the forge itself failed. The error's own text is
-    left out. The same failure, with the same `code` and `errorKind`, is
-    recorded once an hour at most.
+    the server couldn't check during a refresh, or create or bring up to
+    date on its own. Its `code` is `unavailable` (the forge was rate
+    limited, unreachable or failing, so the server tries again), `refused`
+    or `failed`. `attrs` names the forge, the repository, the `operation`
+    (`check`, `create`, `upgrade` or `rewrite_secret`) and, when the forge
+    gave one, the `errorKind`. `status` is set when the forge itself
+    failed. It is also the server failing to use its own storage while
+    maintaining the hooks: then `code` is `failed`, `operation` is
+    `load_credentials`, `read_secret_record` or `save_secret_record`, and
+    no forge or repository is named. The error's own text is left out. The
+    same failure, with the same `code` and `errorKind`, is recorded once an
+    hour at most.
 
     A successful read of this route is not itself recorded.
 
@@ -336,14 +344,18 @@ async def asyncio_detailed(
     instead.
 
     A `webhook` event with `hook` as its `subject` is a repository's webhook
-    the server couldn't create or bring up to date on its own. Its `code`
-    is `unavailable` (the forge was rate limited, unreachable or failing,
-    so the server tries again), `refused` or `failed`. `attrs` names the
-    forge, the repository, the `operation` (`create`, `upgrade` or
-    `rewrite_secret`) and, when the forge gave one, the `errorKind`.
-    `status` is set when the forge itself failed. The error's own text is
-    left out. The same failure, with the same `code` and `errorKind`, is
-    recorded once an hour at most.
+    the server couldn't check during a refresh, or create or bring up to
+    date on its own. Its `code` is `unavailable` (the forge was rate
+    limited, unreachable or failing, so the server tries again), `refused`
+    or `failed`. `attrs` names the forge, the repository, the `operation`
+    (`check`, `create`, `upgrade` or `rewrite_secret`) and, when the forge
+    gave one, the `errorKind`. `status` is set when the forge itself
+    failed. It is also the server failing to use its own storage while
+    maintaining the hooks: then `code` is `failed`, `operation` is
+    `load_credentials`, `read_secret_record` or `save_secret_record`, and
+    no forge or repository is named. The error's own text is left out. The
+    same failure, with the same `code` and `errorKind`, is recorded once an
+    hour at most.
 
     A successful read of this route is not itself recorded.
 
@@ -425,14 +437,18 @@ async def asyncio(
     instead.
 
     A `webhook` event with `hook` as its `subject` is a repository's webhook
-    the server couldn't create or bring up to date on its own. Its `code`
-    is `unavailable` (the forge was rate limited, unreachable or failing,
-    so the server tries again), `refused` or `failed`. `attrs` names the
-    forge, the repository, the `operation` (`create`, `upgrade` or
-    `rewrite_secret`) and, when the forge gave one, the `errorKind`.
-    `status` is set when the forge itself failed. The error's own text is
-    left out. The same failure, with the same `code` and `errorKind`, is
-    recorded once an hour at most.
+    the server couldn't check during a refresh, or create or bring up to
+    date on its own. Its `code` is `unavailable` (the forge was rate
+    limited, unreachable or failing, so the server tries again), `refused`
+    or `failed`. `attrs` names the forge, the repository, the `operation`
+    (`check`, `create`, `upgrade` or `rewrite_secret`) and, when the forge
+    gave one, the `errorKind`. `status` is set when the forge itself
+    failed. It is also the server failing to use its own storage while
+    maintaining the hooks: then `code` is `failed`, `operation` is
+    `load_credentials`, `read_secret_record` or `save_secret_record`, and
+    no forge or repository is named. The error's own text is left out. The
+    same failure, with the same `code` and `errorKind`, is recorded once an
+    hour at most.
 
     A successful read of this route is not itself recorded.
 
