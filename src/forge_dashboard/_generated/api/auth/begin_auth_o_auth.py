@@ -126,7 +126,8 @@ def sync_detailed(
     `not_available`: not opted in, not linked, no client on this server, or
     no account holds a passkey yet. The same list is on
     `GET /api/v1/auth/methods`. At most 100 sign-ins wait at once; past that
-    the answer is 429 `rate_limited` with `Retry-After`.
+    the answer is 429 `rate_limited` with `Retry-After`. One client address
+    holds at most 20 of them: its next one replaces its own oldest.
 
     Args:
         forge (BeginAuthOAuthForge):
@@ -182,7 +183,8 @@ def sync(
     `not_available`: not opted in, not linked, no client on this server, or
     no account holds a passkey yet. The same list is on
     `GET /api/v1/auth/methods`. At most 100 sign-ins wait at once; past that
-    the answer is 429 `rate_limited` with `Retry-After`.
+    the answer is 429 `rate_limited` with `Retry-After`. One client address
+    holds at most 20 of them: its next one replaces its own oldest.
 
     Args:
         forge (BeginAuthOAuthForge):
@@ -233,7 +235,8 @@ async def asyncio_detailed(
     `not_available`: not opted in, not linked, no client on this server, or
     no account holds a passkey yet. The same list is on
     `GET /api/v1/auth/methods`. At most 100 sign-ins wait at once; past that
-    the answer is 429 `rate_limited` with `Retry-After`.
+    the answer is 429 `rate_limited` with `Retry-After`. One client address
+    holds at most 20 of them: its next one replaces its own oldest.
 
     Args:
         forge (BeginAuthOAuthForge):
@@ -289,7 +292,8 @@ async def asyncio(
     `not_available`: not opted in, not linked, no client on this server, or
     no account holds a passkey yet. The same list is on
     `GET /api/v1/auth/methods`. At most 100 sign-ins wait at once; past that
-    the answer is 429 `rate_limited` with `Retry-After`.
+    the answer is 429 `rate_limited` with `Retry-After`. One client address
+    holds at most 20 of them: its next one replaces its own oldest.
 
     Args:
         forge (BeginAuthOAuthForge):

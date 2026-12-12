@@ -192,6 +192,7 @@ from .reactions import Reactions
 from .ready import Ready
 from .receive_forgejo_webhook_body import ReceiveForgejoWebhookBody
 from .receive_git_hub_webhook_body import ReceiveGitHubWebhookBody
+from .refresh_dashboard_body import RefreshDashboardBody
 from .registration_status import RegistrationStatus
 from .release_details import ReleaseDetails
 from .rename_credential_request import RenameCredentialRequest
@@ -442,6 +443,7 @@ __all__ = (
     "Ready",
     "ReceiveForgejoWebhookBody",
     "ReceiveGitHubWebhookBody",
+    "RefreshDashboardBody",
     "RegistrationStatus",
     "ReleaseDetails",
     "RenameCredentialRequest",

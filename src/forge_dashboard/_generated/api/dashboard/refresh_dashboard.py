@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.dashboard import Dashboard
 from ...models.error import Error
+from ...models.refresh_dashboard_body import RefreshDashboardBody
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -17,11 +18,13 @@ from typing import cast
 
 def _get_kwargs(
     *,
+    body: RefreshDashboardBody | Unset = UNSET,
     include_drafts: bool | Unset = False,
     include_hidden: bool | Unset = False,
 
 ) -> dict[str, Any]:
-    
+    headers: dict[str, Any] = {}
+
 
     
 
@@ -41,7 +44,13 @@ def _get_kwargs(
         "params": params,
     }
 
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
+    headers["Content-Type"] = "application/json"
+
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -53,6 +62,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = Error.from_dict(response.json())
+
+
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = Error.from_dict(response.json())
@@ -86,6 +102,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    body: RefreshDashboardBody | Unset = UNSET,
     include_drafts: bool | Unset = False,
     include_hidden: bool | Unset = False,
 
@@ -97,6 +114,11 @@ def sync_detailed(
     snapshot — for retrying right away after a forge was only
     briefly unreachable, instead of waiting for the next scheduled
     background refresh.
+
+    A call that fetches and sends `reread: true`, as "Refresh now" does,
+    also reads advisories and branch rules again instead of using the
+    cached answers. On Forgejo it waits up to 20 seconds for the advisory
+    reads; later answers show on the next refresh.
 
     The server holds a five-second cooldown, so this can't
     be used to hammer a forge's API budget. A call inside that
@@ -115,6 +137,7 @@ def sync_detailed(
     Args:
         include_drafts (bool | Unset):  Default: False.
         include_hidden (bool | Unset):  Default: False.
+        body (RefreshDashboardBody | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -126,7 +149,8 @@ def sync_detailed(
 
 
     kwargs = _get_kwargs(
-        include_drafts=include_drafts,
+        body=body,
+include_drafts=include_drafts,
 include_hidden=include_hidden,
 
     )
@@ -140,6 +164,7 @@ include_hidden=include_hidden,
 def sync(
     *,
     client: AuthenticatedClient,
+    body: RefreshDashboardBody | Unset = UNSET,
     include_drafts: bool | Unset = False,
     include_hidden: bool | Unset = False,
 
@@ -152,6 +177,11 @@ def sync(
     briefly unreachable, instead of waiting for the next scheduled
     background refresh.
 
+    A call that fetches and sends `reread: true`, as "Refresh now" does,
+    also reads advisories and branch rules again instead of using the
+    cached answers. On Forgejo it waits up to 20 seconds for the advisory
+    reads; later answers show on the next refresh.
+
     The server holds a five-second cooldown, so this can't
     be used to hammer a forge's API budget. A call inside that
     window does not fetch: it answers 200 with the current snapshot
@@ -169,6 +199,7 @@ def sync(
     Args:
         include_drafts (bool | Unset):  Default: False.
         include_hidden (bool | Unset):  Default: False.
+        body (RefreshDashboardBody | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -181,6 +212,7 @@ def sync(
 
     return sync_detailed(
         client=client,
+body=body,
 include_drafts=include_drafts,
 include_hidden=include_hidden,
 
@@ -189,6 +221,7 @@ include_hidden=include_hidden,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    body: RefreshDashboardBody | Unset = UNSET,
     include_drafts: bool | Unset = False,
     include_hidden: bool | Unset = False,
 
@@ -200,6 +233,11 @@ async def asyncio_detailed(
     snapshot — for retrying right away after a forge was only
     briefly unreachable, instead of waiting for the next scheduled
     background refresh.
+
+    A call that fetches and sends `reread: true`, as "Refresh now" does,
+    also reads advisories and branch rules again instead of using the
+    cached answers. On Forgejo it waits up to 20 seconds for the advisory
+    reads; later answers show on the next refresh.
 
     The server holds a five-second cooldown, so this can't
     be used to hammer a forge's API budget. A call inside that
@@ -218,6 +256,7 @@ async def asyncio_detailed(
     Args:
         include_drafts (bool | Unset):  Default: False.
         include_hidden (bool | Unset):  Default: False.
+        body (RefreshDashboardBody | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -229,7 +268,8 @@ async def asyncio_detailed(
 
 
     kwargs = _get_kwargs(
-        include_drafts=include_drafts,
+        body=body,
+include_drafts=include_drafts,
 include_hidden=include_hidden,
 
     )
@@ -243,6 +283,7 @@ include_hidden=include_hidden,
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    body: RefreshDashboardBody | Unset = UNSET,
     include_drafts: bool | Unset = False,
     include_hidden: bool | Unset = False,
 
@@ -254,6 +295,11 @@ async def asyncio(
     snapshot — for retrying right away after a forge was only
     briefly unreachable, instead of waiting for the next scheduled
     background refresh.
+
+    A call that fetches and sends `reread: true`, as "Refresh now" does,
+    also reads advisories and branch rules again instead of using the
+    cached answers. On Forgejo it waits up to 20 seconds for the advisory
+    reads; later answers show on the next refresh.
 
     The server holds a five-second cooldown, so this can't
     be used to hammer a forge's API budget. A call inside that
@@ -272,6 +318,7 @@ async def asyncio(
     Args:
         include_drafts (bool | Unset):  Default: False.
         include_hidden (bool | Unset):  Default: False.
+        body (RefreshDashboardBody | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -284,6 +331,7 @@ async def asyncio(
 
     return (await asyncio_detailed(
         client=client,
+body=body,
 include_drafts=include_drafts,
 include_hidden=include_hidden,
 
