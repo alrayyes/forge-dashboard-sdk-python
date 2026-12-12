@@ -118,7 +118,9 @@ def sync_detailed(
     chosen at begin, else `/`. Anything else redirects to `/login.html` with
     `?error=<code>&forge=<forge>`: `access_denied`, `invalid_state`,
     `not_linked`, `not_available`, `no_account`, `exchange_failed`,
-    `account_unreadable`, `rate_limited` or `internal`. A sign-in's
+    `account_unreadable`, `forge_unreachable`, `rate_limited` or
+    `internal`. `forge_unreachable` means the forge didn't answer, or
+    answered with a server error. A sign-in's
     callback counts against the address's sign-in allowance
     (`AuthRateLimited`); past it the attempt is dropped and the redirect
     says `rate_limited`, not 429. A connection's callback isn't counted.
@@ -193,7 +195,9 @@ def sync(
     chosen at begin, else `/`. Anything else redirects to `/login.html` with
     `?error=<code>&forge=<forge>`: `access_denied`, `invalid_state`,
     `not_linked`, `not_available`, `no_account`, `exchange_failed`,
-    `account_unreadable`, `rate_limited` or `internal`. A sign-in's
+    `account_unreadable`, `forge_unreachable`, `rate_limited` or
+    `internal`. `forge_unreachable` means the forge didn't answer, or
+    answered with a server error. A sign-in's
     callback counts against the address's sign-in allowance
     (`AuthRateLimited`); past it the attempt is dropped and the redirect
     says `rate_limited`, not 429. A connection's callback isn't counted.
@@ -263,7 +267,9 @@ async def asyncio_detailed(
     chosen at begin, else `/`. Anything else redirects to `/login.html` with
     `?error=<code>&forge=<forge>`: `access_denied`, `invalid_state`,
     `not_linked`, `not_available`, `no_account`, `exchange_failed`,
-    `account_unreadable`, `rate_limited` or `internal`. A sign-in's
+    `account_unreadable`, `forge_unreachable`, `rate_limited` or
+    `internal`. `forge_unreachable` means the forge didn't answer, or
+    answered with a server error. A sign-in's
     callback counts against the address's sign-in allowance
     (`AuthRateLimited`); past it the attempt is dropped and the redirect
     says `rate_limited`, not 429. A connection's callback isn't counted.
@@ -338,7 +344,9 @@ async def asyncio(
     chosen at begin, else `/`. Anything else redirects to `/login.html` with
     `?error=<code>&forge=<forge>`: `access_denied`, `invalid_state`,
     `not_linked`, `not_available`, `no_account`, `exchange_failed`,
-    `account_unreadable`, `rate_limited` or `internal`. A sign-in's
+    `account_unreadable`, `forge_unreachable`, `rate_limited` or
+    `internal`. `forge_unreachable` means the forge didn't answer, or
+    answered with a server error. A sign-in's
     callback counts against the address's sign-in allowance
     (`AuthRateLimited`); past it the attempt is dropped and the redirect
     says `rate_limited`, not 429. A connection's callback isn't counted.
