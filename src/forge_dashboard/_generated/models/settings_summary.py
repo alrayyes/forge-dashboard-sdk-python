@@ -48,6 +48,8 @@ class SettingsSummary:
                 user who has not opened Settings yet.
             renovate_rebase_label (str):
             renovate_authors (list[str]):
+            bot_rebase_label (str):
+            bot_authors (list[str]):
             hide_dependency_dashboard (bool):
             ignored_titles (list[str]):
             ignored_title_counts (list[int | None]):
@@ -80,6 +82,8 @@ class SettingsSummary:
     webhook_configured: bool
     renovate_rebase_label: str
     renovate_authors: list[str]
+    bot_rebase_label: str
+    bot_authors: list[str]
     hide_dependency_dashboard: bool
     ignored_titles: list[str]
     ignored_title_counts: list[int | None]
@@ -124,6 +128,12 @@ class SettingsSummary:
         renovate_rebase_label = self.renovate_rebase_label
 
         renovate_authors = self.renovate_authors
+
+
+
+        bot_rebase_label = self.bot_rebase_label
+
+        bot_authors = self.bot_authors
 
 
 
@@ -172,6 +182,8 @@ class SettingsSummary:
             "webhookConfigured": webhook_configured,
             "renovateRebaseLabel": renovate_rebase_label,
             "renovateAuthors": renovate_authors,
+            "botRebaseLabel": bot_rebase_label,
+            "botAuthors": bot_authors,
             "hideDependencyDashboard": hide_dependency_dashboard,
             "ignoredTitles": ignored_titles,
             "ignoredTitleCounts": ignored_title_counts,
@@ -222,6 +234,11 @@ class SettingsSummary:
         renovate_authors = cast(list[str], d.pop("renovateAuthors"))
 
 
+        bot_rebase_label = d.pop("botRebaseLabel")
+
+        bot_authors = cast(list[str], d.pop("botAuthors"))
+
+
         hide_dependency_dashboard = d.pop("hideDependencyDashboard")
 
         ignored_titles = cast(list[str], d.pop("ignoredTitles"))
@@ -270,6 +287,8 @@ class SettingsSummary:
             webhook_configured=webhook_configured,
             renovate_rebase_label=renovate_rebase_label,
             renovate_authors=renovate_authors,
+            bot_rebase_label=bot_rebase_label,
+            bot_authors=bot_authors,
             hide_dependency_dashboard=hide_dependency_dashboard,
             ignored_titles=ignored_titles,
             ignored_title_counts=ignored_title_counts,

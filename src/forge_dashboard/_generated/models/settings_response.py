@@ -67,7 +67,8 @@ class SettingsResponse:
                 a repo (Renovate's own `rebaseLabel` config option — genuinely
                 per-repo configurable, so this is a user-set override rather
                 than a hardcoded constant). Empty means Renovate's own
-                documented default, `rebase`.
+                documented default, `rebase`. The same value as botRebaseLabel,
+                which new clients use.
             renovate_authors (list[str]): The logins that are Renovate on the user's forges. On GitHub the
                 App's own `renovate` and `renovate[bot]` are always recognised.
                 A Forgejo or GitLab instance has no App: Renovate runs there as
@@ -76,6 +77,13 @@ class SettingsResponse:
                 Renovate's own rebase, with Update branch listed beside it, and is a
                 `dependency`.
                 Matched case-insensitively. Empty means only the GitHub slugs.
+                The same list as botAuthors, which new clients use.
+            bot_rebase_label (str): The label a repository's bot listens for to rebase or retry one of
+                its pull requests. Today that bot is Renovate (its `rebaseLabel`
+                option); empty means its default, `rebase`.
+            bot_authors (list[str]): The logins that are a dependency bot on the user's forges beyond
+                the ones recognised without being listed. A pull request by one of
+                these gets the bot's own rebase. Matched case-insensitively.
             forgejo_skipped_avatar_hosts (list[str]): Other hosts a Forgejo avatar was refused for lately: the image
                 proxy fetches from the saved instance and from Gravatar and
                 Libravatar's own hosts, so an avatar on any other host is skipped
@@ -138,6 +146,8 @@ class SettingsResponse:
     github_login: str
     renovate_rebase_label: str
     renovate_authors: list[str]
+    bot_rebase_label: str
+    bot_authors: list[str]
     forgejo_skipped_avatar_hosts: list[str]
     theme: SettingsResponseTheme
     ignored_title_counts: list[int | None]
@@ -180,6 +190,12 @@ class SettingsResponse:
         renovate_rebase_label = self.renovate_rebase_label
 
         renovate_authors = self.renovate_authors
+
+
+
+        bot_rebase_label = self.bot_rebase_label
+
+        bot_authors = self.bot_authors
 
 
 
@@ -229,6 +245,8 @@ class SettingsResponse:
             "githubLogin": github_login,
             "renovateRebaseLabel": renovate_rebase_label,
             "renovateAuthors": renovate_authors,
+            "botRebaseLabel": bot_rebase_label,
+            "botAuthors": bot_authors,
             "forgejoSkippedAvatarHosts": forgejo_skipped_avatar_hosts,
             "theme": theme,
             "ignoredTitleCounts": ignored_title_counts,
@@ -280,6 +298,11 @@ class SettingsResponse:
         renovate_authors = cast(list[str], d.pop("renovateAuthors"))
 
 
+        bot_rebase_label = d.pop("botRebaseLabel")
+
+        bot_authors = cast(list[str], d.pop("botAuthors"))
+
+
         forgejo_skipped_avatar_hosts = cast(list[str], d.pop("forgejoSkippedAvatarHosts"))
 
 
@@ -327,6 +350,8 @@ class SettingsResponse:
             github_login=github_login,
             renovate_rebase_label=renovate_rebase_label,
             renovate_authors=renovate_authors,
+            bot_rebase_label=bot_rebase_label,
+            bot_authors=bot_authors,
             forgejo_skipped_avatar_hosts=forgejo_skipped_avatar_hosts,
             theme=theme,
             ignored_title_counts=ignored_title_counts,
