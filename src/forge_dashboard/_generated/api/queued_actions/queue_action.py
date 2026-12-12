@@ -113,8 +113,11 @@ def sync_detailed(
     if it still applies; otherwise it records why it did nothing. It
     survives a page reload and a server restart.
 
-    Only safe, idempotent actions can be queued: `update_branch`,
-    `dependabot_rebase` and `renovate_rebase`. Merge and Close are not
+    Only safe, idempotent actions can be queued: `update_branch` and a
+    bot's rebase (`bot_rebase`, or the `dependabot_rebase` and
+    `renovate_rebase` it stands for). `bot_rebase` on a pull request no
+    bot opened answers 409 `not_mergeable`, and on a bot the forge
+    doesn't run 409 `unsupported`. Merge and Close are not
     queueable and answer 400: they would act unattended on a pull
     request whose checks or commits may have changed. To merge once
     the limit lifts, use the forge's own auto-merge.
@@ -166,8 +169,11 @@ def sync(
     if it still applies; otherwise it records why it did nothing. It
     survives a page reload and a server restart.
 
-    Only safe, idempotent actions can be queued: `update_branch`,
-    `dependabot_rebase` and `renovate_rebase`. Merge and Close are not
+    Only safe, idempotent actions can be queued: `update_branch` and a
+    bot's rebase (`bot_rebase`, or the `dependabot_rebase` and
+    `renovate_rebase` it stands for). `bot_rebase` on a pull request no
+    bot opened answers 409 `not_mergeable`, and on a bot the forge
+    doesn't run 409 `unsupported`. Merge and Close are not
     queueable and answer 400: they would act unattended on a pull
     request whose checks or commits may have changed. To merge once
     the limit lifts, use the forge's own auto-merge.
@@ -214,8 +220,11 @@ async def asyncio_detailed(
     if it still applies; otherwise it records why it did nothing. It
     survives a page reload and a server restart.
 
-    Only safe, idempotent actions can be queued: `update_branch`,
-    `dependabot_rebase` and `renovate_rebase`. Merge and Close are not
+    Only safe, idempotent actions can be queued: `update_branch` and a
+    bot's rebase (`bot_rebase`, or the `dependabot_rebase` and
+    `renovate_rebase` it stands for). `bot_rebase` on a pull request no
+    bot opened answers 409 `not_mergeable`, and on a bot the forge
+    doesn't run 409 `unsupported`. Merge and Close are not
     queueable and answer 400: they would act unattended on a pull
     request whose checks or commits may have changed. To merge once
     the limit lifts, use the forge's own auto-merge.
@@ -267,8 +276,11 @@ async def asyncio(
     if it still applies; otherwise it records why it did nothing. It
     survives a page reload and a server restart.
 
-    Only safe, idempotent actions can be queued: `update_branch`,
-    `dependabot_rebase` and `renovate_rebase`. Merge and Close are not
+    Only safe, idempotent actions can be queued: `update_branch` and a
+    bot's rebase (`bot_rebase`, or the `dependabot_rebase` and
+    `renovate_rebase` it stands for). `bot_rebase` on a pull request no
+    bot opened answers 409 `not_mergeable`, and on a bot the forge
+    doesn't run 409 `unsupported`. Merge and Close are not
     queueable and answer 400: they would act unattended on a pull
     request whose checks or commits may have changed. To merge once
     the limit lifts, use the forge's own auto-merge.
