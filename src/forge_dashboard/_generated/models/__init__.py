@@ -69,6 +69,7 @@ from .forge import Forge
 from .forge_api_bucket import ForgeApiBucket
 from .forge_api_budget import ForgeApiBudget
 from .forge_api_stats import ForgeApiStats
+from .forge_call_subject import ForgeCallSubject
 from .forge_capabilities import ForgeCapabilities
 from .forge_capabilities_badge_tone import ForgeCapabilitiesBadgeTone
 from .forge_error_kind import ForgeErrorKind
@@ -123,6 +124,8 @@ from .item_reference_relation import ItemReferenceRelation
 from .item_reference_state import ItemReferenceState
 from .label import Label
 from .linked_pull_request import LinkedPullRequest
+from .list_server_events_min_severity import ListServerEventsMinSeverity
+from .list_server_events_type import ListServerEventsType
 from .main_branch import MainBranch
 from .main_branch_commit import MainBranchCommit
 from .main_branch_release import MainBranchRelease
@@ -197,6 +200,11 @@ from .restarting_event import RestartingEvent
 from .review_state import ReviewState
 from .review_state_decision import ReviewStateDecision
 from .run_event import RunEvent
+from .server_event import ServerEvent
+from .server_event_attrs import ServerEventAttrs
+from .server_event_page import ServerEventPage
+from .server_event_severity import ServerEventSeverity
+from .server_event_type import ServerEventType
 from .session_user import SessionUser
 from .session_user_kind import SessionUserKind
 from .set_connection_sign_in_forge import SetConnectionSignInForge
@@ -309,6 +317,7 @@ __all__ = (
     "ForgeApiBucket",
     "ForgeApiBudget",
     "ForgeApiStats",
+    "ForgeCallSubject",
     "ForgeCapabilities",
     "ForgeCapabilitiesBadgeTone",
     "ForgeErrorKind",
@@ -363,6 +372,8 @@ __all__ = (
     "ItemReferenceState",
     "Label",
     "LinkedPullRequest",
+    "ListServerEventsMinSeverity",
+    "ListServerEventsType",
     "MainBranch",
     "MainBranchCommit",
     "MainBranches",
@@ -437,6 +448,11 @@ __all__ = (
     "ReviewState",
     "ReviewStateDecision",
     "RunEvent",
+    "ServerEvent",
+    "ServerEventAttrs",
+    "ServerEventPage",
+    "ServerEventSeverity",
+    "ServerEventType",
     "SessionUser",
     "SessionUserKind",
     "SetConnectionSignInForge",
