@@ -414,8 +414,8 @@ class PullRequest:
                 landing yet, or null. The server keeps it, so a reload during the
                 wait still shows it. It is dropped once a snapshot from a fetch
                 started after the request shows the pull request no longer
-                behind, or when the pull request is gone. Held in memory per
-                account: a server restart forgets it.
+                behind or with a new head commit, or when the pull request is
+                gone. Held in memory per account: a server restart forgets it.
             queued (None | QueuedAction | Unset): A safe action this user queued on this pull request that is still
                 waiting for its forge's rate limit to reset, or null. The row can
                 say "Update branch queued for 14:32" from `runAt` and offer
