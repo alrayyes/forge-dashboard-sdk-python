@@ -36,7 +36,7 @@ class ServerEvent:
             severity (ServerEventSeverity):
             subject (str | Unset): What the event was about: a route pattern, for a forge call one of ForgeCallSubject, for
                 an MCP call the tool's name, `stream` for a live stream, `delivery` for a webhook delivery, or `hook` for a
-                webhook the server couldn't create or update.
+                webhook the server couldn't check or maintain.
             method (str | Unset):
             status (int | Unset):
             duration_ms (int | Unset):
