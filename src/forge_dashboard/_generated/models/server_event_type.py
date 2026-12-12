@@ -1,6 +1,7 @@
 from enum import StrEnum
 
 class ServerEventType(StrEnum):
+    AUTOMATION = "automation"
     FORGE_CALL = "forge_call"
     MCP_CALL = "mcp_call"
     REQUEST = "request"

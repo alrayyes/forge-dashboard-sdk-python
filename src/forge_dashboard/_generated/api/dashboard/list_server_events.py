@@ -176,6 +176,20 @@ def sync_detailed(
     same failure, with the same `code` and `errorKind`, is recorded once an
     hour at most.
 
+    An `automation` event is what was decided about an automation, by the
+    server or when you armed, cancelled or queued something, short of a
+    write to a forge (those are `forge_call` events). Its `subject` is
+    `auto_merge`, `queued_action` or `merge_stack` and its `code` what was
+    decided: `armed` or `cleared` (the auto-merge this app holds),
+    `skipped`, `postponed`, `waiting`, `failed` or `refused`, or what the
+    server couldn't save or do: `not_armed`, `not_cleared`, `not_queued`,
+    `not_rescheduled`, `not_recorded`, `not_advanced` or `not_ended`.
+    `attrs` names the forge, the repository, the pull request, a fixed
+    `reason` word and, where there is one, the queued `action` or the
+    merge-stack `job`. No error text is kept. A wait or failure that goes on
+    is recorded once an hour, and one that comes back after clearing up at
+    once.
+
     A successful read of this route is not itself recorded.
 
     Args:
@@ -269,6 +283,20 @@ def sync(
     same failure, with the same `code` and `errorKind`, is recorded once an
     hour at most.
 
+    An `automation` event is what was decided about an automation, by the
+    server or when you armed, cancelled or queued something, short of a
+    write to a forge (those are `forge_call` events). Its `subject` is
+    `auto_merge`, `queued_action` or `merge_stack` and its `code` what was
+    decided: `armed` or `cleared` (the auto-merge this app holds),
+    `skipped`, `postponed`, `waiting`, `failed` or `refused`, or what the
+    server couldn't save or do: `not_armed`, `not_cleared`, `not_queued`,
+    `not_rescheduled`, `not_recorded`, `not_advanced` or `not_ended`.
+    `attrs` names the forge, the repository, the pull request, a fixed
+    `reason` word and, where there is one, the queued `action` or the
+    merge-stack `job`. No error text is kept. A wait or failure that goes on
+    is recorded once an hour, and one that comes back after clearing up at
+    once.
+
     A successful read of this route is not itself recorded.
 
     Args:
@@ -356,6 +384,20 @@ async def asyncio_detailed(
     no forge or repository is named. The error's own text is left out. The
     same failure, with the same `code` and `errorKind`, is recorded once an
     hour at most.
+
+    An `automation` event is what was decided about an automation, by the
+    server or when you armed, cancelled or queued something, short of a
+    write to a forge (those are `forge_call` events). Its `subject` is
+    `auto_merge`, `queued_action` or `merge_stack` and its `code` what was
+    decided: `armed` or `cleared` (the auto-merge this app holds),
+    `skipped`, `postponed`, `waiting`, `failed` or `refused`, or what the
+    server couldn't save or do: `not_armed`, `not_cleared`, `not_queued`,
+    `not_rescheduled`, `not_recorded`, `not_advanced` or `not_ended`.
+    `attrs` names the forge, the repository, the pull request, a fixed
+    `reason` word and, where there is one, the queued `action` or the
+    merge-stack `job`. No error text is kept. A wait or failure that goes on
+    is recorded once an hour, and one that comes back after clearing up at
+    once.
 
     A successful read of this route is not itself recorded.
 
@@ -449,6 +491,20 @@ async def asyncio(
     no forge or repository is named. The error's own text is left out. The
     same failure, with the same `code` and `errorKind`, is recorded once an
     hour at most.
+
+    An `automation` event is what was decided about an automation, by the
+    server or when you armed, cancelled or queued something, short of a
+    write to a forge (those are `forge_call` events). Its `subject` is
+    `auto_merge`, `queued_action` or `merge_stack` and its `code` what was
+    decided: `armed` or `cleared` (the auto-merge this app holds),
+    `skipped`, `postponed`, `waiting`, `failed` or `refused`, or what the
+    server couldn't save or do: `not_armed`, `not_cleared`, `not_queued`,
+    `not_rescheduled`, `not_recorded`, `not_advanced` or `not_ended`.
+    `attrs` names the forge, the repository, the pull request, a fixed
+    `reason` word and, where there is one, the queued `action` or the
+    merge-stack `job`. No error text is kept. A wait or failure that goes on
+    is recorded once an hour, and one that comes back after clearing up at
+    once.
 
     A successful read of this route is not itself recorded.
 
