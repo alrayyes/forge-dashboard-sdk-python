@@ -1,5 +1,15 @@
 # Changelog
 
+## [27.0.10](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v27.0.9...v27.0.10) (2026-12-12)
+
+
+### Bug Fixes
+
+* bump httpx2 from 2.17.0 to 2.18.1 ([#913](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/913)) ([1357d78](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/1357d78e4b795dce4a53c47ae9398736ab2440b9))
+* bump mutmut from 3.9.0 to 3.10.0 ([#910](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/910)) ([c8c3ecb](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/c8c3ecb5ecf0f6ec14c0103281516d1afdb38add))
+* bump pyyaml from 6.0.3 to 6.0.4 ([#911](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/911)) ([c8f3400](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/c8f3400efb85a2bde2bc3265882bed0a7ef1462a))
+* bump types-pyyaml from 6.0.12.20250915 to 6.0.12.20261206 ([#912](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/912)) ([82c0091](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/82c00913ac8a3e19ac0d3cafdf59d6f919fa7b1e))
+
 ## [27.0.9](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v27.0.8...v27.0.9) (2026-12-11)
 
 
