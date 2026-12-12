@@ -65,6 +65,8 @@ class SettingsSummary:
             timezone (str):
             forgejo_o_auth_needs_sign_in (bool | Unset):
             github_o_auth_needs_sign_in (bool | Unset):
+            forgejo_sign_in_enabled (bool | Unset):
+            github_sign_in_enabled (bool | Unset):
      """
 
     github_username: str
@@ -92,6 +94,8 @@ class SettingsSummary:
     timezone: str
     forgejo_o_auth_needs_sign_in: bool | Unset = UNSET
     github_o_auth_needs_sign_in: bool | Unset = UNSET
+    forgejo_sign_in_enabled: bool | Unset = UNSET
+    github_sign_in_enabled: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -163,6 +167,10 @@ class SettingsSummary:
 
         github_o_auth_needs_sign_in = self.github_o_auth_needs_sign_in
 
+        forgejo_sign_in_enabled = self.forgejo_sign_in_enabled
+
+        github_sign_in_enabled = self.github_sign_in_enabled
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -195,6 +203,10 @@ class SettingsSummary:
             field_dict["forgejoOAuthNeedsSignIn"] = forgejo_o_auth_needs_sign_in
         if github_o_auth_needs_sign_in is not UNSET:
             field_dict["githubOAuthNeedsSignIn"] = github_o_auth_needs_sign_in
+        if forgejo_sign_in_enabled is not UNSET:
+            field_dict["forgejoSignInEnabled"] = forgejo_sign_in_enabled
+        if github_sign_in_enabled is not UNSET:
+            field_dict["githubSignInEnabled"] = github_sign_in_enabled
 
         return field_dict
 
@@ -271,6 +283,10 @@ class SettingsSummary:
 
         github_o_auth_needs_sign_in = d.pop("githubOAuthNeedsSignIn", UNSET)
 
+        forgejo_sign_in_enabled = d.pop("forgejoSignInEnabled", UNSET)
+
+        github_sign_in_enabled = d.pop("githubSignInEnabled", UNSET)
+
         settings_summary = cls(
             github_username=github_username,
             github_token_set=github_token_set,
@@ -297,6 +313,8 @@ class SettingsSummary:
             timezone=timezone,
             forgejo_o_auth_needs_sign_in=forgejo_o_auth_needs_sign_in,
             github_o_auth_needs_sign_in=github_o_auth_needs_sign_in,
+            forgejo_sign_in_enabled=forgejo_sign_in_enabled,
+            github_sign_in_enabled=github_sign_in_enabled,
         )
 
 
