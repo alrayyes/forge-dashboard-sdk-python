@@ -59,6 +59,15 @@ class MilestoneIssues:
                 null on the last page.
             more_url (None | str): The milestone's issue list on the forge, for the issues this page
                 doesn't hold. Null when nothing is cut off.
+            current (bool | Unset): Set only on a `cached=true` answer, when the server can vouch that
+                nothing has changed since the read: the repository's webhook was
+                working when the read began and has been since, and no delivery
+                about its issues, pull requests or milestones arrived since the read
+                began or in the few seconds before it. It has no age limit. A
+                renamed, recoloured or deleted label sends nothing about an issue,
+                so it shows at the next live read. A client may then skip the live
+                read. Absent means read live. Always absent on Forgejo and after a
+                restart.
             stale (DetailsStale | Unset): Set on a details answer when the forge couldn't be read just now and
                 the content is the last read, kept from before. The same for every
                 forge. A client shows the content with a "may be out of date" notice
@@ -75,6 +84,7 @@ class MilestoneIssues:
     pull_requests: MilestoneIssuesPullRequests
     next_cursor: None | str
     more_url: None | str
+    current: bool | Unset = UNSET
     stale: DetailsStale | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -115,6 +125,8 @@ class MilestoneIssues:
         more_url: None | str
         more_url = self.more_url
 
+        current = self.current
+
         stale: dict[str, Any] | Unset = UNSET
         if not isinstance(self.stale, Unset):
             stale = self.stale.to_dict()
@@ -134,6 +146,8 @@ class MilestoneIssues:
             "nextCursor": next_cursor,
             "moreUrl": more_url,
         })
+        if current is not UNSET:
+            field_dict["current"] = current
         if stale is not UNSET:
             field_dict["stale"] = stale
 
@@ -203,6 +217,8 @@ class MilestoneIssues:
         more_url = _parse_more_url(d.pop("moreUrl"))
 
 
+        current = d.pop("current", UNSET)
+
         _stale = d.pop("stale", UNSET)
         stale: DetailsStale | Unset
         if isinstance(_stale,  Unset):
@@ -224,6 +240,7 @@ class MilestoneIssues:
             pull_requests=pull_requests,
             next_cursor=next_cursor,
             more_url=more_url,
+            current=current,
             stale=stale,
         )
 

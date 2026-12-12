@@ -86,6 +86,8 @@ class RunEvent:
             final (bool | Unset): Set on the last event of a listing, so a client can draw
                 once the whole listing has arrived.
             error (str | Unset):
+            code (str | Unset): Goes with `error`, with the values `Error.code` has. Absent
+                for most failures.
      """
 
     kind: CheckSubjectKind
@@ -103,6 +105,7 @@ class RunEvent:
     gone: bool | Unset = UNSET
     final: bool | Unset = UNSET
     error: str | Unset = UNSET
+    code: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -155,6 +158,8 @@ class RunEvent:
 
         error = self.error
 
+        code = self.code
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -187,6 +192,8 @@ class RunEvent:
             field_dict["final"] = final
         if error is not UNSET:
             field_dict["error"] = error
+        if code is not UNSET:
+            field_dict["code"] = code
 
         return field_dict
 
@@ -263,6 +270,8 @@ class RunEvent:
 
         error = d.pop("error", UNSET)
 
+        code = d.pop("code", UNSET)
+
         run_event = cls(
             kind=kind,
             forge=forge,
@@ -279,6 +288,7 @@ class RunEvent:
             gone=gone,
             final=final,
             error=error,
+            code=code,
         )
 
 

@@ -47,8 +47,8 @@ class GitHubApp:
                 GitHub holds a permission the app gained later until an owner of
                 the installation accepts it, so `missingPermissions` can be empty
                 while one organization still lacks a permission. Empty for a
-                server app, and in the answer to a save, which does not read
-                installations.
+                server app without its key, and in the answer to a save, which
+                does not read installations.
             webhook (GitHubAppWebhook): `unmanaged`: the board was never asked to set it. `set`: it was
                 asked, and GitHub took the address and secret; `set` can now appear
                 on `GET`, for an app entered by hand as well as one the board

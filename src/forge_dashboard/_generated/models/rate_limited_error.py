@@ -33,6 +33,11 @@ class RateLimitedError:
             code (str | Unset): A stable name for the refusal, present where a client acts on it.
                 `passkey_required` means the session began with a forge sign-in,
                 which can't add a passkey or disconnect a forge.
+                `installation_permission` is a read a GitHub App installation
+                answered Not Found, because it has not accepted a permission the
+                board needs, or its permissions could not be read. `error` names
+                the account and, where known, each permission with what it needs
+                and has.
             resets_at (datetime.datetime | Unset): When the exhausted budget comes back. Absent when the forge didn't say,
                 and when it limited the request with budget still left (GitHub's secondary limit), since no reset time is known
                 then. On Forgejo it comes from the `Retry-After` header.

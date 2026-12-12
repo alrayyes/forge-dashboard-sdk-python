@@ -134,10 +134,14 @@ def sync_detailed(
 ) -> Response[Error | ServerEventPage]:
     """ What the server did, newest page first
 
-     The events the server keeps about itself: requests it answered and calls
-    it made to a forge. Live streams and calls agents made over MCP show as
-    requests; the `stream` and `mcp_call` types match nothing yet. A private
-    host is left out of `attrs`. A page holds the newest events that match, oldest first. Pass its
+     The events the server keeps about itself: requests it answered, calls it
+    made to a forge and tools agents called over MCP. Live streams show as
+    requests; the `stream` type matches nothing yet. An `mcp_call` event
+    names the tool as its `subject` (`unknown` for a name the server
+    doesn't serve), says `done`, `failed` or `refused` (no valid
+    credential) as its `code`, and never holds an argument or a result. A
+    private host is left out of `attrs`. A page holds the newest events that match, oldest first. Pass
+    its
     `nextBefore` as `before` for the page before it. Events are kept for a
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
@@ -193,10 +197,14 @@ def sync(
 ) -> Error | ServerEventPage | None:
     """ What the server did, newest page first
 
-     The events the server keeps about itself: requests it answered and calls
-    it made to a forge. Live streams and calls agents made over MCP show as
-    requests; the `stream` and `mcp_call` types match nothing yet. A private
-    host is left out of `attrs`. A page holds the newest events that match, oldest first. Pass its
+     The events the server keeps about itself: requests it answered, calls it
+    made to a forge and tools agents called over MCP. Live streams show as
+    requests; the `stream` type matches nothing yet. An `mcp_call` event
+    names the tool as its `subject` (`unknown` for a name the server
+    doesn't serve), says `done`, `failed` or `refused` (no valid
+    credential) as its `code`, and never holds an argument or a result. A
+    private host is left out of `attrs`. A page holds the newest events that match, oldest first. Pass
+    its
     `nextBefore` as `before` for the page before it. Events are kept for a
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
@@ -247,10 +255,14 @@ async def asyncio_detailed(
 ) -> Response[Error | ServerEventPage]:
     """ What the server did, newest page first
 
-     The events the server keeps about itself: requests it answered and calls
-    it made to a forge. Live streams and calls agents made over MCP show as
-    requests; the `stream` and `mcp_call` types match nothing yet. A private
-    host is left out of `attrs`. A page holds the newest events that match, oldest first. Pass its
+     The events the server keeps about itself: requests it answered, calls it
+    made to a forge and tools agents called over MCP. Live streams show as
+    requests; the `stream` type matches nothing yet. An `mcp_call` event
+    names the tool as its `subject` (`unknown` for a name the server
+    doesn't serve), says `done`, `failed` or `refused` (no valid
+    credential) as its `code`, and never holds an argument or a result. A
+    private host is left out of `attrs`. A page holds the newest events that match, oldest first. Pass
+    its
     `nextBefore` as `before` for the page before it. Events are kept for a
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
@@ -306,10 +318,14 @@ async def asyncio(
 ) -> Error | ServerEventPage | None:
     """ What the server did, newest page first
 
-     The events the server keeps about itself: requests it answered and calls
-    it made to a forge. Live streams and calls agents made over MCP show as
-    requests; the `stream` and `mcp_call` types match nothing yet. A private
-    host is left out of `attrs`. A page holds the newest events that match, oldest first. Pass its
+     The events the server keeps about itself: requests it answered, calls it
+    made to a forge and tools agents called over MCP. Live streams show as
+    requests; the `stream` type matches nothing yet. An `mcp_call` event
+    names the tool as its `subject` (`unknown` for a name the server
+    doesn't serve), says `done`, `failed` or `refused` (no valid
+    credential) as its `code`, and never holds an argument or a result. A
+    private host is left out of `attrs`. A page holds the newest events that match, oldest first. Pass
+    its
     `nextBefore` as `before` for the page before it. Events are kept for a
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
