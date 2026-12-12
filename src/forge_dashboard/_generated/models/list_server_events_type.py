@@ -5,6 +5,7 @@ class ListServerEventsType(StrEnum):
     MCP_CALL = "mcp_call"
     REQUEST = "request"
     STREAM = "stream"
+    WEBHOOK = "webhook"
 
     def __str__(self) -> str:
         return str(self.value)

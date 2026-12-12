@@ -35,7 +35,7 @@ class ServerEvent:
             type_ (ServerEventType):
             severity (ServerEventSeverity):
             subject (str | Unset): What the event was about: a route pattern, for a forge call one of ForgeCallSubject, for
-                an MCP call the tool's name, or `stream` for a live stream.
+                an MCP call the tool's name, `stream` for a live stream, or `delivery` for a webhook delivery.
             method (str | Unset):
             status (int | Unset):
             duration_ms (int | Unset):

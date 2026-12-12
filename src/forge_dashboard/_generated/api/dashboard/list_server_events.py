@@ -150,6 +150,18 @@ def sync_detailed(
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
 
+    A `webhook` event is one delivery a forge sent, with `delivery` as its
+    `subject` and as its `code` what became of it: `accepted`,
+    `ignored_no_dashboard`, `ignored_other_instance`, `unknown_token`,
+    `lookup_failed`, `unreadable`, `refused_signature` or `failed`. `attrs`
+    names the forge, the event, the delivery id, the repository of a kept
+    delivery and the request id. The repository is left out when the delivery
+    is for a GitHub App installation the account doesn't have. It holds no
+    payload, secret or signature. `method` and `status` say how the delivery
+    was answered, refused or not: it has no `request` event of its own. A
+    delivery that failed before it was recorded has a `request` event
+    instead.
+
     A successful read of this route is not itself recorded.
 
     Args:
@@ -217,6 +229,18 @@ def sync(
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
 
+    A `webhook` event is one delivery a forge sent, with `delivery` as its
+    `subject` and as its `code` what became of it: `accepted`,
+    `ignored_no_dashboard`, `ignored_other_instance`, `unknown_token`,
+    `lookup_failed`, `unreadable`, `refused_signature` or `failed`. `attrs`
+    names the forge, the event, the delivery id, the repository of a kept
+    delivery and the request id. The repository is left out when the delivery
+    is for a GitHub App installation the account doesn't have. It holds no
+    payload, secret or signature. `method` and `status` say how the delivery
+    was answered, refused or not: it has no `request` event of its own. A
+    delivery that failed before it was recorded has a `request` event
+    instead.
+
     A successful read of this route is not itself recorded.
 
     Args:
@@ -278,6 +302,18 @@ async def asyncio_detailed(
     `nextBefore` as `before` for the page before it. Events are kept for a
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
+
+    A `webhook` event is one delivery a forge sent, with `delivery` as its
+    `subject` and as its `code` what became of it: `accepted`,
+    `ignored_no_dashboard`, `ignored_other_instance`, `unknown_token`,
+    `lookup_failed`, `unreadable`, `refused_signature` or `failed`. `attrs`
+    names the forge, the event, the delivery id, the repository of a kept
+    delivery and the request id. The repository is left out when the delivery
+    is for a GitHub App installation the account doesn't have. It holds no
+    payload, secret or signature. `method` and `status` say how the delivery
+    was answered, refused or not: it has no `request` event of its own. A
+    delivery that failed before it was recorded has a `request` event
+    instead.
 
     A successful read of this route is not itself recorded.
 
@@ -345,6 +381,18 @@ async def asyncio(
     `nextBefore` as `before` for the page before it. Events are kept for a
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
+
+    A `webhook` event is one delivery a forge sent, with `delivery` as its
+    `subject` and as its `code` what became of it: `accepted`,
+    `ignored_no_dashboard`, `ignored_other_instance`, `unknown_token`,
+    `lookup_failed`, `unreadable`, `refused_signature` or `failed`. `attrs`
+    names the forge, the event, the delivery id, the repository of a kept
+    delivery and the request id. The repository is left out when the delivery
+    is for a GitHub App installation the account doesn't have. It holds no
+    payload, secret or signature. `method` and `status` say how the delivery
+    was answered, refused or not: it has no `request` event of its own. A
+    delivery that failed before it was recorded has a `request` event
+    instead.
 
     A successful read of this route is not itself recorded.
 
