@@ -384,7 +384,8 @@ class PullRequest:
             auto_update (AutoUpdate): Whether the dashboard brings this pull request's branch up to date by
                 itself: the pull request's own choice when it has one
                 (`POST /api/v1/pull-requests/auto-update`), else its repo's
-                auto-update setting. Always present.
+                auto-update setting. Auto-merge waiting on a behind branch also turns
+                it on. Always present.
             queued_only (bool | Unset): True when the pipeline is waiting for a runner and nothing has
                 started: `ci` reads `pending`, no check is running, every check that has
                 not finished is known to be queued (`checks.queued` equals
