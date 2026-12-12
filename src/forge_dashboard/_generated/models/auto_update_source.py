@@ -1,6 +1,7 @@
 from enum import StrEnum
 
 class AutoUpdateSource(StrEnum):
+    AUTOMERGE = "autoMerge"
     PULLREQUEST = "pullRequest"
     REPO = "repo"
 

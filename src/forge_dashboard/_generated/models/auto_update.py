@@ -27,13 +27,16 @@ class AutoUpdate:
     """ Whether the dashboard brings this pull request's branch up to date by
     itself: the pull request's own choice when it has one
     (`POST /api/v1/pull-requests/auto-update`), else its repo's
-    auto-update setting. Always present.
+    auto-update setting. Auto-merge waiting on a behind branch also turns
+    it on. Always present.
 
         Attributes:
             enabled (bool): What the background pass does with this pull request. Always
                 false when `unavailable` is set.
             source (AutoUpdateSource): `repo` when the pull request follows its repo's setting,
-                `pullRequest` when the user chose for this one.
+                `pullRequest` when the user chose for this one, `autoMerge` when
+                nothing else turned it on but auto-merge is waiting for the branch
+                to be up to date.
             unavailable (AutoUpdateUnavailable | None): Set when the pass skips this pull request however it is switched,
                 so a client shows the reason instead of a switch that does
                 nothing. Null otherwise.
