@@ -118,10 +118,13 @@ def sync_detailed(
     unknown as a no.
     `missingPermissions` lists each permission a saved app has less of
     than the board asks for, with the level it has (`none` or `read`).
+    The server's app is checked too when the server has its key. Its list
+    is read with its name, so it is kept as long as the name is.
     Optional ones (`workflows`, `vulnerability_alerts`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
-    checked: for the server's own app, or when GitHub could not be asked.
+    checked: the server has no key for its app, or GitHub could not be
+    asked.
     `webhook` says whether the board was asked to set the app's webhook, and whether that worked (see
     `GitHubApp.webhook`).
 
@@ -188,10 +191,13 @@ def sync(
     unknown as a no.
     `missingPermissions` lists each permission a saved app has less of
     than the board asks for, with the level it has (`none` or `read`).
+    The server's app is checked too when the server has its key. Its list
+    is read with its name, so it is kept as long as the name is.
     Optional ones (`workflows`, `vulnerability_alerts`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
-    checked: for the server's own app, or when GitHub could not be asked.
+    checked: the server has no key for its app, or GitHub could not be
+    asked.
     `webhook` says whether the board was asked to set the app's webhook, and whether that worked (see
     `GitHubApp.webhook`).
 
@@ -253,10 +259,13 @@ async def asyncio_detailed(
     unknown as a no.
     `missingPermissions` lists each permission a saved app has less of
     than the board asks for, with the level it has (`none` or `read`).
+    The server's app is checked too when the server has its key. Its list
+    is read with its name, so it is kept as long as the name is.
     Optional ones (`workflows`, `vulnerability_alerts`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
-    checked: for the server's own app, or when GitHub could not be asked.
+    checked: the server has no key for its app, or GitHub could not be
+    asked.
     `webhook` says whether the board was asked to set the app's webhook, and whether that worked (see
     `GitHubApp.webhook`).
 
@@ -323,10 +332,13 @@ async def asyncio(
     unknown as a no.
     `missingPermissions` lists each permission a saved app has less of
     than the board asks for, with the level it has (`none` or `read`).
+    The server's app is checked too when the server has its key. Its list
+    is read with its name, so it is kept as long as the name is.
     Optional ones (`workflows`, `vulnerability_alerts`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
-    checked: for the server's own app, or when GitHub could not be asked.
+    checked: the server has no key for its app, or GitHub could not be
+    asked.
     `webhook` says whether the board was asked to set the app's webhook, and whether that worked (see
     `GitHubApp.webhook`).
 
