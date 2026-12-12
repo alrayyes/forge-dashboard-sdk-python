@@ -177,7 +177,7 @@ class MainBranch:
                 started: `status` reads "running", no check is running, every check
                 that has not finished is known to be queued (`checks.queued` equals
                 `checks.waiting`, and is above 0), and none is held for approval or
-                ungradable. Checks that already finished may sit beside the queued
+                ungradable. Only skipped checks may sit beside the queued
                 ones. False when anything runs, when a workflow is held for
                 approval (`status` reads "awaiting_approval", or `checks.held` is above 0), and when the
                 forge does not say which waiting checks are queued, as with a
