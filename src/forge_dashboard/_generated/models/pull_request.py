@@ -328,8 +328,9 @@ class PullRequest:
                 there and a client shows the comment count without an open state.
             review_requested_from_me (bool): True when this open, non-draft pull request asks the signed-in
                 user to review it, matched without regard to case against the
-                username saved in Settings for its forge. False when no
-                username is saved for that forge. Always present.
+                connected GitHub account's login, else the username saved in
+                Settings for its forge. False when neither is known. Always
+                present.
             empty (bool): Whether merging this pull request would produce an empty
                 commit — its content already landed on the base branch some
                 other way. False whenever this service can't tell (the
