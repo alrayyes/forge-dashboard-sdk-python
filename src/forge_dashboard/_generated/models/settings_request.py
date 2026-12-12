@@ -69,6 +69,17 @@ class SettingsRequest:
             renovate_authors (list[str] | None | Unset): Replaces the saved list; an empty one clears it, and omitting the
                 property keeps it. Entries are trimmed; blanks and repeats
                 (ignoring case) are dropped.
+            bot_rebase_label (None | str | Unset): SettingsResponse.botRebaseLabel. It saves the same value as
+                renovateRebaseLabel, so a client can send back the whole object it
+                read with either one changed: of two different values, the one that
+                differs from what is saved wins. A 400 naming `botRebaseLabel`,
+                with nothing saved, only when both differ from what is saved and
+                from each other.
+            bot_authors (list[str] | None | Unset): SettingsResponse.botAuthors. It replaces the same list as
+                renovateAuthors, with the same trimming. Of two different lists,
+                compared once trimmed, the one that differs from what is saved
+                wins. A 400 naming `botAuthors`, with nothing saved, only when both
+                differ from what is saved and from each other.
             hide_dependency_dashboard (bool | None | Unset): Replaces the saved choice; omitting the property keeps it. See
                 SettingsResponse.hideDependencyDashboard.
             ignored_titles (list[str] | None | Unset): Replaces the saved list; an empty one clears it, and omitting the
@@ -89,6 +100,8 @@ class SettingsRequest:
     forgejo_username: None | str | Unset = UNSET
     renovate_rebase_label: None | str | Unset = UNSET
     renovate_authors: list[str] | None | Unset = UNSET
+    bot_rebase_label: None | str | Unset = UNSET
+    bot_authors: list[str] | None | Unset = UNSET
     hide_dependency_dashboard: bool | None | Unset = UNSET
     ignored_titles: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -156,6 +169,22 @@ class SettingsRequest:
         else:
             renovate_authors = self.renovate_authors
 
+        bot_rebase_label: None | str | Unset
+        if isinstance(self.bot_rebase_label, Unset):
+            bot_rebase_label = UNSET
+        else:
+            bot_rebase_label = self.bot_rebase_label
+
+        bot_authors: list[str] | None | Unset
+        if isinstance(self.bot_authors, Unset):
+            bot_authors = UNSET
+        elif isinstance(self.bot_authors, list):
+            bot_authors = self.bot_authors
+
+
+        else:
+            bot_authors = self.bot_authors
+
         hide_dependency_dashboard: bool | None | Unset
         if isinstance(self.hide_dependency_dashboard, Unset):
             hide_dependency_dashboard = UNSET
@@ -195,6 +224,10 @@ class SettingsRequest:
             field_dict["renovateRebaseLabel"] = renovate_rebase_label
         if renovate_authors is not UNSET:
             field_dict["renovateAuthors"] = renovate_authors
+        if bot_rebase_label is not UNSET:
+            field_dict["botRebaseLabel"] = bot_rebase_label
+        if bot_authors is not UNSET:
+            field_dict["botAuthors"] = bot_authors
         if hide_dependency_dashboard is not UNSET:
             field_dict["hideDependencyDashboard"] = hide_dependency_dashboard
         if ignored_titles is not UNSET:
@@ -305,6 +338,34 @@ class SettingsRequest:
         renovate_authors = _parse_renovate_authors(d.pop("renovateAuthors", UNSET))
 
 
+        def _parse_bot_rebase_label(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        bot_rebase_label = _parse_bot_rebase_label(d.pop("botRebaseLabel", UNSET))
+
+
+        def _parse_bot_authors(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                bot_authors_type_0 = cast(list[str], data)
+
+                return bot_authors_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        bot_authors = _parse_bot_authors(d.pop("botAuthors", UNSET))
+
+
         def _parse_hide_dependency_dashboard(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -343,6 +404,8 @@ class SettingsRequest:
             forgejo_username=forgejo_username,
             renovate_rebase_label=renovate_rebase_label,
             renovate_authors=renovate_authors,
+            bot_rebase_label=bot_rebase_label,
+            bot_authors=bot_authors,
             hide_dependency_dashboard=hide_dependency_dashboard,
             ignored_titles=ignored_titles,
         )
