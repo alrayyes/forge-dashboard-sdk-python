@@ -28,6 +28,8 @@ from .auto_merge_status import AutoMergeStatus
 from .auto_merge_status_state import AutoMergeStatusState
 from .auto_merged_pull_request import AutoMergedPullRequest
 from .auto_update import AutoUpdate
+from .auto_update_failure import AutoUpdateFailure
+from .auto_update_failure_code import AutoUpdateFailureCode
 from .auto_update_source import AutoUpdateSource
 from .auto_update_unavailable import AutoUpdateUnavailable
 from .auto_update_unavailable_code import AutoUpdateUnavailableCode
@@ -276,6 +278,8 @@ __all__ = (
     "AutoMergeStatus",
     "AutoMergeStatusState",
     "AutoUpdate",
+    "AutoUpdateFailure",
+    "AutoUpdateFailureCode",
     "AutoUpdateSource",
     "AutoUpdateUnavailable",
     "AutoUpdateUnavailableCode",

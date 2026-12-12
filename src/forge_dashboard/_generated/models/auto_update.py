@@ -9,9 +9,11 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.auto_update_source import AutoUpdateSource
+from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
+  from ..models.auto_update_failure import AutoUpdateFailure
   from ..models.auto_update_unavailable import AutoUpdateUnavailable
 
 
@@ -40,11 +42,13 @@ class AutoUpdate:
             unavailable (AutoUpdateUnavailable | None): Set when the pass skips this pull request however it is switched,
                 so a client shows the reason instead of a switch that does
                 nothing. Null otherwise.
+            failure (AutoUpdateFailure | Unset):
      """
 
     enabled: bool
     source: AutoUpdateSource
     unavailable: AutoUpdateUnavailable | None
+    failure: AutoUpdateFailure | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -52,6 +56,7 @@ class AutoUpdate:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.auto_update_failure import AutoUpdateFailure # noqa: PLC0415
         from ..models.auto_update_unavailable import AutoUpdateUnavailable # noqa: PLC0415
         enabled = self.enabled
 
@@ -63,6 +68,10 @@ class AutoUpdate:
         else:
             unavailable = self.unavailable
 
+        failure: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.failure, Unset):
+            failure = self.failure.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -71,6 +80,8 @@ class AutoUpdate:
             "source": source,
             "unavailable": unavailable,
         })
+        if failure is not UNSET:
+            field_dict["failure"] = failure
 
         return field_dict
 
@@ -78,6 +89,7 @@ class AutoUpdate:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.auto_update_failure import AutoUpdateFailure # noqa: PLC0415
         from ..models.auto_update_unavailable import AutoUpdateUnavailable # noqa: PLC0415
         d = dict(src_dict)
         enabled = d.pop("enabled")
@@ -105,10 +117,21 @@ class AutoUpdate:
         unavailable = _parse_unavailable(d.pop("unavailable"))
 
 
+        _failure = d.pop("failure", UNSET)
+        failure: AutoUpdateFailure | Unset
+        if isinstance(_failure,  Unset):
+            failure = UNSET
+        else:
+            failure = AutoUpdateFailure.from_dict(_failure)
+
+
+
+
         auto_update = cls(
             enabled=enabled,
             source=source,
             unavailable=unavailable,
+            failure=failure,
         )
 
 
