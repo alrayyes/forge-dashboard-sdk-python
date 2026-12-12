@@ -34,7 +34,8 @@ class ServerEvent:
             at (datetime.datetime): UTC, to the millisecond.
             type_ (ServerEventType):
             severity (ServerEventSeverity):
-            subject (str | Unset): What the event was about: a route pattern, or for a forge call one of ForgeCallSubject.
+            subject (str | Unset): What the event was about: a route pattern, for a forge call one of ForgeCallSubject, or
+                for an MCP call the tool's name.
             method (str | Unset):
             status (int | Unset):
             duration_ms (int | Unset):

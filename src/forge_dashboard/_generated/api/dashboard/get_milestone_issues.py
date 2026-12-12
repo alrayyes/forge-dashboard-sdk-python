@@ -157,7 +157,9 @@ def sync_detailed(
     The answer is saved with the other details. Reading follows
     GET /api/v1/issues/details: `cached=true` answers with the saved read
     or a 404, and a 429 or 502 from the forge answers 200 with the saved
-    read and `stale` set. Without a saved read those are errors.
+    read and `stale` set. Without a saved read those are errors. A
+    `cached=true` answer may carry `current`, which says the live read can
+    be skipped (see `MilestoneIssues.current`).
 
     Where `cached=true` finds nothing saved, a first-page read of `open` or
     `all` issues of a milestone the dashboard holds an open issue of is not
@@ -264,7 +266,9 @@ def sync(
     The answer is saved with the other details. Reading follows
     GET /api/v1/issues/details: `cached=true` answers with the saved read
     or a 404, and a 429 or 502 from the forge answers 200 with the saved
-    read and `stale` set. Without a saved read those are errors.
+    read and `stale` set. Without a saved read those are errors. A
+    `cached=true` answer may carry `current`, which says the live read can
+    be skipped (see `MilestoneIssues.current`).
 
     Where `cached=true` finds nothing saved, a first-page read of `open` or
     `all` issues of a milestone the dashboard holds an open issue of is not
@@ -366,7 +370,9 @@ async def asyncio_detailed(
     The answer is saved with the other details. Reading follows
     GET /api/v1/issues/details: `cached=true` answers with the saved read
     or a 404, and a 429 or 502 from the forge answers 200 with the saved
-    read and `stale` set. Without a saved read those are errors.
+    read and `stale` set. Without a saved read those are errors. A
+    `cached=true` answer may carry `current`, which says the live read can
+    be skipped (see `MilestoneIssues.current`).
 
     Where `cached=true` finds nothing saved, a first-page read of `open` or
     `all` issues of a milestone the dashboard holds an open issue of is not
@@ -473,7 +479,9 @@ async def asyncio(
     The answer is saved with the other details. Reading follows
     GET /api/v1/issues/details: `cached=true` answers with the saved read
     or a 404, and a 429 or 502 from the forge answers 200 with the saved
-    read and `stale` set. Without a saved read those are errors.
+    read and `stale` set. Without a saved read those are errors. A
+    `cached=true` answer may carry `current`, which says the live read can
+    be skipped (see `MilestoneIssues.current`).
 
     Where `cached=true` finds nothing saved, a first-page read of `open` or
     `all` issues of a milestone the dashboard holds an open issue of is not

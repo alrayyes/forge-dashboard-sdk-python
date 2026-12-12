@@ -58,11 +58,14 @@ class PullRequestDetails:
                 built from this, and drops the notice when a later read succeeds.
             current (bool | Unset): Set only on a `cached=true` answer, when the server can vouch that
                 nothing shown has changed since the read: no comment, review, label,
-                edit or state delivery named this item since the read began, the
-                read is under a minute old (a reaction sends no event) and the forge
-                sends those events as webhooks. A client may then skip the live
-                read. Absent means read live. Always absent on Forgejo and after a
-                restart.
+                edit or state delivery named this item since the read began or in
+                the few seconds before it, the read is under a minute old (a
+                reaction sends no event) and the repository's webhook sends those
+                events: the last refresh found it, switched on and subscribed to
+                them, when the read began and since. A hook since seen broken, or
+                created or repaired by the dashboard, withdraws earlier reads. A
+                client may then skip the live read. Absent means read live. Always
+                absent on Forgejo and after a restart.
      """
 
     description: DetailsBody
