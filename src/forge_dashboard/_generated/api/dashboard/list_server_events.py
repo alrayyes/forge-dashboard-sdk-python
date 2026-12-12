@@ -150,8 +150,8 @@ def sync_detailed(
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
 
-    A `webhook` event is one delivery a forge sent, with `delivery` as its
-    `subject` and as its `code` what became of it: `accepted`,
+    A `webhook` event with `delivery` as its `subject` is one delivery a
+    forge sent, and its `code` says what became of it: `accepted`,
     `ignored_no_dashboard`, `ignored_other_instance`, `unknown_token`,
     `lookup_failed`, `unreadable`, `refused_signature` or `failed`. `attrs`
     names the forge, the event, the delivery id, the repository of a kept
@@ -161,6 +161,16 @@ def sync_detailed(
     was answered, refused or not: it has no `request` event of its own. A
     delivery that failed before it was recorded has a `request` event
     instead.
+
+    A `webhook` event with `hook` as its `subject` is a repository's webhook
+    the server couldn't create or bring up to date on its own. Its `code`
+    is `unavailable` (the forge was rate limited, unreachable or failing,
+    so the server tries again), `refused` or `failed`. `attrs` names the
+    forge, the repository, the `operation` (`create`, `upgrade` or
+    `rewrite_secret`) and, when the forge gave one, the `errorKind`.
+    `status` is set when the forge itself failed. The error's own text is
+    left out. The same failure, with the same `code` and `errorKind`, is
+    recorded once an hour at most.
 
     A successful read of this route is not itself recorded.
 
@@ -229,8 +239,8 @@ def sync(
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
 
-    A `webhook` event is one delivery a forge sent, with `delivery` as its
-    `subject` and as its `code` what became of it: `accepted`,
+    A `webhook` event with `delivery` as its `subject` is one delivery a
+    forge sent, and its `code` says what became of it: `accepted`,
     `ignored_no_dashboard`, `ignored_other_instance`, `unknown_token`,
     `lookup_failed`, `unreadable`, `refused_signature` or `failed`. `attrs`
     names the forge, the event, the delivery id, the repository of a kept
@@ -240,6 +250,16 @@ def sync(
     was answered, refused or not: it has no `request` event of its own. A
     delivery that failed before it was recorded has a `request` event
     instead.
+
+    A `webhook` event with `hook` as its `subject` is a repository's webhook
+    the server couldn't create or bring up to date on its own. Its `code`
+    is `unavailable` (the forge was rate limited, unreachable or failing,
+    so the server tries again), `refused` or `failed`. `attrs` names the
+    forge, the repository, the `operation` (`create`, `upgrade` or
+    `rewrite_secret`) and, when the forge gave one, the `errorKind`.
+    `status` is set when the forge itself failed. The error's own text is
+    left out. The same failure, with the same `code` and `errorKind`, is
+    recorded once an hour at most.
 
     A successful read of this route is not itself recorded.
 
@@ -303,8 +323,8 @@ async def asyncio_detailed(
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
 
-    A `webhook` event is one delivery a forge sent, with `delivery` as its
-    `subject` and as its `code` what became of it: `accepted`,
+    A `webhook` event with `delivery` as its `subject` is one delivery a
+    forge sent, and its `code` says what became of it: `accepted`,
     `ignored_no_dashboard`, `ignored_other_instance`, `unknown_token`,
     `lookup_failed`, `unreadable`, `refused_signature` or `failed`. `attrs`
     names the forge, the event, the delivery id, the repository of a kept
@@ -314,6 +334,16 @@ async def asyncio_detailed(
     was answered, refused or not: it has no `request` event of its own. A
     delivery that failed before it was recorded has a `request` event
     instead.
+
+    A `webhook` event with `hook` as its `subject` is a repository's webhook
+    the server couldn't create or bring up to date on its own. Its `code`
+    is `unavailable` (the forge was rate limited, unreachable or failing,
+    so the server tries again), `refused` or `failed`. `attrs` names the
+    forge, the repository, the `operation` (`create`, `upgrade` or
+    `rewrite_secret`) and, when the forge gave one, the `errorKind`.
+    `status` is set when the forge itself failed. The error's own text is
+    left out. The same failure, with the same `code` and `errorKind`, is
+    recorded once an hour at most.
 
     A successful read of this route is not itself recorded.
 
@@ -382,8 +412,8 @@ async def asyncio(
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
 
-    A `webhook` event is one delivery a forge sent, with `delivery` as its
-    `subject` and as its `code` what became of it: `accepted`,
+    A `webhook` event with `delivery` as its `subject` is one delivery a
+    forge sent, and its `code` says what became of it: `accepted`,
     `ignored_no_dashboard`, `ignored_other_instance`, `unknown_token`,
     `lookup_failed`, `unreadable`, `refused_signature` or `failed`. `attrs`
     names the forge, the event, the delivery id, the repository of a kept
@@ -393,6 +423,16 @@ async def asyncio(
     was answered, refused or not: it has no `request` event of its own. A
     delivery that failed before it was recorded has a `request` event
     instead.
+
+    A `webhook` event with `hook` as its `subject` is a repository's webhook
+    the server couldn't create or bring up to date on its own. Its `code`
+    is `unavailable` (the forge was rate limited, unreachable or failing,
+    so the server tries again), `refused` or `failed`. `attrs` names the
+    forge, the repository, the `operation` (`create`, `upgrade` or
+    `rewrite_secret`) and, when the forge gave one, the `errorKind`.
+    `status` is set when the forge itself failed. The error's own text is
+    left out. The same failure, with the same `code` and `errorKind`, is
+    recorded once an hour at most.
 
     A successful read of this route is not itself recorded.
 
