@@ -114,6 +114,10 @@ class SettingsResponse:
                 failing: those say nothing about the link. Cleared by a new sign-in
                 or a disconnect.
             github_o_auth_needs_sign_in (bool | Unset): `forgejoOAuthNeedsSignIn` for the linked GitHub account.
+            forgejo_sign_in_enabled (bool | Unset): True when the owner allowed the linked Forgejo account to sign in to
+                the dashboard (`PUT /api/v1/connections/{forge}/sign-in`). Absent
+                otherwise: off is the default for every new link.
+            github_sign_in_enabled (bool | Unset): `forgejoSignInEnabled` for the linked GitHub account.
             timezone (str | Unset): The signed-in user's own time zone as an IANA name such as
                 `Europe/Amsterdam`. Empty means the browser's own zone. Set only
                 from Settings (PUT /api/v1/settings/timezone); every other page reads
@@ -153,6 +157,8 @@ class SettingsResponse:
     ignored_title_counts: list[int | None]
     forgejo_o_auth_needs_sign_in: bool | Unset = UNSET
     github_o_auth_needs_sign_in: bool | Unset = UNSET
+    forgejo_sign_in_enabled: bool | Unset = UNSET
+    github_sign_in_enabled: bool | Unset = UNSET
     timezone: str | Unset = UNSET
     hide_dependency_dashboard: bool | Unset = UNSET
     ignored_titles: list[str] | Unset = UNSET
@@ -217,6 +223,10 @@ class SettingsResponse:
 
         github_o_auth_needs_sign_in = self.github_o_auth_needs_sign_in
 
+        forgejo_sign_in_enabled = self.forgejo_sign_in_enabled
+
+        github_sign_in_enabled = self.github_sign_in_enabled
+
         timezone = self.timezone
 
         hide_dependency_dashboard = self.hide_dependency_dashboard
@@ -255,6 +265,10 @@ class SettingsResponse:
             field_dict["forgejoOAuthNeedsSignIn"] = forgejo_o_auth_needs_sign_in
         if github_o_auth_needs_sign_in is not UNSET:
             field_dict["githubOAuthNeedsSignIn"] = github_o_auth_needs_sign_in
+        if forgejo_sign_in_enabled is not UNSET:
+            field_dict["forgejoSignInEnabled"] = forgejo_sign_in_enabled
+        if github_sign_in_enabled is not UNSET:
+            field_dict["githubSignInEnabled"] = github_sign_in_enabled
         if timezone is not UNSET:
             field_dict["timezone"] = timezone
         if hide_dependency_dashboard is not UNSET:
@@ -328,6 +342,10 @@ class SettingsResponse:
 
         github_o_auth_needs_sign_in = d.pop("githubOAuthNeedsSignIn", UNSET)
 
+        forgejo_sign_in_enabled = d.pop("forgejoSignInEnabled", UNSET)
+
+        github_sign_in_enabled = d.pop("githubSignInEnabled", UNSET)
+
         timezone = d.pop("timezone", UNSET)
 
         hide_dependency_dashboard = d.pop("hideDependencyDashboard", UNSET)
@@ -357,6 +375,8 @@ class SettingsResponse:
             ignored_title_counts=ignored_title_counts,
             forgejo_o_auth_needs_sign_in=forgejo_o_auth_needs_sign_in,
             github_o_auth_needs_sign_in=github_o_auth_needs_sign_in,
+            forgejo_sign_in_enabled=forgejo_sign_in_enabled,
+            github_sign_in_enabled=github_sign_in_enabled,
             timezone=timezone,
             hide_dependency_dashboard=hide_dependency_dashboard,
             ignored_titles=ignored_titles,
