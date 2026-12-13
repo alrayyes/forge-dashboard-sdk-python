@@ -130,7 +130,7 @@ def sync_detailed(
     nothing else in the body changes), which takes back the rebase
     that ticking it asked for. Renovate looks at the box on its next
     run, so a rebase it has already started is not stopped. The
-    pull request offers it as a `cancel_renovate_rebase` entry in
+    pull request offers it as a `cancel_bot_rebase` entry in
     `allowedActions`, which it does while the box is ticked. A request
     made with the rebase label has no checkbox, so it has no cancel.
 
@@ -174,7 +174,7 @@ def sync(
     nothing else in the body changes), which takes back the rebase
     that ticking it asked for. Renovate looks at the box on its next
     run, so a rebase it has already started is not stopped. The
-    pull request offers it as a `cancel_renovate_rebase` entry in
+    pull request offers it as a `cancel_bot_rebase` entry in
     `allowedActions`, which it does while the box is ticked. A request
     made with the rebase label has no checkbox, so it has no cancel.
 
@@ -213,7 +213,7 @@ async def asyncio_detailed(
     nothing else in the body changes), which takes back the rebase
     that ticking it asked for. Renovate looks at the box on its next
     run, so a rebase it has already started is not stopped. The
-    pull request offers it as a `cancel_renovate_rebase` entry in
+    pull request offers it as a `cancel_bot_rebase` entry in
     `allowedActions`, which it does while the box is ticked. A request
     made with the rebase label has no checkbox, so it has no cancel.
 
@@ -257,7 +257,7 @@ async def asyncio(
     nothing else in the body changes), which takes back the rebase
     that ticking it asked for. Renovate looks at the box on its next
     run, so a rebase it has already started is not stopped. The
-    pull request offers it as a `cancel_renovate_rebase` entry in
+    pull request offers it as a `cancel_bot_rebase` entry in
     `allowedActions`, which it does while the box is ticked. A request
     made with the rebase label has no checkbox, so it has no cancel.
 

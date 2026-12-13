@@ -32,7 +32,8 @@ class QueuedAction:
 
         Attributes:
             id (str): Opaque. What DELETE /api/v1/queued-actions/{id} takes.
-            action (QueuedActionAction):
+            action (QueuedActionAction): `bot_rebase` is the rebase of whichever bot opened the pull
+                request.
             forge (Forge):
             full_name (str): "owner/repo".
             number (int):
