@@ -20,17 +20,21 @@ T = TypeVar("T", bound="NavPullRequestCount")
 
 @_attrs_define
 class NavPullRequestCount:
-    """ The numbers for one group of pull requests. `running`, `failed`,
+    """ The numbers for one group of pull requests. `running`, `queued`,
+    `failed`,
     `passed`, `cancelled`, `noChecks` and `awaitingApproval` split `total`:
     each pull request is in exactly one of them, so they add up to it.
     `behindBase` and `inConflict` are not parts of `total`. They are facts
     about the same pull requests, so a client can mark the group that holds
     one. A draft, a hidden pull request and an empty one (behind only) are
-    counted nowhere. All nine are always present.
+    counted nowhere. All ten are always present.
 
         Attributes:
             total (int): How many pull requests are in the group.
-            running (int): How many of them have CI that is still pending.
+            running (int): How many of them have CI that is still pending, leaving out the
+                ones counted in `queued`.
+            queued (int): How many of them have pending CI whose checks all wait for a
+                runner (`queuedOnly`).
             failed (int): How many of them have failing CI. A pull request whose only
                 failure is workflow runs held until someone approves them
                 (`awaitingWorkflowApproval`) is counted in `total` and not here,
@@ -56,6 +60,7 @@ class NavPullRequestCount:
 
     total: int
     running: int
+    queued: int
     failed: int
     passed: int
     cancelled: int
@@ -73,6 +78,8 @@ class NavPullRequestCount:
         total = self.total
 
         running = self.running
+
+        queued = self.queued
 
         failed = self.failed
 
@@ -94,6 +101,7 @@ class NavPullRequestCount:
         field_dict.update({
             "total": total,
             "running": running,
+            "queued": queued,
             "failed": failed,
             "passed": passed,
             "cancelled": cancelled,
@@ -114,6 +122,8 @@ class NavPullRequestCount:
 
         running = d.pop("running")
 
+        queued = d.pop("queued")
+
         failed = d.pop("failed")
 
         passed = d.pop("passed")
@@ -131,6 +141,7 @@ class NavPullRequestCount:
         nav_pull_request_count = cls(
             total=total,
             running=running,
+            queued=queued,
             failed=failed,
             passed=passed,
             cancelled=cancelled,

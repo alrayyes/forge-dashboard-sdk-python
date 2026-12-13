@@ -31,27 +31,30 @@ class CountsByKind:
     nothing. Main branches aren't counted: a client counts the rows.
 
         Attributes:
-            regular (NavPullRequestCount): The numbers for one group of pull requests. `running`, `failed`,
+            regular (NavPullRequestCount): The numbers for one group of pull requests. `running`, `queued`,
+                `failed`,
                 `passed`, `cancelled`, `noChecks` and `awaitingApproval` split `total`:
                 each pull request is in exactly one of them, so they add up to it.
                 `behindBase` and `inConflict` are not parts of `total`. They are facts
                 about the same pull requests, so a client can mark the group that holds
                 one. A draft, a hidden pull request and an empty one (behind only) are
-                counted nowhere. All nine are always present.
-            dependency (NavPullRequestCount): The numbers for one group of pull requests. `running`, `failed`,
+                counted nowhere. All ten are always present.
+            dependency (NavPullRequestCount): The numbers for one group of pull requests. `running`, `queued`,
+                `failed`,
                 `passed`, `cancelled`, `noChecks` and `awaitingApproval` split `total`:
                 each pull request is in exactly one of them, so they add up to it.
                 `behindBase` and `inConflict` are not parts of `total`. They are facts
                 about the same pull requests, so a client can mark the group that holds
                 one. A draft, a hidden pull request and an empty one (behind only) are
-                counted nowhere. All nine are always present.
-            release (NavPullRequestCount): The numbers for one group of pull requests. `running`, `failed`,
+                counted nowhere. All ten are always present.
+            release (NavPullRequestCount): The numbers for one group of pull requests. `running`, `queued`,
+                `failed`,
                 `passed`, `cancelled`, `noChecks` and `awaitingApproval` split `total`:
                 each pull request is in exactly one of them, so they add up to it.
                 `behindBase` and `inConflict` are not parts of `total`. They are facts
                 about the same pull requests, so a client can mark the group that holds
                 one. A draft, a hidden pull request and an empty one (behind only) are
-                counted nowhere. All nine are always present.
+                counted nowhere. All ten are always present.
             issues (NavIssueCount):
      """
 
