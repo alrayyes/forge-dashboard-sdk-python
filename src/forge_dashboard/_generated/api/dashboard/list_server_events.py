@@ -22,6 +22,8 @@ def _get_kwargs(
     *,
     type_: ListServerEventsType | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
+    repo: str | Unset = UNSET,
+    number: int | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
     until: datetime.datetime | Unset = UNSET,
@@ -47,6 +49,10 @@ def _get_kwargs(
 
 
     params["subject"] = json_subject
+
+    params["repo"] = repo
+
+    params["number"] = number
 
     json_min_severity: str | Unset = UNSET
     if not isinstance(min_severity, Unset):
@@ -125,6 +131,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     type_: ListServerEventsType | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
+    repo: str | Unset = UNSET,
+    number: int | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
     until: datetime.datetime | Unset = UNSET,
@@ -171,7 +179,8 @@ def sync_detailed(
     `ignored_no_dashboard`, `ignored_other_instance`, `unknown_token`,
     `lookup_failed`, `unreadable`, `refused_signature` or `failed`. `attrs`
     names the forge, the event, the delivery id, the repository of a kept
-    delivery and the request id. The repository is left out when the delivery
+    delivery, its pull request when it has one, and the request id. The
+    repository and pull request are left out when the delivery
     is for a GitHub App installation the account doesn't have. It holds no
     payload, secret or signature. `method` and `status` say how the delivery
     was answered, refused or not: it has no `request` event of its own. A
@@ -221,11 +230,27 @@ def sync_detailed(
     is recorded once an hour, and one that comes back after clearing up at
     once.
 
+    A `request` event is one request the server answered, with the route
+    pattern as its `subject`, never the path or query. When somebody signed
+    in asked about a repository, `attrs.repo` names it, with `attrs.forge`
+    and, on a pull request or issue route, `attrs.number`. An MCP call's
+    arguments are never read into an event.
+
+    `repo` keeps the events whose `attrs.repo` is that repository: webhook
+    deliveries and hook failures, forge calls, requests, automations and
+    scheduled merges. It has to be the whole `owner/repo`; part of a name
+    matches nothing. ASCII case is ignored, as both forges ignore it in
+    names. A repository of the same name on both forges matches both, and
+    `attrs.forge` tells them apart. `number` narrows that to the events
+    naming one pull request or issue, so it leaves out those that name none.
+
     A successful read of this route is not itself recorded.
 
     Args:
         type_ (ListServerEventsType | Unset):
         subject (list[str] | Unset):
+        repo (str | Unset):
+        number (int | Unset):
         min_severity (ListServerEventsMinSeverity | Unset):
         since (datetime.datetime | Unset):
         until (datetime.datetime | Unset):
@@ -244,6 +269,8 @@ def sync_detailed(
     kwargs = _get_kwargs(
         type_=type_,
 subject=subject,
+repo=repo,
+number=number,
 min_severity=min_severity,
 since=since,
 until=until,
@@ -263,6 +290,8 @@ def sync(
     client: AuthenticatedClient,
     type_: ListServerEventsType | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
+    repo: str | Unset = UNSET,
+    number: int | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
     until: datetime.datetime | Unset = UNSET,
@@ -309,7 +338,8 @@ def sync(
     `ignored_no_dashboard`, `ignored_other_instance`, `unknown_token`,
     `lookup_failed`, `unreadable`, `refused_signature` or `failed`. `attrs`
     names the forge, the event, the delivery id, the repository of a kept
-    delivery and the request id. The repository is left out when the delivery
+    delivery, its pull request when it has one, and the request id. The
+    repository and pull request are left out when the delivery
     is for a GitHub App installation the account doesn't have. It holds no
     payload, secret or signature. `method` and `status` say how the delivery
     was answered, refused or not: it has no `request` event of its own. A
@@ -359,11 +389,27 @@ def sync(
     is recorded once an hour, and one that comes back after clearing up at
     once.
 
+    A `request` event is one request the server answered, with the route
+    pattern as its `subject`, never the path or query. When somebody signed
+    in asked about a repository, `attrs.repo` names it, with `attrs.forge`
+    and, on a pull request or issue route, `attrs.number`. An MCP call's
+    arguments are never read into an event.
+
+    `repo` keeps the events whose `attrs.repo` is that repository: webhook
+    deliveries and hook failures, forge calls, requests, automations and
+    scheduled merges. It has to be the whole `owner/repo`; part of a name
+    matches nothing. ASCII case is ignored, as both forges ignore it in
+    names. A repository of the same name on both forges matches both, and
+    `attrs.forge` tells them apart. `number` narrows that to the events
+    naming one pull request or issue, so it leaves out those that name none.
+
     A successful read of this route is not itself recorded.
 
     Args:
         type_ (ListServerEventsType | Unset):
         subject (list[str] | Unset):
+        repo (str | Unset):
+        number (int | Unset):
         min_severity (ListServerEventsMinSeverity | Unset):
         since (datetime.datetime | Unset):
         until (datetime.datetime | Unset):
@@ -383,6 +429,8 @@ def sync(
         client=client,
 type_=type_,
 subject=subject,
+repo=repo,
+number=number,
 min_severity=min_severity,
 since=since,
 until=until,
@@ -396,6 +444,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     type_: ListServerEventsType | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
+    repo: str | Unset = UNSET,
+    number: int | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
     until: datetime.datetime | Unset = UNSET,
@@ -442,7 +492,8 @@ async def asyncio_detailed(
     `ignored_no_dashboard`, `ignored_other_instance`, `unknown_token`,
     `lookup_failed`, `unreadable`, `refused_signature` or `failed`. `attrs`
     names the forge, the event, the delivery id, the repository of a kept
-    delivery and the request id. The repository is left out when the delivery
+    delivery, its pull request when it has one, and the request id. The
+    repository and pull request are left out when the delivery
     is for a GitHub App installation the account doesn't have. It holds no
     payload, secret or signature. `method` and `status` say how the delivery
     was answered, refused or not: it has no `request` event of its own. A
@@ -492,11 +543,27 @@ async def asyncio_detailed(
     is recorded once an hour, and one that comes back after clearing up at
     once.
 
+    A `request` event is one request the server answered, with the route
+    pattern as its `subject`, never the path or query. When somebody signed
+    in asked about a repository, `attrs.repo` names it, with `attrs.forge`
+    and, on a pull request or issue route, `attrs.number`. An MCP call's
+    arguments are never read into an event.
+
+    `repo` keeps the events whose `attrs.repo` is that repository: webhook
+    deliveries and hook failures, forge calls, requests, automations and
+    scheduled merges. It has to be the whole `owner/repo`; part of a name
+    matches nothing. ASCII case is ignored, as both forges ignore it in
+    names. A repository of the same name on both forges matches both, and
+    `attrs.forge` tells them apart. `number` narrows that to the events
+    naming one pull request or issue, so it leaves out those that name none.
+
     A successful read of this route is not itself recorded.
 
     Args:
         type_ (ListServerEventsType | Unset):
         subject (list[str] | Unset):
+        repo (str | Unset):
+        number (int | Unset):
         min_severity (ListServerEventsMinSeverity | Unset):
         since (datetime.datetime | Unset):
         until (datetime.datetime | Unset):
@@ -515,6 +582,8 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         type_=type_,
 subject=subject,
+repo=repo,
+number=number,
 min_severity=min_severity,
 since=since,
 until=until,
@@ -534,6 +603,8 @@ async def asyncio(
     client: AuthenticatedClient,
     type_: ListServerEventsType | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
+    repo: str | Unset = UNSET,
+    number: int | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
     until: datetime.datetime | Unset = UNSET,
@@ -580,7 +651,8 @@ async def asyncio(
     `ignored_no_dashboard`, `ignored_other_instance`, `unknown_token`,
     `lookup_failed`, `unreadable`, `refused_signature` or `failed`. `attrs`
     names the forge, the event, the delivery id, the repository of a kept
-    delivery and the request id. The repository is left out when the delivery
+    delivery, its pull request when it has one, and the request id. The
+    repository and pull request are left out when the delivery
     is for a GitHub App installation the account doesn't have. It holds no
     payload, secret or signature. `method` and `status` say how the delivery
     was answered, refused or not: it has no `request` event of its own. A
@@ -630,11 +702,27 @@ async def asyncio(
     is recorded once an hour, and one that comes back after clearing up at
     once.
 
+    A `request` event is one request the server answered, with the route
+    pattern as its `subject`, never the path or query. When somebody signed
+    in asked about a repository, `attrs.repo` names it, with `attrs.forge`
+    and, on a pull request or issue route, `attrs.number`. An MCP call's
+    arguments are never read into an event.
+
+    `repo` keeps the events whose `attrs.repo` is that repository: webhook
+    deliveries and hook failures, forge calls, requests, automations and
+    scheduled merges. It has to be the whole `owner/repo`; part of a name
+    matches nothing. ASCII case is ignored, as both forges ignore it in
+    names. A repository of the same name on both forges matches both, and
+    `attrs.forge` tells them apart. `number` narrows that to the events
+    naming one pull request or issue, so it leaves out those that name none.
+
     A successful read of this route is not itself recorded.
 
     Args:
         type_ (ListServerEventsType | Unset):
         subject (list[str] | Unset):
+        repo (str | Unset):
+        number (int | Unset):
         min_severity (ListServerEventsMinSeverity | Unset):
         since (datetime.datetime | Unset):
         until (datetime.datetime | Unset):
@@ -654,6 +742,8 @@ async def asyncio(
         client=client,
 type_=type_,
 subject=subject,
+repo=repo,
+number=number,
 min_severity=min_severity,
 since=since,
 until=until,
