@@ -148,8 +148,8 @@ class ForgeHealth:
             blocks (list[ForgeHealthBlocksItem] | Unset): What this forge's credential can't do, whether or not a pull
                 request is on the board. `dependabot_unavailable` is listed when a "@dependabot" comment sent through the
                 credential would be refused (a GitHub App with no personal access token saved), with the same `message` as the
-                block on a pull request's `dependabot_rebase` and `dependabot_recreate`. Each host carries its own, and it
-                reflects the credential, not whether the forge answered. Omitted when there is none.
+                block on a Dependabot pull request's `bot_rebase` and `bot_recreate`. Each host carries its own, and it reflects
+                the credential, not whether the forge answered. Omitted when there is none.
             provider_status (ProviderStatus | Unset):
             failed_installations (list[FailedInstallation] | Unset): The GitHub App installations that did not answer this
                 refresh while the forge itself did (reachable is true). Each one's pull requests and issues keep the last rows

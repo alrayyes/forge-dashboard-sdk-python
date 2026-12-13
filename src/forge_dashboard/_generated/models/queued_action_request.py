@@ -27,9 +27,9 @@ class QueuedActionRequest:
         Attributes:
             action (QueuedActionRequestAction): What to run at the reset. `bot_rebase` asks whichever bot opened
                 the pull request to rebase it, so the caller doesn't have to know
-                which one that is: the queued item carries that bot's own
-                `dependabot_rebase` or `renovate_rebase`. Merge, Close and the
-                rest answer 400.
+                which one that is. `dependabot_rebase` and `renovate_rebase` are
+                older names for it, still accepted; the queued item answers
+                `bot_rebase` for all three. Merge, Close and the rest answer 400.
             forge (Forge):
             full_name (str): "owner/repo", matching a Repo.fullName from GET /api/v1/dashboard.
             number (int): Matching a PullRequest.number from GET /api/v1/dashboard.

@@ -30,6 +30,11 @@ class AllowedAction:
                 A client should treat a value it doesn't know as an action it
                 can't offer, not as an error. Declared with `x-extensible-enum`
                 so adding a value is a minor SDK release.
+
+                The bot values don't name the bot. `bot_recreate` is offered only
+                on a Dependabot pull request, and always beside its `bot_rebase`
+                while Dependabot can take a command, so a client that has to say
+                which bot it is reads that entry.
             primary (bool | Unset): True on the one action a client draws as the pull request's main
                 button, and absent on every other entry. At most one entry in the
                 list has it, never a blocked one, and a pull request can have none.
@@ -39,7 +44,7 @@ class AllowedAction:
                 `close` for an empty pull request; `merge` when Merge is offered
                 and not blocked, unless the CI is failing (Merge is then only open
                 because the failing checks aren't required, and `rerun_checks`
-                is primary instead); `update_branch`, or `renovate_rebase` or `dependabot_rebase`
+                is primary instead); `update_branch`, or `bot_rebase`
                 for a bot pull request, when being behind the base branch is what
                 holds Merge back. A bot pull request that is behind also has its
                 rebase here whatever else holds Merge back (checks running or
@@ -49,7 +54,7 @@ class AllowedAction:
                 and the checks aren't running, Merge gives the approval as its
                 reason. If the pull request is also behind (and not stacked, a
                 draft or empty), `update_branch`, the bot rebases and
-                `dependabot_recreate` are listed blocked with the same code and
+                `bot_recreate` are listed blocked with the same code and
                 message and a `next` of their own, so none is primary and a client
                 draws each locked with the reason. `rerun_checks` when checks
                 are failing and nothing above applies, unless the pull request
@@ -63,8 +68,8 @@ class AllowedAction:
                 `merge` entry at all: see `status`.
                 A request that is already waiting is never listed blocked. While
                 Renovate's rebase checkbox in the pull request description is
-                ticked, whether from this app or on the forge, `renovate_rebase`
-                is absent and `cancel_renovate_rebase` is listed instead. A
+                ticked, whether from this app or on the forge, `bot_rebase`
+                is absent and `cancel_bot_rebase` is listed instead. A
                 Renovate rebase asked for through this app with no checkbox
                 behind it, and a Dependabot rebase or recreate that is pending,
                 list neither request nor cancel: Dependabot has no command to

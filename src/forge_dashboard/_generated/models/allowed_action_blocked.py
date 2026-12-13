@@ -29,8 +29,8 @@ class AllowedActionBlocked:
     `merge` entry at all: see `status`.
     A request that is already waiting is never listed blocked. While
     Renovate's rebase checkbox in the pull request description is
-    ticked, whether from this app or on the forge, `renovate_rebase`
-    is absent and `cancel_renovate_rebase` is listed instead. A
+    ticked, whether from this app or on the forge, `bot_rebase`
+    is absent and `cancel_bot_rebase` is listed instead. A
     Renovate rebase asked for through this app with no checkbox
     behind it, and a Dependabot rebase or recreate that is pending,
     list neither request nor cancel: Dependabot has no command to
@@ -44,7 +44,7 @@ class AllowedActionBlocked:
 
                 Two codes say the forge itself would refuse the action, whatever
                 the pull request's state. `dependabot_unavailable` is on
-                `dependabot_rebase` and `dependabot_recreate` when the forge's
+                a Dependabot pull request's `bot_rebase` and `bot_recreate` when the forge's
                 credential can't send Dependabot commands (a GitHub App with no
                 personal access token saved), and `rerun_unsupported` is on
                 `rerun_checks` when the forge has no rerun route (a Forgejo
