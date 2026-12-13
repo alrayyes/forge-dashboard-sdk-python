@@ -111,6 +111,8 @@ from .installation_show_request import InstallationShowRequest
 from .installation_show_response import InstallationShowResponse
 from .issue import Issue
 from .issue_action_request import IssueActionRequest
+from .issue_close_request import IssueCloseRequest
+from .issue_close_request_reason import IssueCloseRequestReason
 from .issue_comment_request import IssueCommentRequest
 from .issue_details import IssueDetails
 from .issue_details_kind import IssueDetailsKind
@@ -364,6 +366,8 @@ __all__ = (
     "InstallationShowResponse",
     "Issue",
     "IssueActionRequest",
+    "IssueCloseRequest",
+    "IssueCloseRequestReason",
     "IssueCommentRequest",
     "IssueDetails",
     "IssueDetailsKind",

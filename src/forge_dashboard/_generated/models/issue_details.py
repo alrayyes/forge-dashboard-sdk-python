@@ -42,6 +42,10 @@ class IssueDetails:
             state (IssueDetailsState): Whether the forge has the issue open or closed right now. The
                 dialog draws its status from this, so an issue closed or reopened
                 while the dialog is open shows the change.
+            close_reason_supported (bool): Whether closing this issue can record a `reason` (`completed` or
+                `not_planned`, see `POST /api/v1/issues/close`). False when the
+                forge has no such thing, and always false when `kind` is
+                `pullRequest`.
             description (DetailsBody): A pull request's description, or the release notes of a release pull request.
             comments (list[DetailsComment]): The conversation, oldest first, at most the first 50.
             comment_count (int): How many comments the forge has on the issue.
@@ -88,6 +92,7 @@ class IssueDetails:
 
     kind: IssueDetailsKind
     state: IssueDetailsState
+    close_reason_supported: bool
     description: DetailsBody
     comments: list[DetailsComment]
     comment_count: int
@@ -112,6 +117,8 @@ class IssueDetails:
         kind = self.kind.value
 
         state = self.state.value
+
+        close_reason_supported = self.close_reason_supported
 
         description = self.description.to_dict()
 
@@ -153,6 +160,7 @@ class IssueDetails:
         field_dict.update({
             "kind": kind,
             "state": state,
+            "closeReasonSupported": close_reason_supported,
             "description": description,
             "comments": comments,
             "commentCount": comment_count,
@@ -189,6 +197,8 @@ class IssueDetails:
 
 
 
+
+        close_reason_supported = d.pop("closeReasonSupported")
 
         description = DetailsBody.from_dict(d.pop("description"))
 
@@ -254,6 +264,7 @@ class IssueDetails:
         issue_details = cls(
             kind=kind,
             state=state,
+            close_reason_supported=close_reason_supported,
             description=description,
             comments=comments,
             comment_count=comment_count,
