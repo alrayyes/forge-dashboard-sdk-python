@@ -150,6 +150,22 @@ def sync_detailed(
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
 
+    A `system` event has `server` as its `subject`, and `attrs.version` is
+    the build. Its `code` is `starting`, then `stopped` or `failed` when the
+    server's run ends, with how long it ran as `durationMs`. A process that
+    is killed records no end, so two `starting` events in a row mean that.
+
+    A `degraded` event is a part of a dashboard answer the server went
+    without, and the answer itself still succeeded. Its `subject` is
+    `webhook_deliveries`, `ignored_repos`, `auto_update_branch_repos`,
+    `rebase_bots_repos`, `pull_request_auto_update`, `queued_actions`,
+    `auto_merge_intents`, `hidden_pull_requests`, `issue_settings` or
+    `ignored_title_patterns`, and its `code` is `failed`, `timeout` or
+    `invalid` (a saved pattern that no longer compiles). The error's own
+    text is left out. Each `subject` and `code` is recorded once every five
+    minutes at most, and the next one says how many it left out in
+    `attrs.suppressed`.
+
     A `webhook` event with `delivery` as its `subject` is one delivery a
     forge sent, and its `code` says what became of it: `accepted`,
     `ignored_no_dashboard`, `ignored_other_instance`, `unknown_token`,
@@ -257,6 +273,22 @@ def sync(
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
 
+    A `system` event has `server` as its `subject`, and `attrs.version` is
+    the build. Its `code` is `starting`, then `stopped` or `failed` when the
+    server's run ends, with how long it ran as `durationMs`. A process that
+    is killed records no end, so two `starting` events in a row mean that.
+
+    A `degraded` event is a part of a dashboard answer the server went
+    without, and the answer itself still succeeded. Its `subject` is
+    `webhook_deliveries`, `ignored_repos`, `auto_update_branch_repos`,
+    `rebase_bots_repos`, `pull_request_auto_update`, `queued_actions`,
+    `auto_merge_intents`, `hidden_pull_requests`, `issue_settings` or
+    `ignored_title_patterns`, and its `code` is `failed`, `timeout` or
+    `invalid` (a saved pattern that no longer compiles). The error's own
+    text is left out. Each `subject` and `code` is recorded once every five
+    minutes at most, and the next one says how many it left out in
+    `attrs.suppressed`.
+
     A `webhook` event with `delivery` as its `subject` is one delivery a
     forge sent, and its `code` says what became of it: `accepted`,
     `ignored_no_dashboard`, `ignored_other_instance`, `unknown_token`,
@@ -358,6 +390,22 @@ async def asyncio_detailed(
     `nextBefore` as `before` for the page before it. Events are kept for a
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
+
+    A `system` event has `server` as its `subject`, and `attrs.version` is
+    the build. Its `code` is `starting`, then `stopped` or `failed` when the
+    server's run ends, with how long it ran as `durationMs`. A process that
+    is killed records no end, so two `starting` events in a row mean that.
+
+    A `degraded` event is a part of a dashboard answer the server went
+    without, and the answer itself still succeeded. Its `subject` is
+    `webhook_deliveries`, `ignored_repos`, `auto_update_branch_repos`,
+    `rebase_bots_repos`, `pull_request_auto_update`, `queued_actions`,
+    `auto_merge_intents`, `hidden_pull_requests`, `issue_settings` or
+    `ignored_title_patterns`, and its `code` is `failed`, `timeout` or
+    `invalid` (a saved pattern that no longer compiles). The error's own
+    text is left out. Each `subject` and `code` is recorded once every five
+    minutes at most, and the next one says how many it left out in
+    `attrs.suppressed`.
 
     A `webhook` event with `delivery` as its `subject` is one delivery a
     forge sent, and its `code` says what became of it: `accepted`,
@@ -465,6 +513,22 @@ async def asyncio(
     `nextBefore` as `before` for the page before it. Events are kept for a
     limited time and number, so `cut` is true when the answer is not all
     of what was asked for, and `earliest` is the oldest event still kept.
+
+    A `system` event has `server` as its `subject`, and `attrs.version` is
+    the build. Its `code` is `starting`, then `stopped` or `failed` when the
+    server's run ends, with how long it ran as `durationMs`. A process that
+    is killed records no end, so two `starting` events in a row mean that.
+
+    A `degraded` event is a part of a dashboard answer the server went
+    without, and the answer itself still succeeded. Its `subject` is
+    `webhook_deliveries`, `ignored_repos`, `auto_update_branch_repos`,
+    `rebase_bots_repos`, `pull_request_auto_update`, `queued_actions`,
+    `auto_merge_intents`, `hidden_pull_requests`, `issue_settings` or
+    `ignored_title_patterns`, and its `code` is `failed`, `timeout` or
+    `invalid` (a saved pattern that no longer compiles). The error's own
+    text is left out. Each `subject` and `code` is recorded once every five
+    minutes at most, and the next one says how many it left out in
+    `attrs.suppressed`.
 
     A `webhook` event with `delivery` as its `subject` is one delivery a
     forge sent, and its `code` says what became of it: `accepted`,
