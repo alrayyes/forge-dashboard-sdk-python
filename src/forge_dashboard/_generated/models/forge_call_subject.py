@@ -15,6 +15,7 @@ class ForgeCallSubject(StrEnum):
     RERUN_BRANCH_CHECKS = "rerun_branch_checks"
     RERUN_CHECKS = "rerun_checks"
     RETARGET = "retarget"
+    TOKEN_REFRESH = "token_refresh"
     UPDATE_BRANCH = "update_branch"
 
     def __str__(self) -> str:
