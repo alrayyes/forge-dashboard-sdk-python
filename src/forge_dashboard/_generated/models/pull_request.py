@@ -13,6 +13,7 @@ from ..models.ci_status import CIStatus
 from ..models.forge import Forge
 from ..models.merge_status import MergeStatus
 from ..models.pull_request_kind import PullRequestKind
+from ..models.pull_request_merge_method import PullRequestMergeMethod
 from ..types import UNSET, Unset
 from typing import cast
 import datetime
@@ -527,6 +528,23 @@ class PullRequest:
                 repository allows auto-merge. Omitted when unknown (the
                 unauthenticated REST fallback, and Forgejo), never false in
                 that case, so clients keep today's behaviour.
+            merge_method (PullRequestMergeMethod | Unset): How this app's merge (`POST .../merge`) will merge the pull
+                request: the forge's own repository settings, read along with the
+                pull request. On GitHub it is the first allowed of merge commit,
+                squash and rebase, skipping a merge commit where the base branch
+                requires linear history and something else is allowed; on Forgejo
+                it is the repository's default merge style (`rebase-merge` and
+                `fast-forward-only` are Forgejo's only). Omitted when unknown, so
+                a client must not guess it. The merge reads the settings again, so
+                a change made since the last read shows in the merge before it
+                shows here.
+            merge_deletes_branch (bool | Unset): Whether the head branch is deleted when this app merges the pull
+                request without `deleteBranch`. On GitHub this is the repository's
+                "automatically delete head branches" setting, false for a fork's
+                branch, the default branch and a branch whose protection forbids
+                deletion. On Forgejo it is false: its API merge deletes a branch
+                only when asked, whatever the repository's default says. Omitted
+                when unknown, so a client must not guess it.
             review (ReviewState | Unset): Where a pull request stands on code review. The whole object is
                 omitted when the owning forge couldn't report it (a Forgejo
                 reviews call that failed, a draft Forgejo pull request this
@@ -618,6 +636,8 @@ class PullRequest:
     auto_merge_manager: str | Unset = UNSET
     base_requires_up_to_date: bool | Unset = UNSET
     auto_merge_allowed: bool | Unset = UNSET
+    merge_method: PullRequestMergeMethod | Unset = UNSET
+    merge_deletes_branch: bool | Unset = UNSET
     review: ReviewState | Unset = UNSET
     auto_merge: AutoMergeStatus | Unset = UNSET
     hidden: bool | Unset = UNSET
@@ -842,6 +862,13 @@ class PullRequest:
 
         auto_merge_allowed = self.auto_merge_allowed
 
+        merge_method: str | Unset = UNSET
+        if not isinstance(self.merge_method, Unset):
+            merge_method = self.merge_method.value
+
+
+        merge_deletes_branch = self.merge_deletes_branch
+
         review: dict[str, Any] | Unset = UNSET
         if not isinstance(self.review, Unset):
             review = self.review.to_dict()
@@ -940,6 +967,10 @@ class PullRequest:
             field_dict["baseRequiresUpToDate"] = base_requires_up_to_date
         if auto_merge_allowed is not UNSET:
             field_dict["autoMergeAllowed"] = auto_merge_allowed
+        if merge_method is not UNSET:
+            field_dict["mergeMethod"] = merge_method
+        if merge_deletes_branch is not UNSET:
+            field_dict["mergeDeletesBranch"] = merge_deletes_branch
         if review is not UNSET:
             field_dict["review"] = review
         if auto_merge is not UNSET:
@@ -1292,6 +1323,18 @@ class PullRequest:
 
         auto_merge_allowed = d.pop("autoMergeAllowed", UNSET)
 
+        _merge_method = d.pop("mergeMethod", UNSET)
+        merge_method: PullRequestMergeMethod | Unset
+        if isinstance(_merge_method,  Unset):
+            merge_method = UNSET
+        else:
+            merge_method = PullRequestMergeMethod(_merge_method)
+
+
+
+
+        merge_deletes_branch = d.pop("mergeDeletesBranch", UNSET)
+
         _review = d.pop("review", UNSET)
         review: ReviewState | Unset
         if isinstance(_review,  Unset):
@@ -1388,6 +1431,8 @@ class PullRequest:
             auto_merge_manager=auto_merge_manager,
             base_requires_up_to_date=base_requires_up_to_date,
             auto_merge_allowed=auto_merge_allowed,
+            merge_method=merge_method,
+            merge_deletes_branch=merge_deletes_branch,
             review=review,
             auto_merge=auto_merge,
             hidden=hidden,
