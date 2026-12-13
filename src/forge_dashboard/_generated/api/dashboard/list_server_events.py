@@ -181,8 +181,9 @@ def sync_detailed(
     A `webhook` event with `hook` as its `subject` is a repository's webhook
     the server couldn't check during a refresh, or create or bring up to
     date on its own. Its `code` is `unavailable` (the forge was rate
-    limited, unreachable or failing, so the server tries again), `refused`
-    or `failed`. `attrs` names the forge, the repository, the `operation`
+    limited, unreachable or failing, or the linked account's token couldn't
+    be renewed, so the server tries again), `refused` or `failed`. `attrs` names the forge, the
+    repository, the `operation`
     (`check`, `create`, `upgrade` or `rewrite_secret`) and, when the forge
     gave one, the `errorKind`. `status` is set when the forge itself
     failed. It is also the server failing to use its own storage while
@@ -195,9 +196,9 @@ def sync_detailed(
     A `forge_call` event with `token_refresh` as its `subject` is a failure
     to renew the access token of a linked forge account, at `warn`. Its
     `code` is the kind of failure (`signin_expired`, `unreachable`,
-    `rate_limited`, `unauthorized` or `unknown`). GitHub App installation
-    reads report that kind on the board; the Forgejo and linked-user GitHub
-    reads report `unreachable`. `attrs` names the `forge` and the `step`:
+    `rate_limited`, `unauthorized` or `unknown`), and the board's health for
+    that forge reports the same kind as its `errorKind`. `attrs` names the
+    `forge` and the `step`:
     `refresh` (asking the forge for a new token) or `save` (storing the one
     it gave). When known it also holds `oauthError`, the forge's OAuth error
     code, `fault` for a request that got no response, and `signInDead`
@@ -318,8 +319,9 @@ def sync(
     A `webhook` event with `hook` as its `subject` is a repository's webhook
     the server couldn't check during a refresh, or create or bring up to
     date on its own. Its `code` is `unavailable` (the forge was rate
-    limited, unreachable or failing, so the server tries again), `refused`
-    or `failed`. `attrs` names the forge, the repository, the `operation`
+    limited, unreachable or failing, or the linked account's token couldn't
+    be renewed, so the server tries again), `refused` or `failed`. `attrs` names the forge, the
+    repository, the `operation`
     (`check`, `create`, `upgrade` or `rewrite_secret`) and, when the forge
     gave one, the `errorKind`. `status` is set when the forge itself
     failed. It is also the server failing to use its own storage while
@@ -332,9 +334,9 @@ def sync(
     A `forge_call` event with `token_refresh` as its `subject` is a failure
     to renew the access token of a linked forge account, at `warn`. Its
     `code` is the kind of failure (`signin_expired`, `unreachable`,
-    `rate_limited`, `unauthorized` or `unknown`). GitHub App installation
-    reads report that kind on the board; the Forgejo and linked-user GitHub
-    reads report `unreachable`. `attrs` names the `forge` and the `step`:
+    `rate_limited`, `unauthorized` or `unknown`), and the board's health for
+    that forge reports the same kind as its `errorKind`. `attrs` names the
+    `forge` and the `step`:
     `refresh` (asking the forge for a new token) or `save` (storing the one
     it gave). When known it also holds `oauthError`, the forge's OAuth error
     code, `fault` for a request that got no response, and `signInDead`
@@ -450,8 +452,9 @@ async def asyncio_detailed(
     A `webhook` event with `hook` as its `subject` is a repository's webhook
     the server couldn't check during a refresh, or create or bring up to
     date on its own. Its `code` is `unavailable` (the forge was rate
-    limited, unreachable or failing, so the server tries again), `refused`
-    or `failed`. `attrs` names the forge, the repository, the `operation`
+    limited, unreachable or failing, or the linked account's token couldn't
+    be renewed, so the server tries again), `refused` or `failed`. `attrs` names the forge, the
+    repository, the `operation`
     (`check`, `create`, `upgrade` or `rewrite_secret`) and, when the forge
     gave one, the `errorKind`. `status` is set when the forge itself
     failed. It is also the server failing to use its own storage while
@@ -464,9 +467,9 @@ async def asyncio_detailed(
     A `forge_call` event with `token_refresh` as its `subject` is a failure
     to renew the access token of a linked forge account, at `warn`. Its
     `code` is the kind of failure (`signin_expired`, `unreachable`,
-    `rate_limited`, `unauthorized` or `unknown`). GitHub App installation
-    reads report that kind on the board; the Forgejo and linked-user GitHub
-    reads report `unreachable`. `attrs` names the `forge` and the `step`:
+    `rate_limited`, `unauthorized` or `unknown`), and the board's health for
+    that forge reports the same kind as its `errorKind`. `attrs` names the
+    `forge` and the `step`:
     `refresh` (asking the forge for a new token) or `save` (storing the one
     it gave). When known it also holds `oauthError`, the forge's OAuth error
     code, `fault` for a request that got no response, and `signInDead`
@@ -587,8 +590,9 @@ async def asyncio(
     A `webhook` event with `hook` as its `subject` is a repository's webhook
     the server couldn't check during a refresh, or create or bring up to
     date on its own. Its `code` is `unavailable` (the forge was rate
-    limited, unreachable or failing, so the server tries again), `refused`
-    or `failed`. `attrs` names the forge, the repository, the `operation`
+    limited, unreachable or failing, or the linked account's token couldn't
+    be renewed, so the server tries again), `refused` or `failed`. `attrs` names the forge, the
+    repository, the `operation`
     (`check`, `create`, `upgrade` or `rewrite_secret`) and, when the forge
     gave one, the `errorKind`. `status` is set when the forge itself
     failed. It is also the server failing to use its own storage while
@@ -601,9 +605,9 @@ async def asyncio(
     A `forge_call` event with `token_refresh` as its `subject` is a failure
     to renew the access token of a linked forge account, at `warn`. Its
     `code` is the kind of failure (`signin_expired`, `unreachable`,
-    `rate_limited`, `unauthorized` or `unknown`). GitHub App installation
-    reads report that kind on the board; the Forgejo and linked-user GitHub
-    reads report `unreachable`. `attrs` names the `forge` and the `step`:
+    `rate_limited`, `unauthorized` or `unknown`), and the board's health for
+    that forge reports the same kind as its `errorKind`. `attrs` names the
+    `forge` and the `step`:
     `refresh` (asking the forge for a new token) or `save` (storing the one
     it gave). When known it also holds `oauthError`, the forge's OAuth error
     code, `fault` for a request that got no response, and `signInDead`
