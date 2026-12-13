@@ -26,6 +26,7 @@ if TYPE_CHECKING:
   from ..models.closing_issue import ClosingIssue
   from ..models.label import Label
   from ..models.mentioned_issue import MentionedIssue
+  from ..models.pull_request_milestone import PullRequestMilestone
   from ..models.pull_request_status import PullRequestStatus
   from ..models.queued_action import QueuedAction
   from ..models.review_state import ReviewState
@@ -386,6 +387,8 @@ class PullRequest:
                 (`POST /api/v1/pull-requests/auto-update`), else its repo's
                 auto-update setting. Auto-merge waiting on a behind branch also turns
                 it on. Always present.
+            milestone (PullRequestMilestone | Unset): The milestone a pull request is in: enough to name it on the row and
+                open its dialog. Left out for a pull request in none.
             queued_only (bool | Unset): True when the pipeline is waiting for a runner and nothing has
                 started: `ci` reads `pending`, no check is running, every check that has
                 not finished is known to be queued (`checks.queued` equals
@@ -599,6 +602,7 @@ class PullRequest:
     nav_conflict: bool
     needs_review: bool
     auto_update: AutoUpdate
+    milestone: PullRequestMilestone | Unset = UNSET
     queued_only: bool | Unset = UNSET
     conflict_confirmed: bool | Unset = UNSET
     conflict_files: list[str] | Unset = UNSET
@@ -633,6 +637,7 @@ class PullRequest:
         from ..models.closing_issue import ClosingIssue # noqa: PLC0415
         from ..models.label import Label # noqa: PLC0415
         from ..models.mentioned_issue import MentionedIssue # noqa: PLC0415
+        from ..models.pull_request_milestone import PullRequestMilestone # noqa: PLC0415
         from ..models.pull_request_status import PullRequestStatus # noqa: PLC0415
         from ..models.queued_action import QueuedAction # noqa: PLC0415
         from ..models.review_state import ReviewState # noqa: PLC0415
@@ -775,6 +780,10 @@ class PullRequest:
 
         auto_update = self.auto_update.to_dict()
 
+        milestone: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.milestone, Unset):
+            milestone = self.milestone.to_dict()
+
         queued_only = self.queued_only
 
         conflict_confirmed = self.conflict_confirmed
@@ -899,6 +908,8 @@ class PullRequest:
             "needsReview": needs_review,
             "autoUpdate": auto_update,
         })
+        if milestone is not UNSET:
+            field_dict["milestone"] = milestone
         if queued_only is not UNSET:
             field_dict["queuedOnly"] = queued_only
         if conflict_confirmed is not UNSET:
@@ -952,6 +963,7 @@ class PullRequest:
         from ..models.closing_issue import ClosingIssue # noqa: PLC0415
         from ..models.label import Label # noqa: PLC0415
         from ..models.mentioned_issue import MentionedIssue # noqa: PLC0415
+        from ..models.pull_request_milestone import PullRequestMilestone # noqa: PLC0415
         from ..models.pull_request_status import PullRequestStatus # noqa: PLC0415
         from ..models.queued_action import QueuedAction # noqa: PLC0415
         from ..models.review_state import ReviewState # noqa: PLC0415
@@ -1176,6 +1188,16 @@ class PullRequest:
 
 
 
+        _milestone = d.pop("milestone", UNSET)
+        milestone: PullRequestMilestone | Unset
+        if isinstance(_milestone,  Unset):
+            milestone = UNSET
+        else:
+            milestone = PullRequestMilestone.from_dict(_milestone)
+
+
+
+
         queued_only = d.pop("queuedOnly", UNSET)
 
         conflict_confirmed = d.pop("conflictConfirmed", UNSET)
@@ -1350,6 +1372,7 @@ class PullRequest:
             nav_conflict=nav_conflict,
             needs_review=needs_review,
             auto_update=auto_update,
+            milestone=milestone,
             queued_only=queued_only,
             conflict_confirmed=conflict_confirmed,
             conflict_files=conflict_files,
