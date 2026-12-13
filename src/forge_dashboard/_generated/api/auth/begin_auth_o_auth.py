@@ -118,6 +118,11 @@ def sync_detailed(
     another. It needs a browser that accepts a `Secure` cookie: HTTPS, or
     localhost.
 
+    A Forgejo sign-in with the connected account, on the connected instance,
+    also replaces the connection's token pair with the one it was given,
+    since Forgejo retires the earlier refresh token. A GitHub sign-in saves
+    nothing.
+
     `next` is the page to open once signed in. It must be a path on this
     site: one `/` first, never `//` or a backslash, no control characters.
     Anything else is 400 `invalid_next`.
@@ -175,6 +180,11 @@ def sync(
     another. It needs a browser that accepts a `Secure` cookie: HTTPS, or
     localhost.
 
+    A Forgejo sign-in with the connected account, on the connected instance,
+    also replaces the connection's token pair with the one it was given,
+    since Forgejo retires the earlier refresh token. A GitHub sign-in saves
+    nothing.
+
     `next` is the page to open once signed in. It must be a path on this
     site: one `/` first, never `//` or a backslash, no control characters.
     Anything else is 400 `invalid_next`.
@@ -226,6 +236,11 @@ async def asyncio_detailed(
     attempt, so a sign-in can't be started in one browser and completed in
     another. It needs a browser that accepts a `Secure` cookie: HTTPS, or
     localhost.
+
+    A Forgejo sign-in with the connected account, on the connected instance,
+    also replaces the connection's token pair with the one it was given,
+    since Forgejo retires the earlier refresh token. A GitHub sign-in saves
+    nothing.
 
     `next` is the page to open once signed in. It must be a path on this
     site: one `/` first, never `//` or a backslash, no control characters.
@@ -283,6 +298,11 @@ async def asyncio(
     attempt, so a sign-in can't be started in one browser and completed in
     another. It needs a browser that accepts a `Secure` cookie: HTTPS, or
     localhost.
+
+    A Forgejo sign-in with the connected account, on the connected instance,
+    also replaces the connection's token pair with the one it was given,
+    since Forgejo retires the earlier refresh token. A GitHub sign-in saves
+    nothing.
 
     `next` is the page to open once signed in. It must be a path on this
     site: one `/` first, never `//` or a backslash, no control characters.
