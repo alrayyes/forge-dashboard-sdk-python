@@ -178,6 +178,7 @@ from .pull_request_hide_request import PullRequestHideRequest
 from .pull_request_kind import PullRequestKind
 from .pull_request_merge_request import PullRequestMergeRequest
 from .pull_request_merge_result import PullRequestMergeResult
+from .pull_request_milestone import PullRequestMilestone
 from .pull_request_status import PullRequestStatus
 from .queued_action import QueuedAction
 from .queued_action_action import QueuedActionAction
@@ -429,6 +430,7 @@ __all__ = (
     "PullRequestKind",
     "PullRequestMergeRequest",
     "PullRequestMergeResult",
+    "PullRequestMilestone",
     "PullRequestStatus",
     "QueuedAction",
     "QueuedActionAction",

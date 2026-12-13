@@ -49,6 +49,12 @@ class AutoMergeStatus:
                 `checks_failing`, `conflict`, `stacked`, `permission`,
                 `rate_limited`, `not_mergeable`, `behind`). Omitted when the pull request
                 is simply waiting for the next refresh to merge it.
+                One code is this field's own, never a refusal:
+                `forge_has_not_merged`, with state `stopped`, is a merge the forge
+                holds (`autoMergeHeldBy: forge`) whose checks passed five minutes
+                ago or more and that still hasn't happened. `message` says why when
+                the server knows. Merge stays in `allowedActions` whenever the
+                forge would take it.
      """
 
     state: AutoMergeStatusState

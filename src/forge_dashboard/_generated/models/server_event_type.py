@@ -6,6 +6,7 @@ class ServerEventType(StrEnum):
     FORGE_CALL = "forge_call"
     MCP_CALL = "mcp_call"
     REQUEST = "request"
+    SCHEDULED_MERGE = "scheduled_merge"
     STREAM = "stream"
     SYSTEM = "system"
     WEBHOOK = "webhook"
