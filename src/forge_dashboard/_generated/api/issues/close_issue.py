@@ -10,14 +10,14 @@ from ... import errors
 
 from ...models.action_error import ActionError
 from ...models.error import Error
-from ...models.issue_action_request import IssueActionRequest
+from ...models.issue_close_request import IssueCloseRequest
 from typing import cast
 
 
 
 def _get_kwargs(
     *,
-    body: IssueActionRequest,
+    body: IssueCloseRequest,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
@@ -106,7 +106,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    body: IssueActionRequest,
+    body: IssueCloseRequest,
 
 ) -> Response[ActionError | Any | Error]:
     """ Close one issue, on the signed-in user's behalf
@@ -119,6 +119,12 @@ def sync_detailed(
     Once the forge accepts, the issue leaves the dashboard and its counts
     before this answers, and the stream says so. A read of the forge that
     began earlier doesn't bring it back.
+
+    `reason` says why the issue closed, on a forge that records one:
+    `closeReasonSupported` on `GET /api/v1/issues/details` says whether
+    this issue's forge does. Without it the forge is asked only to close,
+    and picks its own default. A `reason` sent for a forge that records
+    none is a 400 and nothing is closed.
 
     A refusal is an `ActionError` classified from the forge's own answer:
     `permission`, `rate_limited`, `forge_error`, or `unknown` with a
@@ -133,7 +139,7 @@ def sync_detailed(
     `message` names what to add.
 
     Args:
-        body (IssueActionRequest): Which issue to act on.
+        body (IssueCloseRequest): Which issue to close, and why.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -158,7 +164,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    body: IssueActionRequest,
+    body: IssueCloseRequest,
 
 ) -> ActionError | Any | Error | None:
     """ Close one issue, on the signed-in user's behalf
@@ -171,6 +177,12 @@ def sync(
     Once the forge accepts, the issue leaves the dashboard and its counts
     before this answers, and the stream says so. A read of the forge that
     began earlier doesn't bring it back.
+
+    `reason` says why the issue closed, on a forge that records one:
+    `closeReasonSupported` on `GET /api/v1/issues/details` says whether
+    this issue's forge does. Without it the forge is asked only to close,
+    and picks its own default. A `reason` sent for a forge that records
+    none is a 400 and nothing is closed.
 
     A refusal is an `ActionError` classified from the forge's own answer:
     `permission`, `rate_limited`, `forge_error`, or `unknown` with a
@@ -185,7 +197,7 @@ def sync(
     `message` names what to add.
 
     Args:
-        body (IssueActionRequest): Which issue to act on.
+        body (IssueCloseRequest): Which issue to close, and why.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -205,7 +217,7 @@ body=body,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    body: IssueActionRequest,
+    body: IssueCloseRequest,
 
 ) -> Response[ActionError | Any | Error]:
     """ Close one issue, on the signed-in user's behalf
@@ -218,6 +230,12 @@ async def asyncio_detailed(
     Once the forge accepts, the issue leaves the dashboard and its counts
     before this answers, and the stream says so. A read of the forge that
     began earlier doesn't bring it back.
+
+    `reason` says why the issue closed, on a forge that records one:
+    `closeReasonSupported` on `GET /api/v1/issues/details` says whether
+    this issue's forge does. Without it the forge is asked only to close,
+    and picks its own default. A `reason` sent for a forge that records
+    none is a 400 and nothing is closed.
 
     A refusal is an `ActionError` classified from the forge's own answer:
     `permission`, `rate_limited`, `forge_error`, or `unknown` with a
@@ -232,7 +250,7 @@ async def asyncio_detailed(
     `message` names what to add.
 
     Args:
-        body (IssueActionRequest): Which issue to act on.
+        body (IssueCloseRequest): Which issue to close, and why.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -257,7 +275,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    body: IssueActionRequest,
+    body: IssueCloseRequest,
 
 ) -> ActionError | Any | Error | None:
     """ Close one issue, on the signed-in user's behalf
@@ -270,6 +288,12 @@ async def asyncio(
     Once the forge accepts, the issue leaves the dashboard and its counts
     before this answers, and the stream says so. A read of the forge that
     began earlier doesn't bring it back.
+
+    `reason` says why the issue closed, on a forge that records one:
+    `closeReasonSupported` on `GET /api/v1/issues/details` says whether
+    this issue's forge does. Without it the forge is asked only to close,
+    and picks its own default. A `reason` sent for a forge that records
+    none is a 400 and nothing is closed.
 
     A refusal is an `ActionError` classified from the forge's own answer:
     `permission`, `rate_limited`, `forge_error`, or `unknown` with a
@@ -284,7 +308,7 @@ async def asyncio(
     `message` names what to add.
 
     Args:
-        body (IssueActionRequest): Which issue to act on.
+        body (IssueCloseRequest): Which issue to close, and why.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
