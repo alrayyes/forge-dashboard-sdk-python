@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 import datetime
 
@@ -30,12 +31,16 @@ class MainBranchCommit:
             author (str): The commit author's login where the forge knows it, else the name
                 on the commit. Empty when the forge didn't say.
             committed_at (datetime.datetime | None): When the commit was made, or null when the forge didn't say.
+            full_sha (str | Unset): The whole commit id. Absent when unknown.
+            url (str | Unset): The commit's page on its forge. Absent when unknown.
      """
 
     sha: str
     subject: str
     author: str
     committed_at: datetime.datetime | None
+    full_sha: str | Unset = UNSET
+    url: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -55,6 +60,10 @@ class MainBranchCommit:
         else:
             committed_at = self.committed_at
 
+        full_sha = self.full_sha
+
+        url = self.url
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -64,6 +73,10 @@ class MainBranchCommit:
             "author": author,
             "committedAt": committed_at,
         })
+        if full_sha is not UNSET:
+            field_dict["fullSha"] = full_sha
+        if url is not UNSET:
+            field_dict["url"] = url
 
         return field_dict
 
@@ -96,11 +109,17 @@ class MainBranchCommit:
         committed_at = _parse_committed_at(d.pop("committedAt"))
 
 
+        full_sha = d.pop("fullSha", UNSET)
+
+        url = d.pop("url", UNSET)
+
         main_branch_commit = cls(
             sha=sha,
             subject=subject,
             author=author,
             committed_at=committed_at,
+            full_sha=full_sha,
+            url=url,
         )
 
 
