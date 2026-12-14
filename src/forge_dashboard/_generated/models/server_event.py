@@ -41,7 +41,8 @@ class ServerEvent:
                 is about `scheduled_merge`: its `code` is `scheduled`, `pushed`, `cancelled`, `merged`, `left` (no longer open)
                 or `not_merged`, a `warn` recorded once per head when checks passed and the forge still hasn't merged after a
                 few minutes. A merge that only a refresh saw is recorded `left`, since the list of open pull requests doesn't
-                say how one ended. `attrs` name the forge, repo, number, head, mergeStatus and ci.
+                say how one ended. `attrs` name the forge, repo, number, head, mergeStatus and ci. An `auth` event is about the
+                step of signing in or setup, such as `sign_in`.
             method (str | Unset):
             status (int | Unset):
             duration_ms (int | Unset):
