@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 
 
 
@@ -26,10 +27,16 @@ class PullRequestMilestone:
         Attributes:
             number (int):
             title (str):
+            open_count (int | Unset): Open issues in the milestone, pull requests left out, as on
+                Milestone. Absent while the count isn't known.
+            closed_count (int | Unset): Closed issues in the milestone, pull requests left out. Absent
+                while the count isn't known.
      """
 
     number: int
     title: str
+    open_count: int | Unset = UNSET
+    closed_count: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -41,6 +48,10 @@ class PullRequestMilestone:
 
         title = self.title
 
+        open_count = self.open_count
+
+        closed_count = self.closed_count
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -48,6 +59,10 @@ class PullRequestMilestone:
             "number": number,
             "title": title,
         })
+        if open_count is not UNSET:
+            field_dict["openCount"] = open_count
+        if closed_count is not UNSET:
+            field_dict["closedCount"] = closed_count
 
         return field_dict
 
@@ -60,9 +75,15 @@ class PullRequestMilestone:
 
         title = d.pop("title")
 
+        open_count = d.pop("openCount", UNSET)
+
+        closed_count = d.pop("closedCount", UNSET)
+
         pull_request_milestone = cls(
             number=number,
             title=title,
+            open_count=open_count,
+            closed_count=closed_count,
         )
 
 
