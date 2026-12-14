@@ -29,8 +29,8 @@ class MentionedIssue:
 
         Attributes:
             relation (IssueRelation): How a pull request relates to an issue: `closes` (it will close the
-                issue on merge), `refs` (it says Refs, Ref, Related to or See, so it
-                works on an issue that stays open) or `mentions` (the issue is named
+                issue on merge), `refs` (it says Refs, Ref, Related to, See or Part of,
+                so it works on an issue that stays open) or `mentions` (the issue is named
                 in passing). A pull request holds an issue under one relation, closes
                 first.
             state (IssueState): Whether the issue is open or closed on its forge. `unknown` means the
