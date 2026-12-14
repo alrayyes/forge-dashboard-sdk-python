@@ -59,6 +59,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_401
 
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+
+
+        return response_409
+
     if response.status_code == 500:
         response_500 = Error.from_dict(response.json())
 
@@ -100,8 +107,12 @@ def sync_detailed(
     A repeat call replaces the earlier choice (hide until restored, then
     hide for 7 days, ends with the 7 days). The server forgets the record
     once the pull request is no longer open, so the list never grows
-    without end. The pull request need not be on the board yet: hiding
-    one the user can't see is still a 204.
+    without end. A Dependabot or Renovate pull request (`kind`
+    `dependency`) can't be hidden: the request is a 409, and a hide kept
+    from before is ignored, so the pull request is listed and not counted
+    in `hiddenPullRequests`. The pull request need not be on the board yet: hiding
+    one the server doesn't hold is still a 204, and the record is deleted
+    on the next refresh if it turns out to be a dependency pull request.
 
     A hidden pull request is left out of the periodic refresh's reads of
     reviews and checks (Forgejo), so its row is as of the last webhook or
@@ -151,8 +162,12 @@ def sync(
     A repeat call replaces the earlier choice (hide until restored, then
     hide for 7 days, ends with the 7 days). The server forgets the record
     once the pull request is no longer open, so the list never grows
-    without end. The pull request need not be on the board yet: hiding
-    one the user can't see is still a 204.
+    without end. A Dependabot or Renovate pull request (`kind`
+    `dependency`) can't be hidden: the request is a 409, and a hide kept
+    from before is ignored, so the pull request is listed and not counted
+    in `hiddenPullRequests`. The pull request need not be on the board yet: hiding
+    one the server doesn't hold is still a 204, and the record is deleted
+    on the next refresh if it turns out to be a dependency pull request.
 
     A hidden pull request is left out of the periodic refresh's reads of
     reviews and checks (Forgejo), so its row is as of the last webhook or
@@ -197,8 +212,12 @@ async def asyncio_detailed(
     A repeat call replaces the earlier choice (hide until restored, then
     hide for 7 days, ends with the 7 days). The server forgets the record
     once the pull request is no longer open, so the list never grows
-    without end. The pull request need not be on the board yet: hiding
-    one the user can't see is still a 204.
+    without end. A Dependabot or Renovate pull request (`kind`
+    `dependency`) can't be hidden: the request is a 409, and a hide kept
+    from before is ignored, so the pull request is listed and not counted
+    in `hiddenPullRequests`. The pull request need not be on the board yet: hiding
+    one the server doesn't hold is still a 204, and the record is deleted
+    on the next refresh if it turns out to be a dependency pull request.
 
     A hidden pull request is left out of the periodic refresh's reads of
     reviews and checks (Forgejo), so its row is as of the last webhook or
@@ -248,8 +267,12 @@ async def asyncio(
     A repeat call replaces the earlier choice (hide until restored, then
     hide for 7 days, ends with the 7 days). The server forgets the record
     once the pull request is no longer open, so the list never grows
-    without end. The pull request need not be on the board yet: hiding
-    one the user can't see is still a 204.
+    without end. A Dependabot or Renovate pull request (`kind`
+    `dependency`) can't be hidden: the request is a 409, and a hide kept
+    from before is ignored, so the pull request is listed and not counted
+    in `hiddenPullRequests`. The pull request need not be on the board yet: hiding
+    one the server doesn't hold is still a 204, and the record is deleted
+    on the next refresh if it turns out to be a dependency pull request.
 
     A hidden pull request is left out of the periodic refresh's reads of
     reviews and checks (Forgejo), so its row is as of the last webhook or
