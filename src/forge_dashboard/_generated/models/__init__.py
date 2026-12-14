@@ -173,8 +173,6 @@ from .pull_request_bot_cancel_request import PullRequestBotCancelRequest
 from .pull_request_bot_rebase_request import PullRequestBotRebaseRequest
 from .pull_request_bot_rebase_request_action import PullRequestBotRebaseRequestAction
 from .pull_request_checks import PullRequestChecks
-from .pull_request_dependabot_action_request import PullRequestDependabotActionRequest
-from .pull_request_dependabot_action_request_action import PullRequestDependabotActionRequestAction
 from .pull_request_details import PullRequestDetails
 from .pull_request_hide_request import PullRequestHideRequest
 from .pull_request_kind import PullRequestKind
@@ -428,8 +426,6 @@ __all__ = (
     "PullRequestBotRebaseRequest",
     "PullRequestBotRebaseRequestAction",
     "PullRequestChecks",
-    "PullRequestDependabotActionRequest",
-    "PullRequestDependabotActionRequestAction",
     "PullRequestDetails",
     "PullRequestHideRequest",
     "PullRequestKind",
