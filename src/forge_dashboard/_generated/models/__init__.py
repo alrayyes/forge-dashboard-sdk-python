@@ -52,6 +52,9 @@ from .check_subject import CheckSubject
 from .check_subject_kind import CheckSubjectKind
 from .check_waiting_for import CheckWaitingFor
 from .ci_status import CIStatus
+from .closed_issue import ClosedIssue
+from .closed_issue_close_reason import ClosedIssueCloseReason
+from .closed_issues import ClosedIssues
 from .closing_issue import ClosingIssue
 from .connection_authorize_response import ConnectionAuthorizeResponse
 from .connection_sign_in_request import ConnectionSignInRequest
@@ -305,6 +308,9 @@ __all__ = (
     "CheckSubjectKind",
     "CheckWaitingFor",
     "CIStatus",
+    "ClosedIssue",
+    "ClosedIssueCloseReason",
+    "ClosedIssues",
     "ClosingIssue",
     "ConnectionAuthorizeResponse",
     "ConnectionSignInRequest",
