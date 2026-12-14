@@ -290,8 +290,8 @@ class PullRequest:
                 pull request aimed at its repo's default branch closes anything,
                 so one aimed elsewhere always lists none.
             refs_issues (list[MentionedIssue]): The issues the title or description references with a keyword,
-                work on a ticket that stays open: `Refs`, `Ref`, `Related to` or
-                `See`, with an optional colon, then `#NUMBER` or
+                work on a ticket that stays open: `Refs`, `Ref`, `Related to`,
+                `See` or `Part of`, with an optional colon, then `#NUMBER` or
                 `owner/repo#NUMBER` (several may follow one keyword, as in
                 `Refs #3, #4 and #5`), at most 20, in order of first appearance and
                 without repeats. Each entry has `relation` `refs`. A ticket the
