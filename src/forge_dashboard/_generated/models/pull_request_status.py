@@ -34,6 +34,7 @@ class PullRequestStatus:
             message (str): Plain words, safe to show a person.
             since (datetime.datetime | Unset): Set only with `forge_unreachable`, and says when the rows on show were read.
             next_ (str | Unset): What unlocks it or what to do about it, when there is something.
+            reason (str | Unset): The same values as `AllowedAction.blocked.reason`.
             action (str | Unset): The `allowedActions[].action` that clears this status, set only
                 when `code` is `behind`: `update_branch`, or the bot's own rebase
                 on a Dependabot or Renovate pull request. A client draws that
@@ -49,6 +50,7 @@ class PullRequestStatus:
     message: str
     since: datetime.datetime | Unset = UNSET
     next_: str | Unset = UNSET
+    reason: str | Unset = UNSET
     action: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -67,6 +69,8 @@ class PullRequestStatus:
 
         next_ = self.next_
 
+        reason = self.reason
+
         action = self.action
 
 
@@ -80,6 +84,8 @@ class PullRequestStatus:
             field_dict["since"] = since
         if next_ is not UNSET:
             field_dict["next"] = next_
+        if reason is not UNSET:
+            field_dict["reason"] = reason
         if action is not UNSET:
             field_dict["action"] = action
 
@@ -106,6 +112,8 @@ class PullRequestStatus:
 
         next_ = d.pop("next", UNSET)
 
+        reason = d.pop("reason", UNSET)
+
         action = d.pop("action", UNSET)
 
         pull_request_status = cls(
@@ -113,6 +121,7 @@ class PullRequestStatus:
             message=message,
             since=since,
             next_=next_,
+            reason=reason,
             action=action,
         )
 
