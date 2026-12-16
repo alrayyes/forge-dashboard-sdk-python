@@ -202,6 +202,11 @@ from .reactions import Reactions
 from .ready import Ready
 from .receive_forgejo_webhook_body import ReceiveForgejoWebhookBody
 from .receive_git_hub_webhook_body import ReceiveGitHubWebhookBody
+from .reference_ref import ReferenceRef
+from .reference_state import ReferenceState
+from .reference_state_state import ReferenceStateState
+from .reference_states import ReferenceStates
+from .reference_states_request import ReferenceStatesRequest
 from .refresh_dashboard_body import RefreshDashboardBody
 from .registration_status import RegistrationStatus
 from .release_details import ReleaseDetails
@@ -464,6 +469,11 @@ __all__ = (
     "Ready",
     "ReceiveForgejoWebhookBody",
     "ReceiveGitHubWebhookBody",
+    "ReferenceRef",
+    "ReferenceState",
+    "ReferenceStates",
+    "ReferenceStatesRequest",
+    "ReferenceStateState",
     "RefreshDashboardBody",
     "RegistrationStatus",
     "ReleaseDetails",
