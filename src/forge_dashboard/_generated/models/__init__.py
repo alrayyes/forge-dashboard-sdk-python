@@ -68,6 +68,7 @@ from .details_comment_format import DetailsCommentFormat
 from .details_stale import DetailsStale
 from .disconnect_git_hub_response_200 import DisconnectGitHubResponse200
 from .error import Error
+from .facet_counts_item import FacetCountsItem
 from .failed_installation import FailedInstallation
 from .filter_state import FilterState
 from .forge import Forge
@@ -91,6 +92,9 @@ from .get_image_kind import GetImageKind
 from .get_image_width import GetImageWidth
 from .get_milestone_issues_state import GetMilestoneIssuesState
 from .get_pull_request_rerunnable_response_200 import GetPullRequestRerunnableResponse200
+from .get_server_event_facets_initiator_item import GetServerEventFacetsInitiatorItem
+from .get_server_event_facets_min_severity import GetServerEventFacetsMinSeverity
+from .get_server_event_facets_type import GetServerEventFacetsType
 from .git_hub_app import GitHubApp
 from .git_hub_app_change import GitHubAppChange
 from .git_hub_app_fallback import GitHubAppFallback
@@ -211,6 +215,7 @@ from .review_state_decision import ReviewStateDecision
 from .run_event import RunEvent
 from .server_event import ServerEvent
 from .server_event_attrs import ServerEventAttrs
+from .server_event_facets import ServerEventFacets
 from .server_event_page import ServerEventPage
 from .server_event_severity import ServerEventSeverity
 from .server_event_type import ServerEventType
@@ -325,6 +330,7 @@ __all__ = (
     "DetailsStale",
     "DisconnectGitHubResponse200",
     "Error",
+    "FacetCountsItem",
     "FailedInstallation",
     "FilterState",
     "Forge",
@@ -348,6 +354,9 @@ __all__ = (
     "GetImageWidth",
     "GetMilestoneIssuesState",
     "GetPullRequestRerunnableResponse200",
+    "GetServerEventFacetsInitiatorItem",
+    "GetServerEventFacetsMinSeverity",
+    "GetServerEventFacetsType",
     "GitHubApp",
     "GitHubAppChange",
     "GitHubAppFallback",
@@ -468,6 +477,7 @@ __all__ = (
     "RunEvent",
     "ServerEvent",
     "ServerEventAttrs",
+    "ServerEventFacets",
     "ServerEventPage",
     "ServerEventSeverity",
     "ServerEventType",
