@@ -59,6 +59,11 @@ class AllowedActionBlocked:
                 used up (see `ForgeHealth.actionLock`).
             message (str): Plain words, safe to show a person.
             next_ (str | Unset): What unlocks it, when something does.
+            reason (str | Unset): Set on Merge's block only. A stable name for why, finer than
+                `code`, which `blocked_by_protection` shares between several
+                reasons. A client picks its help link from this, never from
+                `message`. The server may learn more, so a client ignores a
+                value it doesn't know. Declared with `x-extensible-enum`.
             since (datetime.datetime | Unset): Only with `forge_unreachable`: when the rows on show were
                 read. While the forge can't be asked every action is listed
                 blocked with this code, whatever reason the earlier answer
@@ -68,6 +73,7 @@ class AllowedActionBlocked:
     code: str
     message: str
     next_: str | Unset = UNSET
+    reason: str | Unset = UNSET
     since: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -82,6 +88,8 @@ class AllowedActionBlocked:
 
         next_ = self.next_
 
+        reason = self.reason
+
         since: str | Unset = UNSET
         if not isinstance(self.since, Unset):
             since = self.since.isoformat()
@@ -95,6 +103,8 @@ class AllowedActionBlocked:
         })
         if next_ is not UNSET:
             field_dict["next"] = next_
+        if reason is not UNSET:
+            field_dict["reason"] = reason
         if since is not UNSET:
             field_dict["since"] = since
 
@@ -111,6 +121,8 @@ class AllowedActionBlocked:
 
         next_ = d.pop("next", UNSET)
 
+        reason = d.pop("reason", UNSET)
+
         _since = d.pop("since", UNSET)
         since: datetime.datetime | Unset
         if isinstance(_since,  Unset):
@@ -125,6 +137,7 @@ class AllowedActionBlocked:
             code=code,
             message=message,
             next_=next_,
+            reason=reason,
             since=since,
         )
 
