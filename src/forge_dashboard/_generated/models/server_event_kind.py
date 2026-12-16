@@ -1,6 +1,6 @@
 from enum import StrEnum
 
-class ListServerEventsType(StrEnum):
+class ServerEventKind(StrEnum):
     AUTH = "auth"
     AUTOMATION = "automation"
     DEGRADED = "degraded"

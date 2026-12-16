@@ -94,7 +94,6 @@ from .get_milestone_issues_state import GetMilestoneIssuesState
 from .get_pull_request_rerunnable_response_200 import GetPullRequestRerunnableResponse200
 from .get_server_event_facets_initiator_item import GetServerEventFacetsInitiatorItem
 from .get_server_event_facets_min_severity import GetServerEventFacetsMinSeverity
-from .get_server_event_facets_type import GetServerEventFacetsType
 from .git_hub_app import GitHubApp
 from .git_hub_app_change import GitHubAppChange
 from .git_hub_app_fallback import GitHubAppFallback
@@ -137,7 +136,6 @@ from .label import Label
 from .linked_pull_request import LinkedPullRequest
 from .list_server_events_initiator_item import ListServerEventsInitiatorItem
 from .list_server_events_min_severity import ListServerEventsMinSeverity
-from .list_server_events_type import ListServerEventsType
 from .main_branch import MainBranch
 from .main_branch_commit import MainBranchCommit
 from .main_branch_release import MainBranchRelease
@@ -221,9 +219,9 @@ from .run_event import RunEvent
 from .server_event import ServerEvent
 from .server_event_attrs import ServerEventAttrs
 from .server_event_facets import ServerEventFacets
+from .server_event_kind import ServerEventKind
 from .server_event_page import ServerEventPage
 from .server_event_severity import ServerEventSeverity
-from .server_event_type import ServerEventType
 from .session_user import SessionUser
 from .session_user_kind import SessionUserKind
 from .set_connection_sign_in_forge import SetConnectionSignInForge
@@ -361,7 +359,6 @@ __all__ = (
     "GetPullRequestRerunnableResponse200",
     "GetServerEventFacetsInitiatorItem",
     "GetServerEventFacetsMinSeverity",
-    "GetServerEventFacetsType",
     "GitHubApp",
     "GitHubAppChange",
     "GitHubAppFallback",
@@ -404,7 +401,6 @@ __all__ = (
     "LinkedPullRequest",
     "ListServerEventsInitiatorItem",
     "ListServerEventsMinSeverity",
-    "ListServerEventsType",
     "MainBranch",
     "MainBranchCommit",
     "MainBranches",
@@ -488,9 +484,9 @@ __all__ = (
     "ServerEvent",
     "ServerEventAttrs",
     "ServerEventFacets",
+    "ServerEventKind",
     "ServerEventPage",
     "ServerEventSeverity",
-    "ServerEventType",
     "SessionUser",
     "SessionUserKind",
     "SetConnectionSignInForge",

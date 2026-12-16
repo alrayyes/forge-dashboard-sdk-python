@@ -8,8 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.server_event_kind import ServerEventKind
 from ..models.server_event_severity import ServerEventSeverity
-from ..models.server_event_type import ServerEventType
 from ..types import UNSET, Unset
 from typing import cast
 import datetime
@@ -32,7 +32,7 @@ class ServerEvent:
         Attributes:
             id (int):
             at (datetime.datetime): UTC, to the millisecond.
-            type_ (ServerEventType):
+            type_ (ServerEventKind): What kind of thing the server did.
             severity (ServerEventSeverity):
             subject (str | Unset): What the event was about: a route pattern, for a forge call one of ForgeCallSubject, for
                 an MCP call the tool's name, `stream` for a live stream, `delivery` for a webhook delivery, `hook` for a webhook
@@ -53,7 +53,7 @@ class ServerEvent:
 
     id: int
     at: datetime.datetime
-    type_: ServerEventType
+    type_: ServerEventKind
     severity: ServerEventSeverity
     subject: str | Unset = UNSET
     method: str | Unset = UNSET
@@ -133,7 +133,7 @@ class ServerEvent:
 
 
 
-        type_ = ServerEventType(d.pop("type"))
+        type_ = ServerEventKind(d.pop("type"))
 
 
 

@@ -11,7 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.list_server_events_initiator_item import ListServerEventsInitiatorItem
 from ...models.list_server_events_min_severity import ListServerEventsMinSeverity
-from ...models.list_server_events_type import ListServerEventsType
+from ...models.server_event_kind import ServerEventKind
 from ...models.server_event_page import ServerEventPage
 from ...types import UNSET, Unset
 from typing import cast
@@ -21,7 +21,7 @@ import datetime
 
 def _get_kwargs(
     *,
-    type_: ListServerEventsType | Unset = UNSET,
+    type_: ServerEventKind | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
@@ -141,7 +141,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    type_: ListServerEventsType | Unset = UNSET,
+    type_: ServerEventKind | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
@@ -287,7 +287,7 @@ def sync_detailed(
     A successful read of this route is not itself recorded.
 
     Args:
-        type_ (ListServerEventsType | Unset):
+        type_ (ServerEventKind | Unset): What kind of thing the server did.
         subject (list[str] | Unset):
         repo (str | Unset):
         number (int | Unset):
@@ -330,7 +330,7 @@ before=before,
 def sync(
     *,
     client: AuthenticatedClient,
-    type_: ListServerEventsType | Unset = UNSET,
+    type_: ServerEventKind | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
@@ -476,7 +476,7 @@ def sync(
     A successful read of this route is not itself recorded.
 
     Args:
-        type_ (ListServerEventsType | Unset):
+        type_ (ServerEventKind | Unset): What kind of thing the server did.
         subject (list[str] | Unset):
         repo (str | Unset):
         number (int | Unset):
@@ -514,7 +514,7 @@ before=before,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    type_: ListServerEventsType | Unset = UNSET,
+    type_: ServerEventKind | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
@@ -660,7 +660,7 @@ async def asyncio_detailed(
     A successful read of this route is not itself recorded.
 
     Args:
-        type_ (ListServerEventsType | Unset):
+        type_ (ServerEventKind | Unset): What kind of thing the server did.
         subject (list[str] | Unset):
         repo (str | Unset):
         number (int | Unset):
@@ -703,7 +703,7 @@ before=before,
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    type_: ListServerEventsType | Unset = UNSET,
+    type_: ServerEventKind | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
@@ -849,7 +849,7 @@ async def asyncio(
     A successful read of this route is not itself recorded.
 
     Args:
-        type_ (ListServerEventsType | Unset):
+        type_ (ServerEventKind | Unset): What kind of thing the server did.
         subject (list[str] | Unset):
         repo (str | Unset):
         number (int | Unset):
