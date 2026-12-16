@@ -9,6 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
+from ...models.list_server_events_initiator_item import ListServerEventsInitiatorItem
 from ...models.list_server_events_min_severity import ListServerEventsMinSeverity
 from ...models.list_server_events_type import ListServerEventsType
 from ...models.server_event_page import ServerEventPage
@@ -24,6 +25,7 @@ def _get_kwargs(
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
+    initiator: list[ListServerEventsInitiatorItem] | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
     until: datetime.datetime | Unset = UNSET,
@@ -53,6 +55,16 @@ def _get_kwargs(
     params["repo"] = repo
 
     params["number"] = number
+
+    json_initiator: list[str] | Unset = UNSET
+    if not isinstance(initiator, Unset):
+        json_initiator = []
+        for initiator_item_data in initiator:
+            initiator_item = initiator_item_data.value
+            json_initiator.append(initiator_item)
+
+
+    params["initiator"] = json_initiator
 
     json_min_severity: str | Unset = UNSET
     if not isinstance(min_severity, Unset):
@@ -133,6 +145,7 @@ def sync_detailed(
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
+    initiator: list[ListServerEventsInitiatorItem] | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
     until: datetime.datetime | Unset = UNSET,
@@ -261,6 +274,16 @@ def sync_detailed(
     `attrs.forge` tells them apart. `number` narrows that to the events
     naming one pull request or issue, so it leaves out those that name none.
 
+    `attrs.initiator` says who caused a forge write or an automation
+    decision: `user` (somebody did it in the dashboard or over MCP),
+    `auto_merge`, `auto_update_branch`, `queued_action` or `merge_stack`
+    (the server did it for that automation). Events with none, such as a
+    refresh, a token renewal or an image fetch, carry no `attrs.initiator`.
+    `initiator` keeps the events caused by any of the values it is given;
+    `none` matches the events with no `attrs.initiator`. A `request` event
+    never records one, so `initiator` with `type=request` is refused with a
+    400 rather than answered with an empty page.
+
     A successful read of this route is not itself recorded.
 
     Args:
@@ -268,6 +291,7 @@ def sync_detailed(
         subject (list[str] | Unset):
         repo (str | Unset):
         number (int | Unset):
+        initiator (list[ListServerEventsInitiatorItem] | Unset):
         min_severity (ListServerEventsMinSeverity | Unset):
         since (datetime.datetime | Unset):
         until (datetime.datetime | Unset):
@@ -288,6 +312,7 @@ def sync_detailed(
 subject=subject,
 repo=repo,
 number=number,
+initiator=initiator,
 min_severity=min_severity,
 since=since,
 until=until,
@@ -309,6 +334,7 @@ def sync(
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
+    initiator: list[ListServerEventsInitiatorItem] | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
     until: datetime.datetime | Unset = UNSET,
@@ -437,6 +463,16 @@ def sync(
     `attrs.forge` tells them apart. `number` narrows that to the events
     naming one pull request or issue, so it leaves out those that name none.
 
+    `attrs.initiator` says who caused a forge write or an automation
+    decision: `user` (somebody did it in the dashboard or over MCP),
+    `auto_merge`, `auto_update_branch`, `queued_action` or `merge_stack`
+    (the server did it for that automation). Events with none, such as a
+    refresh, a token renewal or an image fetch, carry no `attrs.initiator`.
+    `initiator` keeps the events caused by any of the values it is given;
+    `none` matches the events with no `attrs.initiator`. A `request` event
+    never records one, so `initiator` with `type=request` is refused with a
+    400 rather than answered with an empty page.
+
     A successful read of this route is not itself recorded.
 
     Args:
@@ -444,6 +480,7 @@ def sync(
         subject (list[str] | Unset):
         repo (str | Unset):
         number (int | Unset):
+        initiator (list[ListServerEventsInitiatorItem] | Unset):
         min_severity (ListServerEventsMinSeverity | Unset):
         since (datetime.datetime | Unset):
         until (datetime.datetime | Unset):
@@ -465,6 +502,7 @@ type_=type_,
 subject=subject,
 repo=repo,
 number=number,
+initiator=initiator,
 min_severity=min_severity,
 since=since,
 until=until,
@@ -480,6 +518,7 @@ async def asyncio_detailed(
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
+    initiator: list[ListServerEventsInitiatorItem] | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
     until: datetime.datetime | Unset = UNSET,
@@ -608,6 +647,16 @@ async def asyncio_detailed(
     `attrs.forge` tells them apart. `number` narrows that to the events
     naming one pull request or issue, so it leaves out those that name none.
 
+    `attrs.initiator` says who caused a forge write or an automation
+    decision: `user` (somebody did it in the dashboard or over MCP),
+    `auto_merge`, `auto_update_branch`, `queued_action` or `merge_stack`
+    (the server did it for that automation). Events with none, such as a
+    refresh, a token renewal or an image fetch, carry no `attrs.initiator`.
+    `initiator` keeps the events caused by any of the values it is given;
+    `none` matches the events with no `attrs.initiator`. A `request` event
+    never records one, so `initiator` with `type=request` is refused with a
+    400 rather than answered with an empty page.
+
     A successful read of this route is not itself recorded.
 
     Args:
@@ -615,6 +664,7 @@ async def asyncio_detailed(
         subject (list[str] | Unset):
         repo (str | Unset):
         number (int | Unset):
+        initiator (list[ListServerEventsInitiatorItem] | Unset):
         min_severity (ListServerEventsMinSeverity | Unset):
         since (datetime.datetime | Unset):
         until (datetime.datetime | Unset):
@@ -635,6 +685,7 @@ async def asyncio_detailed(
 subject=subject,
 repo=repo,
 number=number,
+initiator=initiator,
 min_severity=min_severity,
 since=since,
 until=until,
@@ -656,6 +707,7 @@ async def asyncio(
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
+    initiator: list[ListServerEventsInitiatorItem] | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
     until: datetime.datetime | Unset = UNSET,
@@ -784,6 +836,16 @@ async def asyncio(
     `attrs.forge` tells them apart. `number` narrows that to the events
     naming one pull request or issue, so it leaves out those that name none.
 
+    `attrs.initiator` says who caused a forge write or an automation
+    decision: `user` (somebody did it in the dashboard or over MCP),
+    `auto_merge`, `auto_update_branch`, `queued_action` or `merge_stack`
+    (the server did it for that automation). Events with none, such as a
+    refresh, a token renewal or an image fetch, carry no `attrs.initiator`.
+    `initiator` keeps the events caused by any of the values it is given;
+    `none` matches the events with no `attrs.initiator`. A `request` event
+    never records one, so `initiator` with `type=request` is refused with a
+    400 rather than answered with an empty page.
+
     A successful read of this route is not itself recorded.
 
     Args:
@@ -791,6 +853,7 @@ async def asyncio(
         subject (list[str] | Unset):
         repo (str | Unset):
         number (int | Unset):
+        initiator (list[ListServerEventsInitiatorItem] | Unset):
         min_severity (ListServerEventsMinSeverity | Unset):
         since (datetime.datetime | Unset):
         until (datetime.datetime | Unset):
@@ -812,6 +875,7 @@ type_=type_,
 subject=subject,
 repo=repo,
 number=number,
+initiator=initiator,
 min_severity=min_severity,
 since=since,
 until=until,
