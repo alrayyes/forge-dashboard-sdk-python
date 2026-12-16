@@ -11,8 +11,8 @@ from ... import errors
 from ...models.error import Error
 from ...models.get_server_event_facets_initiator_item import GetServerEventFacetsInitiatorItem
 from ...models.get_server_event_facets_min_severity import GetServerEventFacetsMinSeverity
-from ...models.get_server_event_facets_type import GetServerEventFacetsType
 from ...models.server_event_facets import ServerEventFacets
+from ...models.server_event_kind import ServerEventKind
 from ...types import UNSET, Unset
 from typing import cast
 import datetime
@@ -21,7 +21,7 @@ import datetime
 
 def _get_kwargs(
     *,
-    type_: GetServerEventFacetsType | Unset = UNSET,
+    type_: ServerEventKind | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     initiator: list[GetServerEventFacetsInitiatorItem] | Unset = UNSET,
@@ -132,7 +132,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    type_: GetServerEventFacetsType | Unset = UNSET,
+    type_: ServerEventKind | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     initiator: list[GetServerEventFacetsInitiatorItem] | Unset = UNSET,
@@ -168,7 +168,7 @@ def sync_detailed(
     filter, not on every keystroke.
 
     Args:
-        type_ (GetServerEventFacetsType | Unset):
+        type_ (ServerEventKind | Unset): What kind of thing the server did.
         subject (list[str] | Unset):
         repo (str | Unset):
         initiator (list[GetServerEventFacetsInitiatorItem] | Unset):
@@ -205,7 +205,7 @@ until=until,
 def sync(
     *,
     client: AuthenticatedClient,
-    type_: GetServerEventFacetsType | Unset = UNSET,
+    type_: ServerEventKind | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     initiator: list[GetServerEventFacetsInitiatorItem] | Unset = UNSET,
@@ -241,7 +241,7 @@ def sync(
     filter, not on every keystroke.
 
     Args:
-        type_ (GetServerEventFacetsType | Unset):
+        type_ (ServerEventKind | Unset): What kind of thing the server did.
         subject (list[str] | Unset):
         repo (str | Unset):
         initiator (list[GetServerEventFacetsInitiatorItem] | Unset):
@@ -273,7 +273,7 @@ until=until,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    type_: GetServerEventFacetsType | Unset = UNSET,
+    type_: ServerEventKind | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     initiator: list[GetServerEventFacetsInitiatorItem] | Unset = UNSET,
@@ -309,7 +309,7 @@ async def asyncio_detailed(
     filter, not on every keystroke.
 
     Args:
-        type_ (GetServerEventFacetsType | Unset):
+        type_ (ServerEventKind | Unset): What kind of thing the server did.
         subject (list[str] | Unset):
         repo (str | Unset):
         initiator (list[GetServerEventFacetsInitiatorItem] | Unset):
@@ -346,7 +346,7 @@ until=until,
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    type_: GetServerEventFacetsType | Unset = UNSET,
+    type_: ServerEventKind | Unset = UNSET,
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     initiator: list[GetServerEventFacetsInitiatorItem] | Unset = UNSET,
@@ -382,7 +382,7 @@ async def asyncio(
     filter, not on every keystroke.
 
     Args:
-        type_ (GetServerEventFacetsType | Unset):
+        type_ (ServerEventKind | Unset): What kind of thing the server did.
         subject (list[str] | Unset):
         repo (str | Unset):
         initiator (list[GetServerEventFacetsInitiatorItem] | Unset):
