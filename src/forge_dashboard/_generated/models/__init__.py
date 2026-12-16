@@ -131,6 +131,7 @@ from .item_reference_relation import ItemReferenceRelation
 from .item_reference_state import ItemReferenceState
 from .label import Label
 from .linked_pull_request import LinkedPullRequest
+from .list_server_events_initiator_item import ListServerEventsInitiatorItem
 from .list_server_events_min_severity import ListServerEventsMinSeverity
 from .list_server_events_type import ListServerEventsType
 from .main_branch import MainBranch
@@ -387,6 +388,7 @@ __all__ = (
     "ItemReferenceState",
     "Label",
     "LinkedPullRequest",
+    "ListServerEventsInitiatorItem",
     "ListServerEventsMinSeverity",
     "ListServerEventsType",
     "MainBranch",
