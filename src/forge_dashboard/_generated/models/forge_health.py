@@ -91,6 +91,17 @@ class ForgeHealth:
                 is not `staleSince`: the forge is still reachable, and nothing is
                 locked. A client can say "slow to answer, showing data from 3
                 minutes ago".
+            refresh_held_until (datetime.datetime | Unset): Present while the server holds this forge's background refreshes
+                back to keep what is left of a rate-limit budget for the person at
+                the keyboard: a budget at or under its reserve. It is when the last
+                of the budgets holding them resets, and background refreshes wait
+                until then. A refresh the user asks for still runs. Absent when
+                nothing is held, and while a spent budget is skipped, where
+                `rateLimits[].resetsAt` already says when it comes back. The time
+                may already be in the past by the time a client reads it: a client
+                must not treat a past time as still held. A client must not
+                promise a scheduled refresh before this time while it is ahead, and
+                must not work the reserve out itself.
             stale_since (datetime.datetime | Unset): Present when the last refresh against this forge failed, or the
                 forge has not been asked yet since the app started (see
                 starting), and the pull requests, issues and repos in the
@@ -182,6 +193,7 @@ class ForgeHealth:
     starting: bool | Unset = UNSET
     cause: ForgeHealthCause | Unset = UNSET
     rows_read_at: datetime.datetime | Unset = UNSET
+    refresh_held_until: datetime.datetime | Unset = UNSET
     stale_since: datetime.datetime | Unset = UNSET
     stale_repo_count: int | Unset = UNSET
     freshest_read_at: datetime.datetime | Unset = UNSET
@@ -226,6 +238,10 @@ class ForgeHealth:
         rows_read_at: str | Unset = UNSET
         if not isinstance(self.rows_read_at, Unset):
             rows_read_at = self.rows_read_at.isoformat()
+
+        refresh_held_until: str | Unset = UNSET
+        if not isinstance(self.refresh_held_until, Unset):
+            refresh_held_until = self.refresh_held_until.isoformat()
 
         stale_since: str | Unset = UNSET
         if not isinstance(self.stale_since, Unset):
@@ -300,6 +316,8 @@ class ForgeHealth:
             field_dict["cause"] = cause
         if rows_read_at is not UNSET:
             field_dict["rowsReadAt"] = rows_read_at
+        if refresh_held_until is not UNSET:
+            field_dict["refreshHeldUntil"] = refresh_held_until
         if stale_since is not UNSET:
             field_dict["staleSince"] = stale_since
         if stale_repo_count is not UNSET:
@@ -371,6 +389,16 @@ class ForgeHealth:
             rows_read_at = UNSET
         else:
             rows_read_at = datetime.datetime.fromisoformat(_rows_read_at)
+
+
+
+
+        _refresh_held_until = d.pop("refreshHeldUntil", UNSET)
+        refresh_held_until: datetime.datetime | Unset
+        if isinstance(_refresh_held_until,  Unset):
+            refresh_held_until = UNSET
+        else:
+            refresh_held_until = datetime.datetime.fromisoformat(_refresh_held_until)
 
 
 
@@ -485,6 +513,7 @@ class ForgeHealth:
             starting=starting,
             cause=cause,
             rows_read_at=rows_read_at,
+            refresh_held_until=refresh_held_until,
             stale_since=stale_since,
             stale_repo_count=stale_repo_count,
             freshest_read_at=freshest_read_at,
