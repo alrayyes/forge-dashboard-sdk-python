@@ -1,5 +1,16 @@
 # Changelog
 
+## [29.0.0](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v28.0.16...v29.0.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **spec:** the client loses 32 operations marked x-sdk-excluded, and health().
+
+### Features
+
+* **spec:** generate from the SDK-only spec ([#1009](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/1009)) ([fb9a9f4](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/fb9a9f40d5e84eb69000abf13378ba7fa4a78528))
+
 ## [28.0.16](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v28.0.15...v28.0.16) (2026-12-17)
 
 
