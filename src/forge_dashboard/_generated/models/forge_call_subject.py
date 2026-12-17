@@ -8,6 +8,7 @@ class ForgeCallSubject(StrEnum):
     CLOSE = "close"
     DEPENDABOT = "dependabot"
     IMAGE = "image"
+    LIST_CHECKS = "list_checks"
     MERGE = "merge"
     REFRESH = "refresh"
     RENOVATE_REBASE = "renovate_rebase"
