@@ -36,7 +36,10 @@ hook, since a full `mutmut run` is too slow for every push.
 by [openapi-python-client](https://github.com/openapi-generators/openapi-python-client)
 — never hand-edit it. The spec itself is pinned to a commit of
 [alrayyes/forge-dashboard](https://github.com/alrayyes/forge-dashboard)
-recorded in `openapi/SPEC_COMMIT`; `.github/workflows/regenerate.yml` bumps
+recorded in `openapi/SPEC_COMMIT`. The pinned file is forge-dashboard's
+`api/openapi.sdk.yaml`, the spec without the operations only its own pages
+use, and `hack/fetch-spec.sh` saves it as `openapi/openapi.yaml`.
+`.github/workflows/regenerate.yml` bumps
 that pin weekly and opens a pull request when forge-dashboard's spec has
 moved. To do it by hand:
 
@@ -55,7 +58,8 @@ copy of its target, so `BoardFacts` gets a typed attribute per property;
 `openapi/openapi.yaml` itself stays the unmodified upstream file. The script
 also fails the run if the generator still logs that warning. Other generator
 warnings, such as the unsupported image content types on `GET /api/v1/images`,
-don't fail it.
+don't fail it. The SDK spec leaves out `BoardFacts` and the stream, so today the
+step changes nothing. It stays as a guard for a spec that brings such a ref back.
 
 Diff `openapi/openapi.yaml` (not the generated Python) to decide whether a
 change needs a major, minor or patch bump — see the "Versioning tracks the

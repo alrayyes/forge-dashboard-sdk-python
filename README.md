@@ -17,7 +17,7 @@ API yourself.
 - Python 3.12 or later.
 - A running forge-dashboard instance.
 - A personal API token for that instance (see "Authentication" below) —
-  every endpoint except `health` and the two webhook receivers needs one.
+  most endpoints need one. `status` and the sign-in calls do not.
 
 ## Installation
 
@@ -49,14 +49,14 @@ client = ForgeDashboardClient(
 
 ## Usage
 
-`health` needs no token and is a good first call to prove the client reaches
+`status` needs no token and is a good first call to prove the client reaches
 the server at all:
 
 ```python
 from forge_dashboard import ForgeDashboardClient
 
 with ForgeDashboardClient("https://forge-dashboard.example.com") as client:
-    print("server status:", client.health().status)
+    print("server status:", client.status().phase)
 ```
 
 The aggregated dashboard needs a token, and demonstrates error handling:

@@ -13,10 +13,10 @@ import os
 
 import httpx2
 
+from ._generated.api.health import get_status as _get_status
 from ._generated.api.health import get_version as _get_version
-from ._generated.api.health import health as _get_health
 from ._generated.client import AuthenticatedClient as _GeneratedClient
-from ._generated.models.health import Health
+from ._generated.models.status import Status
 from ._generated.models.version import Version
 from .errors import decode_error
 from .retry import DEFAULT_RETRY_CONFIG, AsyncRetryTransport, RetryConfig, RetryTransport
@@ -30,11 +30,11 @@ API_TOKEN_ENV_VAR = "FORGE_DASHBOARD_API_TOKEN"  # noqa: S105 # nosec B105
 class ForgeDashboardClient:
     """A forge-dashboard API client.
 
-    Every operation except :meth:`health` and the two webhook receivers
+    Every operation except :meth:`status` and the sign-in calls
     requires an authenticated session. forge-dashboard
     accepts either a browser's passkey session cookie or a personal API
-    token (``Authorization: Bearer <token>``, minted via ``POST
-    /api/tokens``) -- see the spec's ``auth`` tag. This wrapper only speaks
+    token (``Authorization: Bearer <token>``, minted on the dashboard's
+    Settings page). This wrapper only speaks
     the bearer-token half, the headless-friendly one: pass a token as
     *api_token* or set ``FORGE_DASHBOARD_API_TOKEN`` in the environment --
     the constructor argument wins when both are given.
@@ -96,34 +96,35 @@ class ForgeDashboardClient:
         """The underlying generated ``AuthenticatedClient``."""
         return self._raw
 
-    def health(self) -> Health:
-        """Liveness. Needs no session -- a good first call to prove the
-        client reaches the server at all.
+    def status(self) -> Status:
+        """Whether the server is starting, ready or stopping. Needs no
+        session -- a good first call to prove the client reaches the
+        server at all.
 
         Returns:
-            The server's health status.
+            The server's phase and release version.
         """
-        response = _get_health.sync_detailed(client=self._raw)
+        response = _get_status.sync_detailed(client=self._raw)
         if error := decode_error(response):
             raise error
         if response.parsed is None:
             # Not an assert -- holds under -O and doesn't trip bandit's
-            # B101. health's only documented response is 200 Health, so
+            # B101. status's only documented response is 200 Status, so
             # this only fires if the spec and server ever disagree.
-            raise TypeError(f"unexpected health response body: {response.parsed!r}")
+            raise TypeError(f"unexpected status response body: {response.parsed!r}")
         return response.parsed
 
-    async def ahealth(self) -> Health:
-        """Async counterpart of :meth:`health`.
+    async def astatus(self) -> Status:
+        """Async counterpart of :meth:`status`.
 
         Returns:
-            The server's health status.
+            The server's phase and release version.
         """
-        response = await _get_health.asyncio_detailed(client=self._raw)
+        response = await _get_status.asyncio_detailed(client=self._raw)
         if error := decode_error(response):
             raise error
         if response.parsed is None:
-            raise TypeError(f"unexpected health response body: {response.parsed!r}")
+            raise TypeError(f"unexpected status response body: {response.parsed!r}")
         return response.parsed
 
     def get_version(self) -> Version:

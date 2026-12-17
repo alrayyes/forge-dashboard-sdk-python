@@ -6,8 +6,8 @@
 > hand-roll HTTP against the API.
 
 Requires Python 3.12+ and a running forge-dashboard instance. Every
-endpoint except `health`, `get_version` and the two webhook receivers
-needs a personal API token.
+endpoint except `status` and the sign-in calls needs a personal API
+token.
 
 ## Docs
 
