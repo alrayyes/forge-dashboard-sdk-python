@@ -236,6 +236,12 @@ def sync_detailed(
     text is kept. The same failure is recorded once every five minutes at
     most.
 
+    A `forge_call` event with `update_branch` as its `subject` and `failed` as
+    its `code` is a refused Update branch. Its `attrs` hold `conflict_named`,
+    `true` when the forge's answer named a merge conflict, which is what
+    confirms the conflict on the board, and `false` when it refused without
+    naming one. The forge's own text is left out.
+
     A `forge_call` event with `list_checks` as its `subject` and `slow` as
     its `code` is a read of a pull request's or a default branch's job list
     that took the forge more than two seconds, at `warn`. `durationMs` is
@@ -440,6 +446,12 @@ def sync(
     text is kept. The same failure is recorded once every five minutes at
     most.
 
+    A `forge_call` event with `update_branch` as its `subject` and `failed` as
+    its `code` is a refused Update branch. Its `attrs` hold `conflict_named`,
+    `true` when the forge's answer named a merge conflict, which is what
+    confirms the conflict on the board, and `false` when it refused without
+    naming one. The forge's own text is left out.
+
     A `forge_call` event with `list_checks` as its `subject` and `slow` as
     its `code` is a read of a pull request's or a default branch's job list
     that took the forge more than two seconds, at `warn`. `durationMs` is
@@ -638,6 +650,12 @@ async def asyncio_detailed(
     sign-in. `status` is the token endpoint's. No token, secret or reply
     text is kept. The same failure is recorded once every five minutes at
     most.
+
+    A `forge_call` event with `update_branch` as its `subject` and `failed` as
+    its `code` is a refused Update branch. Its `attrs` hold `conflict_named`,
+    `true` when the forge's answer named a merge conflict, which is what
+    confirms the conflict on the board, and `false` when it refused without
+    naming one. The forge's own text is left out.
 
     A `forge_call` event with `list_checks` as its `subject` and `slow` as
     its `code` is a read of a pull request's or a default branch's job list
@@ -842,6 +860,12 @@ async def asyncio(
     sign-in. `status` is the token endpoint's. No token, secret or reply
     text is kept. The same failure is recorded once every five minutes at
     most.
+
+    A `forge_call` event with `update_branch` as its `subject` and `failed` as
+    its `code` is a refused Update branch. Its `attrs` hold `conflict_named`,
+    `true` when the forge's answer named a merge conflict, which is what
+    confirms the conflict on the board, and `false` when it refused without
+    naming one. The forge's own text is left out.
 
     A `forge_call` event with `list_checks` as its `subject` and `slow` as
     its `code` is a read of a pull request's or a default branch's job list
