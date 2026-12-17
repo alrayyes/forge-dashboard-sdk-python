@@ -12,6 +12,6 @@ Generated model types returned by `ForgeDashboardClient`'s own methods —
 documented here so a reference to one elsewhere on this site links to a
 real page instead of rendering as plain text.
 
-::: forge_dashboard._generated.models.health.Health
+::: forge_dashboard._generated.models.status.Status
 
 ::: forge_dashboard._generated.models.version.Version

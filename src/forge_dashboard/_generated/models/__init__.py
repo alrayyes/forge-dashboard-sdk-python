@@ -14,9 +14,6 @@ from .advisory_state import AdvisoryState
 from .advisory_weakness import AdvisoryWeakness
 from .allowed_action import AllowedAction
 from .allowed_action_blocked import AllowedActionBlocked
-from .api_token import APIToken
-from .api_token_create_request import APITokenCreateRequest
-from .api_token_create_response import APITokenCreateResponse
 from .approval_wait import ApprovalWait
 from .auth_method_forge import AuthMethodForge
 from .auth_method_forge_forge import AuthMethodForgeForge
@@ -34,7 +31,6 @@ from .auto_update_source import AutoUpdateSource
 from .auto_update_unavailable import AutoUpdateUnavailable
 from .auto_update_unavailable_code import AutoUpdateUnavailableCode
 from .begin_auth_o_auth_forge import BeginAuthOAuthForge
-from .board_facts import BoardFacts
 from .bot_request import BotRequest
 from .bot_request_action import BotRequestAction
 from .bot_request_bot import BotRequestBot
@@ -48,8 +44,6 @@ from .check_counts import CheckCounts
 from .check_log import CheckLog
 from .check_log_availability import CheckLogAvailability
 from .check_status import CheckStatus
-from .check_subject import CheckSubject
-from .check_subject_kind import CheckSubjectKind
 from .check_waiting_for import CheckWaitingFor
 from .ci_status import CIStatus
 from .closed_issue import ClosedIssue
@@ -57,9 +51,7 @@ from .closed_issue_close_reason import ClosedIssueCloseReason
 from .closed_issues import ClosedIssues
 from .closing_issue import ClosingIssue
 from .connection_authorize_response import ConnectionAuthorizeResponse
-from .connection_sign_in_request import ConnectionSignInRequest
 from .counts_by_kind import CountsByKind
-from .credential import Credential
 from .dashboard import Dashboard
 from .details_body import DetailsBody
 from .details_body_format import DetailsBodyFormat
@@ -70,12 +62,10 @@ from .disconnect_git_hub_response_200 import DisconnectGitHubResponse200
 from .error import Error
 from .facet_counts_item import FacetCountsItem
 from .failed_installation import FailedInstallation
-from .filter_state import FilterState
 from .forge import Forge
 from .forge_api_bucket import ForgeApiBucket
 from .forge_api_budget import ForgeApiBudget
 from .forge_api_stats import ForgeApiStats
-from .forge_call_subject import ForgeCallSubject
 from .forge_capabilities import ForgeCapabilities
 from .forge_capabilities_badge_tone import ForgeCapabilitiesBadgeTone
 from .forge_error_kind import ForgeErrorKind
@@ -87,9 +77,6 @@ from .forge_health import ForgeHealth
 from .forge_health_blocks_item import ForgeHealthBlocksItem
 from .forge_health_cause import ForgeHealthCause
 from .forgejo_instance_check import ForgejoInstanceCheck
-from .get_image_forge import GetImageForge
-from .get_image_kind import GetImageKind
-from .get_image_width import GetImageWidth
 from .get_milestone_issues_state import GetMilestoneIssuesState
 from .get_pull_request_rerunnable_response_200 import GetPullRequestRerunnableResponse200
 from .get_server_event_facets_initiator_item import GetServerEventFacetsInitiatorItem
@@ -110,7 +97,6 @@ from .git_hub_app_source import GitHubAppSource
 from .git_hub_app_status import GitHubAppStatus
 from .git_hub_app_status_urls import GitHubAppStatusUrls
 from .git_hub_app_webhook import GitHubAppWebhook
-from .health import Health
 from .hidden_draft_counts import HiddenDraftCounts
 from .hidden_drafts_by_kind import HiddenDraftsByKind
 from .installation_show_request import InstallationShowRequest
@@ -168,8 +154,6 @@ from .nav_pull_request_count import NavPullRequestCount
 from .person import Person
 from .poll_cost import PollCost
 from .poll_cost_state import PollCostState
-from .presence_answer import PresenceAnswer
-from .presence_report import PresenceReport
 from .provider_status import ProviderStatus
 from .provider_status_indicator import ProviderStatusIndicator
 from .pull_request import PullRequest
@@ -197,25 +181,18 @@ from .rate_limit_budget_name import RateLimitBudgetName
 from .rate_limited_error import RateLimitedError
 from .reaction import Reaction
 from .reactions import Reactions
-from .ready import Ready
-from .receive_forgejo_webhook_body import ReceiveForgejoWebhookBody
-from .receive_git_hub_webhook_body import ReceiveGitHubWebhookBody
 from .reference_ref import ReferenceRef
 from .reference_state import ReferenceState
 from .reference_state_state import ReferenceStateState
 from .reference_states import ReferenceStates
 from .reference_states_request import ReferenceStatesRequest
 from .refresh_dashboard_body import RefreshDashboardBody
-from .registration_status import RegistrationStatus
 from .release_details import ReleaseDetails
-from .rename_credential_request import RenameCredentialRequest
 from .repo_ignore_request import RepoIgnoreRequest
 from .repo_status import RepoStatus
 from .repo_status_visibility import RepoStatusVisibility
-from .restarting_event import RestartingEvent
 from .review_state import ReviewState
 from .review_state_decision import ReviewStateDecision
-from .run_event import RunEvent
 from .server_event import ServerEvent
 from .server_event_attrs import ServerEventAttrs
 from .server_event_facets import ServerEventFacets
@@ -224,8 +201,6 @@ from .server_event_page import ServerEventPage
 from .server_event_severity import ServerEventSeverity
 from .session_user import SessionUser
 from .session_user_kind import SessionUserKind
-from .set_connection_sign_in_forge import SetConnectionSignInForge
-from .set_filter_state_response_200 import SetFilterStateResponse200
 from .settings_request import SettingsRequest
 from .settings_response import SettingsResponse
 from .settings_response_theme import SettingsResponseTheme
@@ -241,24 +216,13 @@ from .shared_failure_signals_item import SharedFailureSignalsItem
 from .sign_in_return_to import SignInReturnTo
 from .stack_position import StackPosition
 from .stack_ref import StackRef
-from .start_forgejo_connection_request import StartForgejoConnectionRequest
 from .start_git_hub_connection_request import StartGitHubConnectionRequest
 from .status import Status
 from .status_phase import StatusPhase
-from .stream_watch_request import StreamWatchRequest
-from .subject_event import SubjectEvent
-from .subject_event_kind import SubjectEventKind
-from .theme_request import ThemeRequest
-from .theme_request_theme import ThemeRequestTheme
-from .theme_response import ThemeResponse
-from .theme_response_theme import ThemeResponseTheme
-from .timezone_request import TimezoneRequest
-from .timezone_response import TimezoneResponse
 from .update_request import UpdateRequest
 from .update_request_phase import UpdateRequestPhase
 from .verify_forgejo_instance_request import VerifyForgejoInstanceRequest
 from .version import Version
-from .web_authn_ceremony_options import WebAuthnCeremonyOptions
 from .webhook_ensure_request import WebhookEnsureRequest
 from .webhook_fact_comparison import WebhookFactComparison
 from .webhook_fact_field_difference import WebhookFactFieldDifference
@@ -279,9 +243,6 @@ __all__ = (
     "AdvisoryWeakness",
     "AllowedAction",
     "AllowedActionBlocked",
-    "APIToken",
-    "APITokenCreateRequest",
-    "APITokenCreateResponse",
     "ApprovalWait",
     "AuthMethodForge",
     "AuthMethodForgeForge",
@@ -299,7 +260,6 @@ __all__ = (
     "AutoUpdateUnavailable",
     "AutoUpdateUnavailableCode",
     "BeginAuthOAuthForge",
-    "BoardFacts",
     "BotRequest",
     "BotRequestAction",
     "BotRequestBot",
@@ -313,8 +273,6 @@ __all__ = (
     "CheckLog",
     "CheckLogAvailability",
     "CheckStatus",
-    "CheckSubject",
-    "CheckSubjectKind",
     "CheckWaitingFor",
     "CIStatus",
     "ClosedIssue",
@@ -322,9 +280,7 @@ __all__ = (
     "ClosedIssues",
     "ClosingIssue",
     "ConnectionAuthorizeResponse",
-    "ConnectionSignInRequest",
     "CountsByKind",
-    "Credential",
     "Dashboard",
     "DetailsBody",
     "DetailsBodyFormat",
@@ -335,12 +291,10 @@ __all__ = (
     "Error",
     "FacetCountsItem",
     "FailedInstallation",
-    "FilterState",
     "Forge",
     "ForgeApiBucket",
     "ForgeApiBudget",
     "ForgeApiStats",
-    "ForgeCallSubject",
     "ForgeCapabilities",
     "ForgeCapabilitiesBadgeTone",
     "ForgeErrorKind",
@@ -352,9 +306,6 @@ __all__ = (
     "ForgeHealthBlocksItem",
     "ForgeHealthCause",
     "ForgejoInstanceCheck",
-    "GetImageForge",
-    "GetImageKind",
-    "GetImageWidth",
     "GetMilestoneIssuesState",
     "GetPullRequestRerunnableResponse200",
     "GetServerEventFacetsInitiatorItem",
@@ -375,7 +326,6 @@ __all__ = (
     "GitHubAppStatus",
     "GitHubAppStatusUrls",
     "GitHubAppWebhook",
-    "Health",
     "HiddenDraftCounts",
     "HiddenDraftsByKind",
     "InstallationShowRequest",
@@ -433,8 +383,6 @@ __all__ = (
     "Person",
     "PollCost",
     "PollCostState",
-    "PresenceAnswer",
-    "PresenceReport",
     "ProviderStatus",
     "ProviderStatusIndicator",
     "PullRequest",
@@ -462,25 +410,18 @@ __all__ = (
     "RateLimitedError",
     "Reaction",
     "Reactions",
-    "Ready",
-    "ReceiveForgejoWebhookBody",
-    "ReceiveGitHubWebhookBody",
     "ReferenceRef",
     "ReferenceState",
     "ReferenceStates",
     "ReferenceStatesRequest",
     "ReferenceStateState",
     "RefreshDashboardBody",
-    "RegistrationStatus",
     "ReleaseDetails",
-    "RenameCredentialRequest",
     "RepoIgnoreRequest",
     "RepoStatus",
     "RepoStatusVisibility",
-    "RestartingEvent",
     "ReviewState",
     "ReviewStateDecision",
-    "RunEvent",
     "ServerEvent",
     "ServerEventAttrs",
     "ServerEventFacets",
@@ -489,8 +430,6 @@ __all__ = (
     "ServerEventSeverity",
     "SessionUser",
     "SessionUserKind",
-    "SetConnectionSignInForge",
-    "SetFilterStateResponse200",
     "SettingsRequest",
     "SettingsResponse",
     "SettingsResponseTheme",
@@ -506,24 +445,13 @@ __all__ = (
     "SignInReturnTo",
     "StackPosition",
     "StackRef",
-    "StartForgejoConnectionRequest",
     "StartGitHubConnectionRequest",
     "Status",
     "StatusPhase",
-    "StreamWatchRequest",
-    "SubjectEvent",
-    "SubjectEventKind",
-    "ThemeRequest",
-    "ThemeRequestTheme",
-    "ThemeResponse",
-    "ThemeResponseTheme",
-    "TimezoneRequest",
-    "TimezoneResponse",
     "UpdateRequest",
     "UpdateRequestPhase",
     "VerifyForgejoInstanceRequest",
     "Version",
-    "WebAuthnCeremonyOptions",
     "WebhookEnsureRequest",
     "WebhookFactComparison",
     "WebhookFactFieldDifference",

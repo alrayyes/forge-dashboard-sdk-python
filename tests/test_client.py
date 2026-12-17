@@ -55,49 +55,49 @@ def test_no_auth_header_sent_when_unset(monkeypatch: pytest.MonkeyPatch) -> None
     assert got["authorization"] is None
 
 
-def test_health_returns_parsed_body() -> None:
+def test_status_returns_parsed_body() -> None:
     def handler(request: httpx2.Request) -> httpx2.Response:
-        return httpx2.Response(200, json={"status": "ok"}, request=request)
+        return httpx2.Response(200, json={"phase": "ready", "version": "1.2.3"}, request=request)
 
     httpx_client = httpx2.Client(base_url="https://example.test", transport=httpx2.MockTransport(handler))
     client = ForgeDashboardClient("https://example.test", httpx_client=httpx_client)
 
-    assert client.health().status == "ok"
+    assert client.status().phase == "ready"
 
 
-def test_ahealth_returns_parsed_body() -> None:
+def test_astatus_returns_parsed_body() -> None:
     async def handler(request: httpx2.Request) -> httpx2.Response:
-        return httpx2.Response(200, json={"status": "ok"}, request=request)
+        return httpx2.Response(200, json={"phase": "ready", "version": "1.2.3"}, request=request)
 
     async_client = httpx2.AsyncClient(base_url="https://example.test", transport=httpx2.MockTransport(handler))
     client = ForgeDashboardClient("https://example.test", httpx_async_client=async_client)
 
-    assert asyncio.run(client.ahealth()).status == "ok"
+    assert asyncio.run(client.astatus()).phase == "ready"
 
 
-def test_health_raises_typeerror_for_undocumented_status() -> None:
-    # 204 is undocumented for health (only 200 is), so the generated client
-    # parses it to None -- health should raise a clear TypeError rather
-    # than returning None typed as Health.
+def test_status_raises_typeerror_for_undocumented_status() -> None:
+    # 204 is undocumented for status (only 200 is), so the generated client
+    # parses it to None -- status should raise a clear TypeError rather
+    # than returning None typed as Status.
     def handler(request: httpx2.Request) -> httpx2.Response:
         return httpx2.Response(204, request=request)
 
     httpx_client = httpx2.Client(base_url="https://example.test", transport=httpx2.MockTransport(handler))
     client = ForgeDashboardClient("https://example.test", httpx_client=httpx_client)
 
-    with pytest.raises(TypeError, match="unexpected health response body"):
-        client.health()
+    with pytest.raises(TypeError, match="unexpected status response body"):
+        client.status()
 
 
-def test_ahealth_raises_typeerror_for_undocumented_status() -> None:
+def test_astatus_raises_typeerror_for_undocumented_status() -> None:
     async def handler(request: httpx2.Request) -> httpx2.Response:
         return httpx2.Response(204, request=request)
 
     async_client = httpx2.AsyncClient(base_url="https://example.test", transport=httpx2.MockTransport(handler))
     client = ForgeDashboardClient("https://example.test", httpx_async_client=async_client)
 
-    with pytest.raises(TypeError, match="unexpected health response body"):
-        asyncio.run(client.ahealth())
+    with pytest.raises(TypeError, match="unexpected status response body"):
+        asyncio.run(client.astatus())
 
 
 def test_get_version_returns_parsed_body() -> None:

@@ -2,7 +2,7 @@
 (github.com/alrayyes/forge-dashboard), generated from its OpenAPI spec
 with openapi-python-client.
 
-Every operation except ``get_version`` and the two webhook receivers
+Every operation except ``status`` and the sign-in calls
 requires an authenticated session -- see :class:`ForgeDashboardClient` for
 the bearer-token auth story.
 """

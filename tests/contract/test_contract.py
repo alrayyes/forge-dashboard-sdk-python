@@ -26,12 +26,12 @@ def client() -> ForgeDashboardClient:
     return ForgeDashboardClient(base_url, api_token="prism-does-not-check-this")  # noqa: S106 -- not a real secret, Prism doesn't check auth
 
 
-def test_health(client: ForgeDashboardClient) -> None:
-    client.health()
+def test_status(client: ForgeDashboardClient) -> None:
+    client.status()
 
 
-def test_ahealth(client: ForgeDashboardClient) -> None:
-    asyncio.run(client.ahealth())
+def test_astatus(client: ForgeDashboardClient) -> None:
+    asyncio.run(client.astatus())
 
 
 def test_get_version(client: ForgeDashboardClient) -> None:
