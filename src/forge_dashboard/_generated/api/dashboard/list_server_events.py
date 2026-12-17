@@ -172,9 +172,11 @@ def sync_detailed(
     of what was asked for, and `earliest` is the oldest event still kept.
 
     A `system` event has `server` as its `subject`, and `attrs.version` is
-    the build. Its `code` is `starting`, then `stopped` or `failed` when the
-    server's run ends, with how long it ran as `durationMs`. A process that
-    is killed records no end, so two `starting` events in a row mean that.
+    the build. Its `code` is `starting`, then `draining` once the server is
+    told to stop and answers `/readyz` 503 on purpose, then `stopped` or
+    `failed` when the run ends, with how long it ran as `durationMs`. A
+    process that is killed records no end, so two `starting` events in a row
+    mean that.
 
     A `degraded` event is a part of a dashboard answer the server went
     without, and the answer itself still succeeded. Its `subject` is
@@ -369,9 +371,11 @@ def sync(
     of what was asked for, and `earliest` is the oldest event still kept.
 
     A `system` event has `server` as its `subject`, and `attrs.version` is
-    the build. Its `code` is `starting`, then `stopped` or `failed` when the
-    server's run ends, with how long it ran as `durationMs`. A process that
-    is killed records no end, so two `starting` events in a row mean that.
+    the build. Its `code` is `starting`, then `draining` once the server is
+    told to stop and answers `/readyz` 503 on purpose, then `stopped` or
+    `failed` when the run ends, with how long it ran as `durationMs`. A
+    process that is killed records no end, so two `starting` events in a row
+    mean that.
 
     A `degraded` event is a part of a dashboard answer the server went
     without, and the answer itself still succeeded. Its `subject` is
@@ -561,9 +565,11 @@ async def asyncio_detailed(
     of what was asked for, and `earliest` is the oldest event still kept.
 
     A `system` event has `server` as its `subject`, and `attrs.version` is
-    the build. Its `code` is `starting`, then `stopped` or `failed` when the
-    server's run ends, with how long it ran as `durationMs`. A process that
-    is killed records no end, so two `starting` events in a row mean that.
+    the build. Its `code` is `starting`, then `draining` once the server is
+    told to stop and answers `/readyz` 503 on purpose, then `stopped` or
+    `failed` when the run ends, with how long it ran as `durationMs`. A
+    process that is killed records no end, so two `starting` events in a row
+    mean that.
 
     A `degraded` event is a part of a dashboard answer the server went
     without, and the answer itself still succeeded. Its `subject` is
@@ -758,9 +764,11 @@ async def asyncio(
     of what was asked for, and `earliest` is the oldest event still kept.
 
     A `system` event has `server` as its `subject`, and `attrs.version` is
-    the build. Its `code` is `starting`, then `stopped` or `failed` when the
-    server's run ends, with how long it ran as `durationMs`. A process that
-    is killed records no end, so two `starting` events in a row mean that.
+    the build. Its `code` is `starting`, then `draining` once the server is
+    told to stop and answers `/readyz` 503 on purpose, then `stopped` or
+    `failed` when the run ends, with how long it ran as `durationMs`. A
+    process that is killed records no end, so two `starting` events in a row
+    mean that.
 
     A `degraded` event is a part of a dashboard answer the server went
     without, and the answer itself still succeeded. Its `subject` is
