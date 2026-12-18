@@ -281,9 +281,13 @@ def sync_detailed(
     `list_failed`, `client_failed` or a failed sign-in or setup's
     `SetupErrorCode`, such as `apply_failed`. `attrs` names the provider and, where the step
     answered a request, its `request_id`, which can be the caller's own
-    `X-Request-Id`. `actor` is the account or `anonymous`, and absent when
-    no one took the step. It holds no code, state, token, credential id or
-    address. An event for a 5xx answer has `severity` `error`, any other
+    `X-Request-Id`. A `forge_sign_in` whose callback
+    was read also has `attrs.issuer`: the `iss` it carried when that is a
+    plain `http(s)` address of at most 200 bytes, `none` when it carried
+    none, else `other`. `actor` is the account or `anonymous`, and absent when
+    no one took the step. The server puts no code, state, token or
+    credential id in it, and no address but that issuer. An event for a 5xx answer has `severity`
+    `error`, any other
     failure `warn`. Anything but `done` is recorded once every five minutes for
     each step, provider and code, and the next one says how many it left
     out in `attrs.suppressed`. An anonymous request with an `auth` event
@@ -493,9 +497,13 @@ def sync(
     `list_failed`, `client_failed` or a failed sign-in or setup's
     `SetupErrorCode`, such as `apply_failed`. `attrs` names the provider and, where the step
     answered a request, its `request_id`, which can be the caller's own
-    `X-Request-Id`. `actor` is the account or `anonymous`, and absent when
-    no one took the step. It holds no code, state, token, credential id or
-    address. An event for a 5xx answer has `severity` `error`, any other
+    `X-Request-Id`. A `forge_sign_in` whose callback
+    was read also has `attrs.issuer`: the `iss` it carried when that is a
+    plain `http(s)` address of at most 200 bytes, `none` when it carried
+    none, else `other`. `actor` is the account or `anonymous`, and absent when
+    no one took the step. The server puts no code, state, token or
+    credential id in it, and no address but that issuer. An event for a 5xx answer has `severity`
+    `error`, any other
     failure `warn`. Anything but `done` is recorded once every five minutes for
     each step, provider and code, and the next one says how many it left
     out in `attrs.suppressed`. An anonymous request with an `auth` event
@@ -700,9 +708,13 @@ async def asyncio_detailed(
     `list_failed`, `client_failed` or a failed sign-in or setup's
     `SetupErrorCode`, such as `apply_failed`. `attrs` names the provider and, where the step
     answered a request, its `request_id`, which can be the caller's own
-    `X-Request-Id`. `actor` is the account or `anonymous`, and absent when
-    no one took the step. It holds no code, state, token, credential id or
-    address. An event for a 5xx answer has `severity` `error`, any other
+    `X-Request-Id`. A `forge_sign_in` whose callback
+    was read also has `attrs.issuer`: the `iss` it carried when that is a
+    plain `http(s)` address of at most 200 bytes, `none` when it carried
+    none, else `other`. `actor` is the account or `anonymous`, and absent when
+    no one took the step. The server puts no code, state, token or
+    credential id in it, and no address but that issuer. An event for a 5xx answer has `severity`
+    `error`, any other
     failure `warn`. Anything but `done` is recorded once every five minutes for
     each step, provider and code, and the next one says how many it left
     out in `attrs.suppressed`. An anonymous request with an `auth` event
@@ -912,9 +924,13 @@ async def asyncio(
     `list_failed`, `client_failed` or a failed sign-in or setup's
     `SetupErrorCode`, such as `apply_failed`. `attrs` names the provider and, where the step
     answered a request, its `request_id`, which can be the caller's own
-    `X-Request-Id`. `actor` is the account or `anonymous`, and absent when
-    no one took the step. It holds no code, state, token, credential id or
-    address. An event for a 5xx answer has `severity` `error`, any other
+    `X-Request-Id`. A `forge_sign_in` whose callback
+    was read also has `attrs.issuer`: the `iss` it carried when that is a
+    plain `http(s)` address of at most 200 bytes, `none` when it carried
+    none, else `other`. `actor` is the account or `anonymous`, and absent when
+    no one took the step. The server puts no code, state, token or
+    credential id in it, and no address but that issuer. An event for a 5xx answer has `severity`
+    `error`, any other
     failure `warn`. Anything but `done` is recorded once every five minutes for
     each step, provider and code, and the next one says how many it left
     out in `attrs.suppressed`. An anonymous request with an `auth` event
