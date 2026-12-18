@@ -13,13 +13,13 @@ STYLE = (
 )
 
 
-def status(case):
+def status(case: ET.Element) -> str:
     if case.find("failure") is not None or case.find("error") is not None:
         return "failed"
     return "skipped" if case.find("skipped") is not None else "passed"
 
 
-def render(folder):
+def render(folder: pathlib.Path) -> str:
     files = sorted(pathlib.Path(folder).glob("*.xml"))
     if not files:
         sys.exit(f"no JUnit XML in {folder}")
