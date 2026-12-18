@@ -7,9 +7,11 @@ JUnit XML, so this only lays them out under reports/ and adds index pages.
 """
 
 import shutil
+import subprocess
 import sys
-from html import escape
 from pathlib import Path
+
+TESTS_INDEX = Path(__file__).resolve().parent.parent / "scripts" / "tests-index.py"
 
 
 def _page(title: str, body: str) -> str:
@@ -40,8 +42,7 @@ def build_reports(
     for path in junit_paths:
         shutil.copy(path, tests / path.name)
 
-    links = "".join(f'<li><a href="{escape(p.name)}">{escape(p.name)}</a></li>' for p in junit_paths)
-    (tests / "index.html").write_text(_page("Tests", f"<p>JUnit XML from each test runner.</p><ul>{links}</ul>"))
+    subprocess.run([sys.executable, str(TESTS_INDEX), str(tests)], check=True)  # noqa: S603 - our own script
     (out_dir / "index.html").write_text(
         _page(
             "Reports",
