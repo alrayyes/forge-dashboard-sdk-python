@@ -66,6 +66,15 @@ class PullRequestDetails:
                 created or repaired by the dashboard, withdraws earlier reads. A
                 client may then skip the live read. Absent means read live. Always
                 absent on Forgejo and after a restart.
+            partial (bool | Unset): Set only on a `cached=true` answer that nothing was read for, built
+                from the description a GitHub webhook delivery stated. The
+                description (and an issue's state) are the forge's own words as of
+                that delivery. Comments, reactions, references and the review
+                comment count were not read, so the lists are empty and the counts
+                are zero, and that is not a claim about the forge. `current` is
+                never set with it: the client reads live for the rest. Absent on any
+                answer from a read, and where no delivery was held (after a restart,
+                or on a forge that sends no such events).
      """
 
     description: DetailsBody
@@ -78,6 +87,7 @@ class PullRequestDetails:
     read_at: datetime.datetime | Unset = UNSET
     stale: DetailsStale | Unset = UNSET
     current: bool | Unset = UNSET
+    partial: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -121,6 +131,8 @@ class PullRequestDetails:
 
         current = self.current
 
+        partial = self.partial
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -139,6 +151,8 @@ class PullRequestDetails:
             field_dict["stale"] = stale
         if current is not UNSET:
             field_dict["current"] = current
+        if partial is not UNSET:
+            field_dict["partial"] = partial
 
         return field_dict
 
@@ -213,6 +227,8 @@ class PullRequestDetails:
 
         current = d.pop("current", UNSET)
 
+        partial = d.pop("partial", UNSET)
+
         pull_request_details = cls(
             description=description,
             comments=comments,
@@ -224,6 +240,7 @@ class PullRequestDetails:
             read_at=read_at,
             stale=stale,
             current=current,
+            partial=partial,
         )
 
 
