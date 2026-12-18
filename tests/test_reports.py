@@ -21,7 +21,7 @@ def reports() -> ModuleType:
 @pytest.fixture
 def inputs(tmp_path: Path) -> Path:
     (tmp_path / "coverage.xml").write_text('<coverage line-rate="0.9"/>')
-    (tmp_path / "junit.xml").write_text("<testsuites/>")
+    (tmp_path / "junit.xml").write_text('<testsuites><testcase name="works"/></testsuites>')
     html = tmp_path / "htmlcov"
     html.mkdir()
     (html / "index.html").write_text("<html>cov</html>")
@@ -38,10 +38,12 @@ def test_builds_the_published_tree(reports: ModuleType, inputs: Path, tmp_path: 
     )
     assert (out / "coverage" / "coverage.xml").read_text() == '<coverage line-rate="0.9"/>'
     assert (out / "coverage" / "index.html").read_text() == "<html>cov</html>"
-    assert (out / "tests" / "junit.xml").read_text() == "<testsuites/>"
+    assert (out / "tests" / "junit.xml").read_text().startswith("<testsuites>")
     assert 'href="tests/"' in (out / "index.html").read_text()
     assert 'href="coverage/"' in (out / "index.html").read_text()
-    assert 'href="junit.xml"' in (out / "tests" / "index.html").read_text()
+    page = (out / "tests" / "index.html").read_text()
+    assert 'href="junit.xml"' in page
+    assert "1 passed" in page
 
 
 def test_missing_input_fails_loudly(reports: ModuleType, inputs: Path, tmp_path: Path) -> None:

@@ -85,6 +85,7 @@ source_paths = [
 # The rest of the package the mutated files import from -- not mutated,
 # but needed unmodified in the sandbox for the tests to even import.
 also_copy = [
+  "scripts/",
   "src/forge_dashboard/__init__.py",
   "src/forge_dashboard/py.typed",
   "src/forge_dashboard/_generated/",
