@@ -223,6 +223,17 @@ def sync_detailed(
     same failure, with the same `code` and `errorKind`, is recorded once an
     hour at most.
 
+    A `webhook` event with `refresh` as its `subject` and `held` as its
+    `code` is an accepted delivery whose repository wasn't read, because a
+    budget of the forge's is at the reserve kept for the person using the
+    dashboard. The board lags behind that forge until `attrs.resetsAt`,
+    when the held repositories are read. `attrs` also names the `forge`,
+    the first `repo` held, and the budget's `limit` and `remaining`. It is
+    recorded once for each budget window. With `failed` as its `code`, the
+    repository was read and the read failed. `attrs` then names only the
+    `forge` and `repo`, and it is recorded at most once an hour for each
+    forge.
+
     A `forge_call` event with `token_refresh` as its `subject` is a failure
     to renew the access token of a linked forge account, at `warn`. Its
     `code` is the kind of failure (`signin_expired`, `unreachable`,
@@ -439,6 +450,17 @@ def sync(
     same failure, with the same `code` and `errorKind`, is recorded once an
     hour at most.
 
+    A `webhook` event with `refresh` as its `subject` and `held` as its
+    `code` is an accepted delivery whose repository wasn't read, because a
+    budget of the forge's is at the reserve kept for the person using the
+    dashboard. The board lags behind that forge until `attrs.resetsAt`,
+    when the held repositories are read. `attrs` also names the `forge`,
+    the first `repo` held, and the budget's `limit` and `remaining`. It is
+    recorded once for each budget window. With `failed` as its `code`, the
+    repository was read and the read failed. `attrs` then names only the
+    `forge` and `repo`, and it is recorded at most once an hour for each
+    forge.
+
     A `forge_call` event with `token_refresh` as its `subject` is a failure
     to renew the access token of a linked forge account, at `warn`. Its
     `code` is the kind of failure (`signin_expired`, `unreachable`,
@@ -649,6 +671,17 @@ async def asyncio_detailed(
     no forge or repository is named. The error's own text is left out. The
     same failure, with the same `code` and `errorKind`, is recorded once an
     hour at most.
+
+    A `webhook` event with `refresh` as its `subject` and `held` as its
+    `code` is an accepted delivery whose repository wasn't read, because a
+    budget of the forge's is at the reserve kept for the person using the
+    dashboard. The board lags behind that forge until `attrs.resetsAt`,
+    when the held repositories are read. `attrs` also names the `forge`,
+    the first `repo` held, and the budget's `limit` and `remaining`. It is
+    recorded once for each budget window. With `failed` as its `code`, the
+    repository was read and the read failed. `attrs` then names only the
+    `forge` and `repo`, and it is recorded at most once an hour for each
+    forge.
 
     A `forge_call` event with `token_refresh` as its `subject` is a failure
     to renew the access token of a linked forge account, at `warn`. Its
@@ -865,6 +898,17 @@ async def asyncio(
     no forge or repository is named. The error's own text is left out. The
     same failure, with the same `code` and `errorKind`, is recorded once an
     hour at most.
+
+    A `webhook` event with `refresh` as its `subject` and `held` as its
+    `code` is an accepted delivery whose repository wasn't read, because a
+    budget of the forge's is at the reserve kept for the person using the
+    dashboard. The board lags behind that forge until `attrs.resetsAt`,
+    when the held repositories are read. `attrs` also names the `forge`,
+    the first `repo` held, and the budget's `limit` and `remaining`. It is
+    recorded once for each budget window. With `failed` as its `code`, the
+    repository was read and the read failed. `attrs` then names only the
+    `forge` and `repo`, and it is recorded at most once an hour for each
+    forge.
 
     A `forge_call` event with `token_refresh` as its `subject` is a failure
     to renew the access token of a linked forge account, at `warn`. Its
