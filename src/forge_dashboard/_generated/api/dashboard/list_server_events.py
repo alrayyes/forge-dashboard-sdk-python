@@ -181,7 +181,8 @@ def sync_detailed(
     Any other event recorded in the first two minutes after the server
     starts carries `attrs.after_start` as `true`. Every open page
     reconnects then, so a burst of slow reads or refused requests in that
-    window is probably the restart and not a new fault.
+    window is probably the restart and not a new fault. A checks listing that
+    was slow but succeeded in that window is recorded at `info`.
 
     A `degraded` event is a part of a dashboard answer the server went
     without, and the answer itself still succeeded. Its `subject` is
@@ -244,7 +245,8 @@ def sync_detailed(
 
     A `forge_call` event with `list_checks` as its `subject` and `slow` as
     its `code` is a read of a pull request's or a default branch's job list
-    that took the forge more than two seconds, at `warn`. `durationMs` is
+    that took the forge more than two seconds, at `warn` (`info` for one
+    that succeeded just after a start). `durationMs` is
     how long the read took. `attrs` names the `forge`, the `repo`, the
     `kind` (`pull_request` or `main_branch`), the `number` for a pull
     request, and the `outcome` (`listed` or `failed`). It is what to read
@@ -391,7 +393,8 @@ def sync(
     Any other event recorded in the first two minutes after the server
     starts carries `attrs.after_start` as `true`. Every open page
     reconnects then, so a burst of slow reads or refused requests in that
-    window is probably the restart and not a new fault.
+    window is probably the restart and not a new fault. A checks listing that
+    was slow but succeeded in that window is recorded at `info`.
 
     A `degraded` event is a part of a dashboard answer the server went
     without, and the answer itself still succeeded. Its `subject` is
@@ -454,7 +457,8 @@ def sync(
 
     A `forge_call` event with `list_checks` as its `subject` and `slow` as
     its `code` is a read of a pull request's or a default branch's job list
-    that took the forge more than two seconds, at `warn`. `durationMs` is
+    that took the forge more than two seconds, at `warn` (`info` for one
+    that succeeded just after a start). `durationMs` is
     how long the read took. `attrs` names the `forge`, the `repo`, the
     `kind` (`pull_request` or `main_branch`), the `number` for a pull
     request, and the `outcome` (`listed` or `failed`). It is what to read
@@ -596,7 +600,8 @@ async def asyncio_detailed(
     Any other event recorded in the first two minutes after the server
     starts carries `attrs.after_start` as `true`. Every open page
     reconnects then, so a burst of slow reads or refused requests in that
-    window is probably the restart and not a new fault.
+    window is probably the restart and not a new fault. A checks listing that
+    was slow but succeeded in that window is recorded at `info`.
 
     A `degraded` event is a part of a dashboard answer the server went
     without, and the answer itself still succeeded. Its `subject` is
@@ -659,7 +664,8 @@ async def asyncio_detailed(
 
     A `forge_call` event with `list_checks` as its `subject` and `slow` as
     its `code` is a read of a pull request's or a default branch's job list
-    that took the forge more than two seconds, at `warn`. `durationMs` is
+    that took the forge more than two seconds, at `warn` (`info` for one
+    that succeeded just after a start). `durationMs` is
     how long the read took. `attrs` names the `forge`, the `repo`, the
     `kind` (`pull_request` or `main_branch`), the `number` for a pull
     request, and the `outcome` (`listed` or `failed`). It is what to read
@@ -806,7 +812,8 @@ async def asyncio(
     Any other event recorded in the first two minutes after the server
     starts carries `attrs.after_start` as `true`. Every open page
     reconnects then, so a burst of slow reads or refused requests in that
-    window is probably the restart and not a new fault.
+    window is probably the restart and not a new fault. A checks listing that
+    was slow but succeeded in that window is recorded at `info`.
 
     A `degraded` event is a part of a dashboard answer the server went
     without, and the answer itself still succeeded. Its `subject` is
@@ -869,7 +876,8 @@ async def asyncio(
 
     A `forge_call` event with `list_checks` as its `subject` and `slow` as
     its `code` is a read of a pull request's or a default branch's job list
-    that took the forge more than two seconds, at `warn`. `durationMs` is
+    that took the forge more than two seconds, at `warn` (`info` for one
+    that succeeded just after a start). `durationMs` is
     how long the read took. `attrs` names the `forge`, the `repo`, the
     `kind` (`pull_request` or `main_branch`), the `number` for a pull
     request, and the `outcome` (`listed` or `failed`). It is what to read
