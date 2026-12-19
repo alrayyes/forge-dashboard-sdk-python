@@ -23,8 +23,8 @@ class WebhookFactFieldDifference:
     """ 
         Attributes:
             field (str): What was compared. Open-ended; today `commit`, `release`, `severity`, `upToDate`, `visibility`,
-                `labels`, `title`, `state`, `verdict`, `lastCommentAt`, `updatedAt`, `status`, `conclusion`, `commentIds` and
-                `commentCount`.
+                `labels`, `title`, `state`, `verdict`, `lastCommentAt`, `updatedAt`, `status`, `conclusion`, `commentIds`,
+                `commentCount` and `commentBody`.
             differed (int): How many comparisons of it differed.
      """
 
