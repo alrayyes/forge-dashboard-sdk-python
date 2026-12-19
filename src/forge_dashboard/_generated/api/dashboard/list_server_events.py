@@ -25,6 +25,7 @@ def _get_kwargs(
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
+    branch: str | Unset = UNSET,
     initiator: list[ListServerEventsInitiatorItem] | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
@@ -55,6 +56,8 @@ def _get_kwargs(
     params["repo"] = repo
 
     params["number"] = number
+
+    params["branch"] = branch
 
     json_initiator: list[str] | Unset = UNSET
     if not isinstance(initiator, Unset):
@@ -145,6 +148,7 @@ def sync_detailed(
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
+    branch: str | Unset = UNSET,
     initiator: list[ListServerEventsInitiatorItem] | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
@@ -311,6 +315,20 @@ def sync_detailed(
     names. A repository of the same name on both forges matches both, and
     `attrs.forge` tells them apart. `number` narrows that to the events
     naming one pull request or issue, so it leaves out those that name none.
+    `branch` narrows it to the events naming one branch, as written.
+
+    A `system` event with `branch_status` as its `subject` is a change to
+    the rolled-up status of a repository's default branch. Its `code` is
+    `changed`, and `attrs` names the `forge`, `repo` and `branch`, the
+    status it was (`from`) and became (`to`), and the `source` of the read
+    that moved it: `webhook`, `poll` or `refresh` (any other read). Its `code` is
+    `discarded` when a read was dropped because a read that began after it had
+    already been written. `attrs` then names the `source` of the dropped
+    read, the `keptSource` and `keptAt` of the one that stayed, and when the
+    dropped read landed as `observedAt`. A read that leaves the status alone
+    records nothing, and the first read of a branch records nothing, since
+    it has no earlier status. An event holds names, statuses and times, never
+    a check's name or output.
 
     `attrs.initiator` says who caused a forge write or an automation
     decision: `user` (somebody did it in the dashboard or over MCP),
@@ -329,6 +347,7 @@ def sync_detailed(
         subject (list[str] | Unset):
         repo (str | Unset):
         number (int | Unset):
+        branch (str | Unset):
         initiator (list[ListServerEventsInitiatorItem] | Unset):
         min_severity (ListServerEventsMinSeverity | Unset):
         since (datetime.datetime | Unset):
@@ -350,6 +369,7 @@ def sync_detailed(
 subject=subject,
 repo=repo,
 number=number,
+branch=branch,
 initiator=initiator,
 min_severity=min_severity,
 since=since,
@@ -372,6 +392,7 @@ def sync(
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
+    branch: str | Unset = UNSET,
     initiator: list[ListServerEventsInitiatorItem] | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
@@ -538,6 +559,20 @@ def sync(
     names. A repository of the same name on both forges matches both, and
     `attrs.forge` tells them apart. `number` narrows that to the events
     naming one pull request or issue, so it leaves out those that name none.
+    `branch` narrows it to the events naming one branch, as written.
+
+    A `system` event with `branch_status` as its `subject` is a change to
+    the rolled-up status of a repository's default branch. Its `code` is
+    `changed`, and `attrs` names the `forge`, `repo` and `branch`, the
+    status it was (`from`) and became (`to`), and the `source` of the read
+    that moved it: `webhook`, `poll` or `refresh` (any other read). Its `code` is
+    `discarded` when a read was dropped because a read that began after it had
+    already been written. `attrs` then names the `source` of the dropped
+    read, the `keptSource` and `keptAt` of the one that stayed, and when the
+    dropped read landed as `observedAt`. A read that leaves the status alone
+    records nothing, and the first read of a branch records nothing, since
+    it has no earlier status. An event holds names, statuses and times, never
+    a check's name or output.
 
     `attrs.initiator` says who caused a forge write or an automation
     decision: `user` (somebody did it in the dashboard or over MCP),
@@ -556,6 +591,7 @@ def sync(
         subject (list[str] | Unset):
         repo (str | Unset):
         number (int | Unset):
+        branch (str | Unset):
         initiator (list[ListServerEventsInitiatorItem] | Unset):
         min_severity (ListServerEventsMinSeverity | Unset):
         since (datetime.datetime | Unset):
@@ -578,6 +614,7 @@ type_=type_,
 subject=subject,
 repo=repo,
 number=number,
+branch=branch,
 initiator=initiator,
 min_severity=min_severity,
 since=since,
@@ -594,6 +631,7 @@ async def asyncio_detailed(
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
+    branch: str | Unset = UNSET,
     initiator: list[ListServerEventsInitiatorItem] | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
@@ -760,6 +798,20 @@ async def asyncio_detailed(
     names. A repository of the same name on both forges matches both, and
     `attrs.forge` tells them apart. `number` narrows that to the events
     naming one pull request or issue, so it leaves out those that name none.
+    `branch` narrows it to the events naming one branch, as written.
+
+    A `system` event with `branch_status` as its `subject` is a change to
+    the rolled-up status of a repository's default branch. Its `code` is
+    `changed`, and `attrs` names the `forge`, `repo` and `branch`, the
+    status it was (`from`) and became (`to`), and the `source` of the read
+    that moved it: `webhook`, `poll` or `refresh` (any other read). Its `code` is
+    `discarded` when a read was dropped because a read that began after it had
+    already been written. `attrs` then names the `source` of the dropped
+    read, the `keptSource` and `keptAt` of the one that stayed, and when the
+    dropped read landed as `observedAt`. A read that leaves the status alone
+    records nothing, and the first read of a branch records nothing, since
+    it has no earlier status. An event holds names, statuses and times, never
+    a check's name or output.
 
     `attrs.initiator` says who caused a forge write or an automation
     decision: `user` (somebody did it in the dashboard or over MCP),
@@ -778,6 +830,7 @@ async def asyncio_detailed(
         subject (list[str] | Unset):
         repo (str | Unset):
         number (int | Unset):
+        branch (str | Unset):
         initiator (list[ListServerEventsInitiatorItem] | Unset):
         min_severity (ListServerEventsMinSeverity | Unset):
         since (datetime.datetime | Unset):
@@ -799,6 +852,7 @@ async def asyncio_detailed(
 subject=subject,
 repo=repo,
 number=number,
+branch=branch,
 initiator=initiator,
 min_severity=min_severity,
 since=since,
@@ -821,6 +875,7 @@ async def asyncio(
     subject: list[str] | Unset = UNSET,
     repo: str | Unset = UNSET,
     number: int | Unset = UNSET,
+    branch: str | Unset = UNSET,
     initiator: list[ListServerEventsInitiatorItem] | Unset = UNSET,
     min_severity: ListServerEventsMinSeverity | Unset = UNSET,
     since: datetime.datetime | Unset = UNSET,
@@ -987,6 +1042,20 @@ async def asyncio(
     names. A repository of the same name on both forges matches both, and
     `attrs.forge` tells them apart. `number` narrows that to the events
     naming one pull request or issue, so it leaves out those that name none.
+    `branch` narrows it to the events naming one branch, as written.
+
+    A `system` event with `branch_status` as its `subject` is a change to
+    the rolled-up status of a repository's default branch. Its `code` is
+    `changed`, and `attrs` names the `forge`, `repo` and `branch`, the
+    status it was (`from`) and became (`to`), and the `source` of the read
+    that moved it: `webhook`, `poll` or `refresh` (any other read). Its `code` is
+    `discarded` when a read was dropped because a read that began after it had
+    already been written. `attrs` then names the `source` of the dropped
+    read, the `keptSource` and `keptAt` of the one that stayed, and when the
+    dropped read landed as `observedAt`. A read that leaves the status alone
+    records nothing, and the first read of a branch records nothing, since
+    it has no earlier status. An event holds names, statuses and times, never
+    a check's name or output.
 
     `attrs.initiator` says who caused a forge write or an automation
     decision: `user` (somebody did it in the dashboard or over MCP),
@@ -1005,6 +1074,7 @@ async def asyncio(
         subject (list[str] | Unset):
         repo (str | Unset):
         number (int | Unset):
+        branch (str | Unset):
         initiator (list[ListServerEventsInitiatorItem] | Unset):
         min_severity (ListServerEventsMinSeverity | Unset):
         since (datetime.datetime | Unset):
@@ -1027,6 +1097,7 @@ type_=type_,
 subject=subject,
 repo=repo,
 number=number,
+branch=branch,
 initiator=initiator,
 min_severity=min_severity,
 since=since,
