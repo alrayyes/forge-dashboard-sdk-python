@@ -1,5 +1,15 @@
 # Changelog
 
+## [29.0.12](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v29.0.11...v29.0.12) (2026-12-19)
+
+
+### Bug Fixes
+
+* bump pyyaml from 6.0.4 to 6.0.5 ([#1037](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/1037)) ([50c2f7c](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/50c2f7c9912755e426bdc994959bfa7dbb9caa02))
+* bump ruff from 0.17.6 to 0.17.7 ([#1039](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/1039)) ([1dd5782](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/1dd5782912575063082d100b997e5bf11fddf980))
+* bump types-pyyaml from 6.0.12.20261206 to 6.0.12.20261215 ([#1038](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/1038)) ([3c956fc](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/3c956fc4d9c303ddb098b7b7fa8f26006ec6bea5))
+* regenerate client from updated forge-dashboard spec ([#1040](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/1040)) ([a7790ee](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/a7790ee911d5f7b6822402855d006953bc6f14c9))
+
 ## [29.0.11](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v29.0.10...v29.0.11) (2026-12-18)
 
 
