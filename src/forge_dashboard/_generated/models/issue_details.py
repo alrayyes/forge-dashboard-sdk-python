@@ -87,13 +87,18 @@ class IssueDetails:
                 absent on Forgejo and after a restart.
             partial (bool | Unset): Set only on a `cached=true` answer that nothing was read for, built
                 from the description a GitHub webhook delivery stated. The
-                description (and an issue's state) are the forge's own words as of
-                that delivery. Comments, reactions, references and the review
+                description (and the state of an issue) are the forge's own words as
+                of that delivery. Comments, reactions, references and the review
                 comment count were not read, so the lists are empty and the counts
                 are zero, and that is not a claim about the forge. `current` is
                 never set with it: the client reads live for the rest. Absent on any
                 answer from a read, and where no delivery was held (after a restart,
-                or on a forge that sends no such events).
+                or on a forge that sends no such events). Also absent when the
+                comments were served from the ones held from deliveries. Their ids
+                and count were proven against full reads, their text and author come
+                from the deliveries, and the reactions, references and review
+                comment count are left for the live read. `partial` absent does not
+                mean a full read was made: read `current` to tell.
             pull_request (IssuePullRequest | Unset): Present only when `kind` is `pullRequest`: what the header of a pull
                 request needs when the board has no row for it, because it is closed,
                 merged or in a repository the board doesn't track. The dialog words it.
