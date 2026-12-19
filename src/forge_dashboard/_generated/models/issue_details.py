@@ -94,10 +94,10 @@ class IssueDetails:
                 never set with it: the client reads live for the rest. Absent on any
                 answer from a read, and where no delivery was held (after a restart,
                 or on a forge that sends no such events). Also absent when the
-                comments were served from the ones held from deliveries. Their ids
-                and count were proven against full reads, their text and author come
-                from the deliveries, and the reactions, references and review
-                comment count are left for the live read. `partial` absent does not
+                comments were served from the ones held from deliveries. Their ids,
+                count, author and text were proven against full reads, and the
+                reactions, references and review comment count are left for the
+                live read. `partial` absent does not
                 mean a full read was made: read `current` to tell.
             pull_request (IssuePullRequest | Unset): Present only when `kind` is `pullRequest`: what the header of a pull
                 request needs when the board has no row for it, because it is closed,
