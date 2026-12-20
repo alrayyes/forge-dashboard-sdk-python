@@ -133,7 +133,8 @@ def sync_detailed(
     OAuth on install. Repository permissions: read and write for
     `contents`, `issues`, `pull_requests`, `repository_hooks`, `actions`
     and `workflows`; read for `checks`, `statuses`, `administration`,
-    `vulnerability_alerts` and `metadata`. The suggested `name` is
+    `vulnerability_alerts`, `secret_scanning_alerts` and `metadata`. The
+    suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
     `hook_attributes.url` is the board's GitHub webhook address.
@@ -203,7 +204,8 @@ def sync(
     OAuth on install. Repository permissions: read and write for
     `contents`, `issues`, `pull_requests`, `repository_hooks`, `actions`
     and `workflows`; read for `checks`, `statuses`, `administration`,
-    `vulnerability_alerts` and `metadata`. The suggested `name` is
+    `vulnerability_alerts`, `secret_scanning_alerts` and `metadata`. The
+    suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
     `hook_attributes.url` is the board's GitHub webhook address.
@@ -268,7 +270,8 @@ async def asyncio_detailed(
     OAuth on install. Repository permissions: read and write for
     `contents`, `issues`, `pull_requests`, `repository_hooks`, `actions`
     and `workflows`; read for `checks`, `statuses`, `administration`,
-    `vulnerability_alerts` and `metadata`. The suggested `name` is
+    `vulnerability_alerts`, `secret_scanning_alerts` and `metadata`. The
+    suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
     `hook_attributes.url` is the board's GitHub webhook address.
@@ -338,7 +341,8 @@ async def asyncio(
     OAuth on install. Repository permissions: read and write for
     `contents`, `issues`, `pull_requests`, `repository_hooks`, `actions`
     and `workflows`; read for `checks`, `statuses`, `administration`,
-    `vulnerability_alerts` and `metadata`. The suggested `name` is
+    `vulnerability_alerts`, `secret_scanning_alerts` and `metadata`. The
+    suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
     `hook_attributes.url` is the board's GitHub webhook address.

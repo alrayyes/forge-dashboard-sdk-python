@@ -120,7 +120,8 @@ def sync_detailed(
     than the board asks for, with the level it has (`none` or `read`).
     The server's app is checked too when the server has its key. Its list
     is read with its name, so it is kept as long as the name is.
-    Optional ones (`workflows`, `vulnerability_alerts`) are listed with
+    Optional ones (`workflows`, `vulnerability_alerts`,
+    `secret_scanning_alerts`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
     checked: the server has no key for its app, or GitHub could not be
@@ -193,7 +194,8 @@ def sync(
     than the board asks for, with the level it has (`none` or `read`).
     The server's app is checked too when the server has its key. Its list
     is read with its name, so it is kept as long as the name is.
-    Optional ones (`workflows`, `vulnerability_alerts`) are listed with
+    Optional ones (`workflows`, `vulnerability_alerts`,
+    `secret_scanning_alerts`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
     checked: the server has no key for its app, or GitHub could not be
@@ -261,7 +263,8 @@ async def asyncio_detailed(
     than the board asks for, with the level it has (`none` or `read`).
     The server's app is checked too when the server has its key. Its list
     is read with its name, so it is kept as long as the name is.
-    Optional ones (`workflows`, `vulnerability_alerts`) are listed with
+    Optional ones (`workflows`, `vulnerability_alerts`,
+    `secret_scanning_alerts`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
     checked: the server has no key for its app, or GitHub could not be
@@ -334,7 +337,8 @@ async def asyncio(
     than the board asks for, with the level it has (`none` or `read`).
     The server's app is checked too when the server has its key. Its list
     is read with its name, so it is kept as long as the name is.
-    Optional ones (`workflows`, `vulnerability_alerts`) are listed with
+    Optional ones (`workflows`, `vulnerability_alerts`,
+    `secret_scanning_alerts`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
     checked: the server has no key for its app, or GitHub could not be
