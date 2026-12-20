@@ -19,6 +19,7 @@ if TYPE_CHECKING:
   from ..models.milestone import Milestone
   from ..models.milestone_issue_closed_by import MilestoneIssueClosedBy
   from ..models.milestone_issue_link import MilestoneIssueLink
+  from ..models.sub_issue_progress import SubIssueProgress
 
 
 
@@ -68,6 +69,9 @@ class MilestoneIssue:
                 first relation that fits: `closes`, then `references`, then
                 `mentions`, the same as the overview row.
             due_on (datetime.date | Unset):
+            sub_issues (SubIssueProgress | Unset): How many of an issue's sub-issues are closed. Left out for an issue
+                with none, and for a forge without sub-issues (Forgejo). It comes with
+                the issue list, so it costs the forge no request per issue.
      """
 
     forge: Forge
@@ -88,6 +92,7 @@ class MilestoneIssue:
     closed_by: MilestoneIssueClosedBy | None
     linked: list[MilestoneIssueLink]
     due_on: datetime.date | Unset = UNSET
+    sub_issues: SubIssueProgress | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -99,6 +104,7 @@ class MilestoneIssue:
         from ..models.milestone import Milestone # noqa: PLC0415
         from ..models.milestone_issue_closed_by import MilestoneIssueClosedBy # noqa: PLC0415
         from ..models.milestone_issue_link import MilestoneIssueLink # noqa: PLC0415
+        from ..models.sub_issue_progress import SubIssueProgress # noqa: PLC0415
         forge = self.forge.value
 
         repo = self.repo
@@ -159,6 +165,10 @@ class MilestoneIssue:
         if not isinstance(self.due_on, Unset):
             due_on = self.due_on.isoformat()
 
+        sub_issues: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.sub_issues, Unset):
+            sub_issues = self.sub_issues.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -183,6 +193,8 @@ class MilestoneIssue:
         })
         if due_on is not UNSET:
             field_dict["dueOn"] = due_on
+        if sub_issues is not UNSET:
+            field_dict["subIssues"] = sub_issues
 
         return field_dict
 
@@ -194,6 +206,7 @@ class MilestoneIssue:
         from ..models.milestone import Milestone # noqa: PLC0415
         from ..models.milestone_issue_closed_by import MilestoneIssueClosedBy # noqa: PLC0415
         from ..models.milestone_issue_link import MilestoneIssueLink # noqa: PLC0415
+        from ..models.sub_issue_progress import SubIssueProgress # noqa: PLC0415
         d = dict(src_dict)
         forge = Forge(d.pop("forge"))
 
@@ -315,6 +328,16 @@ class MilestoneIssue:
 
 
 
+        _sub_issues = d.pop("subIssues", UNSET)
+        sub_issues: SubIssueProgress | Unset
+        if isinstance(_sub_issues,  Unset):
+            sub_issues = UNSET
+        else:
+            sub_issues = SubIssueProgress.from_dict(_sub_issues)
+
+
+
+
         milestone_issue = cls(
             forge=forge,
             repo=repo,
@@ -334,6 +357,7 @@ class MilestoneIssue:
             closed_by=closed_by,
             linked=linked,
             due_on=due_on,
+            sub_issues=sub_issues,
         )
 
 

@@ -227,6 +227,7 @@ from .stack_ref import StackRef
 from .start_git_hub_connection_request import StartGitHubConnectionRequest
 from .status import Status
 from .status_phase import StatusPhase
+from .sub_issue_progress import SubIssueProgress
 from .update_request import UpdateRequest
 from .update_request_phase import UpdateRequestPhase
 from .verify_forgejo_instance_request import VerifyForgejoInstanceRequest
@@ -464,6 +465,7 @@ __all__ = (
     "StartGitHubConnectionRequest",
     "Status",
     "StatusPhase",
+    "SubIssueProgress",
     "UpdateRequest",
     "UpdateRequestPhase",
     "VerifyForgejoInstanceRequest",
