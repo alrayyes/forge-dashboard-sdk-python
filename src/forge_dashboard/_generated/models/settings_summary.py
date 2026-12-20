@@ -32,11 +32,10 @@ class SettingsSummary:
         Attributes:
             github_username (str):
             github_token_set (bool):
-            github_app_installation_id (int):
             github_app_configured (bool):
+            github_app_installed (bool):
             forgejo_url (str):
             forgejo_username (str):
-            forgejo_token_set (bool):
             forgejo_o_auth_configured (bool):
             forgejo_o_auth_connected (bool):
             github_o_auth_configured (bool):
@@ -71,11 +70,10 @@ class SettingsSummary:
 
     github_username: str
     github_token_set: bool
-    github_app_installation_id: int
     github_app_configured: bool
+    github_app_installed: bool
     forgejo_url: str
     forgejo_username: str
-    forgejo_token_set: bool
     forgejo_o_auth_configured: bool
     forgejo_o_auth_connected: bool
     github_o_auth_configured: bool
@@ -107,15 +105,13 @@ class SettingsSummary:
 
         github_token_set = self.github_token_set
 
-        github_app_installation_id = self.github_app_installation_id
-
         github_app_configured = self.github_app_configured
+
+        github_app_installed = self.github_app_installed
 
         forgejo_url = self.forgejo_url
 
         forgejo_username = self.forgejo_username
-
-        forgejo_token_set = self.forgejo_token_set
 
         forgejo_o_auth_configured = self.forgejo_o_auth_configured
 
@@ -177,11 +173,10 @@ class SettingsSummary:
         field_dict.update({
             "githubUsername": github_username,
             "githubTokenSet": github_token_set,
-            "githubAppInstallationId": github_app_installation_id,
             "githubAppConfigured": github_app_configured,
+            "githubAppInstalled": github_app_installed,
             "forgejoUrl": forgejo_url,
             "forgejoUsername": forgejo_username,
-            "forgejoTokenSet": forgejo_token_set,
             "forgejoOAuthConfigured": forgejo_o_auth_configured,
             "forgejoOAuthConnected": forgejo_o_auth_connected,
             "githubOAuthConfigured": github_o_auth_configured,
@@ -219,15 +214,13 @@ class SettingsSummary:
 
         github_token_set = d.pop("githubTokenSet")
 
-        github_app_installation_id = d.pop("githubAppInstallationId")
-
         github_app_configured = d.pop("githubAppConfigured")
+
+        github_app_installed = d.pop("githubAppInstalled")
 
         forgejo_url = d.pop("forgejoUrl")
 
         forgejo_username = d.pop("forgejoUsername")
-
-        forgejo_token_set = d.pop("forgejoTokenSet")
 
         forgejo_o_auth_configured = d.pop("forgejoOAuthConfigured")
 
@@ -290,11 +283,10 @@ class SettingsSummary:
         settings_summary = cls(
             github_username=github_username,
             github_token_set=github_token_set,
-            github_app_installation_id=github_app_installation_id,
             github_app_configured=github_app_configured,
+            github_app_installed=github_app_installed,
             forgejo_url=forgejo_url,
             forgejo_username=forgejo_username,
-            forgejo_token_set=forgejo_token_set,
             forgejo_o_auth_configured=forgejo_o_auth_configured,
             forgejo_o_auth_connected=forgejo_o_auth_connected,
             github_o_auth_configured=github_o_auth_configured,
