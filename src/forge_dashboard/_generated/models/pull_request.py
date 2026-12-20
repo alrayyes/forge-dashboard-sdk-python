@@ -157,8 +157,7 @@ class PullRequest:
                 so the result can be zero or a small partial count. When GitHub's
                 rollup of a pull request is of an
                 earlier commit than the head (a push still being processed), the counts
-                are zero too. GitHub's unauthenticated fallback has no such counts, so
-                there they are all zero.
+                are zero too.
 
                 So the total is not always the number of checks the head has. It can be
                 zero or too small while checks exist. It can also grow during a run,
@@ -266,7 +265,7 @@ class PullRequest:
                 line of code. Ordinary conversation comments are counted apart,
                 in `conversationComments`. Always present, and 0 when
                 there are none or the forge can't say (a Forgejo draft or failed
-                reviews call, GitHub's unauthenticated fallback). On GitHub it is read from
+                reviews call). On GitHub it is read from
                 the review threads in the pull request query, first 30 threads; on Forgejo it is the sum
                 of each review's comment count, from the reviews call that already
                 feeds `review`, so a draft (which makes no such call) reports 0.
@@ -278,8 +277,7 @@ class PullRequest:
             closes_issues (list[ClosingIssue]): The issues the pull request will close when it merges. Always
                 present, and empty when there are none. On GitHub it is the
                 forge's own list of closing references, read in the pull request
-                query; GitHub's unauthenticated fallback (no token) has no such
-                field, so it lists none. Forgejo has none either, so the server
+                query. Forgejo has none either, so the server
                 reads the closing keywords (close, closes, closed, fix, fixes,
                 fixed, resolve, resolves, resolved) in the description the way
                 Forgejo does: a keyword, an optional colon, one space, then `#NUMBER`
@@ -324,19 +322,16 @@ class PullRequest:
                 reads the text on both forges, with or without a GitHub token, so a
                 client needs no rule of its own.
             unresolved_threads (int | None): How many review threads are still open, or null when the forge
-                can't say. GitHub reports it from its review threads, except in the
-                unauthenticated fallback, which has none. Forgejo reports no
+                can't say. GitHub reports it from its review threads. Forgejo reports no
                 resolved state on a review without a call per review, so it is null
                 there and a client shows the comment count without an open state.
             review_requested_from_me (bool): True when this open, non-draft pull request asks the signed-in
                 user to review it, matched without regard to case against the
-                connected GitHub account's login, else the username saved in
-                Settings for its forge. False when neither is known. Always
+                account linked on its forge. False when none is linked. Always
                 present.
             empty (bool): Whether merging this pull request would produce an empty
                 commit — its content already landed on the base branch some
-                other way. False whenever this service can't tell (the
-                unauthenticated GitHub REST fallback, or a Forgejo instance
+                other way. False whenever this service can't tell (a Forgejo instance
                 old enough not to report additions/deletions/changed_files on
                 its list endpoint), never a false positive: a pull request
                 this never confirms empty just renders as it always has.
@@ -463,8 +458,7 @@ class PullRequest:
                 comment of each of the first 30 review threads, so it costs no
                 request. Forgejo's pull request payload carries only a count, and
                 a timestamp would take a request per pull request, so Forgejo
-                leaves the field out. GitHub's unauthenticated fallback has no
-                comment data and leaves it out too. GitHub returns the oldest 30
+                leaves the field out. GitHub returns the oldest 30
                 review threads, so on a pull request with more than 30 a newer
                 comment in a later thread is missed and the time can read older
                 than the truth.
@@ -525,8 +519,8 @@ class PullRequest:
                 something on the base branch to wait for (required checks or
                 reviews from a branch protection rule or ruleset), so a stacked
                 pull request on an unprotected base reports false even when the
-                repository allows auto-merge. Omitted when unknown (the
-                unauthenticated REST fallback, and Forgejo), never false in
+                repository allows auto-merge. Omitted when unknown (Forgejo),
+                never false in
                 that case, so clients keep today's behaviour.
             merge_method (PullRequestMergeMethod | Unset): How this app's merge (`POST .../merge`) will merge the pull
                 request: the forge's own repository settings, read along with the

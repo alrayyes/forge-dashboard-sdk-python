@@ -104,14 +104,13 @@ def sync_detailed(
     (`/api/v1/connections/{forge}`) or a GitHub App installation, and no
     save changes those.
 
-    When the save changes the token, a username or `forgejoUrl`, the
+    When the save changes the token or `forgejoUrl`, the
     dashboard rebuilds its forge connections and starts refreshing from
     them. Any other save keeps the running
     connections, and open dashboard streams are told the new choices.
     Two saves rebuild without such a change. One comes after any rebuild
-    that failed, whatever asked for it. The other sends the token, a
-    username or `forgejoUrl` while a GitHub App installation is in use, so a permission accepted on
-    GitHub is
+    that failed, whatever asked for it. The other sends the token or
+    `forgejoUrl` while a GitHub App installation is in use, so a permission accepted on GitHub is
     read at once.
 
     The response holds what is saved afterwards, as a following
@@ -176,14 +175,13 @@ def sync(
     (`/api/v1/connections/{forge}`) or a GitHub App installation, and no
     save changes those.
 
-    When the save changes the token, a username or `forgejoUrl`, the
+    When the save changes the token or `forgejoUrl`, the
     dashboard rebuilds its forge connections and starts refreshing from
     them. Any other save keeps the running
     connections, and open dashboard streams are told the new choices.
     Two saves rebuild without such a change. One comes after any rebuild
-    that failed, whatever asked for it. The other sends the token, a
-    username or `forgejoUrl` while a GitHub App installation is in use, so a permission accepted on
-    GitHub is
+    that failed, whatever asked for it. The other sends the token or
+    `forgejoUrl` while a GitHub App installation is in use, so a permission accepted on GitHub is
     read at once.
 
     The response holds what is saved afterwards, as a following
@@ -243,14 +241,13 @@ async def asyncio_detailed(
     (`/api/v1/connections/{forge}`) or a GitHub App installation, and no
     save changes those.
 
-    When the save changes the token, a username or `forgejoUrl`, the
+    When the save changes the token or `forgejoUrl`, the
     dashboard rebuilds its forge connections and starts refreshing from
     them. Any other save keeps the running
     connections, and open dashboard streams are told the new choices.
     Two saves rebuild without such a change. One comes after any rebuild
-    that failed, whatever asked for it. The other sends the token, a
-    username or `forgejoUrl` while a GitHub App installation is in use, so a permission accepted on
-    GitHub is
+    that failed, whatever asked for it. The other sends the token or
+    `forgejoUrl` while a GitHub App installation is in use, so a permission accepted on GitHub is
     read at once.
 
     The response holds what is saved afterwards, as a following
@@ -315,14 +312,13 @@ async def asyncio(
     (`/api/v1/connections/{forge}`) or a GitHub App installation, and no
     save changes those.
 
-    When the save changes the token, a username or `forgejoUrl`, the
+    When the save changes the token or `forgejoUrl`, the
     dashboard rebuilds its forge connections and starts refreshing from
     them. Any other save keeps the running
     connections, and open dashboard streams are told the new choices.
     Two saves rebuild without such a change. One comes after any rebuild
-    that failed, whatever asked for it. The other sends the token, a
-    username or `forgejoUrl` while a GitHub App installation is in use, so a permission accepted on
-    GitHub is
+    that failed, whatever asked for it. The other sends the token or
+    `forgejoUrl` while a GitHub App installation is in use, so a permission accepted on GitHub is
     read at once.
 
     The response holds what is saved afterwards, as a following

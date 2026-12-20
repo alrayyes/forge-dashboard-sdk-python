@@ -96,7 +96,7 @@ def sync_detailed(
     `since` says when counting began. `credential` names the connected
     account or App installation by a label that carries no secret and no
     user id (`app:<installation id>`, `token:<short hash>`,
-    `public:<username>`). Only the buckets of the caller's own
+    `public:<name>`). Only the buckets of the caller's own
     credentials are returned. They are matched to the credentials
     the caller has saved, and a GitHub App installation id is a number the
     caller types in, so until the dashboard has one user, someone who saves
@@ -156,7 +156,7 @@ def sync(
     `since` says when counting began. `credential` names the connected
     account or App installation by a label that carries no secret and no
     user id (`app:<installation id>`, `token:<short hash>`,
-    `public:<username>`). Only the buckets of the caller's own
+    `public:<name>`). Only the buckets of the caller's own
     credentials are returned. They are matched to the credentials
     the caller has saved, and a GitHub App installation id is a number the
     caller types in, so until the dashboard has one user, someone who saves
@@ -211,7 +211,7 @@ async def asyncio_detailed(
     `since` says when counting began. `credential` names the connected
     account or App installation by a label that carries no secret and no
     user id (`app:<installation id>`, `token:<short hash>`,
-    `public:<username>`). Only the buckets of the caller's own
+    `public:<name>`). Only the buckets of the caller's own
     credentials are returned. They are matched to the credentials
     the caller has saved, and a GitHub App installation id is a number the
     caller types in, so until the dashboard has one user, someone who saves
@@ -271,7 +271,7 @@ async def asyncio(
     `since` says when counting began. `credential` names the connected
     account or App installation by a label that carries no secret and no
     user id (`app:<installation id>`, `token:<short hash>`,
-    `public:<username>`). Only the buckets of the caller's own
+    `public:<name>`). Only the buckets of the caller's own
     credentials are returned. They are matched to the credentials
     the caller has saved, and a GitHub App installation id is a number the
     caller types in, so until the dashboard has one user, someone who saves

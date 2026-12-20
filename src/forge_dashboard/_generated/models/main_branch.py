@@ -152,8 +152,7 @@ class MainBranch:
                 so the result can be zero or a small partial count. When GitHub's
                 rollup of a pull request is of an
                 earlier commit than the head (a push still being processed), the counts
-                are zero too. GitHub's unauthenticated fallback has no such counts, so
-                there they are all zero.
+                are zero too.
 
                 So the total is not always the number of checks the head has. It can be
                 zero or too small while checks exist. It can also grow during a run,
