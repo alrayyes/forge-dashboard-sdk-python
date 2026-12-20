@@ -120,6 +120,8 @@ from .item_reference_relation import ItemReferenceRelation
 from .item_reference_state import ItemReferenceState
 from .label import Label
 from .linked_pull_request import LinkedPullRequest
+from .list_releases_sort import ListReleasesSort
+from .list_releases_status import ListReleasesStatus
 from .list_server_events_initiator_item import ListServerEventsInitiatorItem
 from .list_server_events_min_severity import ListServerEventsMinSeverity
 from .main_branch import MainBranch
@@ -156,6 +158,7 @@ from .poll_cost import PollCost
 from .poll_cost_state import PollCostState
 from .provider_status import ProviderStatus
 from .provider_status_indicator import ProviderStatusIndicator
+from .published_release import PublishedRelease
 from .pull_request import PullRequest
 from .pull_request_action_request import PullRequestActionRequest
 from .pull_request_auto_update_request import PullRequestAutoUpdateRequest
@@ -187,7 +190,11 @@ from .reference_state_state import ReferenceStateState
 from .reference_states import ReferenceStates
 from .reference_states_request import ReferenceStatesRequest
 from .refresh_dashboard_body import RefreshDashboardBody
+from .release_counts import ReleaseCounts
+from .release_counts_repositories_item import ReleaseCountsRepositoriesItem
 from .release_details import ReleaseDetails
+from .release_forge import ReleaseForge
+from .releases import Releases
 from .repo_ignore_request import RepoIgnoreRequest
 from .repo_status import RepoStatus
 from .repo_status_visibility import RepoStatusVisibility
@@ -349,6 +356,8 @@ __all__ = (
     "ItemReferenceState",
     "Label",
     "LinkedPullRequest",
+    "ListReleasesSort",
+    "ListReleasesStatus",
     "ListServerEventsInitiatorItem",
     "ListServerEventsMinSeverity",
     "MainBranch",
@@ -385,6 +394,7 @@ __all__ = (
     "PollCostState",
     "ProviderStatus",
     "ProviderStatusIndicator",
+    "PublishedRelease",
     "PullRequest",
     "PullRequestActionRequest",
     "PullRequestAutoUpdateRequest",
@@ -416,7 +426,11 @@ __all__ = (
     "ReferenceStatesRequest",
     "ReferenceStateState",
     "RefreshDashboardBody",
+    "ReleaseCounts",
+    "ReleaseCountsRepositoriesItem",
     "ReleaseDetails",
+    "ReleaseForge",
+    "Releases",
     "RepoIgnoreRequest",
     "RepoStatus",
     "RepoStatusVisibility",
