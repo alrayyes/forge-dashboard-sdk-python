@@ -159,8 +159,9 @@ def sync_detailed(
 
     The server keeps the list. It reads each repository's releases from the
     forge once, then follows the forge's webhooks, so this request never
-    reads a forge. A release published while no delivery could arrive is
-    not picked up later. `summary` is the first line of text in the notes,
+    reads a forge. A Forgejo repository is also read again after each full
+    catch-up, which picks up a release published while no delivery could
+    arrive; a GitHub one is not. `summary` is the first line of text in the notes,
     without Markdown marks; the notes themselves come from
     GET /api/v1/releases/details.
 
@@ -235,8 +236,9 @@ def sync(
 
     The server keeps the list. It reads each repository's releases from the
     forge once, then follows the forge's webhooks, so this request never
-    reads a forge. A release published while no delivery could arrive is
-    not picked up later. `summary` is the first line of text in the notes,
+    reads a forge. A Forgejo repository is also read again after each full
+    catch-up, which picks up a release published while no delivery could
+    arrive; a GitHub one is not. `summary` is the first line of text in the notes,
     without Markdown marks; the notes themselves come from
     GET /api/v1/releases/details.
 
@@ -306,8 +308,9 @@ async def asyncio_detailed(
 
     The server keeps the list. It reads each repository's releases from the
     forge once, then follows the forge's webhooks, so this request never
-    reads a forge. A release published while no delivery could arrive is
-    not picked up later. `summary` is the first line of text in the notes,
+    reads a forge. A Forgejo repository is also read again after each full
+    catch-up, which picks up a release published while no delivery could
+    arrive; a GitHub one is not. `summary` is the first line of text in the notes,
     without Markdown marks; the notes themselves come from
     GET /api/v1/releases/details.
 
@@ -382,8 +385,9 @@ async def asyncio(
 
     The server keeps the list. It reads each repository's releases from the
     forge once, then follows the forge's webhooks, so this request never
-    reads a forge. A release published while no delivery could arrive is
-    not picked up later. `summary` is the first line of text in the notes,
+    reads a forge. A Forgejo repository is also read again after each full
+    catch-up, which picks up a release published while no delivery could
+    arrive; a GitHub one is not. `summary` is the first line of text in the notes,
     without Markdown marks; the notes themselves come from
     GET /api/v1/releases/details.
 

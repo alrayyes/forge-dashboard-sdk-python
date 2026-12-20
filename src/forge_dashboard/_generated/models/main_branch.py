@@ -164,9 +164,10 @@ class MainBranch:
                 move backwards or sit at zero.
             latest_release (MainBranchRelease | None): The repository's latest published release, for a link to its
                 notes. Null when the repository has none, when its only releases
-                are drafts or pre-releases, and for every Forgejo repository,
-                whose latest release is a separate read per repository that the
-                refresh does not make.
+                are drafts or pre-releases. GitHub's comes with the row's own read.
+                A Forgejo row's comes from the releases the server keeps for
+                GET /api/v1/releases, so it is null until the repository's releases
+                have been read once.
             stale_since (datetime.datetime | None): Set when this row is the last known one because its forge, its
                 installation or its repository couldn't be read, or the rate limit
                 is spent: the time it was last fetched. Null otherwise. The forge's
