@@ -77,6 +77,12 @@ class Issue:
                 with the issue list, so it costs the forge no request per issue.
             created_at (datetime.datetime):
             updated_at (datetime.datetime):
+            author_is_bot (bool | Unset): Present and true when a bot wrote it. The forge says so, or its login is one the
+                server knows as a bot, a Renovate account named in Settings included.
+            author_is_me (bool | Unset): Whether the signed-in user wrote it, by the connected GitHub login or else the
+                username saved in Settings for its forge. Absent when neither is known, so a client must not read it as false.
+            first_contribution (bool | Unset): Present and true when the forge says this is the author's first contribution
+                to the repository. Forgejo reports nothing, so it is never present there.
             due_on (datetime.date | Unset): The issue's due date as a calendar date, left out when it has none.
                 Only a forge with due dates on issues sends it (Forgejo today);
                 a milestone's due date is `milestone.dueOn`, never this. It is
@@ -104,6 +110,9 @@ class Issue:
     milestone: Milestone | None
     created_at: datetime.datetime
     updated_at: datetime.datetime
+    author_is_bot: bool | Unset = UNSET
+    author_is_me: bool | Unset = UNSET
+    first_contribution: bool | Unset = UNSET
     due_on: datetime.date | Unset = UNSET
     sub_issues: SubIssueProgress | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -173,6 +182,12 @@ class Issue:
 
         updated_at = self.updated_at.isoformat()
 
+        author_is_bot = self.author_is_bot
+
+        author_is_me = self.author_is_me
+
+        first_contribution = self.first_contribution
+
         due_on: str | Unset = UNSET
         if not isinstance(self.due_on, Unset):
             due_on = self.due_on.isoformat()
@@ -202,6 +217,12 @@ class Issue:
             "createdAt": created_at,
             "updatedAt": updated_at,
         })
+        if author_is_bot is not UNSET:
+            field_dict["authorIsBot"] = author_is_bot
+        if author_is_me is not UNSET:
+            field_dict["authorIsMe"] = author_is_me
+        if first_contribution is not UNSET:
+            field_dict["firstContribution"] = first_contribution
         if due_on is not UNSET:
             field_dict["dueOn"] = due_on
         if sub_issues is not UNSET:
@@ -307,6 +328,12 @@ class Issue:
 
 
 
+        author_is_bot = d.pop("authorIsBot", UNSET)
+
+        author_is_me = d.pop("authorIsMe", UNSET)
+
+        first_contribution = d.pop("firstContribution", UNSET)
+
         _due_on = d.pop("dueOn", UNSET)
         due_on: datetime.date | Unset
         if isinstance(_due_on,  Unset):
@@ -344,6 +371,9 @@ class Issue:
             milestone=milestone,
             created_at=created_at,
             updated_at=updated_at,
+            author_is_bot=author_is_bot,
+            author_is_me=author_is_me,
+            first_contribution=first_contribution,
             due_on=due_on,
             sub_issues=sub_issues,
         )
