@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..models.forge import Forge
 from ..models.main_branch_status import MainBranchStatus
+from ..models.main_branch_visibility import MainBranchVisibility
 from ..types import UNSET, Unset
 from typing import cast
 import datetime
@@ -211,6 +212,15 @@ class MainBranch:
                 shouldn't present them as final. A fact only; the client decides
                 how to say it. Left out when false, and ends when the read arrives
                 or five minutes after the first delivery.
+            visibility (MainBranchVisibility | Unset): The repository's visibility, as Repo.visibility states it. Absent
+                when the forge's read didn't say.
+            stars (int | Unset): How many people have starred the repository. Absent when none
+                have. GitHub tells the server of a new or removed star as it
+                happens. Forgejo sends nothing for one, so there it changes when
+                the repository is next read. Nothing counts it as work.
+            forks (int | Unset): How many times the repository has been forked. Absent when it never
+                has. Both forges tell the server of a fork as it happens. Nothing
+                counts it as work.
      """
 
     forge: Forge
@@ -230,6 +240,9 @@ class MainBranch:
     runs: list[MainBranchRun] | Unset = UNSET
     advisories: Advisories | Unset = UNSET
     rechecking: bool | Unset = UNSET
+    visibility: MainBranchVisibility | Unset = UNSET
+    stars: int | Unset = UNSET
+    forks: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -304,6 +317,15 @@ class MainBranch:
 
         rechecking = self.rechecking
 
+        visibility: str | Unset = UNSET
+        if not isinstance(self.visibility, Unset):
+            visibility = self.visibility.value
+
+
+        stars = self.stars
+
+        forks = self.forks
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -330,6 +352,12 @@ class MainBranch:
             field_dict["advisories"] = advisories
         if rechecking is not UNSET:
             field_dict["rechecking"] = rechecking
+        if visibility is not UNSET:
+            field_dict["visibility"] = visibility
+        if stars is not UNSET:
+            field_dict["stars"] = stars
+        if forks is not UNSET:
+            field_dict["forks"] = forks
 
         return field_dict
 
@@ -475,6 +503,20 @@ class MainBranch:
 
         rechecking = d.pop("rechecking", UNSET)
 
+        _visibility = d.pop("visibility", UNSET)
+        visibility: MainBranchVisibility | Unset
+        if isinstance(_visibility,  Unset):
+            visibility = UNSET
+        else:
+            visibility = MainBranchVisibility(_visibility)
+
+
+
+
+        stars = d.pop("stars", UNSET)
+
+        forks = d.pop("forks", UNSET)
+
         main_branch = cls(
             forge=forge,
             full_name=full_name,
@@ -493,6 +535,9 @@ class MainBranch:
             runs=runs,
             advisories=advisories,
             rechecking=rechecking,
+            visibility=visibility,
+            stars=stars,
+            forks=forks,
         )
 
 
