@@ -58,7 +58,8 @@ class SettingsSummary:
                 Lowercase, sorted, at most eight, and never the instance's own
                 host. A host is listed while its avatars keep being asked for and
                 drops off after about ten minutes without one, so the list is
-                empty when nothing is skipped. Held in memory: a restart empties it.
+                empty when nothing is skipped, or no Forgejo account is linked.
+                Held in memory: a restart empties it.
             theme (SettingsSummaryTheme):
             timezone (str):
             forgejo_o_auth_needs_sign_in (bool | Unset):
