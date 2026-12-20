@@ -384,6 +384,12 @@ class PullRequest:
                 it on. Always present.
             milestone (PullRequestMilestone | Unset): The milestone a pull request is in: enough to name it on the row and
                 open its dialog. Left out for a pull request in none.
+            author_is_bot (bool | Unset): Present and true when a bot wrote it. The forge says so, or its login is one the
+                server knows as a bot, a Renovate account named in Settings included.
+            author_is_me (bool | Unset): Whether the signed-in user wrote it, by the connected GitHub login or else the
+                username saved in Settings for its forge. Absent when neither is known, so a client must not read it as false.
+            first_contribution (bool | Unset): Present and true when the forge says this is the author's first contribution
+                to the repository. Forgejo reports nothing, so it is never present there.
             queued_only (bool | Unset): True when the pipeline is waiting for a runner and nothing has
                 started: `ci` reads `pending`, no check is running, every check that has
                 not finished is known to be queued (`checks.queued` equals
@@ -614,6 +620,9 @@ class PullRequest:
     needs_review: bool
     auto_update: AutoUpdate
     milestone: PullRequestMilestone | Unset = UNSET
+    author_is_bot: bool | Unset = UNSET
+    author_is_me: bool | Unset = UNSET
+    first_contribution: bool | Unset = UNSET
     queued_only: bool | Unset = UNSET
     conflict_confirmed: bool | Unset = UNSET
     conflict_files: list[str] | Unset = UNSET
@@ -797,6 +806,12 @@ class PullRequest:
         if not isinstance(self.milestone, Unset):
             milestone = self.milestone.to_dict()
 
+        author_is_bot = self.author_is_bot
+
+        author_is_me = self.author_is_me
+
+        first_contribution = self.first_contribution
+
         queued_only = self.queued_only
 
         conflict_confirmed = self.conflict_confirmed
@@ -930,6 +945,12 @@ class PullRequest:
         })
         if milestone is not UNSET:
             field_dict["milestone"] = milestone
+        if author_is_bot is not UNSET:
+            field_dict["authorIsBot"] = author_is_bot
+        if author_is_me is not UNSET:
+            field_dict["authorIsMe"] = author_is_me
+        if first_contribution is not UNSET:
+            field_dict["firstContribution"] = first_contribution
         if queued_only is not UNSET:
             field_dict["queuedOnly"] = queued_only
         if conflict_confirmed is not UNSET:
@@ -1222,6 +1243,12 @@ class PullRequest:
 
 
 
+        author_is_bot = d.pop("authorIsBot", UNSET)
+
+        author_is_me = d.pop("authorIsMe", UNSET)
+
+        first_contribution = d.pop("firstContribution", UNSET)
+
         queued_only = d.pop("queuedOnly", UNSET)
 
         conflict_confirmed = d.pop("conflictConfirmed", UNSET)
@@ -1409,6 +1436,9 @@ class PullRequest:
             needs_review=needs_review,
             auto_update=auto_update,
             milestone=milestone,
+            author_is_bot=author_is_bot,
+            author_is_me=author_is_me,
+            first_contribution=first_contribution,
             queued_only=queued_only,
             conflict_confirmed=conflict_confirmed,
             conflict_files=conflict_files,

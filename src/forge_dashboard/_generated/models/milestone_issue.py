@@ -68,6 +68,12 @@ class MilestoneIssue:
                 that are still open. A pull request is listed once, under the
                 first relation that fits: `closes`, then `references`, then
                 `mentions`, the same as the overview row.
+            author_is_bot (bool | Unset): Present and true when a bot wrote it. The forge says so, or its login is one the
+                server knows as a bot, a Renovate account named in Settings included.
+            author_is_me (bool | Unset): Whether the signed-in user wrote it, by the connected GitHub login or else the
+                username saved in Settings for its forge. Absent when neither is known, so a client must not read it as false.
+            first_contribution (bool | Unset): Present and true when the forge says this is the author's first contribution
+                to the repository. Forgejo reports nothing, so it is never present there.
             due_on (datetime.date | Unset):
             sub_issues (SubIssueProgress | Unset): How many of an issue's sub-issues are closed. Left out for an issue
                 with none, and for a forge without sub-issues (Forgejo). It comes with
@@ -91,6 +97,9 @@ class MilestoneIssue:
     closed_at: datetime.datetime | None
     closed_by: MilestoneIssueClosedBy | None
     linked: list[MilestoneIssueLink]
+    author_is_bot: bool | Unset = UNSET
+    author_is_me: bool | Unset = UNSET
+    first_contribution: bool | Unset = UNSET
     due_on: datetime.date | Unset = UNSET
     sub_issues: SubIssueProgress | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -161,6 +170,12 @@ class MilestoneIssue:
 
 
 
+        author_is_bot = self.author_is_bot
+
+        author_is_me = self.author_is_me
+
+        first_contribution = self.first_contribution
+
         due_on: str | Unset = UNSET
         if not isinstance(self.due_on, Unset):
             due_on = self.due_on.isoformat()
@@ -191,6 +206,12 @@ class MilestoneIssue:
             "closedBy": closed_by,
             "linked": linked,
         })
+        if author_is_bot is not UNSET:
+            field_dict["authorIsBot"] = author_is_bot
+        if author_is_me is not UNSET:
+            field_dict["authorIsMe"] = author_is_me
+        if first_contribution is not UNSET:
+            field_dict["firstContribution"] = first_contribution
         if due_on is not UNSET:
             field_dict["dueOn"] = due_on
         if sub_issues is not UNSET:
@@ -318,6 +339,12 @@ class MilestoneIssue:
             linked.append(linked_item)
 
 
+        author_is_bot = d.pop("authorIsBot", UNSET)
+
+        author_is_me = d.pop("authorIsMe", UNSET)
+
+        first_contribution = d.pop("firstContribution", UNSET)
+
         _due_on = d.pop("dueOn", UNSET)
         due_on: datetime.date | Unset
         if isinstance(_due_on,  Unset):
@@ -356,6 +383,9 @@ class MilestoneIssue:
             closed_at=closed_at,
             closed_by=closed_by,
             linked=linked,
+            author_is_bot=author_is_bot,
+            author_is_me=author_is_me,
+            first_contribution=first_contribution,
             due_on=due_on,
             sub_issues=sub_issues,
         )
