@@ -84,7 +84,7 @@ def sync_detailed(
      Asks GitHub to revoke the App's grant for the linked user, if there is
     one (the access and refresh token both stop working), then removes
     everything saved for GitHub: the token pair, every GitHub App
-    installation, the GitHub token and the username. There is no
+    installation and the GitHub token. There is no
     fallback, and it works with or without a sign-in. The dashboard stops
     reading GitHub at once, and a pending sign-in can no longer finish. If
     GitHub is unreachable or refuses the revocation, everything is removed
@@ -122,7 +122,7 @@ def sync(
      Asks GitHub to revoke the App's grant for the linked user, if there is
     one (the access and refresh token both stop working), then removes
     everything saved for GitHub: the token pair, every GitHub App
-    installation, the GitHub token and the username. There is no
+    installation and the GitHub token. There is no
     fallback, and it works with or without a sign-in. The dashboard stops
     reading GitHub at once, and a pending sign-in can no longer finish. If
     GitHub is unreachable or refuses the revocation, everything is removed
@@ -155,7 +155,7 @@ async def asyncio_detailed(
      Asks GitHub to revoke the App's grant for the linked user, if there is
     one (the access and refresh token both stop working), then removes
     everything saved for GitHub: the token pair, every GitHub App
-    installation, the GitHub token and the username. There is no
+    installation and the GitHub token. There is no
     fallback, and it works with or without a sign-in. The dashboard stops
     reading GitHub at once, and a pending sign-in can no longer finish. If
     GitHub is unreachable or refuses the revocation, everything is removed
@@ -193,7 +193,7 @@ async def asyncio(
      Asks GitHub to revoke the App's grant for the linked user, if there is
     one (the access and refresh token both stop working), then removes
     everything saved for GitHub: the token pair, every GitHub App
-    installation, the GitHub token and the username. There is no
+    installation and the GitHub token. There is no
     fallback, and it works with or without a sign-in. The dashboard stops
     reading GitHub at once, and a pending sign-in can no longer finish. If
     GitHub is unreachable or refuses the revocation, everything is removed

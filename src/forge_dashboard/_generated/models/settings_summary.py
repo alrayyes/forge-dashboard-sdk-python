@@ -30,17 +30,16 @@ class SettingsSummary:
     SettingsResponse properties.
 
         Attributes:
-            github_username (str):
             github_token_set (bool):
             github_app_configured (bool):
             github_app_installed (bool):
             forgejo_url (str):
-            forgejo_username (str):
             forgejo_o_auth_configured (bool):
             forgejo_o_auth_connected (bool):
             github_o_auth_configured (bool):
             github_o_auth_connected (bool):
             github_login (str):
+            forgejo_login (str):
             webhook_configured (bool): Whether this user's webhook token and secret exist. They are
                 created the first time the Settings page reads
                 `GET /api/v1/settings`, never by this read, so this is false for a
@@ -68,17 +67,16 @@ class SettingsSummary:
             github_sign_in_enabled (bool | Unset):
      """
 
-    github_username: str
     github_token_set: bool
     github_app_configured: bool
     github_app_installed: bool
     forgejo_url: str
-    forgejo_username: str
     forgejo_o_auth_configured: bool
     forgejo_o_auth_connected: bool
     github_o_auth_configured: bool
     github_o_auth_connected: bool
     github_login: str
+    forgejo_login: str
     webhook_configured: bool
     renovate_rebase_label: str
     renovate_authors: list[str]
@@ -101,8 +99,6 @@ class SettingsSummary:
 
 
     def to_dict(self) -> dict[str, Any]:
-        github_username = self.github_username
-
         github_token_set = self.github_token_set
 
         github_app_configured = self.github_app_configured
@@ -110,8 +106,6 @@ class SettingsSummary:
         github_app_installed = self.github_app_installed
 
         forgejo_url = self.forgejo_url
-
-        forgejo_username = self.forgejo_username
 
         forgejo_o_auth_configured = self.forgejo_o_auth_configured
 
@@ -122,6 +116,8 @@ class SettingsSummary:
         github_o_auth_connected = self.github_o_auth_connected
 
         github_login = self.github_login
+
+        forgejo_login = self.forgejo_login
 
         webhook_configured = self.webhook_configured
 
@@ -171,17 +167,16 @@ class SettingsSummary:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
-            "githubUsername": github_username,
             "githubTokenSet": github_token_set,
             "githubAppConfigured": github_app_configured,
             "githubAppInstalled": github_app_installed,
             "forgejoUrl": forgejo_url,
-            "forgejoUsername": forgejo_username,
             "forgejoOAuthConfigured": forgejo_o_auth_configured,
             "forgejoOAuthConnected": forgejo_o_auth_connected,
             "githubOAuthConfigured": github_o_auth_configured,
             "githubOAuthConnected": github_o_auth_connected,
             "githubLogin": github_login,
+            "forgejoLogin": forgejo_login,
             "webhookConfigured": webhook_configured,
             "renovateRebaseLabel": renovate_rebase_label,
             "renovateAuthors": renovate_authors,
@@ -210,8 +205,6 @@ class SettingsSummary:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        github_username = d.pop("githubUsername")
-
         github_token_set = d.pop("githubTokenSet")
 
         github_app_configured = d.pop("githubAppConfigured")
@@ -219,8 +212,6 @@ class SettingsSummary:
         github_app_installed = d.pop("githubAppInstalled")
 
         forgejo_url = d.pop("forgejoUrl")
-
-        forgejo_username = d.pop("forgejoUsername")
 
         forgejo_o_auth_configured = d.pop("forgejoOAuthConfigured")
 
@@ -231,6 +222,8 @@ class SettingsSummary:
         github_o_auth_connected = d.pop("githubOAuthConnected")
 
         github_login = d.pop("githubLogin")
+
+        forgejo_login = d.pop("forgejoLogin")
 
         webhook_configured = d.pop("webhookConfigured")
 
@@ -281,17 +274,16 @@ class SettingsSummary:
         github_sign_in_enabled = d.pop("githubSignInEnabled", UNSET)
 
         settings_summary = cls(
-            github_username=github_username,
             github_token_set=github_token_set,
             github_app_configured=github_app_configured,
             github_app_installed=github_app_installed,
             forgejo_url=forgejo_url,
-            forgejo_username=forgejo_username,
             forgejo_o_auth_configured=forgejo_o_auth_configured,
             forgejo_o_auth_connected=forgejo_o_auth_connected,
             github_o_auth_configured=github_o_auth_configured,
             github_o_auth_connected=github_o_auth_connected,
             github_login=github_login,
+            forgejo_login=forgejo_login,
             webhook_configured=webhook_configured,
             renovate_rebase_label=renovate_rebase_label,
             renovate_authors=renovate_authors,

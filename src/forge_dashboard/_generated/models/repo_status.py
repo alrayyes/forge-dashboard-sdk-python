@@ -53,8 +53,7 @@ class RepoStatus:
                 enough to list/create its webhooks — GitHub requires admin
                 specifically (write/maintain can push but still 404 on the
                 hooks endpoint, by GitHub's own design); Forgejo's equivalent
-                is its own admin permission flag. Always false for a repo
-                reached through an unauthenticated, username-only listing.
+                is its own admin permission flag.
                 A point-in-time snapshot: a permission change since the last
                 refresh can still make a later hook write fail despite this having
                 said true. For a GitHub App connection
@@ -85,8 +84,6 @@ class RepoStatus:
                 repository-images.githubusercontent.com, on Forgejo the
                 instance's own host. A GitHub custom image is a wide banner,
                 not a square logo.
-                Absent for a repository reached through an unauthenticated,
-                username-only listing, since that listing carries no image.
             visibility (RepoStatusVisibility | Unset): Who can see the repository on its forge, as the forge states it.
                 `internal` exists on GitHub (organisation members only) and on
                 Forgejo (signed-in users only); a Forgejo repository that is
@@ -106,12 +103,9 @@ class RepoStatus:
                 user's role. A failed or rate-limited listing doesn't
                 set it. Absent otherwise.
             webhook_needs_token (bool | Unset): Present and true when canManageWebhooks is false because no
-                token is saved for the forge. The repos then came from a
-                username-only listing, which the forge answers as an anonymous
-                caller, so the permissions it reports say nothing about the
-                signed-in user's role. Saving a token with the webhook scope in
-                Settings is the fix. Absent when a token is saved, whatever
-                role it holds. Set today for Forgejo only.
+                credential read the forge, so the permissions reported say nothing
+                about the signed-in user's role. The dashboard connects no forge
+                without a credential, so it is not set today.
             webhook_reason (str | Unset): Why this repo has no live webhook, when the dashboard knows.
                 Present only while hasWebhook is false, and absent when nothing
                 has been tried or learned yet. A client shows it on the repo's

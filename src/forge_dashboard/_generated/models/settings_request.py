@@ -32,18 +32,11 @@ class SettingsRequest:
 
         Attributes:
             github_token (None | str | Unset):
-            github_username (None | str | Unset):
-            forgejo_url (None | str | Unset): Required, once the save is merged with what is already stored,
-                whenever a Forgejo username is set. That depends on
-                stored state, so a schema alone can't express it: a save that
-                breaks it is a 400 naming `forgejoUrl`.
-
-                Must be a plain `http://` or `https://` base URL with a host,
+            forgejo_url (None | str | Unset): Must be a plain `http://` or `https://` base URL with a host,
                 optionally with a path prefix. One that carries a username,
                 password, query string or fragment, or has another scheme, is a
                 400 naming `forgejoUrl`, and nothing is saved. The error never
                 repeats the URL.
-            forgejo_username (None | str | Unset):
             renovate_rebase_label (None | str | Unset):
             renovate_authors (list[str] | None | Unset): Replaces the saved list; an empty one clears it, and omitting the
                 property keeps it. Entries are trimmed; blanks and repeats
@@ -71,9 +64,7 @@ class SettingsRequest:
      """
 
     github_token: None | str | Unset = UNSET
-    github_username: None | str | Unset = UNSET
     forgejo_url: None | str | Unset = UNSET
-    forgejo_username: None | str | Unset = UNSET
     renovate_rebase_label: None | str | Unset = UNSET
     renovate_authors: list[str] | None | Unset = UNSET
     bot_rebase_label: None | str | Unset = UNSET
@@ -93,23 +84,11 @@ class SettingsRequest:
         else:
             github_token = self.github_token
 
-        github_username: None | str | Unset
-        if isinstance(self.github_username, Unset):
-            github_username = UNSET
-        else:
-            github_username = self.github_username
-
         forgejo_url: None | str | Unset
         if isinstance(self.forgejo_url, Unset):
             forgejo_url = UNSET
         else:
             forgejo_url = self.forgejo_url
-
-        forgejo_username: None | str | Unset
-        if isinstance(self.forgejo_username, Unset):
-            forgejo_username = UNSET
-        else:
-            forgejo_username = self.forgejo_username
 
         renovate_rebase_label: None | str | Unset
         if isinstance(self.renovate_rebase_label, Unset):
@@ -166,12 +145,8 @@ class SettingsRequest:
         })
         if github_token is not UNSET:
             field_dict["githubToken"] = github_token
-        if github_username is not UNSET:
-            field_dict["githubUsername"] = github_username
         if forgejo_url is not UNSET:
             field_dict["forgejoUrl"] = forgejo_url
-        if forgejo_username is not UNSET:
-            field_dict["forgejoUsername"] = forgejo_username
         if renovate_rebase_label is not UNSET:
             field_dict["renovateRebaseLabel"] = renovate_rebase_label
         if renovate_authors is not UNSET:
@@ -202,16 +177,6 @@ class SettingsRequest:
         github_token = _parse_github_token(d.pop("githubToken", UNSET))
 
 
-        def _parse_github_username(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        github_username = _parse_github_username(d.pop("githubUsername", UNSET))
-
-
         def _parse_forgejo_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -220,16 +185,6 @@ class SettingsRequest:
             return cast(None | str | Unset, data)
 
         forgejo_url = _parse_forgejo_url(d.pop("forgejoUrl", UNSET))
-
-
-        def _parse_forgejo_username(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        forgejo_username = _parse_forgejo_username(d.pop("forgejoUsername", UNSET))
 
 
         def _parse_renovate_rebase_label(data: object) -> None | str | Unset:
@@ -318,9 +273,7 @@ class SettingsRequest:
 
         settings_request = cls(
             github_token=github_token,
-            github_username=github_username,
             forgejo_url=forgejo_url,
-            forgejo_username=forgejo_username,
             renovate_rebase_label=renovate_rebase_label,
             renovate_authors=renovate_authors,
             bot_rebase_label=bot_rebase_label,

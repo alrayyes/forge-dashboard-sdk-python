@@ -96,8 +96,8 @@ def sync_detailed(
     Only the signed-in user's own repositories.
 
     A repository with no default branch yet (empty) or no pipeline has
-    status `none`. Unauthenticated GitHub access (a username with no
-    token) has no rows: its budget is too small to spend on this.
+    status `none`. A forge with no linked account and no installation
+    has no rows.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -151,8 +151,8 @@ def sync(
     Only the signed-in user's own repositories.
 
     A repository with no default branch yet (empty) or no pipeline has
-    status `none`. Unauthenticated GitHub access (a username with no
-    token) has no rows: its budget is too small to spend on this.
+    status `none`. A forge with no linked account and no installation
+    has no rows.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -201,8 +201,8 @@ async def asyncio_detailed(
     Only the signed-in user's own repositories.
 
     A repository with no default branch yet (empty) or no pipeline has
-    status `none`. Unauthenticated GitHub access (a username with no
-    token) has no rows: its budget is too small to spend on this.
+    status `none`. A forge with no linked account and no installation
+    has no rows.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -256,8 +256,8 @@ async def asyncio(
     Only the signed-in user's own repositories.
 
     A repository with no default branch yet (empty) or no pipeline has
-    status `none`. Unauthenticated GitHub access (a username with no
-    token) has no rows: its budget is too small to spend on this.
+    status `none`. A forge with no linked account and no installation
+    has no rows.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

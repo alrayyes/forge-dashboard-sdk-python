@@ -31,8 +31,6 @@ class SettingsResponse:
     never needs them.
 
         Attributes:
-            github_username (str): Used as a token-free public-repos fallback when no GitHub account or App installation is
-                connected.
             github_token_set (bool): Whether a GitHub token is currently saved. It only posts
                 comments for a GitHub App connection.
             github_app_installed (bool): Whether an installation of the GitHub App is saved, enabled and
@@ -43,7 +41,6 @@ class SettingsResponse:
                 say that GitHub can't be connected with an App when it's false.
             forgejo_url (str): Always without a username, password, query string or fragment,
                 even if the stored value predates those being refused.
-            forgejo_username (str): Used as a token-free public-repos fallback when no Forgejo account is linked.
             forgejo_o_auth_configured (bool): Whether this server has a Forgejo OAuth client (`FORGEJO_OAUTH_CLIENT_ID`
                 and `FORGEJO_OAUTH_CLIENT_SECRET`), so `POST /api/v1/connections/forgejo`
                 can work at all.
@@ -57,6 +54,8 @@ class SettingsResponse:
                 sign-in. The access and refresh tokens are never returned.
             github_login (str): The login of the linked GitHub account, or an empty string when none
                 is linked or GitHub can't be asked right now. Never a token.
+            forgejo_login (str): The name of the linked Forgejo account, or an empty string when
+                none is linked. Never a token.
             renovate_rebase_label (str): The label Renovate's own rebase/retry trigger listens for on
                 a repo (Renovate's own `rebaseLabel` config option — genuinely
                 per-repo configurable, so this is a user-set override rather
@@ -130,17 +129,16 @@ class SettingsResponse:
                 applies it. Empty means none.
      """
 
-    github_username: str
     github_token_set: bool
     github_app_installed: bool
     github_app_configured: bool
     forgejo_url: str
-    forgejo_username: str
     forgejo_o_auth_configured: bool
     forgejo_o_auth_connected: bool
     github_o_auth_configured: bool
     github_o_auth_connected: bool
     github_login: str
+    forgejo_login: str
     renovate_rebase_label: str
     renovate_authors: list[str]
     bot_rebase_label: str
@@ -162,8 +160,6 @@ class SettingsResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
-        github_username = self.github_username
-
         github_token_set = self.github_token_set
 
         github_app_installed = self.github_app_installed
@@ -171,8 +167,6 @@ class SettingsResponse:
         github_app_configured = self.github_app_configured
 
         forgejo_url = self.forgejo_url
-
-        forgejo_username = self.forgejo_username
 
         forgejo_o_auth_configured = self.forgejo_o_auth_configured
 
@@ -183,6 +177,8 @@ class SettingsResponse:
         github_o_auth_connected = self.github_o_auth_connected
 
         github_login = self.github_login
+
+        forgejo_login = self.forgejo_login
 
         renovate_rebase_label = self.renovate_rebase_label
 
@@ -232,17 +228,16 @@ class SettingsResponse:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
-            "githubUsername": github_username,
             "githubTokenSet": github_token_set,
             "githubAppInstalled": github_app_installed,
             "githubAppConfigured": github_app_configured,
             "forgejoUrl": forgejo_url,
-            "forgejoUsername": forgejo_username,
             "forgejoOAuthConfigured": forgejo_o_auth_configured,
             "forgejoOAuthConnected": forgejo_o_auth_connected,
             "githubOAuthConfigured": github_o_auth_configured,
             "githubOAuthConnected": github_o_auth_connected,
             "githubLogin": github_login,
+            "forgejoLogin": forgejo_login,
             "renovateRebaseLabel": renovate_rebase_label,
             "renovateAuthors": renovate_authors,
             "botRebaseLabel": bot_rebase_label,
@@ -273,8 +268,6 @@ class SettingsResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        github_username = d.pop("githubUsername")
-
         github_token_set = d.pop("githubTokenSet")
 
         github_app_installed = d.pop("githubAppInstalled")
@@ -282,8 +275,6 @@ class SettingsResponse:
         github_app_configured = d.pop("githubAppConfigured")
 
         forgejo_url = d.pop("forgejoUrl")
-
-        forgejo_username = d.pop("forgejoUsername")
 
         forgejo_o_auth_configured = d.pop("forgejoOAuthConfigured")
 
@@ -294,6 +285,8 @@ class SettingsResponse:
         github_o_auth_connected = d.pop("githubOAuthConnected")
 
         github_login = d.pop("githubLogin")
+
+        forgejo_login = d.pop("forgejoLogin")
 
         renovate_rebase_label = d.pop("renovateRebaseLabel")
 
@@ -342,17 +335,16 @@ class SettingsResponse:
 
 
         settings_response = cls(
-            github_username=github_username,
             github_token_set=github_token_set,
             github_app_installed=github_app_installed,
             github_app_configured=github_app_configured,
             forgejo_url=forgejo_url,
-            forgejo_username=forgejo_username,
             forgejo_o_auth_configured=forgejo_o_auth_configured,
             forgejo_o_auth_connected=forgejo_o_auth_connected,
             github_o_auth_configured=github_o_auth_configured,
             github_o_auth_connected=github_o_auth_connected,
             github_login=github_login,
+            forgejo_login=forgejo_login,
             renovate_rebase_label=renovate_rebase_label,
             renovate_authors=renovate_authors,
             bot_rebase_label=bot_rebase_label,
