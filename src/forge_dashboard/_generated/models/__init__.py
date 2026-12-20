@@ -130,6 +130,7 @@ from .main_branch_release import MainBranchRelease
 from .main_branch_rerun_request import MainBranchRerunRequest
 from .main_branch_run import MainBranchRun
 from .main_branch_status import MainBranchStatus
+from .main_branch_visibility import MainBranchVisibility
 from .main_branches import MainBranches
 from .mentioned_issue import MentionedIssue
 from .merge_facts import MergeFacts
@@ -367,6 +368,7 @@ __all__ = (
     "MainBranchRerunRequest",
     "MainBranchRun",
     "MainBranchStatus",
+    "MainBranchVisibility",
     "MentionedIssue",
     "MergeFacts",
     "MergeFactsState",
