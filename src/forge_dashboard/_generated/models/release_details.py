@@ -26,7 +26,7 @@ T = TypeVar("T", bound="ReleaseDetails")
 
 @_attrs_define
 class ReleaseDetails:
-    """ What the release dialog shows for a published release.
+    """ What the release dialog shows for a published release or pre-release.
 
         Attributes:
             tag (str):
@@ -34,6 +34,7 @@ class ReleaseDetails:
             url (str): The release's page on the forge.
             published_at (str): When it was published, RFC 3339. Always set, since a release with no publish date is a 404
                 instead.
+            prerelease (bool): True for a pre-release, so a client can label it as one.
             notes (DetailsBody): A pull request's description, or the release notes of a release pull request.
             read_at (datetime.datetime | Unset): When the forge was last read for this content. On a `stale` answer
                 this is the earlier read being shown, not now.
@@ -47,6 +48,7 @@ class ReleaseDetails:
     name: str
     url: str
     published_at: str
+    prerelease: bool
     notes: DetailsBody
     read_at: datetime.datetime | Unset = UNSET
     stale: DetailsStale | Unset = UNSET
@@ -67,6 +69,8 @@ class ReleaseDetails:
 
         published_at = self.published_at
 
+        prerelease = self.prerelease
+
         notes = self.notes.to_dict()
 
         read_at: str | Unset = UNSET
@@ -85,6 +89,7 @@ class ReleaseDetails:
             "name": name,
             "url": url,
             "publishedAt": published_at,
+            "prerelease": prerelease,
             "notes": notes,
         })
         if read_at is not UNSET:
@@ -108,6 +113,8 @@ class ReleaseDetails:
         url = d.pop("url")
 
         published_at = d.pop("publishedAt")
+
+        prerelease = d.pop("prerelease")
 
         notes = DetailsBody.from_dict(d.pop("notes"))
 
@@ -139,6 +146,7 @@ class ReleaseDetails:
             name=name,
             url=url,
             published_at=published_at,
+            prerelease=prerelease,
             notes=notes,
             read_at=read_at,
             stale=stale,
