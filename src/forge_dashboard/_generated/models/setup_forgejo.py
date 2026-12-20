@@ -27,7 +27,11 @@ class SetupForgejo:
         Attributes:
             redirect_uri (str): What the owner enters as the Redirect URI of the app they create on their Forgejo.
             scopes (list[str]): The permissions the dashboard asks for, as Forgejo names them.
-            instance_url (str): The linked instance, or empty.
+            instance_url (str): The saved instance address, or empty. It is kept after a
+                disconnect, to fill in the sign-in form, so it says nothing about
+                whether an account is linked. `linked` does.
+            client_id (str): The saved Client ID of the app the owner registered on their
+                Forgejo, or empty when none is saved. Kept after a disconnect.
             linked (bool):
             account (str):
             repository_count (int): Repositories the board sees on Forgejo as of its last refresh.
@@ -39,6 +43,7 @@ class SetupForgejo:
     redirect_uri: str
     scopes: list[str]
     instance_url: str
+    client_id: str
     linked: bool
     account: str
     repository_count: int
@@ -59,6 +64,8 @@ class SetupForgejo:
 
 
         instance_url = self.instance_url
+
+        client_id = self.client_id
 
         linked = self.linked
 
@@ -81,6 +88,7 @@ class SetupForgejo:
             "redirectUri": redirect_uri,
             "scopes": scopes,
             "instanceUrl": instance_url,
+            "clientId": client_id,
             "linked": linked,
             "account": account,
             "repositoryCount": repository_count,
@@ -102,6 +110,8 @@ class SetupForgejo:
 
 
         instance_url = d.pop("instanceUrl")
+
+        client_id = d.pop("clientId")
 
         linked = d.pop("linked")
 
@@ -133,6 +143,7 @@ class SetupForgejo:
             redirect_uri=redirect_uri,
             scopes=scopes,
             instance_url=instance_url,
+            client_id=client_id,
             linked=linked,
             account=account,
             repository_count=repository_count,
