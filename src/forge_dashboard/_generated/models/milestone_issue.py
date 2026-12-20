@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..models.forge import Forge
 from ..models.milestone_issue_state import MilestoneIssueState
+from ..types import UNSET, Unset
 from typing import cast
 import datetime
 
@@ -66,6 +67,7 @@ class MilestoneIssue:
                 that are still open. A pull request is listed once, under the
                 first relation that fits: `closes`, then `references`, then
                 `mentions`, the same as the overview row.
+            due_on (datetime.date | Unset):
      """
 
     forge: Forge
@@ -85,6 +87,7 @@ class MilestoneIssue:
     closed_at: datetime.datetime | None
     closed_by: MilestoneIssueClosedBy | None
     linked: list[MilestoneIssueLink]
+    due_on: datetime.date | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -152,6 +155,10 @@ class MilestoneIssue:
 
 
 
+        due_on: str | Unset = UNSET
+        if not isinstance(self.due_on, Unset):
+            due_on = self.due_on.isoformat()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -174,6 +181,8 @@ class MilestoneIssue:
             "closedBy": closed_by,
             "linked": linked,
         })
+        if due_on is not UNSET:
+            field_dict["dueOn"] = due_on
 
         return field_dict
 
@@ -296,6 +305,16 @@ class MilestoneIssue:
             linked.append(linked_item)
 
 
+        _due_on = d.pop("dueOn", UNSET)
+        due_on: datetime.date | Unset
+        if isinstance(_due_on,  Unset):
+            due_on = UNSET
+        else:
+            due_on = datetime.date.fromisoformat(_due_on)
+
+
+
+
         milestone_issue = cls(
             forge=forge,
             repo=repo,
@@ -314,6 +333,7 @@ class MilestoneIssue:
             closed_at=closed_at,
             closed_by=closed_by,
             linked=linked,
+            due_on=due_on,
         )
 
 

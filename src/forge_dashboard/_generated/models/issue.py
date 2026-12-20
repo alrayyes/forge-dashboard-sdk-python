@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.forge import Forge
+from ..types import UNSET, Unset
 from typing import cast
 import datetime
 
@@ -75,6 +76,12 @@ class Issue:
                 with the issue list, so it costs the forge no request per issue.
             created_at (datetime.datetime):
             updated_at (datetime.datetime):
+            due_on (datetime.date | Unset): The issue's due date as a calendar date, left out when it has none.
+                Only a forge with due dates on issues sends it (Forgejo today);
+                a milestone's due date is `milestone.dueOn`, never this. It is
+                the date the forge holds, so show it as it is and don't convert it
+                to another timezone. It comes with the issue list, so it costs the
+                forge no request per issue.
      """
 
     forge: Forge
@@ -93,6 +100,7 @@ class Issue:
     milestone: Milestone | None
     created_at: datetime.datetime
     updated_at: datetime.datetime
+    due_on: datetime.date | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -159,6 +167,10 @@ class Issue:
 
         updated_at = self.updated_at.isoformat()
 
+        due_on: str | Unset = UNSET
+        if not isinstance(self.due_on, Unset):
+            due_on = self.due_on.isoformat()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -180,6 +192,8 @@ class Issue:
             "createdAt": created_at,
             "updatedAt": updated_at,
         })
+        if due_on is not UNSET:
+            field_dict["dueOn"] = due_on
 
         return field_dict
 
@@ -280,6 +294,16 @@ class Issue:
 
 
 
+        _due_on = d.pop("dueOn", UNSET)
+        due_on: datetime.date | Unset
+        if isinstance(_due_on,  Unset):
+            due_on = UNSET
+        else:
+            due_on = datetime.date.fromisoformat(_due_on)
+
+
+
+
         issue = cls(
             forge=forge,
             repo=repo,
@@ -297,6 +321,7 @@ class Issue:
             milestone=milestone,
             created_at=created_at,
             updated_at=updated_at,
+            due_on=due_on,
         )
 
 
