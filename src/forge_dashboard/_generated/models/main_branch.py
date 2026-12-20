@@ -21,6 +21,7 @@ if TYPE_CHECKING:
   from ..models.main_branch_commit import MainBranchCommit
   from ..models.main_branch_release import MainBranchRelease
   from ..models.main_branch_run import MainBranchRun
+  from ..models.main_branch_unreleased import MainBranchUnreleased
 
 
 
@@ -198,6 +199,7 @@ class MainBranch:
                 commit's rollup are read besides the newest runs, so a run says
                 `jobsTruncated` when the commit has more checks than that.
                 Absent for a repository with no check.
+            unreleased (MainBranchUnreleased | Unset): The commits on a default branch that aren't in its latest release.
             advisories (Advisories | Unset): The open dependency advisories on a repository's default branch, read
                 from GitHub's Dependabot alerts, or for a Forgejo repository from the
                 packages in its lockfiles matched against OSV, when the operator has
@@ -238,6 +240,7 @@ class MainBranch:
     stale_since: datetime.datetime | None
     queued_only: bool | Unset = UNSET
     runs: list[MainBranchRun] | Unset = UNSET
+    unreleased: MainBranchUnreleased | Unset = UNSET
     advisories: Advisories | Unset = UNSET
     rechecking: bool | Unset = UNSET
     visibility: MainBranchVisibility | Unset = UNSET
@@ -255,6 +258,7 @@ class MainBranch:
         from ..models.main_branch_commit import MainBranchCommit # noqa: PLC0415
         from ..models.main_branch_release import MainBranchRelease # noqa: PLC0415
         from ..models.main_branch_run import MainBranchRun # noqa: PLC0415
+        from ..models.main_branch_unreleased import MainBranchUnreleased # noqa: PLC0415
         forge = self.forge.value
 
         full_name = self.full_name
@@ -311,6 +315,10 @@ class MainBranch:
 
 
 
+        unreleased: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.unreleased, Unset):
+            unreleased = self.unreleased.to_dict()
+
         advisories: dict[str, Any] | Unset = UNSET
         if not isinstance(self.advisories, Unset):
             advisories = self.advisories.to_dict()
@@ -348,6 +356,8 @@ class MainBranch:
             field_dict["queuedOnly"] = queued_only
         if runs is not UNSET:
             field_dict["runs"] = runs
+        if unreleased is not UNSET:
+            field_dict["unreleased"] = unreleased
         if advisories is not UNSET:
             field_dict["advisories"] = advisories
         if rechecking is not UNSET:
@@ -370,6 +380,7 @@ class MainBranch:
         from ..models.main_branch_commit import MainBranchCommit # noqa: PLC0415
         from ..models.main_branch_release import MainBranchRelease # noqa: PLC0415
         from ..models.main_branch_run import MainBranchRun # noqa: PLC0415
+        from ..models.main_branch_unreleased import MainBranchUnreleased # noqa: PLC0415
         d = dict(src_dict)
         forge = Forge(d.pop("forge"))
 
@@ -491,6 +502,16 @@ class MainBranch:
                 runs.append(runs_item)
 
 
+        _unreleased = d.pop("unreleased", UNSET)
+        unreleased: MainBranchUnreleased | Unset
+        if isinstance(_unreleased,  Unset):
+            unreleased = UNSET
+        else:
+            unreleased = MainBranchUnreleased.from_dict(_unreleased)
+
+
+
+
         _advisories = d.pop("advisories", UNSET)
         advisories: Advisories | Unset
         if isinstance(_advisories,  Unset):
@@ -533,6 +554,7 @@ class MainBranch:
             stale_since=stale_since,
             queued_only=queued_only,
             runs=runs,
+            unreleased=unreleased,
             advisories=advisories,
             rechecking=rechecking,
             visibility=visibility,
