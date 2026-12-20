@@ -97,23 +97,25 @@ def sync_detailed(
     sent as `null`, keeps what is saved; an empty string, an empty list
     or `false` clears it. A blank token is the exception: it keeps the
     saved one too, since the browser is never shown the current value.
-    The GitHub App installations change only when
-    `githubAppInstallationId` is sent and differs from
-    `previousGithubAppInstallationId`.
+    `githubToken` is the only token a save takes. A GitHub App
+    connection posts its comments with it, so Dependabot accepts its
+    commands, and nothing is read with it. The dashboard reads a
+    forge through the account linked with OAuth
+    (`/api/v1/connections/{forge}`) or a GitHub App installation, and no
+    save changes those.
 
-    When the save changes a token, a username, `forgejoUrl` or an
-    installation, the dashboard rebuilds its forge connections and
-    starts refreshing from them. Any other save keeps the running
+    When the save changes the token, a username or `forgejoUrl`, the
+    dashboard rebuilds its forge connections and starts refreshing from
+    them. Any other save keeps the running
     connections, and open dashboard streams are told the new choices.
     Two saves rebuild without such a change. One comes after any rebuild
-    that failed, whatever asked for it. The other sends a token, a
-    username, `forgejoUrl` or `githubAppInstallationId` while a GitHub
-    App installation is in use, so a permission accepted on GitHub is
+    that failed, whatever asked for it. The other sends the token, a
+    username or `forgejoUrl` while a GitHub App installation is in use, so a permission accepted on
+    GitHub is
     read at once.
 
     The response holds what is saved afterwards, as a following
-    `GET /api/v1/settings` reports it, so `githubAppInstallationId` can
-    differ from the one sent.
+    `GET /api/v1/settings` reports it.
 
     Saving a `forgejoUrl` that names another instance than the one the
     Forgejo choices were made on deletes those choices: the repositories
@@ -129,20 +131,11 @@ def sync_detailed(
     Args:
         body (SettingsRequest): Changes the signed-in user's saved GitHub/Forgejo configuration. A
             property left out keeps what is saved, and an empty value clears it,
-            except a blank `githubToken` or `forgejoToken`, which keeps the
-            saved token. A user can have several GitHub App installations saved,
-            and a client may not have read the latest list, so a save says what
-            it changes: previousGithubAppInstallationId is the ID the client
-            last saw saved, and githubAppInstallationId the one it wants in its
-            place. When githubAppInstallationId is omitted, or the two are equal
-            (an omitted previous one counting as 0), no installation changes.
-            When they differ, the previous one is removed, if it is still saved,
-            and no other. Then the new one, unless it is 0 or already saved,
-            enabled or suspended, is added as the first. Sending the same save
-            again changes nothing more. Adding an installation is rejected (400)
-            if the server has no GitHub App configured (see
-            SettingsResponse.githubAppConfigured). Theme isn't settable
-            here at all — see PUT /api/v1/settings/theme.
+            except a blank `githubToken`, which keeps the saved token.
+            `githubToken` only posts comments for a GitHub App connection.
+            The forges are connected with OAuth and the GitHub App, not through
+            this request.
+            Theme isn't settable here at all — see PUT /api/v1/settings/theme.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -176,23 +169,25 @@ def sync(
     sent as `null`, keeps what is saved; an empty string, an empty list
     or `false` clears it. A blank token is the exception: it keeps the
     saved one too, since the browser is never shown the current value.
-    The GitHub App installations change only when
-    `githubAppInstallationId` is sent and differs from
-    `previousGithubAppInstallationId`.
+    `githubToken` is the only token a save takes. A GitHub App
+    connection posts its comments with it, so Dependabot accepts its
+    commands, and nothing is read with it. The dashboard reads a
+    forge through the account linked with OAuth
+    (`/api/v1/connections/{forge}`) or a GitHub App installation, and no
+    save changes those.
 
-    When the save changes a token, a username, `forgejoUrl` or an
-    installation, the dashboard rebuilds its forge connections and
-    starts refreshing from them. Any other save keeps the running
+    When the save changes the token, a username or `forgejoUrl`, the
+    dashboard rebuilds its forge connections and starts refreshing from
+    them. Any other save keeps the running
     connections, and open dashboard streams are told the new choices.
     Two saves rebuild without such a change. One comes after any rebuild
-    that failed, whatever asked for it. The other sends a token, a
-    username, `forgejoUrl` or `githubAppInstallationId` while a GitHub
-    App installation is in use, so a permission accepted on GitHub is
+    that failed, whatever asked for it. The other sends the token, a
+    username or `forgejoUrl` while a GitHub App installation is in use, so a permission accepted on
+    GitHub is
     read at once.
 
     The response holds what is saved afterwards, as a following
-    `GET /api/v1/settings` reports it, so `githubAppInstallationId` can
-    differ from the one sent.
+    `GET /api/v1/settings` reports it.
 
     Saving a `forgejoUrl` that names another instance than the one the
     Forgejo choices were made on deletes those choices: the repositories
@@ -208,20 +203,11 @@ def sync(
     Args:
         body (SettingsRequest): Changes the signed-in user's saved GitHub/Forgejo configuration. A
             property left out keeps what is saved, and an empty value clears it,
-            except a blank `githubToken` or `forgejoToken`, which keeps the
-            saved token. A user can have several GitHub App installations saved,
-            and a client may not have read the latest list, so a save says what
-            it changes: previousGithubAppInstallationId is the ID the client
-            last saw saved, and githubAppInstallationId the one it wants in its
-            place. When githubAppInstallationId is omitted, or the two are equal
-            (an omitted previous one counting as 0), no installation changes.
-            When they differ, the previous one is removed, if it is still saved,
-            and no other. Then the new one, unless it is 0 or already saved,
-            enabled or suspended, is added as the first. Sending the same save
-            again changes nothing more. Adding an installation is rejected (400)
-            if the server has no GitHub App configured (see
-            SettingsResponse.githubAppConfigured). Theme isn't settable
-            here at all — see PUT /api/v1/settings/theme.
+            except a blank `githubToken`, which keeps the saved token.
+            `githubToken` only posts comments for a GitHub App connection.
+            The forges are connected with OAuth and the GitHub App, not through
+            this request.
+            Theme isn't settable here at all — see PUT /api/v1/settings/theme.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -250,23 +236,25 @@ async def asyncio_detailed(
     sent as `null`, keeps what is saved; an empty string, an empty list
     or `false` clears it. A blank token is the exception: it keeps the
     saved one too, since the browser is never shown the current value.
-    The GitHub App installations change only when
-    `githubAppInstallationId` is sent and differs from
-    `previousGithubAppInstallationId`.
+    `githubToken` is the only token a save takes. A GitHub App
+    connection posts its comments with it, so Dependabot accepts its
+    commands, and nothing is read with it. The dashboard reads a
+    forge through the account linked with OAuth
+    (`/api/v1/connections/{forge}`) or a GitHub App installation, and no
+    save changes those.
 
-    When the save changes a token, a username, `forgejoUrl` or an
-    installation, the dashboard rebuilds its forge connections and
-    starts refreshing from them. Any other save keeps the running
+    When the save changes the token, a username or `forgejoUrl`, the
+    dashboard rebuilds its forge connections and starts refreshing from
+    them. Any other save keeps the running
     connections, and open dashboard streams are told the new choices.
     Two saves rebuild without such a change. One comes after any rebuild
-    that failed, whatever asked for it. The other sends a token, a
-    username, `forgejoUrl` or `githubAppInstallationId` while a GitHub
-    App installation is in use, so a permission accepted on GitHub is
+    that failed, whatever asked for it. The other sends the token, a
+    username or `forgejoUrl` while a GitHub App installation is in use, so a permission accepted on
+    GitHub is
     read at once.
 
     The response holds what is saved afterwards, as a following
-    `GET /api/v1/settings` reports it, so `githubAppInstallationId` can
-    differ from the one sent.
+    `GET /api/v1/settings` reports it.
 
     Saving a `forgejoUrl` that names another instance than the one the
     Forgejo choices were made on deletes those choices: the repositories
@@ -282,20 +270,11 @@ async def asyncio_detailed(
     Args:
         body (SettingsRequest): Changes the signed-in user's saved GitHub/Forgejo configuration. A
             property left out keeps what is saved, and an empty value clears it,
-            except a blank `githubToken` or `forgejoToken`, which keeps the
-            saved token. A user can have several GitHub App installations saved,
-            and a client may not have read the latest list, so a save says what
-            it changes: previousGithubAppInstallationId is the ID the client
-            last saw saved, and githubAppInstallationId the one it wants in its
-            place. When githubAppInstallationId is omitted, or the two are equal
-            (an omitted previous one counting as 0), no installation changes.
-            When they differ, the previous one is removed, if it is still saved,
-            and no other. Then the new one, unless it is 0 or already saved,
-            enabled or suspended, is added as the first. Sending the same save
-            again changes nothing more. Adding an installation is rejected (400)
-            if the server has no GitHub App configured (see
-            SettingsResponse.githubAppConfigured). Theme isn't settable
-            here at all — see PUT /api/v1/settings/theme.
+            except a blank `githubToken`, which keeps the saved token.
+            `githubToken` only posts comments for a GitHub App connection.
+            The forges are connected with OAuth and the GitHub App, not through
+            this request.
+            Theme isn't settable here at all — see PUT /api/v1/settings/theme.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -329,23 +308,25 @@ async def asyncio(
     sent as `null`, keeps what is saved; an empty string, an empty list
     or `false` clears it. A blank token is the exception: it keeps the
     saved one too, since the browser is never shown the current value.
-    The GitHub App installations change only when
-    `githubAppInstallationId` is sent and differs from
-    `previousGithubAppInstallationId`.
+    `githubToken` is the only token a save takes. A GitHub App
+    connection posts its comments with it, so Dependabot accepts its
+    commands, and nothing is read with it. The dashboard reads a
+    forge through the account linked with OAuth
+    (`/api/v1/connections/{forge}`) or a GitHub App installation, and no
+    save changes those.
 
-    When the save changes a token, a username, `forgejoUrl` or an
-    installation, the dashboard rebuilds its forge connections and
-    starts refreshing from them. Any other save keeps the running
+    When the save changes the token, a username or `forgejoUrl`, the
+    dashboard rebuilds its forge connections and starts refreshing from
+    them. Any other save keeps the running
     connections, and open dashboard streams are told the new choices.
     Two saves rebuild without such a change. One comes after any rebuild
-    that failed, whatever asked for it. The other sends a token, a
-    username, `forgejoUrl` or `githubAppInstallationId` while a GitHub
-    App installation is in use, so a permission accepted on GitHub is
+    that failed, whatever asked for it. The other sends the token, a
+    username or `forgejoUrl` while a GitHub App installation is in use, so a permission accepted on
+    GitHub is
     read at once.
 
     The response holds what is saved afterwards, as a following
-    `GET /api/v1/settings` reports it, so `githubAppInstallationId` can
-    differ from the one sent.
+    `GET /api/v1/settings` reports it.
 
     Saving a `forgejoUrl` that names another instance than the one the
     Forgejo choices were made on deletes those choices: the repositories
@@ -361,20 +342,11 @@ async def asyncio(
     Args:
         body (SettingsRequest): Changes the signed-in user's saved GitHub/Forgejo configuration. A
             property left out keeps what is saved, and an empty value clears it,
-            except a blank `githubToken` or `forgejoToken`, which keeps the
-            saved token. A user can have several GitHub App installations saved,
-            and a client may not have read the latest list, so a save says what
-            it changes: previousGithubAppInstallationId is the ID the client
-            last saw saved, and githubAppInstallationId the one it wants in its
-            place. When githubAppInstallationId is omitted, or the two are equal
-            (an omitted previous one counting as 0), no installation changes.
-            When they differ, the previous one is removed, if it is still saved,
-            and no other. Then the new one, unless it is 0 or already saved,
-            enabled or suspended, is added as the first. Sending the same save
-            again changes nothing more. Adding an installation is rejected (400)
-            if the server has no GitHub App configured (see
-            SettingsResponse.githubAppConfigured). Theme isn't settable
-            here at all — see PUT /api/v1/settings/theme.
+            except a blank `githubToken`, which keeps the saved token.
+            `githubToken` only posts comments for a GitHub App connection.
+            The forges are connected with OAuth and the GitHub App, not through
+            this request.
+            Theme isn't settable here at all — see PUT /api/v1/settings/theme.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

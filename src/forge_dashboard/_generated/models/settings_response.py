@@ -31,31 +31,25 @@ class SettingsResponse:
     never needs them.
 
         Attributes:
-            github_username (str): Used as a token-free public-repos fallback when no GitHub token is set.
-            github_token_set (bool): Whether a GitHub token is currently saved.
-            github_app_installation_id (int): The first enabled and shown installation of the server's GitHub App that
-                this user has saved, or 0 if none is enabled. Not a
-                secret — it's an opaque integer GitHub already shows the
-                user on its own installation settings page — so, unlike
-                githubTokenSet, this round-trips as a plain value. Takes
-                precedence over a saved githubToken whenever both are set
-                and the server has an App configured (see
-                githubAppConfigured).
+            github_username (str): Used as a token-free public-repos fallback when no GitHub account or App installation is
+                connected.
+            github_token_set (bool): Whether a GitHub token is currently saved. It only posts
+                comments for a GitHub App connection.
+            github_app_installed (bool): Whether an installation of the GitHub App is saved, enabled and
+                shown on the board, so GitHub is read through the App.
             github_app_configured (bool): Whether this server has a GitHub App configured at all
                 (server-wide GITHUB_APP_ID/GITHUB_APP_PRIVATE_KEY_BASE64 —
                 not a saved setting). The Settings page uses this to
-                explain why githubAppInstallationId can't be changed when
-                it's false.
+                say that GitHub can't be connected with an App when it's false.
             forgejo_url (str): Always without a username, password, query string or fragment,
                 even if the stored value predates those being refused.
-            forgejo_username (str): Used as a token-free public-repos fallback when no Forgejo token is set.
-            forgejo_token_set (bool): Whether a Forgejo token is currently saved.
+            forgejo_username (str): Used as a token-free public-repos fallback when no Forgejo account is linked.
             forgejo_o_auth_configured (bool): Whether this server has a Forgejo OAuth client (`FORGEJO_OAUTH_CLIENT_ID`
                 and `FORGEJO_OAUTH_CLIENT_SECRET`), so `POST /api/v1/connections/forgejo`
                 can work at all.
-            forgejo_o_auth_connected (bool): Whether a Forgejo account is linked with OAuth. Like `forgejoTokenSet`
-                it says only that one is on file; the access and refresh tokens are
-                never returned. A linked account wins over a pasted token.
+            forgejo_o_auth_connected (bool): Whether a Forgejo account is linked with OAuth. It says only
+                that one is on file; the access and refresh tokens are never
+                returned.
             github_o_auth_configured (bool): Whether this server has the GitHub App's OAuth client
                 (`GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET`), so
                 `POST /api/v1/connections/github` can work at all.
@@ -138,11 +132,10 @@ class SettingsResponse:
 
     github_username: str
     github_token_set: bool
-    github_app_installation_id: int
+    github_app_installed: bool
     github_app_configured: bool
     forgejo_url: str
     forgejo_username: str
-    forgejo_token_set: bool
     forgejo_o_auth_configured: bool
     forgejo_o_auth_connected: bool
     github_o_auth_configured: bool
@@ -173,15 +166,13 @@ class SettingsResponse:
 
         github_token_set = self.github_token_set
 
-        github_app_installation_id = self.github_app_installation_id
+        github_app_installed = self.github_app_installed
 
         github_app_configured = self.github_app_configured
 
         forgejo_url = self.forgejo_url
 
         forgejo_username = self.forgejo_username
-
-        forgejo_token_set = self.forgejo_token_set
 
         forgejo_o_auth_configured = self.forgejo_o_auth_configured
 
@@ -243,11 +234,10 @@ class SettingsResponse:
         field_dict.update({
             "githubUsername": github_username,
             "githubTokenSet": github_token_set,
-            "githubAppInstallationId": github_app_installation_id,
+            "githubAppInstalled": github_app_installed,
             "githubAppConfigured": github_app_configured,
             "forgejoUrl": forgejo_url,
             "forgejoUsername": forgejo_username,
-            "forgejoTokenSet": forgejo_token_set,
             "forgejoOAuthConfigured": forgejo_o_auth_configured,
             "forgejoOAuthConnected": forgejo_o_auth_connected,
             "githubOAuthConfigured": github_o_auth_configured,
@@ -287,15 +277,13 @@ class SettingsResponse:
 
         github_token_set = d.pop("githubTokenSet")
 
-        github_app_installation_id = d.pop("githubAppInstallationId")
+        github_app_installed = d.pop("githubAppInstalled")
 
         github_app_configured = d.pop("githubAppConfigured")
 
         forgejo_url = d.pop("forgejoUrl")
 
         forgejo_username = d.pop("forgejoUsername")
-
-        forgejo_token_set = d.pop("forgejoTokenSet")
 
         forgejo_o_auth_configured = d.pop("forgejoOAuthConfigured")
 
@@ -356,11 +344,10 @@ class SettingsResponse:
         settings_response = cls(
             github_username=github_username,
             github_token_set=github_token_set,
-            github_app_installation_id=github_app_installation_id,
+            github_app_installed=github_app_installed,
             github_app_configured=github_app_configured,
             forgejo_url=forgejo_url,
             forgejo_username=forgejo_username,
-            forgejo_token_set=forgejo_token_set,
             forgejo_o_auth_configured=forgejo_o_auth_configured,
             forgejo_o_auth_connected=forgejo_o_auth_connected,
             github_o_auth_configured=github_o_auth_configured,

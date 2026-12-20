@@ -24,37 +24,17 @@ T = TypeVar("T", bound="SettingsRequest")
 class SettingsRequest:
     """ Changes the signed-in user's saved GitHub/Forgejo configuration. A
     property left out keeps what is saved, and an empty value clears it,
-    except a blank `githubToken` or `forgejoToken`, which keeps the
-    saved token. A user can have several GitHub App installations saved,
-    and a client may not have read the latest list, so a save says what
-    it changes: previousGithubAppInstallationId is the ID the client
-    last saw saved, and githubAppInstallationId the one it wants in its
-    place. When githubAppInstallationId is omitted, or the two are equal
-    (an omitted previous one counting as 0), no installation changes.
-    When they differ, the previous one is removed, if it is still saved,
-    and no other. Then the new one, unless it is 0 or already saved,
-    enabled or suspended, is added as the first. Sending the same save
-    again changes nothing more. Adding an installation is rejected (400)
-    if the server has no GitHub App configured (see
-    SettingsResponse.githubAppConfigured). Theme isn't settable
-    here at all — see PUT /api/v1/settings/theme.
+    except a blank `githubToken`, which keeps the saved token.
+    `githubToken` only posts comments for a GitHub App connection.
+    The forges are connected with OAuth and the GitHub App, not through
+    this request.
+    Theme isn't settable here at all — see PUT /api/v1/settings/theme.
 
         Attributes:
             github_token (None | str | Unset):
             github_username (None | str | Unset):
-            github_app_installation_id (int | None | Unset): The installation wanted in place of
-                previousGithubAppInstallationId, 0 for none. Omitted changes no
-                installation. On its own 0 removes nothing. A negative or non-integer value is a 400 naming
-                this field, as is one that would add an installation on a server
-                with no GitHub App configured.
-            previous_github_app_installation_id (int | None | Unset): The installation ID the client last saw saved, as
-                SettingsResponse.githubAppInstallationId reported it when the
-                client's value was set, 0 or omitted for none. It is the only
-                installation this save can remove, and only when
-                githubAppInstallationId differs from it. A negative or
-                non-integer value is a 400 naming this field.
             forgejo_url (None | str | Unset): Required, once the save is merged with what is already stored,
-                whenever a Forgejo token or username is set. That depends on
+                whenever a Forgejo username is set. That depends on
                 stored state, so a schema alone can't express it: a save that
                 breaks it is a 400 naming `forgejoUrl`.
 
@@ -63,7 +43,6 @@ class SettingsRequest:
                 password, query string or fragment, or has another scheme, is a
                 400 naming `forgejoUrl`, and nothing is saved. The error never
                 repeats the URL.
-            forgejo_token (None | str | Unset):
             forgejo_username (None | str | Unset):
             renovate_rebase_label (None | str | Unset):
             renovate_authors (list[str] | None | Unset): Replaces the saved list; an empty one clears it, and omitting the
@@ -93,10 +72,7 @@ class SettingsRequest:
 
     github_token: None | str | Unset = UNSET
     github_username: None | str | Unset = UNSET
-    github_app_installation_id: int | None | Unset = UNSET
-    previous_github_app_installation_id: int | None | Unset = UNSET
     forgejo_url: None | str | Unset = UNSET
-    forgejo_token: None | str | Unset = UNSET
     forgejo_username: None | str | Unset = UNSET
     renovate_rebase_label: None | str | Unset = UNSET
     renovate_authors: list[str] | None | Unset = UNSET
@@ -123,29 +99,11 @@ class SettingsRequest:
         else:
             github_username = self.github_username
 
-        github_app_installation_id: int | None | Unset
-        if isinstance(self.github_app_installation_id, Unset):
-            github_app_installation_id = UNSET
-        else:
-            github_app_installation_id = self.github_app_installation_id
-
-        previous_github_app_installation_id: int | None | Unset
-        if isinstance(self.previous_github_app_installation_id, Unset):
-            previous_github_app_installation_id = UNSET
-        else:
-            previous_github_app_installation_id = self.previous_github_app_installation_id
-
         forgejo_url: None | str | Unset
         if isinstance(self.forgejo_url, Unset):
             forgejo_url = UNSET
         else:
             forgejo_url = self.forgejo_url
-
-        forgejo_token: None | str | Unset
-        if isinstance(self.forgejo_token, Unset):
-            forgejo_token = UNSET
-        else:
-            forgejo_token = self.forgejo_token
 
         forgejo_username: None | str | Unset
         if isinstance(self.forgejo_username, Unset):
@@ -210,14 +168,8 @@ class SettingsRequest:
             field_dict["githubToken"] = github_token
         if github_username is not UNSET:
             field_dict["githubUsername"] = github_username
-        if github_app_installation_id is not UNSET:
-            field_dict["githubAppInstallationId"] = github_app_installation_id
-        if previous_github_app_installation_id is not UNSET:
-            field_dict["previousGithubAppInstallationId"] = previous_github_app_installation_id
         if forgejo_url is not UNSET:
             field_dict["forgejoUrl"] = forgejo_url
-        if forgejo_token is not UNSET:
-            field_dict["forgejoToken"] = forgejo_token
         if forgejo_username is not UNSET:
             field_dict["forgejoUsername"] = forgejo_username
         if renovate_rebase_label is not UNSET:
@@ -260,26 +212,6 @@ class SettingsRequest:
         github_username = _parse_github_username(d.pop("githubUsername", UNSET))
 
 
-        def _parse_github_app_installation_id(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        github_app_installation_id = _parse_github_app_installation_id(d.pop("githubAppInstallationId", UNSET))
-
-
-        def _parse_previous_github_app_installation_id(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        previous_github_app_installation_id = _parse_previous_github_app_installation_id(d.pop("previousGithubAppInstallationId", UNSET))
-
-
         def _parse_forgejo_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -288,16 +220,6 @@ class SettingsRequest:
             return cast(None | str | Unset, data)
 
         forgejo_url = _parse_forgejo_url(d.pop("forgejoUrl", UNSET))
-
-
-        def _parse_forgejo_token(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        forgejo_token = _parse_forgejo_token(d.pop("forgejoToken", UNSET))
 
 
         def _parse_forgejo_username(data: object) -> None | str | Unset:
@@ -397,10 +319,7 @@ class SettingsRequest:
         settings_request = cls(
             github_token=github_token,
             github_username=github_username,
-            github_app_installation_id=github_app_installation_id,
-            previous_github_app_installation_id=previous_github_app_installation_id,
             forgejo_url=forgejo_url,
-            forgejo_token=forgejo_token,
             forgejo_username=forgejo_username,
             renovate_rebase_label=renovate_rebase_label,
             renovate_authors=renovate_authors,
