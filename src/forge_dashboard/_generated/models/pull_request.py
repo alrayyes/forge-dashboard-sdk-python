@@ -319,8 +319,7 @@ class PullRequest:
                 request that does not target the default branch is a mention. Only
                 the description closes, so a keyword in the title is a mention.
                 Comments, reviews and commit messages are not read. The server
-                reads the text on both forges, with or without a GitHub token, so a
-                client needs no rule of its own.
+                reads the text on both forges, so a client needs no rule of its own.
             unresolved_threads (int | None): How many review threads are still open, or null when the forge
                 can't say. GitHub reports it from its review threads. Forgejo reports no
                 resolved state on a review without a call per review, so it is null

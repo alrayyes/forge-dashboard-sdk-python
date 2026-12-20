@@ -98,14 +98,9 @@ class RepoStatus:
             webhook_locked_by_connection (bool | Unset): Present and true when canManageWebhooks is false because the
                 connection itself can't manage webhooks on this repo (GitHub
                 refused the hooks listing: a GitHub App without the Webhooks
-                permission, or a repo outside its installation; Forgejo sent no
-                permissions object for the repo), rather than the signed-in
-                user's role. A failed or rate-limited listing doesn't
-                set it. Absent otherwise.
-            webhook_needs_token (bool | Unset): Present and true when canManageWebhooks is false because no
-                credential read the forge, so the permissions reported say nothing
-                about the signed-in user's role. The dashboard connects no forge
-                without a credential, so it is not set today.
+                permission, or a repo outside its installation), rather than the
+                signed-in user's role. Only GitHub sets it. A failed or
+                rate-limited listing doesn't set it. Absent otherwise.
             webhook_reason (str | Unset): Why this repo has no live webhook, when the dashboard knows.
                 Present only while hasWebhook is false, and absent when nothing
                 has been tried or learned yet. A client shows it on the repo's
@@ -113,8 +108,8 @@ class RepoStatus:
 
                 - `no_permission`: the credential can't administer the repo
                   (canManageWebhooks is false), so no hook is attempted.
-                  webhookNeedsToken and webhookLockedByConnection say which
-                  fix applies.
+                  webhookLockedByConnection says when the fix is to the
+                  connection.
                 - `forge_unavailable`: the forge was rate limited, unreachable
                   or answered with a server error, so the automatic pass left
                   the repo for a later refresh. Nothing is broken; the
@@ -161,7 +156,6 @@ class RepoStatus:
     logo_url: str | Unset = UNSET
     visibility: RepoStatusVisibility | Unset = UNSET
     webhook_locked_by_connection: bool | Unset = UNSET
-    webhook_needs_token: bool | Unset = UNSET
     webhook_reason: str | Unset = UNSET
     webhook_reason_detail: str | Unset = UNSET
     webhook_next_attempt_at: datetime.datetime | Unset = UNSET
@@ -203,8 +197,6 @@ class RepoStatus:
 
         webhook_locked_by_connection = self.webhook_locked_by_connection
 
-        webhook_needs_token = self.webhook_needs_token
-
         webhook_reason = self.webhook_reason
 
         webhook_reason_detail = self.webhook_reason_detail
@@ -240,8 +232,6 @@ class RepoStatus:
             field_dict["visibility"] = visibility
         if webhook_locked_by_connection is not UNSET:
             field_dict["webhookLockedByConnection"] = webhook_locked_by_connection
-        if webhook_needs_token is not UNSET:
-            field_dict["webhookNeedsToken"] = webhook_needs_token
         if webhook_reason is not UNSET:
             field_dict["webhookReason"] = webhook_reason
         if webhook_reason_detail is not UNSET:
@@ -297,8 +287,6 @@ class RepoStatus:
 
         webhook_locked_by_connection = d.pop("webhookLockedByConnection", UNSET)
 
-        webhook_needs_token = d.pop("webhookNeedsToken", UNSET)
-
         webhook_reason = d.pop("webhookReason", UNSET)
 
         webhook_reason_detail = d.pop("webhookReasonDetail", UNSET)
@@ -339,7 +327,6 @@ class RepoStatus:
             logo_url=logo_url,
             visibility=visibility,
             webhook_locked_by_connection=webhook_locked_by_connection,
-            webhook_needs_token=webhook_needs_token,
             webhook_reason=webhook_reason,
             webhook_reason_detail=webhook_reason_detail,
             webhook_next_attempt_at=webhook_next_attempt_at,
