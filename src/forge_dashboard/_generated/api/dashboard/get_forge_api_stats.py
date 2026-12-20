@@ -97,11 +97,10 @@ def sync_detailed(
     account or App installation by a label that carries no secret and no
     user id (`app:<installation id>`, `token:<short hash>`,
     `public:<name>`). Only the buckets of the caller's own
-    credentials are returned. They are matched to the credentials
-    the caller has saved, and a GitHub App installation id is a number the
-    caller types in, so until the dashboard has one user, someone who saves
-    another account's installation id sees that installation's counts. `budgets` are the rate limits
-    each forge last
+    credentials are returned. They are matched to the
+    caller's App installations, saved token and Forgejo account. An
+    installation is saved only when GitHub lists it for the caller's
+    linked account. `budgets` are the rate limits each forge last
     reported, the same figures as `forges` on GET /api/v1/dashboard.
 
     Raises:
@@ -157,11 +156,10 @@ def sync(
     account or App installation by a label that carries no secret and no
     user id (`app:<installation id>`, `token:<short hash>`,
     `public:<name>`). Only the buckets of the caller's own
-    credentials are returned. They are matched to the credentials
-    the caller has saved, and a GitHub App installation id is a number the
-    caller types in, so until the dashboard has one user, someone who saves
-    another account's installation id sees that installation's counts. `budgets` are the rate limits
-    each forge last
+    credentials are returned. They are matched to the
+    caller's App installations, saved token and Forgejo account. An
+    installation is saved only when GitHub lists it for the caller's
+    linked account. `budgets` are the rate limits each forge last
     reported, the same figures as `forges` on GET /api/v1/dashboard.
 
     Raises:
@@ -212,11 +210,10 @@ async def asyncio_detailed(
     account or App installation by a label that carries no secret and no
     user id (`app:<installation id>`, `token:<short hash>`,
     `public:<name>`). Only the buckets of the caller's own
-    credentials are returned. They are matched to the credentials
-    the caller has saved, and a GitHub App installation id is a number the
-    caller types in, so until the dashboard has one user, someone who saves
-    another account's installation id sees that installation's counts. `budgets` are the rate limits
-    each forge last
+    credentials are returned. They are matched to the
+    caller's App installations, saved token and Forgejo account. An
+    installation is saved only when GitHub lists it for the caller's
+    linked account. `budgets` are the rate limits each forge last
     reported, the same figures as `forges` on GET /api/v1/dashboard.
 
     Raises:
@@ -272,11 +269,10 @@ async def asyncio(
     account or App installation by a label that carries no secret and no
     user id (`app:<installation id>`, `token:<short hash>`,
     `public:<name>`). Only the buckets of the caller's own
-    credentials are returned. They are matched to the credentials
-    the caller has saved, and a GitHub App installation id is a number the
-    caller types in, so until the dashboard has one user, someone who saves
-    another account's installation id sees that installation's counts. `budgets` are the rate limits
-    each forge last
+    credentials are returned. They are matched to the
+    caller's App installations, saved token and Forgejo account. An
+    installation is saved only when GitHub lists it for the caller's
+    linked account. `budgets` are the rate limits each forge last
     reported, the same figures as `forges` on GET /api/v1/dashboard.
 
     Raises:
