@@ -98,7 +98,7 @@ def sync_detailed(
     user id (`app:<installation id>`, `token:<short hash>`,
     `public:<name>`). Only the buckets of the caller's own
     credentials are returned. They are matched to the
-    caller's App installations, saved token and Forgejo account. An
+    caller's App installations and Forgejo account. An
     installation is saved only when GitHub lists it for the caller's
     linked account. `budgets` are the rate limits each forge last
     reported, the same figures as `forges` on GET /api/v1/dashboard.
@@ -157,7 +157,7 @@ def sync(
     user id (`app:<installation id>`, `token:<short hash>`,
     `public:<name>`). Only the buckets of the caller's own
     credentials are returned. They are matched to the
-    caller's App installations, saved token and Forgejo account. An
+    caller's App installations and Forgejo account. An
     installation is saved only when GitHub lists it for the caller's
     linked account. `budgets` are the rate limits each forge last
     reported, the same figures as `forges` on GET /api/v1/dashboard.
@@ -211,7 +211,7 @@ async def asyncio_detailed(
     user id (`app:<installation id>`, `token:<short hash>`,
     `public:<name>`). Only the buckets of the caller's own
     credentials are returned. They are matched to the
-    caller's App installations, saved token and Forgejo account. An
+    caller's App installations and Forgejo account. An
     installation is saved only when GitHub lists it for the caller's
     linked account. `budgets` are the rate limits each forge last
     reported, the same figures as `forges` on GET /api/v1/dashboard.
@@ -270,7 +270,7 @@ async def asyncio(
     user id (`app:<installation id>`, `token:<short hash>`,
     `public:<name>`). Only the buckets of the caller's own
     credentials are returned. They are matched to the
-    caller's App installations, saved token and Forgejo account. An
+    caller's App installations and Forgejo account. An
     installation is saved only when GitHub lists it for the caller's
     linked account. `budgets` are the rate limits each forge last
     reported, the same figures as `forges` on GET /api/v1/dashboard.

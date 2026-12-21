@@ -114,10 +114,10 @@ def sync_detailed(
      Posts `body` as a comment on the named issue. The dialog's "Close with
     a comment" calls this first and Close second, so when the second call
     fails the page knows the comment is already there and offers only the
-    close again. On GitHub, with the App as the credential and a personal
-    token saved beside it, the comment is posted as that person. With no
-    token saved, a `body` starting with `@dependabot ` is posted as the
-    linked GitHub account, and any other comment as the App.
+    close again. On GitHub, with the App as the credential, a `body`
+    starting with `@dependabot ` is posted as the linked GitHub account, and
+    any other comment as the App. With no linked account the Dependabot
+    actions are locked.
 
     Once the forge accepts, the dashboard reads the issue's repository
     again. That read runs after this answers.
@@ -165,10 +165,10 @@ def sync(
      Posts `body` as a comment on the named issue. The dialog's "Close with
     a comment" calls this first and Close second, so when the second call
     fails the page knows the comment is already there and offers only the
-    close again. On GitHub, with the App as the credential and a personal
-    token saved beside it, the comment is posted as that person. With no
-    token saved, a `body` starting with `@dependabot ` is posted as the
-    linked GitHub account, and any other comment as the App.
+    close again. On GitHub, with the App as the credential, a `body`
+    starting with `@dependabot ` is posted as the linked GitHub account, and
+    any other comment as the App. With no linked account the Dependabot
+    actions are locked.
 
     Once the forge accepts, the dashboard reads the issue's repository
     again. That read runs after this answers.
@@ -211,10 +211,10 @@ async def asyncio_detailed(
      Posts `body` as a comment on the named issue. The dialog's "Close with
     a comment" calls this first and Close second, so when the second call
     fails the page knows the comment is already there and offers only the
-    close again. On GitHub, with the App as the credential and a personal
-    token saved beside it, the comment is posted as that person. With no
-    token saved, a `body` starting with `@dependabot ` is posted as the
-    linked GitHub account, and any other comment as the App.
+    close again. On GitHub, with the App as the credential, a `body`
+    starting with `@dependabot ` is posted as the linked GitHub account, and
+    any other comment as the App. With no linked account the Dependabot
+    actions are locked.
 
     Once the forge accepts, the dashboard reads the issue's repository
     again. That read runs after this answers.
@@ -262,10 +262,10 @@ async def asyncio(
      Posts `body` as a comment on the named issue. The dialog's "Close with
     a comment" calls this first and Close second, so when the second call
     fails the page knows the comment is already there and offers only the
-    close again. On GitHub, with the App as the credential and a personal
-    token saved beside it, the comment is posted as that person. With no
-    token saved, a `body` starting with `@dependabot ` is posted as the
-    linked GitHub account, and any other comment as the App.
+    close again. On GitHub, with the App as the credential, a `body`
+    starting with `@dependabot ` is posted as the linked GitHub account, and
+    any other comment as the App. With no linked account the Dependabot
+    actions are locked.
 
     Once the forge accepts, the dashboard reads the issue's repository
     again. That read runs after this answers.
