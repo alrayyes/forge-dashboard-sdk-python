@@ -14,6 +14,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.blocked_by import BlockedBy
   from ..models.label import Label
   from ..models.linked_pull_request import LinkedPullRequest
   from ..models.milestone import Milestone
@@ -92,6 +93,10 @@ class Issue:
             sub_issues (SubIssueProgress | Unset): How many of an issue's sub-issues are closed. Left out for an issue
                 with none, and for a forge without sub-issues (Forgejo). It comes with
                 the issue list, so it costs the forge no request per issue.
+            blocked_by (BlockedBy | Unset): What still blocks an issue. Left out for an issue nothing open blocks,
+                and for a forge without issue dependencies (Forgejo, for now). A
+                blocker that is closed doesn't count. It comes with the issue list, so
+                it costs the forge no request per issue.
      """
 
     forge: Forge
@@ -115,6 +120,7 @@ class Issue:
     first_contribution: bool | Unset = UNSET
     due_on: datetime.date | Unset = UNSET
     sub_issues: SubIssueProgress | Unset = UNSET
+    blocked_by: BlockedBy | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -122,6 +128,7 @@ class Issue:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.blocked_by import BlockedBy # noqa: PLC0415
         from ..models.label import Label # noqa: PLC0415
         from ..models.linked_pull_request import LinkedPullRequest # noqa: PLC0415
         from ..models.milestone import Milestone # noqa: PLC0415
@@ -196,6 +203,10 @@ class Issue:
         if not isinstance(self.sub_issues, Unset):
             sub_issues = self.sub_issues.to_dict()
 
+        blocked_by: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.blocked_by, Unset):
+            blocked_by = self.blocked_by.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -227,6 +238,8 @@ class Issue:
             field_dict["dueOn"] = due_on
         if sub_issues is not UNSET:
             field_dict["subIssues"] = sub_issues
+        if blocked_by is not UNSET:
+            field_dict["blockedBy"] = blocked_by
 
         return field_dict
 
@@ -234,6 +247,7 @@ class Issue:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.blocked_by import BlockedBy # noqa: PLC0415
         from ..models.label import Label # noqa: PLC0415
         from ..models.linked_pull_request import LinkedPullRequest # noqa: PLC0415
         from ..models.milestone import Milestone # noqa: PLC0415
@@ -354,6 +368,16 @@ class Issue:
 
 
 
+        _blocked_by = d.pop("blockedBy", UNSET)
+        blocked_by: BlockedBy | Unset
+        if isinstance(_blocked_by,  Unset):
+            blocked_by = UNSET
+        else:
+            blocked_by = BlockedBy.from_dict(_blocked_by)
+
+
+
+
         issue = cls(
             forge=forge,
             repo=repo,
@@ -376,6 +400,7 @@ class Issue:
             first_contribution=first_contribution,
             due_on=due_on,
             sub_issues=sub_issues,
+            blocked_by=blocked_by,
         )
 
 
