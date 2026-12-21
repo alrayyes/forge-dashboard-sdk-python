@@ -121,7 +121,7 @@ def sync_detailed(
     The server's app is checked too when the server has its key. Its list
     is read with its name, so it is kept as long as the name is.
     Optional ones (`workflows`, `vulnerability_alerts`,
-    `secret_scanning_alerts`) are listed with
+    `secret_scanning_alerts`, `repository_advisories`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
     checked: the server has no key for its app, or GitHub could not be
@@ -195,7 +195,7 @@ def sync(
     The server's app is checked too when the server has its key. Its list
     is read with its name, so it is kept as long as the name is.
     Optional ones (`workflows`, `vulnerability_alerts`,
-    `secret_scanning_alerts`) are listed with
+    `secret_scanning_alerts`, `repository_advisories`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
     checked: the server has no key for its app, or GitHub could not be
@@ -264,7 +264,7 @@ async def asyncio_detailed(
     The server's app is checked too when the server has its key. Its list
     is read with its name, so it is kept as long as the name is.
     Optional ones (`workflows`, `vulnerability_alerts`,
-    `secret_scanning_alerts`) are listed with
+    `secret_scanning_alerts`, `repository_advisories`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
     checked: the server has no key for its app, or GitHub could not be
@@ -338,7 +338,7 @@ async def asyncio(
     The server's app is checked too when the server has its key. Its list
     is read with its name, so it is kept as long as the name is.
     Optional ones (`workflows`, `vulnerability_alerts`,
-    `secret_scanning_alerts`) are listed with
+    `secret_scanning_alerts`, `repository_advisories`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
     checked: the server has no key for its app, or GitHub could not be
