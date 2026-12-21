@@ -24,15 +24,11 @@ T = TypeVar("T", bound="SettingsResponse")
 @_attrs_define
 class SettingsResponse:
     """ The signed-in user's own GitHub/Forgejo configuration. Never
-    includes a forge token's value — only whether one is currently
-    saved, so the UI can show a "Configured" badge without the secret
-    ever reaching the browser. The webhook token and secret stay on the
-    server too: the receivers read them from the store, and the browser
+    includes a forge token's value. The webhook token and secret stay on the
+    server: the receivers read them from the store, and the browser
     never needs them.
 
         Attributes:
-            github_token_set (bool): Whether a GitHub token is currently saved. It only posts
-                comments for a GitHub App connection.
             github_app_installed (bool): Whether an installation of the GitHub App is saved, enabled and
                 shown on the board, so GitHub is read through the App.
             github_app_configured (bool): Whether this server has a GitHub App configured at all
@@ -130,7 +126,6 @@ class SettingsResponse:
                 applies it. Empty means none.
      """
 
-    github_token_set: bool
     github_app_installed: bool
     github_app_configured: bool
     forgejo_url: str
@@ -161,8 +156,6 @@ class SettingsResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
-        github_token_set = self.github_token_set
-
         github_app_installed = self.github_app_installed
 
         github_app_configured = self.github_app_configured
@@ -229,7 +222,6 @@ class SettingsResponse:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
-            "githubTokenSet": github_token_set,
             "githubAppInstalled": github_app_installed,
             "githubAppConfigured": github_app_configured,
             "forgejoUrl": forgejo_url,
@@ -269,8 +261,6 @@ class SettingsResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        github_token_set = d.pop("githubTokenSet")
-
         github_app_installed = d.pop("githubAppInstalled")
 
         github_app_configured = d.pop("githubAppConfigured")
@@ -336,7 +326,6 @@ class SettingsResponse:
 
 
         settings_response = cls(
-            github_token_set=github_token_set,
             github_app_installed=github_app_installed,
             github_app_configured=github_app_configured,
             forgejo_url=forgejo_url,

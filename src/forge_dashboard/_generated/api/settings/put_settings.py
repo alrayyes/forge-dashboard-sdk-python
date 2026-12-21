@@ -95,16 +95,13 @@ def sync_detailed(
 
      Changes only the fields the request sends. An omitted field, or one
     sent as `null`, keeps what is saved; an empty string, an empty list
-    or `false` clears it. A blank token is the exception: it keeps the
-    saved one too, since the browser is never shown the current value.
-    `githubToken` is the only token a save takes. A GitHub App
-    connection posts its comments with it, so Dependabot accepts its
-    commands, and nothing is read with it. The dashboard reads a
+    or `false` clears it. No save takes a token. The dashboard reads a
     forge through the account linked with OAuth
     (`/api/v1/connections/{forge}`) or a GitHub App installation, and no
-    save changes those.
+    save changes those. A GitHub App connection posts Dependabot
+    commands as the linked GitHub account.
 
-    When the save changes the token or `forgejoUrl`, the
+    When the save changes `forgejoUrl`, the
     dashboard rebuilds its forge connections and starts refreshing from
     them. Any other save keeps the running
     connections, and open dashboard streams are told the new choices.
@@ -129,9 +126,7 @@ def sync_detailed(
 
     Args:
         body (SettingsRequest): Changes the signed-in user's saved GitHub/Forgejo configuration. A
-            property left out keeps what is saved, and an empty value clears it,
-            except a blank `githubToken`, which keeps the saved token.
-            `githubToken` only posts comments for a GitHub App connection.
+            property left out keeps what is saved, and an empty value clears it.
             The forges are connected with OAuth and the GitHub App, not through
             this request.
             Theme isn't settable here at all — see PUT /api/v1/settings/theme.
@@ -166,16 +161,13 @@ def sync(
 
      Changes only the fields the request sends. An omitted field, or one
     sent as `null`, keeps what is saved; an empty string, an empty list
-    or `false` clears it. A blank token is the exception: it keeps the
-    saved one too, since the browser is never shown the current value.
-    `githubToken` is the only token a save takes. A GitHub App
-    connection posts its comments with it, so Dependabot accepts its
-    commands, and nothing is read with it. The dashboard reads a
+    or `false` clears it. No save takes a token. The dashboard reads a
     forge through the account linked with OAuth
     (`/api/v1/connections/{forge}`) or a GitHub App installation, and no
-    save changes those.
+    save changes those. A GitHub App connection posts Dependabot
+    commands as the linked GitHub account.
 
-    When the save changes the token or `forgejoUrl`, the
+    When the save changes `forgejoUrl`, the
     dashboard rebuilds its forge connections and starts refreshing from
     them. Any other save keeps the running
     connections, and open dashboard streams are told the new choices.
@@ -200,9 +192,7 @@ def sync(
 
     Args:
         body (SettingsRequest): Changes the signed-in user's saved GitHub/Forgejo configuration. A
-            property left out keeps what is saved, and an empty value clears it,
-            except a blank `githubToken`, which keeps the saved token.
-            `githubToken` only posts comments for a GitHub App connection.
+            property left out keeps what is saved, and an empty value clears it.
             The forges are connected with OAuth and the GitHub App, not through
             this request.
             Theme isn't settable here at all — see PUT /api/v1/settings/theme.
@@ -232,16 +222,13 @@ async def asyncio_detailed(
 
      Changes only the fields the request sends. An omitted field, or one
     sent as `null`, keeps what is saved; an empty string, an empty list
-    or `false` clears it. A blank token is the exception: it keeps the
-    saved one too, since the browser is never shown the current value.
-    `githubToken` is the only token a save takes. A GitHub App
-    connection posts its comments with it, so Dependabot accepts its
-    commands, and nothing is read with it. The dashboard reads a
+    or `false` clears it. No save takes a token. The dashboard reads a
     forge through the account linked with OAuth
     (`/api/v1/connections/{forge}`) or a GitHub App installation, and no
-    save changes those.
+    save changes those. A GitHub App connection posts Dependabot
+    commands as the linked GitHub account.
 
-    When the save changes the token or `forgejoUrl`, the
+    When the save changes `forgejoUrl`, the
     dashboard rebuilds its forge connections and starts refreshing from
     them. Any other save keeps the running
     connections, and open dashboard streams are told the new choices.
@@ -266,9 +253,7 @@ async def asyncio_detailed(
 
     Args:
         body (SettingsRequest): Changes the signed-in user's saved GitHub/Forgejo configuration. A
-            property left out keeps what is saved, and an empty value clears it,
-            except a blank `githubToken`, which keeps the saved token.
-            `githubToken` only posts comments for a GitHub App connection.
+            property left out keeps what is saved, and an empty value clears it.
             The forges are connected with OAuth and the GitHub App, not through
             this request.
             Theme isn't settable here at all — see PUT /api/v1/settings/theme.
@@ -303,16 +288,13 @@ async def asyncio(
 
      Changes only the fields the request sends. An omitted field, or one
     sent as `null`, keeps what is saved; an empty string, an empty list
-    or `false` clears it. A blank token is the exception: it keeps the
-    saved one too, since the browser is never shown the current value.
-    `githubToken` is the only token a save takes. A GitHub App
-    connection posts its comments with it, so Dependabot accepts its
-    commands, and nothing is read with it. The dashboard reads a
+    or `false` clears it. No save takes a token. The dashboard reads a
     forge through the account linked with OAuth
     (`/api/v1/connections/{forge}`) or a GitHub App installation, and no
-    save changes those.
+    save changes those. A GitHub App connection posts Dependabot
+    commands as the linked GitHub account.
 
-    When the save changes the token or `forgejoUrl`, the
+    When the save changes `forgejoUrl`, the
     dashboard rebuilds its forge connections and starts refreshing from
     them. Any other save keeps the running
     connections, and open dashboard streams are told the new choices.
@@ -337,9 +319,7 @@ async def asyncio(
 
     Args:
         body (SettingsRequest): Changes the signed-in user's saved GitHub/Forgejo configuration. A
-            property left out keeps what is saved, and an empty value clears it,
-            except a blank `githubToken`, which keeps the saved token.
-            `githubToken` only posts comments for a GitHub App connection.
+            property left out keeps what is saved, and an empty value clears it.
             The forges are connected with OAuth and the GitHub App, not through
             this request.
             Theme isn't settable here at all — see PUT /api/v1/settings/theme.

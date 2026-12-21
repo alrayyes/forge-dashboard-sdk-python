@@ -46,7 +46,7 @@ class AllowedActionBlocked:
                 the pull request's state. `dependabot_unavailable` is on
                 a Dependabot pull request's `bot_rebase` and `bot_recreate` when the forge's
                 credential can't send Dependabot commands (a GitHub App with no
-                saved token and no usable linked account), and `rerun_unsupported` is on
+                usable linked account), and `rerun_unsupported` is on
                 `rerun_checks` when the forge has no rerun route (a Forgejo
                 older than version 17). `message` is the reason to show. A row
                 names its forge kind, not its host, so either is set only when

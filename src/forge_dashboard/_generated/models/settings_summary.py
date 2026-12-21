@@ -25,12 +25,11 @@ T = TypeVar("T", bound="SettingsSummary")
 class SettingsSummary:
     """ The signed-in user's settings as `GET /api/v1/settings/summary` and the
     `get_settings` MCP tool return them: every field of
-    SettingsResponse, plus `webhookConfigured`. No forge token appears,
-    only whether one is set. Field meanings are those of the same-named
+    SettingsResponse, plus `webhookConfigured`. No forge token appears.
+    Field meanings are those of the same-named
     SettingsResponse properties.
 
         Attributes:
-            github_token_set (bool):
             github_app_configured (bool):
             github_app_installed (bool):
             forgejo_url (str):
@@ -68,7 +67,6 @@ class SettingsSummary:
             github_sign_in_enabled (bool | Unset):
      """
 
-    github_token_set: bool
     github_app_configured: bool
     github_app_installed: bool
     forgejo_url: str
@@ -100,8 +98,6 @@ class SettingsSummary:
 
 
     def to_dict(self) -> dict[str, Any]:
-        github_token_set = self.github_token_set
-
         github_app_configured = self.github_app_configured
 
         github_app_installed = self.github_app_installed
@@ -168,7 +164,6 @@ class SettingsSummary:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
-            "githubTokenSet": github_token_set,
             "githubAppConfigured": github_app_configured,
             "githubAppInstalled": github_app_installed,
             "forgejoUrl": forgejo_url,
@@ -206,8 +201,6 @@ class SettingsSummary:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        github_token_set = d.pop("githubTokenSet")
-
         github_app_configured = d.pop("githubAppConfigured")
 
         github_app_installed = d.pop("githubAppInstalled")
@@ -275,7 +268,6 @@ class SettingsSummary:
         github_sign_in_enabled = d.pop("githubSignInEnabled", UNSET)
 
         settings_summary = cls(
-            github_token_set=github_token_set,
             github_app_configured=github_app_configured,
             github_app_installed=github_app_installed,
             forgejo_url=forgejo_url,

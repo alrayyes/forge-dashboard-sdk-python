@@ -23,15 +23,12 @@ T = TypeVar("T", bound="SettingsRequest")
 @_attrs_define
 class SettingsRequest:
     """ Changes the signed-in user's saved GitHub/Forgejo configuration. A
-    property left out keeps what is saved, and an empty value clears it,
-    except a blank `githubToken`, which keeps the saved token.
-    `githubToken` only posts comments for a GitHub App connection.
+    property left out keeps what is saved, and an empty value clears it.
     The forges are connected with OAuth and the GitHub App, not through
     this request.
     Theme isn't settable here at all — see PUT /api/v1/settings/theme.
 
         Attributes:
-            github_token (None | str | Unset):
             forgejo_url (None | str | Unset): Must be a plain `http://` or `https://` base URL with a host,
                 optionally with a path prefix. One that carries a username,
                 password, query string or fragment, or has another scheme, is a
@@ -63,7 +60,6 @@ class SettingsRequest:
                 characters, is a 400 too. See SettingsResponse.ignoredTitles.
      """
 
-    github_token: None | str | Unset = UNSET
     forgejo_url: None | str | Unset = UNSET
     renovate_rebase_label: None | str | Unset = UNSET
     renovate_authors: list[str] | None | Unset = UNSET
@@ -78,12 +74,6 @@ class SettingsRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        github_token: None | str | Unset
-        if isinstance(self.github_token, Unset):
-            github_token = UNSET
-        else:
-            github_token = self.github_token
-
         forgejo_url: None | str | Unset
         if isinstance(self.forgejo_url, Unset):
             forgejo_url = UNSET
@@ -143,8 +133,6 @@ class SettingsRequest:
         field_dict.update(self.additional_properties)
         field_dict.update({
         })
-        if github_token is not UNSET:
-            field_dict["githubToken"] = github_token
         if forgejo_url is not UNSET:
             field_dict["forgejoUrl"] = forgejo_url
         if renovate_rebase_label is not UNSET:
@@ -167,16 +155,6 @@ class SettingsRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_github_token(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        github_token = _parse_github_token(d.pop("githubToken", UNSET))
-
-
         def _parse_forgejo_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -272,7 +250,6 @@ class SettingsRequest:
 
 
         settings_request = cls(
-            github_token=github_token,
             forgejo_url=forgejo_url,
             renovate_rebase_label=renovate_rebase_label,
             renovate_authors=renovate_authors,
