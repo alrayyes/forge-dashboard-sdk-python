@@ -126,6 +126,9 @@ from .list_server_events_initiator_item import ListServerEventsInitiatorItem
 from .list_server_events_min_severity import ListServerEventsMinSeverity
 from .main_branch import MainBranch
 from .main_branch_commit import MainBranchCommit
+from .main_branch_deployment import MainBranchDeployment
+from .main_branch_deployment_live import MainBranchDeploymentLive
+from .main_branch_deployment_state import MainBranchDeploymentState
 from .main_branch_release import MainBranchRelease
 from .main_branch_rerun_request import MainBranchRerunRequest
 from .main_branch_run import MainBranchRun
@@ -365,6 +368,9 @@ __all__ = (
     "ListServerEventsMinSeverity",
     "MainBranch",
     "MainBranchCommit",
+    "MainBranchDeployment",
+    "MainBranchDeploymentLive",
+    "MainBranchDeploymentState",
     "MainBranches",
     "MainBranchRelease",
     "MainBranchRerunRequest",
