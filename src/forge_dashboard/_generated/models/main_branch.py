@@ -19,6 +19,7 @@ if TYPE_CHECKING:
   from ..models.advisories import Advisories
   from ..models.check_counts import CheckCounts
   from ..models.main_branch_commit import MainBranchCommit
+  from ..models.main_branch_deployment import MainBranchDeployment
   from ..models.main_branch_release import MainBranchRelease
   from ..models.main_branch_run import MainBranchRun
   from ..models.main_branch_unreleased import MainBranchUnreleased
@@ -200,6 +201,11 @@ class MainBranch:
                 `jobsTruncated` when the commit has more checks than that.
                 Absent for a repository with no check.
             unreleased (MainBranchUnreleased | Unset): The commits on a default branch that aren't in its latest release.
+            deployments (list[MainBranchDeployment] | Unset): Where the repository is deployed, one entry per environment,
+                failed
+                ones first. Absent when there are none, when the read was refused
+                and for a Forgejo row. Kept with the row, so reading it costs no
+                forge request.
             advisories (Advisories | Unset): The open dependency advisories on a repository's default branch, read
                 from GitHub's Dependabot alerts, or for a Forgejo repository from the
                 packages in its lockfiles matched against OSV, when the operator has
@@ -241,6 +247,7 @@ class MainBranch:
     queued_only: bool | Unset = UNSET
     runs: list[MainBranchRun] | Unset = UNSET
     unreleased: MainBranchUnreleased | Unset = UNSET
+    deployments: list[MainBranchDeployment] | Unset = UNSET
     advisories: Advisories | Unset = UNSET
     rechecking: bool | Unset = UNSET
     visibility: MainBranchVisibility | Unset = UNSET
@@ -256,6 +263,7 @@ class MainBranch:
         from ..models.advisories import Advisories # noqa: PLC0415
         from ..models.check_counts import CheckCounts # noqa: PLC0415
         from ..models.main_branch_commit import MainBranchCommit # noqa: PLC0415
+        from ..models.main_branch_deployment import MainBranchDeployment # noqa: PLC0415
         from ..models.main_branch_release import MainBranchRelease # noqa: PLC0415
         from ..models.main_branch_run import MainBranchRun # noqa: PLC0415
         from ..models.main_branch_unreleased import MainBranchUnreleased # noqa: PLC0415
@@ -319,6 +327,15 @@ class MainBranch:
         if not isinstance(self.unreleased, Unset):
             unreleased = self.unreleased.to_dict()
 
+        deployments: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.deployments, Unset):
+            deployments = []
+            for deployments_item_data in self.deployments:
+                deployments_item = deployments_item_data.to_dict()
+                deployments.append(deployments_item)
+
+
+
         advisories: dict[str, Any] | Unset = UNSET
         if not isinstance(self.advisories, Unset):
             advisories = self.advisories.to_dict()
@@ -358,6 +375,8 @@ class MainBranch:
             field_dict["runs"] = runs
         if unreleased is not UNSET:
             field_dict["unreleased"] = unreleased
+        if deployments is not UNSET:
+            field_dict["deployments"] = deployments
         if advisories is not UNSET:
             field_dict["advisories"] = advisories
         if rechecking is not UNSET:
@@ -378,6 +397,7 @@ class MainBranch:
         from ..models.advisories import Advisories # noqa: PLC0415
         from ..models.check_counts import CheckCounts # noqa: PLC0415
         from ..models.main_branch_commit import MainBranchCommit # noqa: PLC0415
+        from ..models.main_branch_deployment import MainBranchDeployment # noqa: PLC0415
         from ..models.main_branch_release import MainBranchRelease # noqa: PLC0415
         from ..models.main_branch_run import MainBranchRun # noqa: PLC0415
         from ..models.main_branch_unreleased import MainBranchUnreleased # noqa: PLC0415
@@ -512,6 +532,18 @@ class MainBranch:
 
 
 
+        _deployments = d.pop("deployments", UNSET)
+        deployments: list[MainBranchDeployment] | Unset = UNSET
+        if _deployments is not UNSET:
+            deployments = []
+            for deployments_item_data in _deployments:
+                deployments_item = MainBranchDeployment.from_dict(deployments_item_data)
+
+
+
+                deployments.append(deployments_item)
+
+
         _advisories = d.pop("advisories", UNSET)
         advisories: Advisories | Unset
         if isinstance(_advisories,  Unset):
@@ -555,6 +587,7 @@ class MainBranch:
             queued_only=queued_only,
             runs=runs,
             unreleased=unreleased,
+            deployments=deployments,
             advisories=advisories,
             rechecking=rechecking,
             visibility=visibility,
