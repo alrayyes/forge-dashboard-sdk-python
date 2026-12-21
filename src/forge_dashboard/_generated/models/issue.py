@@ -84,6 +84,15 @@ class Issue:
                 username saved in Settings for its forge. Absent when neither is known, so a client must not read it as false.
             first_contribution (bool | Unset): Present and true when the forge says this is the author's first contribution
                 to the repository. Forgejo reports nothing, so it is never present there.
+            comment_count (int | Unset): How many comments the issue has. Absent where the forge doesn't say (Forgejo
+                today), so a client must not read it as zero.
+            last_comment_by (str | Unset): The login of whoever wrote the issue's newest comment. Absent when it has no
+                comment, when the commenter's account is deleted, and on Forgejo, which doesn't send it yet.
+            last_comment_at (datetime.datetime | Unset): When the newest comment on the issue was written (RFC 3339). Absent
+                when it has no comment, and on Forgejo, which doesn't send it yet. It comes with the issue list, so it costs the
+                forge no request per issue.
+            last_comment_is_me (bool | Unset): Whether the signed-in user wrote the newest comment, compared like
+                authorIsMe. Absent when there is no comment or neither login is known, so a client must not read it as false.
             due_on (datetime.date | Unset): The issue's due date as a calendar date, left out when it has none.
                 Only a forge with due dates on issues sends it (Forgejo today);
                 a milestone's due date is `milestone.dueOn`, never this. It is
@@ -118,6 +127,10 @@ class Issue:
     author_is_bot: bool | Unset = UNSET
     author_is_me: bool | Unset = UNSET
     first_contribution: bool | Unset = UNSET
+    comment_count: int | Unset = UNSET
+    last_comment_by: str | Unset = UNSET
+    last_comment_at: datetime.datetime | Unset = UNSET
+    last_comment_is_me: bool | Unset = UNSET
     due_on: datetime.date | Unset = UNSET
     sub_issues: SubIssueProgress | Unset = UNSET
     blocked_by: BlockedBy | Unset = UNSET
@@ -195,6 +208,16 @@ class Issue:
 
         first_contribution = self.first_contribution
 
+        comment_count = self.comment_count
+
+        last_comment_by = self.last_comment_by
+
+        last_comment_at: str | Unset = UNSET
+        if not isinstance(self.last_comment_at, Unset):
+            last_comment_at = self.last_comment_at.isoformat()
+
+        last_comment_is_me = self.last_comment_is_me
+
         due_on: str | Unset = UNSET
         if not isinstance(self.due_on, Unset):
             due_on = self.due_on.isoformat()
@@ -234,6 +257,14 @@ class Issue:
             field_dict["authorIsMe"] = author_is_me
         if first_contribution is not UNSET:
             field_dict["firstContribution"] = first_contribution
+        if comment_count is not UNSET:
+            field_dict["commentCount"] = comment_count
+        if last_comment_by is not UNSET:
+            field_dict["lastCommentBy"] = last_comment_by
+        if last_comment_at is not UNSET:
+            field_dict["lastCommentAt"] = last_comment_at
+        if last_comment_is_me is not UNSET:
+            field_dict["lastCommentIsMe"] = last_comment_is_me
         if due_on is not UNSET:
             field_dict["dueOn"] = due_on
         if sub_issues is not UNSET:
@@ -348,6 +379,22 @@ class Issue:
 
         first_contribution = d.pop("firstContribution", UNSET)
 
+        comment_count = d.pop("commentCount", UNSET)
+
+        last_comment_by = d.pop("lastCommentBy", UNSET)
+
+        _last_comment_at = d.pop("lastCommentAt", UNSET)
+        last_comment_at: datetime.datetime | Unset
+        if isinstance(_last_comment_at,  Unset):
+            last_comment_at = UNSET
+        else:
+            last_comment_at = datetime.datetime.fromisoformat(_last_comment_at)
+
+
+
+
+        last_comment_is_me = d.pop("lastCommentIsMe", UNSET)
+
         _due_on = d.pop("dueOn", UNSET)
         due_on: datetime.date | Unset
         if isinstance(_due_on,  Unset):
@@ -398,6 +445,10 @@ class Issue:
             author_is_bot=author_is_bot,
             author_is_me=author_is_me,
             first_contribution=first_contribution,
+            comment_count=comment_count,
+            last_comment_by=last_comment_by,
+            last_comment_at=last_comment_at,
+            last_comment_is_me=last_comment_is_me,
             due_on=due_on,
             sub_issues=sub_issues,
             blocked_by=blocked_by,
