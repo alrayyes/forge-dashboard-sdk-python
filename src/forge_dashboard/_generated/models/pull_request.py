@@ -467,6 +467,14 @@ class PullRequest:
                 review threads, so on a pull request with more than 30 a newer
                 comment in a later thread is missed and the time can read older
                 than the truth.
+            last_comment_by (str | Unset): The login of whoever wrote the newest comment, the one `lastCommentAt` dates.
+                Absent when there is no comment, when the commenter's account is deleted, and on Forgejo, which doesn't send it
+                yet.
+            last_comment_is_me (bool | Unset): Whether the signed-in user wrote the newest comment, compared like
+                authorIsMe. Absent when there is no comment or neither login is known, so a client must not read it as false.
+            comment_count (int | Unset): How many comments the pull request has, conversation and review together (the
+                review ones from the first 30 threads). Absent where the forge doesn't say who wrote the newest one (Forgejo
+                today), so a client must not read it as zero.
             auto_merge_enabled (bool | Unset): Whether auto-merge is currently scheduled on this pull request.
                 On Forgejo it is true when the signed-in user armed it in this
                 app, which holds the intent itself, or when a merge is scheduled
@@ -632,6 +640,9 @@ class PullRequest:
     rechecking: bool | Unset = UNSET
     pending_checks: list[str] | Unset = UNSET
     last_comment_at: datetime.datetime | Unset = UNSET
+    last_comment_by: str | Unset = UNSET
+    last_comment_is_me: bool | Unset = UNSET
+    comment_count: int | Unset = UNSET
     auto_merge_enabled: bool | Unset = UNSET
     auto_merge_held_by: str | Unset = UNSET
     auto_merge_by_automation: bool | Unset = UNSET
@@ -858,6 +869,12 @@ class PullRequest:
         if not isinstance(self.last_comment_at, Unset):
             last_comment_at = self.last_comment_at.isoformat()
 
+        last_comment_by = self.last_comment_by
+
+        last_comment_is_me = self.last_comment_is_me
+
+        comment_count = self.comment_count
+
         auto_merge_enabled = self.auto_merge_enabled
 
         auto_merge_held_by = self.auto_merge_held_by
@@ -969,6 +986,12 @@ class PullRequest:
             field_dict["pendingChecks"] = pending_checks
         if last_comment_at is not UNSET:
             field_dict["lastCommentAt"] = last_comment_at
+        if last_comment_by is not UNSET:
+            field_dict["lastCommentBy"] = last_comment_by
+        if last_comment_is_me is not UNSET:
+            field_dict["lastCommentIsMe"] = last_comment_is_me
+        if comment_count is not UNSET:
+            field_dict["commentCount"] = comment_count
         if auto_merge_enabled is not UNSET:
             field_dict["autoMergeEnabled"] = auto_merge_enabled
         if auto_merge_held_by is not UNSET:
@@ -1331,6 +1354,12 @@ class PullRequest:
 
 
 
+        last_comment_by = d.pop("lastCommentBy", UNSET)
+
+        last_comment_is_me = d.pop("lastCommentIsMe", UNSET)
+
+        comment_count = d.pop("commentCount", UNSET)
+
         auto_merge_enabled = d.pop("autoMergeEnabled", UNSET)
 
         auto_merge_held_by = d.pop("autoMergeHeldBy", UNSET)
@@ -1448,6 +1477,9 @@ class PullRequest:
             rechecking=rechecking,
             pending_checks=pending_checks,
             last_comment_at=last_comment_at,
+            last_comment_by=last_comment_by,
+            last_comment_is_me=last_comment_is_me,
+            comment_count=comment_count,
             auto_merge_enabled=auto_merge_enabled,
             auto_merge_held_by=auto_merge_held_by,
             auto_merge_by_automation=auto_merge_by_automation,
