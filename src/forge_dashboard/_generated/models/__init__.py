@@ -124,10 +124,13 @@ from .item_reference_relation import ItemReferenceRelation
 from .item_reference_state import ItemReferenceState
 from .label import Label
 from .linked_pull_request import LinkedPullRequest
+from .list_milestones_state import ListMilestonesState
 from .list_releases_sort import ListReleasesSort
 from .list_releases_status import ListReleasesStatus
 from .list_server_events_initiator_item import ListServerEventsInitiatorItem
 from .list_server_events_min_severity import ListServerEventsMinSeverity
+from .listed_milestone import ListedMilestone
+from .listed_milestone_state import ListedMilestoneState
 from .main_branch import MainBranch
 from .main_branch_commit import MainBranchCommit
 from .main_branch_deployment import MainBranchDeployment
@@ -152,6 +155,7 @@ from .merge_stack_job_request import MergeStackJobRequest
 from .merge_stack_job_status import MergeStackJobStatus
 from .merge_status import MergeStatus
 from .milestone import Milestone
+from .milestone_forge import MilestoneForge
 from .milestone_issue import MilestoneIssue
 from .milestone_issue_closed_by import MilestoneIssueClosedBy
 from .milestone_issue_link import MilestoneIssueLink
@@ -161,6 +165,7 @@ from .milestone_issues import MilestoneIssues
 from .milestone_issues_milestone import MilestoneIssuesMilestone
 from .milestone_issues_milestone_state import MilestoneIssuesMilestoneState
 from .milestone_issues_pull_requests import MilestoneIssuesPullRequests
+from .milestone_list import MilestoneList
 from .milestone_state import MilestoneState
 from .nav_counts import NavCounts
 from .nav_issue_count import NavIssueCount
@@ -373,6 +378,9 @@ __all__ = (
     "ItemReferenceState",
     "Label",
     "LinkedPullRequest",
+    "ListedMilestone",
+    "ListedMilestoneState",
+    "ListMilestonesState",
     "ListReleasesSort",
     "ListReleasesStatus",
     "ListServerEventsInitiatorItem",
@@ -401,6 +409,7 @@ __all__ = (
     "MergeStackJobStatus",
     "MergeStatus",
     "Milestone",
+    "MilestoneForge",
     "MilestoneIssue",
     "MilestoneIssueClosedBy",
     "MilestoneIssueLink",
@@ -410,6 +419,7 @@ __all__ = (
     "MilestoneIssuesMilestoneState",
     "MilestoneIssuesPullRequests",
     "MilestoneIssueState",
+    "MilestoneList",
     "MilestoneState",
     "NavCounts",
     "NavIssueCount",
