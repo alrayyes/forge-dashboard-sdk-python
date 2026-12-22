@@ -140,6 +140,9 @@ from .main_branch_status import MainBranchStatus
 from .main_branch_unreleased import MainBranchUnreleased
 from .main_branch_visibility import MainBranchVisibility
 from .main_branches import MainBranches
+from .memory_owner import MemoryOwner
+from .memory_runtime import MemoryRuntime
+from .memory_stats import MemoryStats
 from .mentioned_issue import MentionedIssue
 from .merge_facts import MergeFacts
 from .merge_facts_state import MergeFactsState
@@ -386,6 +389,9 @@ __all__ = (
     "MainBranchStatus",
     "MainBranchUnreleased",
     "MainBranchVisibility",
+    "MemoryOwner",
+    "MemoryRuntime",
+    "MemoryStats",
     "MentionedIssue",
     "MergeFacts",
     "MergeFactsState",
