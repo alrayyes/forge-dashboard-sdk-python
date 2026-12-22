@@ -61,6 +61,7 @@ from .details_comment import DetailsComment
 from .details_comment_format import DetailsCommentFormat
 from .details_stale import DetailsStale
 from .disconnect_git_hub_response_200 import DisconnectGitHubResponse200
+from .disk_cache import DiskCache
 from .error import Error
 from .facet_counts_item import FacetCountsItem
 from .failed_installation import FailedInstallation
@@ -315,6 +316,7 @@ __all__ = (
     "DetailsCommentFormat",
     "DetailsStale",
     "DisconnectGitHubResponse200",
+    "DiskCache",
     "Error",
     "FacetCountsItem",
     "FailedInstallation",
