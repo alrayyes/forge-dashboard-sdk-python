@@ -461,20 +461,23 @@ class PullRequest:
                 in the comment pill's tip. On GitHub it comes from the pull
                 request query, the newest conversation comment and the newest
                 comment of each of the first 30 review threads, so it costs no
-                request. Forgejo's pull request payload carries only a count, and
-                a timestamp would take a request per pull request, so Forgejo
-                leaves the field out. GitHub returns the oldest 30
+                request. Forgejo's pull request payload carries only a count, so
+                the newest conversation comment is read from the forge: one request,
+                at most 10 a refresh across a repository's pull requests and issues,
+                kept until the item changes. A pull request with line comments, or a
+                draft, leaves the field out, since Forgejo gives no time for line
+                comments. GitHub returns the oldest 30
                 review threads, so on a pull request with more than 30 a newer
                 comment in a later thread is missed and the time can read older
                 than the truth.
             last_comment_by (str | Unset): The login of whoever wrote the newest comment, the one `lastCommentAt` dates.
-                Absent when there is no comment, when the commenter's account is deleted, and on Forgejo, which doesn't send it
-                yet.
+                Absent when there is no comment, when the commenter's account is deleted, and on Forgejo while its comments are
+                unread (see `lastCommentAt`).
             last_comment_is_me (bool | Unset): Whether the signed-in user wrote the newest comment, compared like
                 authorIsMe. Absent when there is no comment or neither login is known, so a client must not read it as false.
             comment_count (int | Unset): How many comments the pull request has, conversation and review together (the
-                review ones from the first 30 threads). Absent where the forge doesn't say who wrote the newest one (Forgejo
-                today), so a client must not read it as zero.
+                review ones from the first 30 threads). Absent where the forge doesn't say who wrote the newest one (on Forgejo,
+                a pull request with line comments or a draft), so a client must not read it as zero.
             auto_merge_enabled (bool | Unset): Whether auto-merge is currently scheduled on this pull request.
                 On Forgejo it is true when the signed-in user armed it in this
                 app, which holds the intent itself, or when a merge is scheduled
