@@ -42,7 +42,10 @@ class ServerEvent:
                 or `not_merged`, a `warn` recorded once per head when checks passed and the forge still hasn't merged after a
                 few minutes. A merge that only a refresh saw is recorded `left`, since the list of open pull requests doesn't
                 say how one ended. `attrs` name the forge, repo, number, head, mergeStatus and ci. An `auth` event is about the
-                step of signing in or setup, such as `sign_in`.
+                step of signing in or setup, such as `sign_in`. A `request` event that ended 4xx or 5xx with a JSON error body
+                keeps the body's `error` and `code` in `attrs` as `response_message` and `response_code`, masked like a log
+                line, with control characters replaced by a space and each cut to 200 bytes. An event with no such body, as a
+                2xx or an older event, has neither.
             method (str | Unset):
             status (int | Unset):
             duration_ms (int | Unset):
