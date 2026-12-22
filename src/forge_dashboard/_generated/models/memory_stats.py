@@ -12,6 +12,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.disk_cache import DiskCache
   from ..models.memory_owner import MemoryOwner
   from ..models.memory_runtime import MemoryRuntime
 
@@ -31,12 +32,15 @@ class MemoryStats:
             runtime (MemoryRuntime): The Go runtime's memory figures, read from `runtime/metrics`.
             owners (list[MemoryOwner]): The large in-memory stores, biggest first.
             owners_bytes (int): The sum of `bytes` over `owners`.
+            disk_caches (list[DiskCache]): The caches kept on disk, such as the resized thumbnails. Their bytes are not
+                memory and are not in `ownersBytes`. Empty when none is configured.
      """
 
     generated_at: datetime.datetime
     runtime: MemoryRuntime
     owners: list[MemoryOwner]
     owners_bytes: int
+    disk_caches: list[DiskCache]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -44,6 +48,7 @@ class MemoryStats:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.disk_cache import DiskCache # noqa: PLC0415
         from ..models.memory_owner import MemoryOwner # noqa: PLC0415
         from ..models.memory_runtime import MemoryRuntime # noqa: PLC0415
         generated_at = self.generated_at.isoformat()
@@ -59,6 +64,13 @@ class MemoryStats:
 
         owners_bytes = self.owners_bytes
 
+        disk_caches = []
+        for disk_caches_item_data in self.disk_caches:
+            disk_caches_item = disk_caches_item_data.to_dict()
+            disk_caches.append(disk_caches_item)
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -67,6 +79,7 @@ class MemoryStats:
             "runtime": runtime,
             "owners": owners,
             "ownersBytes": owners_bytes,
+            "diskCaches": disk_caches,
         })
 
         return field_dict
@@ -75,6 +88,7 @@ class MemoryStats:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.disk_cache import DiskCache # noqa: PLC0415
         from ..models.memory_owner import MemoryOwner # noqa: PLC0415
         from ..models.memory_runtime import MemoryRuntime # noqa: PLC0415
         d = dict(src_dict)
@@ -100,11 +114,22 @@ class MemoryStats:
 
         owners_bytes = d.pop("ownersBytes")
 
+        disk_caches = []
+        _disk_caches = d.pop("diskCaches")
+        for disk_caches_item_data in (_disk_caches):
+            disk_caches_item = DiskCache.from_dict(disk_caches_item_data)
+
+
+
+            disk_caches.append(disk_caches_item)
+
+
         memory_stats = cls(
             generated_at=generated_at,
             runtime=runtime,
             owners=owners,
             owners_bytes=owners_bytes,
+            disk_caches=disk_caches,
         )
 
 
