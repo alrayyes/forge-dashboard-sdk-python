@@ -128,13 +128,15 @@ def sync_detailed(
     `GET /api/v1/connections/github/app/created`, `callback_urls` is
     `GET /api/v1/connections/github/callback` and `setup_url` is
     `GET /api/v1/connections/github/installed` with `setup_on_update`.
-    The app is private (`public: false`), asks for no organization or
-    account permission, subscribes to no events and does not request
-    OAuth on install. Repository permissions: read and write for
+    The app is private (`public: false`), asks for no account permission,
+    subscribes to no events and does not request OAuth on install. Repository permissions: read and
+    write for
     `contents`, `issues`, `pull_requests`, `repository_hooks`, `actions`
     and `workflows`; read for `checks`, `statuses`, `administration`,
     `vulnerability_alerts`, `secret_scanning_alerts`,
-    `repository_advisories`, `security_events`, `deployments` and `metadata`. The
+    `repository_advisories`, `security_events`, `deployments` and `metadata`. Its one organization
+    permission is
+    `organization_self_hosted_runners`, read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
@@ -200,13 +202,15 @@ def sync(
     `GET /api/v1/connections/github/app/created`, `callback_urls` is
     `GET /api/v1/connections/github/callback` and `setup_url` is
     `GET /api/v1/connections/github/installed` with `setup_on_update`.
-    The app is private (`public: false`), asks for no organization or
-    account permission, subscribes to no events and does not request
-    OAuth on install. Repository permissions: read and write for
+    The app is private (`public: false`), asks for no account permission,
+    subscribes to no events and does not request OAuth on install. Repository permissions: read and
+    write for
     `contents`, `issues`, `pull_requests`, `repository_hooks`, `actions`
     and `workflows`; read for `checks`, `statuses`, `administration`,
     `vulnerability_alerts`, `secret_scanning_alerts`,
-    `repository_advisories`, `security_events`, `deployments` and `metadata`. The
+    `repository_advisories`, `security_events`, `deployments` and `metadata`. Its one organization
+    permission is
+    `organization_self_hosted_runners`, read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
@@ -267,13 +271,15 @@ async def asyncio_detailed(
     `GET /api/v1/connections/github/app/created`, `callback_urls` is
     `GET /api/v1/connections/github/callback` and `setup_url` is
     `GET /api/v1/connections/github/installed` with `setup_on_update`.
-    The app is private (`public: false`), asks for no organization or
-    account permission, subscribes to no events and does not request
-    OAuth on install. Repository permissions: read and write for
+    The app is private (`public: false`), asks for no account permission,
+    subscribes to no events and does not request OAuth on install. Repository permissions: read and
+    write for
     `contents`, `issues`, `pull_requests`, `repository_hooks`, `actions`
     and `workflows`; read for `checks`, `statuses`, `administration`,
     `vulnerability_alerts`, `secret_scanning_alerts`,
-    `repository_advisories`, `security_events`, `deployments` and `metadata`. The
+    `repository_advisories`, `security_events`, `deployments` and `metadata`. Its one organization
+    permission is
+    `organization_self_hosted_runners`, read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
@@ -339,13 +345,15 @@ async def asyncio(
     `GET /api/v1/connections/github/app/created`, `callback_urls` is
     `GET /api/v1/connections/github/callback` and `setup_url` is
     `GET /api/v1/connections/github/installed` with `setup_on_update`.
-    The app is private (`public: false`), asks for no organization or
-    account permission, subscribes to no events and does not request
-    OAuth on install. Repository permissions: read and write for
+    The app is private (`public: false`), asks for no account permission,
+    subscribes to no events and does not request OAuth on install. Repository permissions: read and
+    write for
     `contents`, `issues`, `pull_requests`, `repository_hooks`, `actions`
     and `workflows`; read for `checks`, `statuses`, `administration`,
     `vulnerability_alerts`, `secret_scanning_alerts`,
-    `repository_advisories`, `security_events`, `deployments` and `metadata`. The
+    `repository_advisories`, `security_events`, `deployments` and `metadata`. Its one organization
+    permission is
+    `organization_self_hosted_runners`, read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
