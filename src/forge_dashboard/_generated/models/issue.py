@@ -84,13 +84,15 @@ class Issue:
                 username saved in Settings for its forge. Absent when neither is known, so a client must not read it as false.
             first_contribution (bool | Unset): Present and true when the forge says this is the author's first contribution
                 to the repository. Forgejo reports nothing, so it is never present there.
-            comment_count (int | Unset): How many comments the issue has. Absent where the forge doesn't say (Forgejo
-                today), so a client must not read it as zero.
+            comment_count (int | Unset): How many comments the issue has. Absent where the forge doesn't say (on Forgejo,
+                until its comments are read; see `lastCommentAt`), so a client must not read it as zero.
             last_comment_by (str | Unset): The login of whoever wrote the issue's newest comment. Absent when it has no
-                comment, when the commenter's account is deleted, and on Forgejo, which doesn't send it yet.
+                comment, when the commenter's account is deleted, and on Forgejo while its comments are unread (see
+                `lastCommentAt`).
             last_comment_at (datetime.datetime | Unset): When the newest comment on the issue was written (RFC 3339). Absent
-                when it has no comment, and on Forgejo, which doesn't send it yet. It comes with the issue list, so it costs the
-                forge no request per issue.
+                when it has no comment, and on Forgejo while its comments are unread (see `lastCommentAt`). On GitHub it comes
+                with the issue list, so it costs no request per issue. On Forgejo it costs one read per issue, within the
+                refresh's budget of 10 across a repository's pull requests and issues.
             last_comment_is_me (bool | Unset): Whether the signed-in user wrote the newest comment, compared like
                 authorIsMe. Absent when there is no comment or neither login is known, so a client must not read it as false.
             due_on (datetime.date | Unset): The issue's due date as a calendar date, left out when it has none.
