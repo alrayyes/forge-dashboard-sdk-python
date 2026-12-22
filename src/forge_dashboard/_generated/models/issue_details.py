@@ -18,8 +18,10 @@ if TYPE_CHECKING:
   from ..models.details_body import DetailsBody
   from ..models.details_comment import DetailsComment
   from ..models.details_stale import DetailsStale
+  from ..models.issue_link import IssueLink
   from ..models.issue_pull_request import IssuePullRequest
   from ..models.item_reference import ItemReference
+  from ..models.sub_issue_progress import SubIssueProgress
 
 
 
@@ -102,6 +104,18 @@ class IssueDetails:
             pull_request (IssuePullRequest | Unset): Present only when `kind` is `pullRequest`: what the header of a pull
                 request needs when the board has no row for it, because it is closed,
                 merged or in a repository the board doesn't track. The dialog words it.
+            sub_issue_progress (SubIssueProgress | Unset): How many of an issue's sub-issues are closed. Left out for an
+                issue
+                with none, and for a forge without sub-issues (Forgejo). It comes with
+                the issue list, so it costs the forge no request per issue.
+            sub_issues (list[IssueLink] | Unset): The issue's sub-issues, open and closed, at most the first 50. Left
+                out for an issue with none, for a pull request, and on a forge
+                without sub-issues (Forgejo). `subIssueProgress` counts all of
+                them, so a client says when the list is shorter.
+            blockers (list[IssueLink] | Unset): The open issues blocking this one, at most the first 50. A closed
+                blocker blocks nothing and is left out. Left out when nothing open
+                blocks the issue, for a pull request, and on a forge without issue
+                dependencies (Forgejo, for now).
      """
 
     kind: IssueDetailsKind
@@ -117,6 +131,9 @@ class IssueDetails:
     current: bool | Unset = UNSET
     partial: bool | Unset = UNSET
     pull_request: IssuePullRequest | Unset = UNSET
+    sub_issue_progress: SubIssueProgress | Unset = UNSET
+    sub_issues: list[IssueLink] | Unset = UNSET
+    blockers: list[IssueLink] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -127,8 +144,10 @@ class IssueDetails:
         from ..models.details_body import DetailsBody # noqa: PLC0415
         from ..models.details_comment import DetailsComment # noqa: PLC0415
         from ..models.details_stale import DetailsStale # noqa: PLC0415
+        from ..models.issue_link import IssueLink # noqa: PLC0415
         from ..models.issue_pull_request import IssuePullRequest # noqa: PLC0415
         from ..models.item_reference import ItemReference # noqa: PLC0415
+        from ..models.sub_issue_progress import SubIssueProgress # noqa: PLC0415
         kind = self.kind.value
 
         state = self.state.value
@@ -171,6 +190,28 @@ class IssueDetails:
         if not isinstance(self.pull_request, Unset):
             pull_request = self.pull_request.to_dict()
 
+        sub_issue_progress: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.sub_issue_progress, Unset):
+            sub_issue_progress = self.sub_issue_progress.to_dict()
+
+        sub_issues: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.sub_issues, Unset):
+            sub_issues = []
+            for sub_issues_item_data in self.sub_issues:
+                sub_issues_item = sub_issues_item_data.to_dict()
+                sub_issues.append(sub_issues_item)
+
+
+
+        blockers: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.blockers, Unset):
+            blockers = []
+            for blockers_item_data in self.blockers:
+                blockers_item = blockers_item_data.to_dict()
+                blockers.append(blockers_item)
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -194,6 +235,12 @@ class IssueDetails:
             field_dict["partial"] = partial
         if pull_request is not UNSET:
             field_dict["pullRequest"] = pull_request
+        if sub_issue_progress is not UNSET:
+            field_dict["subIssueProgress"] = sub_issue_progress
+        if sub_issues is not UNSET:
+            field_dict["subIssues"] = sub_issues
+        if blockers is not UNSET:
+            field_dict["blockers"] = blockers
 
         return field_dict
 
@@ -204,8 +251,10 @@ class IssueDetails:
         from ..models.details_body import DetailsBody # noqa: PLC0415
         from ..models.details_comment import DetailsComment # noqa: PLC0415
         from ..models.details_stale import DetailsStale # noqa: PLC0415
+        from ..models.issue_link import IssueLink # noqa: PLC0415
         from ..models.issue_pull_request import IssuePullRequest # noqa: PLC0415
         from ..models.item_reference import ItemReference # noqa: PLC0415
+        from ..models.sub_issue_progress import SubIssueProgress # noqa: PLC0415
         d = dict(src_dict)
         kind = IssueDetailsKind(d.pop("kind"))
 
@@ -282,6 +331,40 @@ class IssueDetails:
 
 
 
+        _sub_issue_progress = d.pop("subIssueProgress", UNSET)
+        sub_issue_progress: SubIssueProgress | Unset
+        if isinstance(_sub_issue_progress,  Unset):
+            sub_issue_progress = UNSET
+        else:
+            sub_issue_progress = SubIssueProgress.from_dict(_sub_issue_progress)
+
+
+
+
+        _sub_issues = d.pop("subIssues", UNSET)
+        sub_issues: list[IssueLink] | Unset = UNSET
+        if _sub_issues is not UNSET:
+            sub_issues = []
+            for sub_issues_item_data in _sub_issues:
+                sub_issues_item = IssueLink.from_dict(sub_issues_item_data)
+
+
+
+                sub_issues.append(sub_issues_item)
+
+
+        _blockers = d.pop("blockers", UNSET)
+        blockers: list[IssueLink] | Unset = UNSET
+        if _blockers is not UNSET:
+            blockers = []
+            for blockers_item_data in _blockers:
+                blockers_item = IssueLink.from_dict(blockers_item_data)
+
+
+
+                blockers.append(blockers_item)
+
+
         issue_details = cls(
             kind=kind,
             state=state,
@@ -296,6 +379,9 @@ class IssueDetails:
             current=current,
             partial=partial,
             pull_request=pull_request,
+            sub_issue_progress=sub_issue_progress,
+            sub_issues=sub_issues,
+            blockers=blockers,
         )
 
 
