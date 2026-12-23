@@ -37,6 +37,12 @@ class MainBranchDeployment:
             url (str | Unset): The deployment's log page. Only an http or https address is ever sent.
             live (MainBranchDeploymentLive | Unset): What the environment still runs after a failure. Only on a failed
                 deployment.
+            behind (int | Unset): How many commits the default branch holds beyond what the
+                environment runs: the deployed commit, or for a failed deployment
+                the one still live (`live`). Absent when the environment is on the
+                head, when nothing is known to be live and when the forge couldn't
+                compare, so a client never shows a missing count as zero. Compared
+                again only when either commit moves.
      """
 
     environment: str
@@ -46,6 +52,7 @@ class MainBranchDeployment:
     tag: str | Unset = UNSET
     url: str | Unset = UNSET
     live: MainBranchDeploymentLive | Unset = UNSET
+    behind: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -74,6 +81,8 @@ class MainBranchDeployment:
         if not isinstance(self.live, Unset):
             live = self.live.to_dict()
 
+        behind = self.behind
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -89,6 +98,8 @@ class MainBranchDeployment:
             field_dict["url"] = url
         if live is not UNSET:
             field_dict["live"] = live
+        if behind is not UNSET:
+            field_dict["behind"] = behind
 
         return field_dict
 
@@ -139,6 +150,8 @@ class MainBranchDeployment:
 
 
 
+        behind = d.pop("behind", UNSET)
+
         main_branch_deployment = cls(
             environment=environment,
             state=state,
@@ -147,6 +160,7 @@ class MainBranchDeployment:
             tag=tag,
             url=url,
             live=live,
+            behind=behind,
         )
 
 
