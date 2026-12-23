@@ -31,6 +31,7 @@ if TYPE_CHECKING:
   from ..models.pull_request_status import PullRequestStatus
   from ..models.queued_action import QueuedAction
   from ..models.review_state import ReviewState
+  from ..models.shipped_release import ShippedRelease
   from ..models.stack_position import StackPosition
   from ..models.stack_ref import StackRef
   from ..models.update_request import UpdateRequest
@@ -287,6 +288,11 @@ class PullRequest:
                 Forgejo's source and has not been tried on a live instance. Only a
                 pull request aimed at its repo's default branch closes anything,
                 so one aimed elsewhere always lists none.
+            shipped_in (list[ShippedRelease]): The releases whose notes name this pull request, oldest first, so the
+                first is the one that shipped it and the rest are backports. Always
+                present, and empty when no release names it yet. Read from the
+                releases the server already holds, never from a forge read of its
+                own.
             refs_issues (list[MentionedIssue]): The issues the title or description references with a keyword,
                 work on a ticket that stays open: `Refs`, `Ref`, `Related to`,
                 `See` or `Part of`, with an optional colon, then `#NUMBER` or
@@ -615,6 +621,7 @@ class PullRequest:
     review_comments: int
     conversation_comments: int
     closes_issues: list[ClosingIssue]
+    shipped_in: list[ShippedRelease]
     refs_issues: list[MentionedIssue]
     mentions_issues: list[MentionedIssue]
     unresolved_threads: int | None
@@ -677,6 +684,7 @@ class PullRequest:
         from ..models.pull_request_status import PullRequestStatus # noqa: PLC0415
         from ..models.queued_action import QueuedAction # noqa: PLC0415
         from ..models.review_state import ReviewState # noqa: PLC0415
+        from ..models.shipped_release import ShippedRelease # noqa: PLC0415
         from ..models.stack_position import StackPosition # noqa: PLC0415
         from ..models.stack_ref import StackRef # noqa: PLC0415
         from ..models.update_request import UpdateRequest # noqa: PLC0415
@@ -763,6 +771,13 @@ class PullRequest:
         for closes_issues_item_data in self.closes_issues:
             closes_issues_item = closes_issues_item_data.to_dict()
             closes_issues.append(closes_issues_item)
+
+
+
+        shipped_in = []
+        for shipped_in_item_data in self.shipped_in:
+            shipped_in_item = shipped_in_item_data.to_dict()
+            shipped_in.append(shipped_in_item)
 
 
 
@@ -947,6 +962,7 @@ class PullRequest:
             "reviewComments": review_comments,
             "conversationComments": conversation_comments,
             "closesIssues": closes_issues,
+            "shippedIn": shipped_in,
             "refsIssues": refs_issues,
             "mentionsIssues": mentions_issues,
             "unresolvedThreads": unresolved_threads,
@@ -1038,6 +1054,7 @@ class PullRequest:
         from ..models.pull_request_status import PullRequestStatus # noqa: PLC0415
         from ..models.queued_action import QueuedAction # noqa: PLC0415
         from ..models.review_state import ReviewState # noqa: PLC0415
+        from ..models.shipped_release import ShippedRelease # noqa: PLC0415
         from ..models.stack_position import StackPosition # noqa: PLC0415
         from ..models.stack_ref import StackRef # noqa: PLC0415
         from ..models.update_request import UpdateRequest # noqa: PLC0415
@@ -1178,6 +1195,16 @@ class PullRequest:
 
 
             closes_issues.append(closes_issues_item)
+
+
+        shipped_in = []
+        _shipped_in = d.pop("shippedIn")
+        for shipped_in_item_data in (_shipped_in):
+            shipped_in_item = ShippedRelease.from_dict(shipped_in_item_data)
+
+
+
+            shipped_in.append(shipped_in_item)
 
 
         refs_issues = []
@@ -1452,6 +1479,7 @@ class PullRequest:
             review_comments=review_comments,
             conversation_comments=conversation_comments,
             closes_issues=closes_issues,
+            shipped_in=shipped_in,
             refs_issues=refs_issues,
             mentions_issues=mentions_issues,
             unresolved_threads=unresolved_threads,

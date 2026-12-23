@@ -20,6 +20,7 @@ if TYPE_CHECKING:
   from ..models.milestone import Milestone
   from ..models.milestone_issue_closed_by import MilestoneIssueClosedBy
   from ..models.milestone_issue_link import MilestoneIssueLink
+  from ..models.shipped_release import ShippedRelease
   from ..models.sub_issue_progress import SubIssueProgress
 
 
@@ -47,6 +48,8 @@ class MilestoneIssue:
             number (int):
             title (str):
             url (str):
+            shipped_in (list[ShippedRelease]): The releases whose notes name this issue, oldest first, as on `Issue`.
+                Always present, and empty when none does.
             housekeeping (bool):
             author (str):
             author_avatar_url (str):
@@ -99,6 +102,7 @@ class MilestoneIssue:
     number: int
     title: str
     url: str
+    shipped_in: list[ShippedRelease]
     housekeeping: bool
     author: str
     author_avatar_url: str
@@ -133,6 +137,7 @@ class MilestoneIssue:
         from ..models.milestone import Milestone # noqa: PLC0415
         from ..models.milestone_issue_closed_by import MilestoneIssueClosedBy # noqa: PLC0415
         from ..models.milestone_issue_link import MilestoneIssueLink # noqa: PLC0415
+        from ..models.shipped_release import ShippedRelease # noqa: PLC0415
         from ..models.sub_issue_progress import SubIssueProgress # noqa: PLC0415
         forge = self.forge.value
 
@@ -143,6 +148,13 @@ class MilestoneIssue:
         title = self.title
 
         url = self.url
+
+        shipped_in = []
+        for shipped_in_item_data in self.shipped_in:
+            shipped_in_item = shipped_in_item_data.to_dict()
+            shipped_in.append(shipped_in_item)
+
+
 
         housekeeping = self.housekeeping
 
@@ -227,6 +239,7 @@ class MilestoneIssue:
             "number": number,
             "title": title,
             "url": url,
+            "shippedIn": shipped_in,
             "housekeeping": housekeeping,
             "author": author,
             "authorAvatarUrl": author_avatar_url,
@@ -272,6 +285,7 @@ class MilestoneIssue:
         from ..models.milestone import Milestone # noqa: PLC0415
         from ..models.milestone_issue_closed_by import MilestoneIssueClosedBy # noqa: PLC0415
         from ..models.milestone_issue_link import MilestoneIssueLink # noqa: PLC0415
+        from ..models.shipped_release import ShippedRelease # noqa: PLC0415
         from ..models.sub_issue_progress import SubIssueProgress # noqa: PLC0415
         d = dict(src_dict)
         forge = Forge(d.pop("forge"))
@@ -286,6 +300,16 @@ class MilestoneIssue:
         title = d.pop("title")
 
         url = d.pop("url")
+
+        shipped_in = []
+        _shipped_in = d.pop("shippedIn")
+        for shipped_in_item_data in (_shipped_in):
+            shipped_in_item = ShippedRelease.from_dict(shipped_in_item_data)
+
+
+
+            shipped_in.append(shipped_in_item)
+
 
         housekeeping = d.pop("housekeeping")
 
@@ -442,6 +466,7 @@ class MilestoneIssue:
             number=number,
             title=title,
             url=url,
+            shipped_in=shipped_in,
             housekeeping=housekeeping,
             author=author,
             author_avatar_url=author_avatar_url,

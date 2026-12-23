@@ -21,6 +21,7 @@ if TYPE_CHECKING:
   from ..models.issue_link import IssueLink
   from ..models.issue_pull_request import IssuePullRequest
   from ..models.item_reference import ItemReference
+  from ..models.shipped_release import ShippedRelease
   from ..models.sub_issue_progress import SubIssueProgress
 
 
@@ -48,6 +49,12 @@ class IssueDetails:
                 `not_planned`, see `POST /api/v1/issues/close`). False when the
                 forge has no such thing, and always false when `kind` is
                 `pullRequest`.
+            shipped_in (list[ShippedRelease]): The releases whose notes name this item, oldest first, so the
+                first is the one that shipped it and the rest are backports. A
+                reference is a `#NUMBER`, an `owner/repo#NUMBER` or a link to it
+                on the same forge. Always present, and empty when no release names
+                it yet. Read from the releases the server already holds, never from
+                a forge read of its own.
             description (DetailsBody): A pull request's description, or the release notes of a release pull request.
             comments (list[DetailsComment]): The conversation, oldest first, at most the first 50.
             comment_count (int): How many comments the forge has on the issue.
@@ -121,6 +128,7 @@ class IssueDetails:
     kind: IssueDetailsKind
     state: IssueDetailsState
     close_reason_supported: bool
+    shipped_in: list[ShippedRelease]
     description: DetailsBody
     comments: list[DetailsComment]
     comment_count: int
@@ -147,12 +155,20 @@ class IssueDetails:
         from ..models.issue_link import IssueLink # noqa: PLC0415
         from ..models.issue_pull_request import IssuePullRequest # noqa: PLC0415
         from ..models.item_reference import ItemReference # noqa: PLC0415
+        from ..models.shipped_release import ShippedRelease # noqa: PLC0415
         from ..models.sub_issue_progress import SubIssueProgress # noqa: PLC0415
         kind = self.kind.value
 
         state = self.state.value
 
         close_reason_supported = self.close_reason_supported
+
+        shipped_in = []
+        for shipped_in_item_data in self.shipped_in:
+            shipped_in_item = shipped_in_item_data.to_dict()
+            shipped_in.append(shipped_in_item)
+
+
 
         description = self.description.to_dict()
 
@@ -219,6 +235,7 @@ class IssueDetails:
             "kind": kind,
             "state": state,
             "closeReasonSupported": close_reason_supported,
+            "shippedIn": shipped_in,
             "description": description,
             "comments": comments,
             "commentCount": comment_count,
@@ -254,6 +271,7 @@ class IssueDetails:
         from ..models.issue_link import IssueLink # noqa: PLC0415
         from ..models.issue_pull_request import IssuePullRequest # noqa: PLC0415
         from ..models.item_reference import ItemReference # noqa: PLC0415
+        from ..models.shipped_release import ShippedRelease # noqa: PLC0415
         from ..models.sub_issue_progress import SubIssueProgress # noqa: PLC0415
         d = dict(src_dict)
         kind = IssueDetailsKind(d.pop("kind"))
@@ -267,6 +285,16 @@ class IssueDetails:
 
 
         close_reason_supported = d.pop("closeReasonSupported")
+
+        shipped_in = []
+        _shipped_in = d.pop("shippedIn")
+        for shipped_in_item_data in (_shipped_in):
+            shipped_in_item = ShippedRelease.from_dict(shipped_in_item_data)
+
+
+
+            shipped_in.append(shipped_in_item)
+
 
         description = DetailsBody.from_dict(d.pop("description"))
 
@@ -369,6 +397,7 @@ class IssueDetails:
             kind=kind,
             state=state,
             close_reason_supported=close_reason_supported,
+            shipped_in=shipped_in,
             description=description,
             comments=comments,
             comment_count=comment_count,
