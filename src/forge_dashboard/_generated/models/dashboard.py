@@ -91,6 +91,10 @@ class Dashboard:
                 ignored repos, drafts and hidden pull requests whatever `includeDrafts`
                 and `includeHidden` ask for. Always present, with zeros when there is
                 nothing. Main branches aren't counted: a client counts the rows.
+                `leakedSecrets` is the one fact about them: how many open leaked
+                secrets the followed repositories have, for the key on the Branches
+                link. It is a count only; the alerts are served to a signed-in session
+                alone, and MCP's `get_dashboard` sends zero.
             main_branch_page (MainBranches): Every default branch the page lists, in no particular order. There is
                 no tally: a client counts the rows it holds, so the filter pills and
                 the navigation badge always agree with the list.

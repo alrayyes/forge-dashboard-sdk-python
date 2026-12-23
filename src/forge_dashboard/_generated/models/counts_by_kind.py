@@ -29,6 +29,10 @@ class CountsByKind:
     ignored repos, drafts and hidden pull requests whatever `includeDrafts`
     and `includeHidden` ask for. Always present, with zeros when there is
     nothing. Main branches aren't counted: a client counts the rows.
+    `leakedSecrets` is the one fact about them: how many open leaked
+    secrets the followed repositories have, for the key on the Branches
+    link. It is a count only; the alerts are served to a signed-in session
+    alone, and MCP's `get_dashboard` sends zero.
 
         Attributes:
             regular (NavPullRequestCount): The numbers for one group of pull requests. `running`, `queued`,
@@ -56,12 +60,18 @@ class CountsByKind:
                 one. A draft, a hidden pull request and an empty one (behind only) are
                 counted nowhere. All ten are always present.
             issues (NavIssueCount):
+            leaked_secrets (int): Open leaked secrets across the followed repositories. Zero where
+                the forge has no secret scanning or the permission isn't granted.
+                Read from the webhook-fed advisory cache, so it costs the forge
+                nothing between deliveries, and it follows a delivery on the next
+                snapshot.
      """
 
     regular: NavPullRequestCount
     dependency: NavPullRequestCount
     release: NavPullRequestCount
     issues: NavIssueCount
+    leaked_secrets: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -79,6 +89,8 @@ class CountsByKind:
 
         issues = self.issues.to_dict()
 
+        leaked_secrets = self.leaked_secrets
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -87,6 +99,7 @@ class CountsByKind:
             "dependency": dependency,
             "release": release,
             "issues": issues,
+            "leakedSecrets": leaked_secrets,
         })
 
         return field_dict
@@ -118,11 +131,14 @@ class CountsByKind:
 
 
 
+        leaked_secrets = d.pop("leakedSecrets")
+
         counts_by_kind = cls(
             regular=regular,
             dependency=dependency,
             release=release,
             issues=issues,
+            leaked_secrets=leaked_secrets,
         )
 
 
