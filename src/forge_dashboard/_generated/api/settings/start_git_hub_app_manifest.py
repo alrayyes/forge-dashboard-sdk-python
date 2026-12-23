@@ -134,9 +134,9 @@ def sync_detailed(
     `contents`, `issues`, `pull_requests`, `repository_hooks`, `actions`
     and `workflows`; read for `checks`, `statuses`, `administration`,
     `vulnerability_alerts`, `secret_scanning_alerts`,
-    `repository_advisories`, `security_events`, `deployments` and `metadata`. Its one organization
-    permission is
-    `organization_self_hosted_runners`, read. The
+    `repository_advisories`, `security_events`, `deployments` and `metadata`. Its organization
+    permissions are
+    `organization_self_hosted_runners` and `members`, both read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
@@ -208,9 +208,9 @@ def sync(
     `contents`, `issues`, `pull_requests`, `repository_hooks`, `actions`
     and `workflows`; read for `checks`, `statuses`, `administration`,
     `vulnerability_alerts`, `secret_scanning_alerts`,
-    `repository_advisories`, `security_events`, `deployments` and `metadata`. Its one organization
-    permission is
-    `organization_self_hosted_runners`, read. The
+    `repository_advisories`, `security_events`, `deployments` and `metadata`. Its organization
+    permissions are
+    `organization_self_hosted_runners` and `members`, both read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
@@ -277,9 +277,9 @@ async def asyncio_detailed(
     `contents`, `issues`, `pull_requests`, `repository_hooks`, `actions`
     and `workflows`; read for `checks`, `statuses`, `administration`,
     `vulnerability_alerts`, `secret_scanning_alerts`,
-    `repository_advisories`, `security_events`, `deployments` and `metadata`. Its one organization
-    permission is
-    `organization_self_hosted_runners`, read. The
+    `repository_advisories`, `security_events`, `deployments` and `metadata`. Its organization
+    permissions are
+    `organization_self_hosted_runners` and `members`, both read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
@@ -351,9 +351,9 @@ async def asyncio(
     `contents`, `issues`, `pull_requests`, `repository_hooks`, `actions`
     and `workflows`; read for `checks`, `statuses`, `administration`,
     `vulnerability_alerts`, `secret_scanning_alerts`,
-    `repository_advisories`, `security_events`, `deployments` and `metadata`. Its one organization
-    permission is
-    `organization_self_hosted_runners`, read. The
+    `repository_advisories`, `security_events`, `deployments` and `metadata`. Its organization
+    permissions are
+    `organization_self_hosted_runners` and `members`, both read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
