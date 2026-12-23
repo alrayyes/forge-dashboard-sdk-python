@@ -18,6 +18,7 @@ if TYPE_CHECKING:
   from ..models.label import Label
   from ..models.linked_pull_request import LinkedPullRequest
   from ..models.milestone import Milestone
+  from ..models.shipped_release import ShippedRelease
   from ..models.sub_issue_progress import SubIssueProgress
 
 
@@ -62,6 +63,11 @@ class Issue:
                 the issue is only in `linkedPullRequests`. Always present, and
                 empty when there are none. The pull requests counted are the same
                 as in `linkedPullRequests`.
+            shipped_in (list[ShippedRelease]): The releases whose notes name this issue, oldest first, so the
+                first is the one that shipped it and the rest are backports. Always
+                present, and empty when no release names it yet. Read from the
+                releases the server already holds, never from a forge read of its
+                own.
             housekeeping (bool): True for an issue a bot keeps open and rewrites, Renovate's
                 "Dependency Dashboard", which is not work for a person. The
                 server decides, so every client lists and counts the same
@@ -118,6 +124,7 @@ class Issue:
     linked_pull_requests: list[LinkedPullRequest]
     mentioned_by_pull_requests: list[LinkedPullRequest]
     referenced_by_pull_requests: list[LinkedPullRequest]
+    shipped_in: list[ShippedRelease]
     housekeeping: bool
     author: str
     author_avatar_url: str
@@ -147,6 +154,7 @@ class Issue:
         from ..models.label import Label # noqa: PLC0415
         from ..models.linked_pull_request import LinkedPullRequest # noqa: PLC0415
         from ..models.milestone import Milestone # noqa: PLC0415
+        from ..models.shipped_release import ShippedRelease # noqa: PLC0415
         from ..models.sub_issue_progress import SubIssueProgress # noqa: PLC0415
         forge = self.forge.value
 
@@ -176,6 +184,13 @@ class Issue:
         for referenced_by_pull_requests_item_data in self.referenced_by_pull_requests:
             referenced_by_pull_requests_item = referenced_by_pull_requests_item_data.to_dict()
             referenced_by_pull_requests.append(referenced_by_pull_requests_item)
+
+
+
+        shipped_in = []
+        for shipped_in_item_data in self.shipped_in:
+            shipped_in_item = shipped_in_item_data.to_dict()
+            shipped_in.append(shipped_in_item)
 
 
 
@@ -244,6 +259,7 @@ class Issue:
             "linkedPullRequests": linked_pull_requests,
             "mentionedByPullRequests": mentioned_by_pull_requests,
             "referencedByPullRequests": referenced_by_pull_requests,
+            "shippedIn": shipped_in,
             "housekeeping": housekeeping,
             "author": author,
             "authorAvatarUrl": author_avatar_url,
@@ -284,6 +300,7 @@ class Issue:
         from ..models.label import Label # noqa: PLC0415
         from ..models.linked_pull_request import LinkedPullRequest # noqa: PLC0415
         from ..models.milestone import Milestone # noqa: PLC0415
+        from ..models.shipped_release import ShippedRelease # noqa: PLC0415
         from ..models.sub_issue_progress import SubIssueProgress # noqa: PLC0415
         d = dict(src_dict)
         forge = Forge(d.pop("forge"))
@@ -327,6 +344,16 @@ class Issue:
 
 
             referenced_by_pull_requests.append(referenced_by_pull_requests_item)
+
+
+        shipped_in = []
+        _shipped_in = d.pop("shippedIn")
+        for shipped_in_item_data in (_shipped_in):
+            shipped_in_item = ShippedRelease.from_dict(shipped_in_item_data)
+
+
+
+            shipped_in.append(shipped_in_item)
 
 
         housekeeping = d.pop("housekeeping")
@@ -436,6 +463,7 @@ class Issue:
             linked_pull_requests=linked_pull_requests,
             mentioned_by_pull_requests=mentioned_by_pull_requests,
             referenced_by_pull_requests=referenced_by_pull_requests,
+            shipped_in=shipped_in,
             housekeeping=housekeeping,
             author=author,
             author_avatar_url=author_avatar_url,

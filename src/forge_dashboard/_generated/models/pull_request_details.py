@@ -16,6 +16,7 @@ if TYPE_CHECKING:
   from ..models.details_body import DetailsBody
   from ..models.details_comment import DetailsComment
   from ..models.details_stale import DetailsStale
+  from ..models.shipped_release import ShippedRelease
 
 
 
@@ -50,6 +51,12 @@ class PullRequestDetails:
                 release-please pull request's description is its changelog). Null
                 for any other pull request, and for a release pull request this
                 app can't identify. Never an empty string.
+            shipped_in (list[ShippedRelease]): The releases whose notes name this pull request, oldest first, so the
+                first is the one that shipped it and the rest are backports. A
+                reference is a `#NUMBER`, an `owner/repo#NUMBER` or a link to it
+                on the same forge. Always present, and empty when no release names
+                it yet. Read from the releases the server already holds, never from
+                a forge read of its own.
             read_at (datetime.datetime | Unset): When the forge was last read for this content. On a `stale` answer
                 this is the earlier read being shown, not now.
             stale (DetailsStale | Unset): Set on a details answer when the forge couldn't be read just now and
@@ -89,6 +96,7 @@ class PullRequestDetails:
     review_comment_count: int
     review_comments_truncated: bool
     release_notes: DetailsBody | None
+    shipped_in: list[ShippedRelease]
     read_at: datetime.datetime | Unset = UNSET
     stale: DetailsStale | Unset = UNSET
     current: bool | Unset = UNSET
@@ -103,6 +111,7 @@ class PullRequestDetails:
         from ..models.details_body import DetailsBody # noqa: PLC0415
         from ..models.details_comment import DetailsComment # noqa: PLC0415
         from ..models.details_stale import DetailsStale # noqa: PLC0415
+        from ..models.shipped_release import ShippedRelease # noqa: PLC0415
         description = self.description.to_dict()
 
         comments = []
@@ -125,6 +134,13 @@ class PullRequestDetails:
             release_notes = self.release_notes.to_dict()
         else:
             release_notes = self.release_notes
+
+        shipped_in = []
+        for shipped_in_item_data in self.shipped_in:
+            shipped_in_item = shipped_in_item_data.to_dict()
+            shipped_in.append(shipped_in_item)
+
+
 
         read_at: str | Unset = UNSET
         if not isinstance(self.read_at, Unset):
@@ -149,6 +165,7 @@ class PullRequestDetails:
             "reviewCommentCount": review_comment_count,
             "reviewCommentsTruncated": review_comments_truncated,
             "releaseNotes": release_notes,
+            "shippedIn": shipped_in,
         })
         if read_at is not UNSET:
             field_dict["readAt"] = read_at
@@ -168,6 +185,7 @@ class PullRequestDetails:
         from ..models.details_body import DetailsBody # noqa: PLC0415
         from ..models.details_comment import DetailsComment # noqa: PLC0415
         from ..models.details_stale import DetailsStale # noqa: PLC0415
+        from ..models.shipped_release import ShippedRelease # noqa: PLC0415
         d = dict(src_dict)
         description = DetailsBody.from_dict(d.pop("description"))
 
@@ -210,6 +228,16 @@ class PullRequestDetails:
         release_notes = _parse_release_notes(d.pop("releaseNotes"))
 
 
+        shipped_in = []
+        _shipped_in = d.pop("shippedIn")
+        for shipped_in_item_data in (_shipped_in):
+            shipped_in_item = ShippedRelease.from_dict(shipped_in_item_data)
+
+
+
+            shipped_in.append(shipped_in_item)
+
+
         _read_at = d.pop("readAt", UNSET)
         read_at: datetime.datetime | Unset
         if isinstance(_read_at,  Unset):
@@ -242,6 +270,7 @@ class PullRequestDetails:
             review_comment_count=review_comment_count,
             review_comments_truncated=review_comments_truncated,
             release_notes=release_notes,
+            shipped_in=shipped_in,
             read_at=read_at,
             stale=stale,
             current=current,
