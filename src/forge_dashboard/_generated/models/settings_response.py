@@ -106,6 +106,10 @@ class SettingsResponse:
                 the dashboard (`PUT /api/v1/connections/{forge}/sign-in`). Absent
                 otherwise: off is the default for every new link.
             github_sign_in_enabled (bool | Unset): `forgejoSignInEnabled` for the linked GitHub account.
+            forgejo_avatar_url (str | Unset): Where the linked Forgejo account's picture is, as the instance gave
+                it. Load it through `GET /api/v1/images?kind=avatar`. Absent when no
+                account is linked, and until the address has been read.
+            github_avatar_url (str | Unset): `forgejoAvatarUrl` for the linked GitHub account.
             timezone (str | Unset): The signed-in user's own time zone as an IANA name such as
                 `Europe/Amsterdam`. Empty means the browser's own zone. Set only
                 from Settings (PUT /api/v1/settings/timezone); every other page reads
@@ -144,6 +148,8 @@ class SettingsResponse:
     github_o_auth_needs_sign_in: bool | Unset = UNSET
     forgejo_sign_in_enabled: bool | Unset = UNSET
     github_sign_in_enabled: bool | Unset = UNSET
+    forgejo_avatar_url: str | Unset = UNSET
+    github_avatar_url: str | Unset = UNSET
     timezone: str | Unset = UNSET
     hide_dependency_dashboard: bool | Unset = UNSET
     ignored_titles: list[str] | Unset = UNSET
@@ -206,6 +212,10 @@ class SettingsResponse:
 
         github_sign_in_enabled = self.github_sign_in_enabled
 
+        forgejo_avatar_url = self.forgejo_avatar_url
+
+        github_avatar_url = self.github_avatar_url
+
         timezone = self.timezone
 
         hide_dependency_dashboard = self.hide_dependency_dashboard
@@ -245,6 +255,10 @@ class SettingsResponse:
             field_dict["forgejoSignInEnabled"] = forgejo_sign_in_enabled
         if github_sign_in_enabled is not UNSET:
             field_dict["githubSignInEnabled"] = github_sign_in_enabled
+        if forgejo_avatar_url is not UNSET:
+            field_dict["forgejoAvatarUrl"] = forgejo_avatar_url
+        if github_avatar_url is not UNSET:
+            field_dict["githubAvatarUrl"] = github_avatar_url
         if timezone is not UNSET:
             field_dict["timezone"] = timezone
         if hide_dependency_dashboard is not UNSET:
@@ -316,6 +330,10 @@ class SettingsResponse:
 
         github_sign_in_enabled = d.pop("githubSignInEnabled", UNSET)
 
+        forgejo_avatar_url = d.pop("forgejoAvatarUrl", UNSET)
+
+        github_avatar_url = d.pop("githubAvatarUrl", UNSET)
+
         timezone = d.pop("timezone", UNSET)
 
         hide_dependency_dashboard = d.pop("hideDependencyDashboard", UNSET)
@@ -344,6 +362,8 @@ class SettingsResponse:
             github_o_auth_needs_sign_in=github_o_auth_needs_sign_in,
             forgejo_sign_in_enabled=forgejo_sign_in_enabled,
             github_sign_in_enabled=github_sign_in_enabled,
+            forgejo_avatar_url=forgejo_avatar_url,
+            github_avatar_url=github_avatar_url,
             timezone=timezone,
             hide_dependency_dashboard=hide_dependency_dashboard,
             ignored_titles=ignored_titles,

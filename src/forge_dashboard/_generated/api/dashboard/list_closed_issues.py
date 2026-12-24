@@ -77,6 +77,11 @@ def sync_detailed(
     The page filters the list itself by forge, repository, title, author
     and label, with the fields each item carries.
 
+    Issues of a repository ignored for issues are left out, as are the ones
+    the saved issue settings (ignored titles, the Dependency Dashboard)
+    hide from the open issues. They're still kept, so they come back once
+    the setting changes.
+
     The list is kept by the server and grows by reading only what closed
     since the last read, so this request never reads a forge. An issue
     that closed again after a reopen carries its latest close. An issue
@@ -125,6 +130,11 @@ def sync(
     The page filters the list itself by forge, repository, title, author
     and label, with the fields each item carries.
 
+    Issues of a repository ignored for issues are left out, as are the ones
+    the saved issue settings (ignored titles, the Dependency Dashboard)
+    hide from the open issues. They're still kept, so they come back once
+    the setting changes.
+
     The list is kept by the server and grows by reading only what closed
     since the last read, so this request never reads a forge. An issue
     that closed again after a reopen carries its latest close. An issue
@@ -167,6 +177,11 @@ async def asyncio_detailed(
     to close, or count closes on a given day, without another request.
     The page filters the list itself by forge, repository, title, author
     and label, with the fields each item carries.
+
+    Issues of a repository ignored for issues are left out, as are the ones
+    the saved issue settings (ignored titles, the Dependency Dashboard)
+    hide from the open issues. They're still kept, so they come back once
+    the setting changes.
 
     The list is kept by the server and grows by reading only what closed
     since the last read, so this request never reads a forge. An issue
@@ -215,6 +230,11 @@ async def asyncio(
     to close, or count closes on a given day, without another request.
     The page filters the list itself by forge, repository, title, author
     and label, with the fields each item carries.
+
+    Issues of a repository ignored for issues are left out, as are the ones
+    the saved issue settings (ignored titles, the Dependency Dashboard)
+    hide from the open issues. They're still kept, so they come back once
+    the setting changes.
 
     The list is kept by the server and grows by reading only what closed
     since the last read, so this request never reads a forge. An issue
