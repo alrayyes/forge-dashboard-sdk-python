@@ -143,7 +143,13 @@ def sync_detailed(
     of its other jobs. A cancelled or still-going job isn't asked for.
     Forgejo restarts the jobs that need a rerun one, so a job that
     passed, was cancelled or is still going but waits on a failed one
-    goes again too. Forgejo gained the rerun routes in version 17; an
+    goes again too. A run whose jobs can't all be listed (more than the
+    dashboard reads, or an instance that doesn't page its answer) can't be
+    told apart job by job, so a failed run goes again as a whole, passed
+    jobs included, which Forgejo allows only once the run has finished. A
+    cancelled run, or one with a newer run of its workflow to compare with,
+    whose jobs can't all be listed is refused with `run_too_large` and
+    nothing restarts. Forgejo gained the rerun routes in version 17; an
     older instance answers 409 with a plain sentence and sends no rerun
     request to the forge (the version is checked before the pull request
     or its runs are looked up), and says so up front:
@@ -221,7 +227,13 @@ def sync(
     of its other jobs. A cancelled or still-going job isn't asked for.
     Forgejo restarts the jobs that need a rerun one, so a job that
     passed, was cancelled or is still going but waits on a failed one
-    goes again too. Forgejo gained the rerun routes in version 17; an
+    goes again too. A run whose jobs can't all be listed (more than the
+    dashboard reads, or an instance that doesn't page its answer) can't be
+    told apart job by job, so a failed run goes again as a whole, passed
+    jobs included, which Forgejo allows only once the run has finished. A
+    cancelled run, or one with a newer run of its workflow to compare with,
+    whose jobs can't all be listed is refused with `run_too_large` and
+    nothing restarts. Forgejo gained the rerun routes in version 17; an
     older instance answers 409 with a plain sentence and sends no rerun
     request to the forge (the version is checked before the pull request
     or its runs are looked up), and says so up front:
@@ -294,7 +306,13 @@ async def asyncio_detailed(
     of its other jobs. A cancelled or still-going job isn't asked for.
     Forgejo restarts the jobs that need a rerun one, so a job that
     passed, was cancelled or is still going but waits on a failed one
-    goes again too. Forgejo gained the rerun routes in version 17; an
+    goes again too. A run whose jobs can't all be listed (more than the
+    dashboard reads, or an instance that doesn't page its answer) can't be
+    told apart job by job, so a failed run goes again as a whole, passed
+    jobs included, which Forgejo allows only once the run has finished. A
+    cancelled run, or one with a newer run of its workflow to compare with,
+    whose jobs can't all be listed is refused with `run_too_large` and
+    nothing restarts. Forgejo gained the rerun routes in version 17; an
     older instance answers 409 with a plain sentence and sends no rerun
     request to the forge (the version is checked before the pull request
     or its runs are looked up), and says so up front:
@@ -372,7 +390,13 @@ async def asyncio(
     of its other jobs. A cancelled or still-going job isn't asked for.
     Forgejo restarts the jobs that need a rerun one, so a job that
     passed, was cancelled or is still going but waits on a failed one
-    goes again too. Forgejo gained the rerun routes in version 17; an
+    goes again too. A run whose jobs can't all be listed (more than the
+    dashboard reads, or an instance that doesn't page its answer) can't be
+    told apart job by job, so a failed run goes again as a whole, passed
+    jobs included, which Forgejo allows only once the run has finished. A
+    cancelled run, or one with a newer run of its workflow to compare with,
+    whose jobs can't all be listed is refused with `run_too_large` and
+    nothing restarts. Forgejo gained the rerun routes in version 17; an
     older instance answers 409 with a plain sentence and sends no rerun
     request to the forge (the version is checked before the pull request
     or its runs are looked up), and says so up front:

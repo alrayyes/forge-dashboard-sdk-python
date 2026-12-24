@@ -41,6 +41,11 @@ class ActionError:
                 mean the dashboard's row was stale: the pull request has
                 nothing left to merge.
 
+                `run_too_large` belongs to Rerun failed checks on Forgejo: a run
+                has more jobs than the dashboard can list, so it can't tell which
+                failed, and the run isn't one it may rerun as a whole. Asking again
+                gives the same answer; rerun it on the forge.
+
                 `unsupported` belongs to the dependency-bot actions: the bot has
                 no such action (Renovate has no recreate) or doesn't run on that
                 forge (Dependabot on Forgejo). Nothing was sent to the forge.
