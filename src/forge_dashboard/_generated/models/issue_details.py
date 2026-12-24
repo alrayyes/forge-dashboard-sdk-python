@@ -121,8 +121,9 @@ class IssueDetails:
                 them, so a client says when the list is shorter.
             blockers (list[IssueLink] | Unset): The open issues blocking this one, at most the first 50. A closed
                 blocker blocks nothing and is left out. Left out when nothing open
-                blocks the issue, for a pull request, and on a forge without issue
-                dependencies (Forgejo, for now).
+                blocks the issue, for a pull request, and in a repository with
+                dependencies turned off. On Forgejo, a blocker the token may not see
+                is left out.
      """
 
     kind: IssueDetailsKind
