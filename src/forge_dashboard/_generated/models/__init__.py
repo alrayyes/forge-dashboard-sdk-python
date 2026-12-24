@@ -51,6 +51,8 @@ from .ci_status import CIStatus
 from .closed_issue import ClosedIssue
 from .closed_issue_close_reason import ClosedIssueCloseReason
 from .closed_issues import ClosedIssues
+from .closed_pull_request import ClosedPullRequest
+from .closed_pull_requests import ClosedPullRequests
 from .closing_issue import ClosingIssue
 from .connection_authorize_response import ConnectionAuthorizeResponse
 from .counts_by_kind import CountsByKind
@@ -304,6 +306,8 @@ __all__ = (
     "ClosedIssue",
     "ClosedIssueCloseReason",
     "ClosedIssues",
+    "ClosedPullRequest",
+    "ClosedPullRequests",
     "ClosingIssue",
     "ConnectionAuthorizeResponse",
     "CountsByKind",
