@@ -33,6 +33,7 @@ dev = [
   "pyyaml==6.0.5",
   "ruff==0.17.7",
   "types-pyyaml==6.0.12.20261215",
+  "vulture==2.16",
 ]
 docs = [
   "mkdocs==1.6.1",
@@ -53,12 +54,20 @@ extend-exclude = [ "mutants", "src/forge_dashboard/_generated" ]
 force-exclude = true
 lint.select = [ "B", "E", "F", "I", "RUF", "S", "SIM", "UP" ]
 lint.per-file-ignores."tests/*" = [ "S101" ]
+# vulture_whitelist.py is bare names by design. An exclude isn't enough: the hook
+# passes staged files by name.
+lint.per-file-ignores."vulture_whitelist.py" = [ "B018", "F821" ]
+
+[tool.vulture]
+# Never tests/: a scanned test counts as a user and hides what only it calls.
+paths = [ "src", "vulture_whitelist.py" ]
+exclude = [ "*/_generated/*" ]
 
 [tool.bandit]
 exclude_dirs = [ "src/forge_dashboard/_generated", "tests" ]
 
 [tool.mypy]
-exclude = [ "mutants", "src/forge_dashboard/_generated" ]
+exclude = [ "mutants", "src/forge_dashboard/_generated", "vulture_whitelist.py" ]
 strict = true
 overrides = [ { module = "forge_dashboard._generated.*", ignore_errors = true } ]
 
