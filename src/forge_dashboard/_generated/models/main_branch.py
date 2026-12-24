@@ -23,6 +23,7 @@ if TYPE_CHECKING:
   from ..models.main_branch_release import MainBranchRelease
   from ..models.main_branch_run import MainBranchRun
   from ..models.main_branch_unreleased import MainBranchUnreleased
+  from ..models.published_package import PublishedPackage
 
 
 
@@ -206,6 +207,14 @@ class MainBranch:
                 ones first. Absent when there are none, when the read was refused
                 and for a Forgejo row. Kept with the row, so reading it costs no
                 forge request.
+            registry_releases (list[PublishedPackage] | Unset): Releases the dashboard takes to be published to PyPI (type
+                `pypi`)
+                or Packagist (type `composer`), inferred from a successful
+                deployment to an environment named `pypi` or `packagist` of a
+                release's tag or commit. It is a guess: the deployment may not have
+                published anything. Among the newest 50 deployments and 30 releases.
+                Absent when there are none, when the read was refused and for a
+                Forgejo row. Read with the deployments, so it costs no forge request.
             advisories (Advisories | Unset): The open dependency advisories on a repository's default branch, read
                 from GitHub's Dependabot alerts, or for a Forgejo repository from the
                 packages in its lockfiles matched against OSV, when the operator has
@@ -248,6 +257,7 @@ class MainBranch:
     runs: list[MainBranchRun] | Unset = UNSET
     unreleased: MainBranchUnreleased | Unset = UNSET
     deployments: list[MainBranchDeployment] | Unset = UNSET
+    registry_releases: list[PublishedPackage] | Unset = UNSET
     advisories: Advisories | Unset = UNSET
     rechecking: bool | Unset = UNSET
     visibility: MainBranchVisibility | Unset = UNSET
@@ -267,6 +277,7 @@ class MainBranch:
         from ..models.main_branch_release import MainBranchRelease # noqa: PLC0415
         from ..models.main_branch_run import MainBranchRun # noqa: PLC0415
         from ..models.main_branch_unreleased import MainBranchUnreleased # noqa: PLC0415
+        from ..models.published_package import PublishedPackage # noqa: PLC0415
         forge = self.forge.value
 
         full_name = self.full_name
@@ -336,6 +347,15 @@ class MainBranch:
 
 
 
+        registry_releases: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.registry_releases, Unset):
+            registry_releases = []
+            for registry_releases_item_data in self.registry_releases:
+                registry_releases_item = registry_releases_item_data.to_dict()
+                registry_releases.append(registry_releases_item)
+
+
+
         advisories: dict[str, Any] | Unset = UNSET
         if not isinstance(self.advisories, Unset):
             advisories = self.advisories.to_dict()
@@ -377,6 +397,8 @@ class MainBranch:
             field_dict["unreleased"] = unreleased
         if deployments is not UNSET:
             field_dict["deployments"] = deployments
+        if registry_releases is not UNSET:
+            field_dict["registryReleases"] = registry_releases
         if advisories is not UNSET:
             field_dict["advisories"] = advisories
         if rechecking is not UNSET:
@@ -401,6 +423,7 @@ class MainBranch:
         from ..models.main_branch_release import MainBranchRelease # noqa: PLC0415
         from ..models.main_branch_run import MainBranchRun # noqa: PLC0415
         from ..models.main_branch_unreleased import MainBranchUnreleased # noqa: PLC0415
+        from ..models.published_package import PublishedPackage # noqa: PLC0415
         d = dict(src_dict)
         forge = Forge(d.pop("forge"))
 
@@ -544,6 +567,18 @@ class MainBranch:
                 deployments.append(deployments_item)
 
 
+        _registry_releases = d.pop("registryReleases", UNSET)
+        registry_releases: list[PublishedPackage] | Unset = UNSET
+        if _registry_releases is not UNSET:
+            registry_releases = []
+            for registry_releases_item_data in _registry_releases:
+                registry_releases_item = PublishedPackage.from_dict(registry_releases_item_data)
+
+
+
+                registry_releases.append(registry_releases_item)
+
+
         _advisories = d.pop("advisories", UNSET)
         advisories: Advisories | Unset
         if isinstance(_advisories,  Unset):
@@ -588,6 +623,7 @@ class MainBranch:
             runs=runs,
             unreleased=unreleased,
             deployments=deployments,
+            registry_releases=registry_releases,
             advisories=advisories,
             rechecking=rechecking,
             visibility=visibility,
