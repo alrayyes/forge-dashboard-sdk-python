@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
@@ -28,11 +29,19 @@ class GitHubAppChange:
             status (GitHubAppStatus):
             sign_in_removed (bool): A linked sign-in existed and was removed with the old app's installations.
             revoked (bool | None): Whether the old grant was revoked; null when no revocation was tried.
+            webhook_failure (str | Unset): Present on a save that asked for the webhook when GitHub did not take
+                it; the app is saved all the same. A fixed category, never GitHub's
+                own words, since those can echo the private key. `bad_credentials`:
+                GitHub did not accept the key or App ID (401). `not_found`: GitHub
+                did not find the app or refused it (403, 404). `unavailable`: GitHub
+                failed (5xx). `network`: GitHub did not answer. `other`: anything
+                else. A client treats a value it doesn't know as `other`.
      """
 
     status: GitHubAppStatus
     sign_in_removed: bool
     revoked: bool | None
+    webhook_failure: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -48,6 +57,8 @@ class GitHubAppChange:
         revoked: bool | None
         revoked = self.revoked
 
+        webhook_failure = self.webhook_failure
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -56,6 +67,8 @@ class GitHubAppChange:
             "signInRemoved": sign_in_removed,
             "revoked": revoked,
         })
+        if webhook_failure is not UNSET:
+            field_dict["webhookFailure"] = webhook_failure
 
         return field_dict
 
@@ -80,10 +93,13 @@ class GitHubAppChange:
         revoked = _parse_revoked(d.pop("revoked"))
 
 
+        webhook_failure = d.pop("webhookFailure", UNSET)
+
         git_hub_app_change = cls(
             status=status,
             sign_in_removed=sign_in_removed,
             revoked=revoked,
+            webhook_failure=webhook_failure,
         )
 
 
