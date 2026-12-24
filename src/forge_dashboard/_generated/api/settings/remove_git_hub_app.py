@@ -85,22 +85,18 @@ def sync_detailed(
     """ Remove the app saved in the board
 
      Forgets the saved app with its client secret, private key and webhook
-    secret, so the server's `GITHUB_APP_*` variables apply again, or no
-    app if there are none. With no saved app it changes nothing and
+    secret, which leaves no app. With no saved app it changes nothing and
     answers 200 the same way. Nothing is deleted or uninstalled on GitHub.
 
     The answer is `GitHubAppChange`, and the app it reports is in effect
-    already: no restart. When the app's ID changes (the server's app is a
-    different one, or there is none), or the saved app could not be read,
-    the linked GitHub sign-in and the installations belonged to the old
-    app and are removed together with it, in one step. `signInRemoved` is
-    `true` when a sign-in was linked and is now gone. `revoked` says
-    whether GitHub confirmed revoking the sign-in's grant (`false` when it
-    refused or could not be reached, so the grant may still be live and is
-    worth checking on GitHub; `null` when no revocation was tried: there
-    was no sign-in, or no app in effect to revoke it as). Removing a saved
-    app that has the server's own ID keeps both, and `signInRemoved` is
-    `false`.
+    already: no restart. The linked GitHub sign-in and the installations
+    belonged to that app and are removed together with it, in one step, also
+    when the saved app could not be read. `signInRemoved` is `true` when a
+    sign-in was linked and is now gone. `revoked` says whether GitHub
+    confirmed revoking the sign-in's grant (`false` when it refused or
+    could not be reached, so the grant may still be live and is worth
+    checking on GitHub; `null` when no revocation was tried: there was no
+    sign-in, or no app in effect to revoke it as).
 
     A 500 means the change may already be applied: the app and its
     grants can be gone while a later step, such as rebuilding the
@@ -108,10 +104,8 @@ def sync_detailed(
     it may report `signInRemoved: false` and `revoked: null`, since the
     first attempt already removed the sign-in. If a revocation succeeded
     and the store then failed, the repeat revokes again with a token
-    GitHub no longer knows and answers `revoked: false`. For a saved app
-    that could not be read, the revocation runs as the server's own app,
-    and GitHub likely refuses it. In both cases the answer errs on the
-    cautious side: check the grant on GitHub.
+    GitHub no longer knows and answers `revoked: false`. The answer errs
+    on the cautious side: check the grant on GitHub.
 
     A signed-in browser session only: a personal API token is refused
     with 403.
@@ -143,22 +137,18 @@ def sync(
     """ Remove the app saved in the board
 
      Forgets the saved app with its client secret, private key and webhook
-    secret, so the server's `GITHUB_APP_*` variables apply again, or no
-    app if there are none. With no saved app it changes nothing and
+    secret, which leaves no app. With no saved app it changes nothing and
     answers 200 the same way. Nothing is deleted or uninstalled on GitHub.
 
     The answer is `GitHubAppChange`, and the app it reports is in effect
-    already: no restart. When the app's ID changes (the server's app is a
-    different one, or there is none), or the saved app could not be read,
-    the linked GitHub sign-in and the installations belonged to the old
-    app and are removed together with it, in one step. `signInRemoved` is
-    `true` when a sign-in was linked and is now gone. `revoked` says
-    whether GitHub confirmed revoking the sign-in's grant (`false` when it
-    refused or could not be reached, so the grant may still be live and is
-    worth checking on GitHub; `null` when no revocation was tried: there
-    was no sign-in, or no app in effect to revoke it as). Removing a saved
-    app that has the server's own ID keeps both, and `signInRemoved` is
-    `false`.
+    already: no restart. The linked GitHub sign-in and the installations
+    belonged to that app and are removed together with it, in one step, also
+    when the saved app could not be read. `signInRemoved` is `true` when a
+    sign-in was linked and is now gone. `revoked` says whether GitHub
+    confirmed revoking the sign-in's grant (`false` when it refused or
+    could not be reached, so the grant may still be live and is worth
+    checking on GitHub; `null` when no revocation was tried: there was no
+    sign-in, or no app in effect to revoke it as).
 
     A 500 means the change may already be applied: the app and its
     grants can be gone while a later step, such as rebuilding the
@@ -166,10 +156,8 @@ def sync(
     it may report `signInRemoved: false` and `revoked: null`, since the
     first attempt already removed the sign-in. If a revocation succeeded
     and the store then failed, the repeat revokes again with a token
-    GitHub no longer knows and answers `revoked: false`. For a saved app
-    that could not be read, the revocation runs as the server's own app,
-    and GitHub likely refuses it. In both cases the answer errs on the
-    cautious side: check the grant on GitHub.
+    GitHub no longer knows and answers `revoked: false`. The answer errs
+    on the cautious side: check the grant on GitHub.
 
     A signed-in browser session only: a personal API token is refused
     with 403.
@@ -196,22 +184,18 @@ async def asyncio_detailed(
     """ Remove the app saved in the board
 
      Forgets the saved app with its client secret, private key and webhook
-    secret, so the server's `GITHUB_APP_*` variables apply again, or no
-    app if there are none. With no saved app it changes nothing and
+    secret, which leaves no app. With no saved app it changes nothing and
     answers 200 the same way. Nothing is deleted or uninstalled on GitHub.
 
     The answer is `GitHubAppChange`, and the app it reports is in effect
-    already: no restart. When the app's ID changes (the server's app is a
-    different one, or there is none), or the saved app could not be read,
-    the linked GitHub sign-in and the installations belonged to the old
-    app and are removed together with it, in one step. `signInRemoved` is
-    `true` when a sign-in was linked and is now gone. `revoked` says
-    whether GitHub confirmed revoking the sign-in's grant (`false` when it
-    refused or could not be reached, so the grant may still be live and is
-    worth checking on GitHub; `null` when no revocation was tried: there
-    was no sign-in, or no app in effect to revoke it as). Removing a saved
-    app that has the server's own ID keeps both, and `signInRemoved` is
-    `false`.
+    already: no restart. The linked GitHub sign-in and the installations
+    belonged to that app and are removed together with it, in one step, also
+    when the saved app could not be read. `signInRemoved` is `true` when a
+    sign-in was linked and is now gone. `revoked` says whether GitHub
+    confirmed revoking the sign-in's grant (`false` when it refused or
+    could not be reached, so the grant may still be live and is worth
+    checking on GitHub; `null` when no revocation was tried: there was no
+    sign-in, or no app in effect to revoke it as).
 
     A 500 means the change may already be applied: the app and its
     grants can be gone while a later step, such as rebuilding the
@@ -219,10 +203,8 @@ async def asyncio_detailed(
     it may report `signInRemoved: false` and `revoked: null`, since the
     first attempt already removed the sign-in. If a revocation succeeded
     and the store then failed, the repeat revokes again with a token
-    GitHub no longer knows and answers `revoked: false`. For a saved app
-    that could not be read, the revocation runs as the server's own app,
-    and GitHub likely refuses it. In both cases the answer errs on the
-    cautious side: check the grant on GitHub.
+    GitHub no longer knows and answers `revoked: false`. The answer errs
+    on the cautious side: check the grant on GitHub.
 
     A signed-in browser session only: a personal API token is refused
     with 403.
@@ -254,22 +236,18 @@ async def asyncio(
     """ Remove the app saved in the board
 
      Forgets the saved app with its client secret, private key and webhook
-    secret, so the server's `GITHUB_APP_*` variables apply again, or no
-    app if there are none. With no saved app it changes nothing and
+    secret, which leaves no app. With no saved app it changes nothing and
     answers 200 the same way. Nothing is deleted or uninstalled on GitHub.
 
     The answer is `GitHubAppChange`, and the app it reports is in effect
-    already: no restart. When the app's ID changes (the server's app is a
-    different one, or there is none), or the saved app could not be read,
-    the linked GitHub sign-in and the installations belonged to the old
-    app and are removed together with it, in one step. `signInRemoved` is
-    `true` when a sign-in was linked and is now gone. `revoked` says
-    whether GitHub confirmed revoking the sign-in's grant (`false` when it
-    refused or could not be reached, so the grant may still be live and is
-    worth checking on GitHub; `null` when no revocation was tried: there
-    was no sign-in, or no app in effect to revoke it as). Removing a saved
-    app that has the server's own ID keeps both, and `signInRemoved` is
-    `false`.
+    already: no restart. The linked GitHub sign-in and the installations
+    belonged to that app and are removed together with it, in one step, also
+    when the saved app could not be read. `signInRemoved` is `true` when a
+    sign-in was linked and is now gone. `revoked` says whether GitHub
+    confirmed revoking the sign-in's grant (`false` when it refused or
+    could not be reached, so the grant may still be live and is worth
+    checking on GitHub; `null` when no revocation was tried: there was no
+    sign-in, or no app in effect to revoke it as).
 
     A 500 means the change may already be applied: the app and its
     grants can be gone while a later step, such as rebuilding the
@@ -277,10 +255,8 @@ async def asyncio(
     it may report `signInRemoved: false` and `revoked: null`, since the
     first attempt already removed the sign-in. If a revocation succeeded
     and the store then failed, the repeat revokes again with a token
-    GitHub no longer knows and answers `revoked: false`. For a saved app
-    that could not be read, the revocation runs as the server's own app,
-    and GitHub likely refuses it. In both cases the answer errs on the
-    cautious side: check the grant on GitHub.
+    GitHub no longer knows and answers `revoked: false`. The answer errs
+    on the cautious side: check the grant on GitHub.
 
     A signed-in browser session only: a personal API token is refused
     with 403.

@@ -97,8 +97,8 @@ def sync_detailed(
     an account already connected, this signs in over that link, with no
     disconnect first. The existing link stays until the callback has stored
     the new one, so an attempt that is denied, abandoned or fails changes
-    nothing here. Needs `GITHUB_APP_CLIENT_ID` and
-    `GITHUB_APP_CLIENT_SECRET` on the server; see
+    nothing here. Needs a GitHub App with its client ID and secret saved
+    in the board; see
     `SettingsResponse.githubOAuthConfigured`. `returnTo` says which page
     the callback sends the browser back to (`SignInReturnTo`). The body is
     optional.
@@ -142,8 +142,8 @@ def sync(
     an account already connected, this signs in over that link, with no
     disconnect first. The existing link stays until the callback has stored
     the new one, so an attempt that is denied, abandoned or fails changes
-    nothing here. Needs `GITHUB_APP_CLIENT_ID` and
-    `GITHUB_APP_CLIENT_SECRET` on the server; see
+    nothing here. Needs a GitHub App with its client ID and secret saved
+    in the board; see
     `SettingsResponse.githubOAuthConfigured`. `returnTo` says which page
     the callback sends the browser back to (`SignInReturnTo`). The body is
     optional.
@@ -182,8 +182,8 @@ async def asyncio_detailed(
     an account already connected, this signs in over that link, with no
     disconnect first. The existing link stays until the callback has stored
     the new one, so an attempt that is denied, abandoned or fails changes
-    nothing here. Needs `GITHUB_APP_CLIENT_ID` and
-    `GITHUB_APP_CLIENT_SECRET` on the server; see
+    nothing here. Needs a GitHub App with its client ID and secret saved
+    in the board; see
     `SettingsResponse.githubOAuthConfigured`. `returnTo` says which page
     the callback sends the browser back to (`SignInReturnTo`). The body is
     optional.
@@ -227,8 +227,8 @@ async def asyncio(
     an account already connected, this signs in over that link, with no
     disconnect first. The existing link stays until the callback has stored
     the new one, so an attempt that is denied, abandoned or fails changes
-    nothing here. Needs `GITHUB_APP_CLIENT_ID` and
-    `GITHUB_APP_CLIENT_SECRET` on the server; see
+    nothing here. Needs a GitHub App with its client ID and secret saved
+    in the board; see
     `SettingsResponse.githubOAuthConfigured`. `returnTo` says which page
     the callback sends the browser back to (`SignInReturnTo`). The body is
     optional.

@@ -26,8 +26,8 @@ class SetupGitHub:
     """ 
         Attributes:
             configured (bool): Whether this server has the GitHub App's OAuth client. Without it nothing here can start.
-            install_url (str): Where the App is installed (`github.com/apps/<slug>/installations/new`). Empty when the
-                server doesn't know the App's slug (`GITHUB_APP_SLUG`).
+            install_url (str): Where the App is installed (`github.com/apps/<slug>/installations/new`). Empty when the App's
+                slug is unknown.
             authorized (bool):
             account (str): The authorized account's login, or empty.
             installations (list[SetupInstallation]):

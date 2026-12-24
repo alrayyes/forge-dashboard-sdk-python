@@ -29,7 +29,7 @@ class GitHubAppStatus:
             app (GitHubApp | None): The app in effect, or null when there is none.
             can_save (bool): False when the server has no `ENCRYPTION_KEY`, so no secret can be saved.
             saved_unreadable (bool): True when an app is saved but can't be opened with this server's `ENCRYPTION_KEY`.
-                `app` then shows the server's app, if any.
+                `app` is then null.
             public_address (bool): Whether GitHub can be expected to reach the board's address (`RP_ORIGIN`). False for
                 localhost and private addresses.
             urls (GitHubAppStatusUrls):
