@@ -162,7 +162,8 @@ def sync_detailed(
     A read the forge rate-limits or can't reach answers 200 with the last
     read kept for the item, when there is one, marked by `stale` (why, and
     when a rate limit lifts) with `readAt` the time of that earlier read.
-    The kept reads of a forge are removed when it is disconnected.
+    The kept reads of a forge are removed when it is disconnected. GitHub's
+    stay while an App installation is saved.
 
     Args:
         forge (Forge):
@@ -235,7 +236,8 @@ def sync(
     A read the forge rate-limits or can't reach answers 200 with the last
     read kept for the item, when there is one, marked by `stale` (why, and
     when a rate limit lifts) with `readAt` the time of that earlier read.
-    The kept reads of a forge are removed when it is disconnected.
+    The kept reads of a forge are removed when it is disconnected. GitHub's
+    stay while an App installation is saved.
 
     Args:
         forge (Forge):
@@ -303,7 +305,8 @@ async def asyncio_detailed(
     A read the forge rate-limits or can't reach answers 200 with the last
     read kept for the item, when there is one, marked by `stale` (why, and
     when a rate limit lifts) with `readAt` the time of that earlier read.
-    The kept reads of a forge are removed when it is disconnected.
+    The kept reads of a forge are removed when it is disconnected. GitHub's
+    stay while an App installation is saved.
 
     Args:
         forge (Forge):
@@ -376,7 +379,8 @@ async def asyncio(
     A read the forge rate-limits or can't reach answers 200 with the last
     read kept for the item, when there is one, marked by `stale` (why, and
     when a rate limit lifts) with `readAt` the time of that earlier read.
-    The kept reads of a forge are removed when it is disconnected.
+    The kept reads of a forge are removed when it is disconnected. GitHub's
+    stay while an App installation is saved.
 
     Args:
         forge (Forge):
