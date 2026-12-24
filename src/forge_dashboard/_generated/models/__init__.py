@@ -175,6 +175,7 @@ from .poll_cost import PollCost
 from .poll_cost_state import PollCostState
 from .provider_status import ProviderStatus
 from .provider_status_indicator import ProviderStatusIndicator
+from .published_package import PublishedPackage
 from .published_release import PublishedRelease
 from .pull_request import PullRequest
 from .pull_request_action_request import PullRequestActionRequest
@@ -430,6 +431,7 @@ __all__ = (
     "PollCostState",
     "ProviderStatus",
     "ProviderStatusIndicator",
+    "PublishedPackage",
     "PublishedRelease",
     "PullRequest",
     "PullRequestActionRequest",
