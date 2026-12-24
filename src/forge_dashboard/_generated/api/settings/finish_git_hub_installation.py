@@ -18,6 +18,7 @@ def _get_kwargs(
     *,
     installation_id: int | Unset = UNSET,
     setup_action: str | Unset = UNSET,
+    state: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -29,6 +30,8 @@ def _get_kwargs(
     params["installation_id"] = installation_id
 
     params["setup_action"] = setup_action
+
+    params["state"] = state
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -77,6 +80,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     installation_id: int | Unset = UNSET,
     setup_action: str | Unset = UNSET,
+    state: str | Unset = UNSET,
 
 ) -> Response[Any | Error]:
     """ GitHub's redirect back after the App is installed or changed
@@ -87,12 +91,12 @@ def sync_detailed(
     ID is stored as an installation only when it is in the connected
     user's own `GET /user/installations`, read with the linked account's
     token. Otherwise nothing is stored, and neither is it when GitHub is
-    disconnected while it is being checked. This redirect carries no
-    `state` that `returnTo` could be held with, so the board decides where
-    it ends. A board that has finished setup, with an installation saved or
-    Forgejo linked, redirects to `/settings.html#connections`, with
-    `?error=<code>&forge=github` when nothing was stored. A board still in
-    first-time setup redirects to `/setup`, with `?error=<code>` when
+    disconnected while it is being checked. The setup page opens once,
+    so only an install started there returns to it: its install link adds
+    `state=setup`, which GitHub hands back, and that redirects to
+    `/setup`, with `?error=<code>` when nothing was stored. Every other
+    return, such as an install started on GitHub's own site, redirects to
+    `/settings.html#connections`, with `?error=<code>&forge=github` when
     nothing was stored. An owner who may not install
     the App sends a request to the organisation's owners instead, and
     GitHub then sends the browser here with `setup_action=request` and no
@@ -102,6 +106,7 @@ def sync_detailed(
     Args:
         installation_id (int | Unset):
         setup_action (str | Unset):
+        state (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -115,6 +120,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         installation_id=installation_id,
 setup_action=setup_action,
+state=state,
 
     )
 
@@ -129,6 +135,7 @@ def sync(
     client: AuthenticatedClient,
     installation_id: int | Unset = UNSET,
     setup_action: str | Unset = UNSET,
+    state: str | Unset = UNSET,
 
 ) -> Any | Error | None:
     """ GitHub's redirect back after the App is installed or changed
@@ -139,12 +146,12 @@ def sync(
     ID is stored as an installation only when it is in the connected
     user's own `GET /user/installations`, read with the linked account's
     token. Otherwise nothing is stored, and neither is it when GitHub is
-    disconnected while it is being checked. This redirect carries no
-    `state` that `returnTo` could be held with, so the board decides where
-    it ends. A board that has finished setup, with an installation saved or
-    Forgejo linked, redirects to `/settings.html#connections`, with
-    `?error=<code>&forge=github` when nothing was stored. A board still in
-    first-time setup redirects to `/setup`, with `?error=<code>` when
+    disconnected while it is being checked. The setup page opens once,
+    so only an install started there returns to it: its install link adds
+    `state=setup`, which GitHub hands back, and that redirects to
+    `/setup`, with `?error=<code>` when nothing was stored. Every other
+    return, such as an install started on GitHub's own site, redirects to
+    `/settings.html#connections`, with `?error=<code>&forge=github` when
     nothing was stored. An owner who may not install
     the App sends a request to the organisation's owners instead, and
     GitHub then sends the browser here with `setup_action=request` and no
@@ -154,6 +161,7 @@ def sync(
     Args:
         installation_id (int | Unset):
         setup_action (str | Unset):
+        state (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -168,6 +176,7 @@ def sync(
         client=client,
 installation_id=installation_id,
 setup_action=setup_action,
+state=state,
 
     ).parsed
 
@@ -176,6 +185,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     installation_id: int | Unset = UNSET,
     setup_action: str | Unset = UNSET,
+    state: str | Unset = UNSET,
 
 ) -> Response[Any | Error]:
     """ GitHub's redirect back after the App is installed or changed
@@ -186,12 +196,12 @@ async def asyncio_detailed(
     ID is stored as an installation only when it is in the connected
     user's own `GET /user/installations`, read with the linked account's
     token. Otherwise nothing is stored, and neither is it when GitHub is
-    disconnected while it is being checked. This redirect carries no
-    `state` that `returnTo` could be held with, so the board decides where
-    it ends. A board that has finished setup, with an installation saved or
-    Forgejo linked, redirects to `/settings.html#connections`, with
-    `?error=<code>&forge=github` when nothing was stored. A board still in
-    first-time setup redirects to `/setup`, with `?error=<code>` when
+    disconnected while it is being checked. The setup page opens once,
+    so only an install started there returns to it: its install link adds
+    `state=setup`, which GitHub hands back, and that redirects to
+    `/setup`, with `?error=<code>` when nothing was stored. Every other
+    return, such as an install started on GitHub's own site, redirects to
+    `/settings.html#connections`, with `?error=<code>&forge=github` when
     nothing was stored. An owner who may not install
     the App sends a request to the organisation's owners instead, and
     GitHub then sends the browser here with `setup_action=request` and no
@@ -201,6 +211,7 @@ async def asyncio_detailed(
     Args:
         installation_id (int | Unset):
         setup_action (str | Unset):
+        state (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -214,6 +225,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         installation_id=installation_id,
 setup_action=setup_action,
+state=state,
 
     )
 
@@ -228,6 +240,7 @@ async def asyncio(
     client: AuthenticatedClient,
     installation_id: int | Unset = UNSET,
     setup_action: str | Unset = UNSET,
+    state: str | Unset = UNSET,
 
 ) -> Any | Error | None:
     """ GitHub's redirect back after the App is installed or changed
@@ -238,12 +251,12 @@ async def asyncio(
     ID is stored as an installation only when it is in the connected
     user's own `GET /user/installations`, read with the linked account's
     token. Otherwise nothing is stored, and neither is it when GitHub is
-    disconnected while it is being checked. This redirect carries no
-    `state` that `returnTo` could be held with, so the board decides where
-    it ends. A board that has finished setup, with an installation saved or
-    Forgejo linked, redirects to `/settings.html#connections`, with
-    `?error=<code>&forge=github` when nothing was stored. A board still in
-    first-time setup redirects to `/setup`, with `?error=<code>` when
+    disconnected while it is being checked. The setup page opens once,
+    so only an install started there returns to it: its install link adds
+    `state=setup`, which GitHub hands back, and that redirects to
+    `/setup`, with `?error=<code>` when nothing was stored. Every other
+    return, such as an install started on GitHub's own site, redirects to
+    `/settings.html#connections`, with `?error=<code>&forge=github` when
     nothing was stored. An owner who may not install
     the App sends a request to the organisation's owners instead, and
     GitHub then sends the browser here with `setup_action=request` and no
@@ -253,6 +266,7 @@ async def asyncio(
     Args:
         installation_id (int | Unset):
         setup_action (str | Unset):
+        state (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -267,5 +281,6 @@ async def asyncio(
         client=client,
 installation_id=installation_id,
 setup_action=setup_action,
+state=state,
 
     )).parsed

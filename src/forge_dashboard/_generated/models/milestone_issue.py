@@ -92,9 +92,10 @@ class MilestoneIssue:
                 with none, and for a forge without sub-issues (Forgejo). It comes with
                 the issue list, so it costs the forge no request per issue.
             blocked_by (BlockedBy | Unset): What still blocks an issue. Left out for an issue nothing open blocks,
-                and for a forge without issue dependencies (Forgejo, for now). A
-                blocker that is closed doesn't count. It comes with the issue list, so
-                it costs the forge no request per issue.
+                and in a repository with dependencies turned off. A blocker that is
+                closed doesn't count. On GitHub it comes with the issue list. Forgejo
+                takes a read per issue, kept while an issue without dependencies is
+                unchanged.
      """
 
     forge: Forge
