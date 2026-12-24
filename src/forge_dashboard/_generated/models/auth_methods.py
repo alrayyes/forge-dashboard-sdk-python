@@ -25,8 +25,8 @@ T = TypeVar("T", bound="AuthMethods")
 class AuthMethods:
     """ 
         Attributes:
-            passkey (bool): True once an account holds a passkey.
-            registration_open (bool): True only when the instance has zero registered users.
+            passkey (bool): True while the owner holds a passkey.
+            registration_open (bool): True only when the instance has no owner.
             oauth (list[AuthMethodForge]): Forges the owner can sign in with. Empty while registration is open.
      """
 

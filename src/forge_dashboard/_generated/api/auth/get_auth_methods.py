@@ -72,9 +72,10 @@ def sync_detailed(
 
      Unauthenticated, and never cached (`Cache-Control: no-store`), because
     the answer changes the moment a passkey is registered or a forge is
-    linked. `passkey` is true once an account holds a passkey.
+    linked. `passkey` is true while the owner holds a passkey.
     `registrationOpen` is the same fact as `open` on
-    GET /api/v1/auth/registration-status. While registration is open,
+    GET /api/v1/auth/registration-status, so both it and `passkey` are
+    false for an owner with no passkey left. While registration is open,
     `oauth` is empty: a forge sign-in must never stand in for the first
     passkey.
 
@@ -111,9 +112,10 @@ def sync(
 
      Unauthenticated, and never cached (`Cache-Control: no-store`), because
     the answer changes the moment a passkey is registered or a forge is
-    linked. `passkey` is true once an account holds a passkey.
+    linked. `passkey` is true while the owner holds a passkey.
     `registrationOpen` is the same fact as `open` on
-    GET /api/v1/auth/registration-status. While registration is open,
+    GET /api/v1/auth/registration-status, so both it and `passkey` are
+    false for an owner with no passkey left. While registration is open,
     `oauth` is empty: a forge sign-in must never stand in for the first
     passkey.
 
@@ -145,9 +147,10 @@ async def asyncio_detailed(
 
      Unauthenticated, and never cached (`Cache-Control: no-store`), because
     the answer changes the moment a passkey is registered or a forge is
-    linked. `passkey` is true once an account holds a passkey.
+    linked. `passkey` is true while the owner holds a passkey.
     `registrationOpen` is the same fact as `open` on
-    GET /api/v1/auth/registration-status. While registration is open,
+    GET /api/v1/auth/registration-status, so both it and `passkey` are
+    false for an owner with no passkey left. While registration is open,
     `oauth` is empty: a forge sign-in must never stand in for the first
     passkey.
 
@@ -184,9 +187,10 @@ async def asyncio(
 
      Unauthenticated, and never cached (`Cache-Control: no-store`), because
     the answer changes the moment a passkey is registered or a forge is
-    linked. `passkey` is true once an account holds a passkey.
+    linked. `passkey` is true while the owner holds a passkey.
     `registrationOpen` is the same fact as `open` on
-    GET /api/v1/auth/registration-status. While registration is open,
+    GET /api/v1/auth/registration-status, so both it and `passkey` are
+    false for an owner with no passkey left. While registration is open,
     `oauth` is empty: a forge sign-in must never stand in for the first
     passkey.
 

@@ -26,9 +26,9 @@ class SessionUser:
             username (str):
             display_name (str):
             kind (SessionUserKind): How the session began. A `forge` session started with a connected
-                forge account and can't add a passkey or disconnect a forge. A
-                request with a personal API token and no cookie reports `passkey`,
-                since a token can do both.
+                forge account and can't disconnect a forge, or add a passkey while one
+                is registered. A request with a personal API token and no cookie
+                reports `passkey`, since a token can do both.
      """
 
     username: str

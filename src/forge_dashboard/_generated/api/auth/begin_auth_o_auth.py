@@ -129,7 +129,7 @@ def sync_detailed(
 
     A forge that isn't on offer, for any reason, answers the same 404
     `not_available`: not opted in, not linked, no client on this server, or
-    no account holds a passkey yet. The same list is on
+    the instance has no owner yet. The same list is on
     `GET /api/v1/auth/methods`. At most 100 sign-ins wait at once; past that
     the answer is 429 `rate_limited` with `Retry-After`. One client address
     holds at most 20 of them: its next one replaces its own oldest.
@@ -191,7 +191,7 @@ def sync(
 
     A forge that isn't on offer, for any reason, answers the same 404
     `not_available`: not opted in, not linked, no client on this server, or
-    no account holds a passkey yet. The same list is on
+    the instance has no owner yet. The same list is on
     `GET /api/v1/auth/methods`. At most 100 sign-ins wait at once; past that
     the answer is 429 `rate_limited` with `Retry-After`. One client address
     holds at most 20 of them: its next one replaces its own oldest.
@@ -248,7 +248,7 @@ async def asyncio_detailed(
 
     A forge that isn't on offer, for any reason, answers the same 404
     `not_available`: not opted in, not linked, no client on this server, or
-    no account holds a passkey yet. The same list is on
+    the instance has no owner yet. The same list is on
     `GET /api/v1/auth/methods`. At most 100 sign-ins wait at once; past that
     the answer is 429 `rate_limited` with `Retry-After`. One client address
     holds at most 20 of them: its next one replaces its own oldest.
@@ -310,7 +310,7 @@ async def asyncio(
 
     A forge that isn't on offer, for any reason, answers the same 404
     `not_available`: not opted in, not linked, no client on this server, or
-    no account holds a passkey yet. The same list is on
+    the instance has no owner yet. The same list is on
     `GET /api/v1/auth/methods`. At most 100 sign-ins wait at once; past that
     the answer is 429 `rate_limited` with `Retry-After`. One client address
     holds at most 20 of them: its next one replaces its own oldest.
