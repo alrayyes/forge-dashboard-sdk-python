@@ -65,6 +65,10 @@ class SettingsSummary:
             github_o_auth_needs_sign_in (bool | Unset):
             forgejo_sign_in_enabled (bool | Unset):
             github_sign_in_enabled (bool | Unset):
+            forgejo_avatar_url (str | Unset): Where the linked Forgejo account's picture is, as the instance gave
+                it. Load it through `GET /api/v1/images?kind=avatar`. Absent when no
+                account is linked, and until the address has been read.
+            github_avatar_url (str | Unset): `forgejoAvatarUrl` for the linked GitHub account.
      """
 
     github_app_configured: bool
@@ -91,6 +95,8 @@ class SettingsSummary:
     github_o_auth_needs_sign_in: bool | Unset = UNSET
     forgejo_sign_in_enabled: bool | Unset = UNSET
     github_sign_in_enabled: bool | Unset = UNSET
+    forgejo_avatar_url: str | Unset = UNSET
+    github_avatar_url: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -160,6 +166,10 @@ class SettingsSummary:
 
         github_sign_in_enabled = self.github_sign_in_enabled
 
+        forgejo_avatar_url = self.forgejo_avatar_url
+
+        github_avatar_url = self.github_avatar_url
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -193,6 +203,10 @@ class SettingsSummary:
             field_dict["forgejoSignInEnabled"] = forgejo_sign_in_enabled
         if github_sign_in_enabled is not UNSET:
             field_dict["githubSignInEnabled"] = github_sign_in_enabled
+        if forgejo_avatar_url is not UNSET:
+            field_dict["forgejoAvatarUrl"] = forgejo_avatar_url
+        if github_avatar_url is not UNSET:
+            field_dict["githubAvatarUrl"] = github_avatar_url
 
         return field_dict
 
@@ -267,6 +281,10 @@ class SettingsSummary:
 
         github_sign_in_enabled = d.pop("githubSignInEnabled", UNSET)
 
+        forgejo_avatar_url = d.pop("forgejoAvatarUrl", UNSET)
+
+        github_avatar_url = d.pop("githubAvatarUrl", UNSET)
+
         settings_summary = cls(
             github_app_configured=github_app_configured,
             github_app_installed=github_app_installed,
@@ -292,6 +310,8 @@ class SettingsSummary:
             github_o_auth_needs_sign_in=github_o_auth_needs_sign_in,
             forgejo_sign_in_enabled=forgejo_sign_in_enabled,
             github_sign_in_enabled=github_sign_in_enabled,
+            forgejo_avatar_url=forgejo_avatar_url,
+            github_avatar_url=github_avatar_url,
         )
 
 
