@@ -1,5 +1,12 @@
 # Changelog
 
+## [32.0.22](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v32.0.21...v32.0.22) (2026-12-24)
+
+
+### Bug Fixes
+
+* regenerate client from updated forge-dashboard spec ([#1118](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/1118)) ([e123f95](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/e123f95ceaf2a005d447825aefe003f022a9e5b8))
+
 ## [32.0.21](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v32.0.20...v32.0.21) (2026-12-24)
 
 
