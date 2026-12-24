@@ -31,10 +31,9 @@ class SettingsResponse:
         Attributes:
             github_app_installed (bool): Whether an installation of the GitHub App is saved, enabled and
                 shown on the board, so GitHub is read through the App.
-            github_app_configured (bool): Whether this server has a GitHub App configured at all
-                (server-wide GITHUB_APP_ID/GITHUB_APP_PRIVATE_KEY_BASE64 —
-                not a saved setting). The Settings page uses this to
-                say that GitHub can't be connected with an App when it's false.
+            github_app_configured (bool): Whether a GitHub App is saved in the board and in effect. The
+                Settings page uses this to say that GitHub can't be connected with
+                an App when it's false.
             forgejo_url (str): Always without a username, password, query string or fragment,
                 even if the stored value predates those being refused.
             forgejo_o_auth_configured (bool): Whether this server has a Forgejo OAuth client (`FORGEJO_OAUTH_CLIENT_ID`
@@ -43,8 +42,7 @@ class SettingsResponse:
             forgejo_o_auth_connected (bool): Whether a Forgejo account is linked with OAuth. It says only
                 that one is on file; the access and refresh tokens are never
                 returned.
-            github_o_auth_configured (bool): Whether this server has the GitHub App's OAuth client
-                (`GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET`), so
+            github_o_auth_configured (bool): Whether the GitHub App in effect has an OAuth client, so
                 `POST /api/v1/connections/github` can work at all.
             github_o_auth_connected (bool): Whether a GitHub account is linked through the GitHub App's user
                 sign-in. The access and refresh tokens are never returned.

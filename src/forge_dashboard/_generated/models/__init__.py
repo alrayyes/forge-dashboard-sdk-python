@@ -86,8 +86,6 @@ from .get_server_event_facets_initiator_item import GetServerEventFacetsInitiato
 from .get_server_event_facets_min_severity import GetServerEventFacetsMinSeverity
 from .git_hub_app import GitHubApp
 from .git_hub_app_change import GitHubAppChange
-from .git_hub_app_fallback import GitHubAppFallback
-from .git_hub_app_fallback_source import GitHubAppFallbackSource
 from .git_hub_app_input import GitHubAppInput
 from .git_hub_app_installation import GitHubAppInstallation
 from .git_hub_app_manifest_request import GitHubAppManifestRequest
@@ -96,7 +94,6 @@ from .git_hub_app_manifest_start_manifest import GitHubAppManifestStartManifest
 from .git_hub_app_permission import GitHubAppPermission
 from .git_hub_app_permission_granted import GitHubAppPermissionGranted
 from .git_hub_app_permission_required import GitHubAppPermissionRequired
-from .git_hub_app_source import GitHubAppSource
 from .git_hub_app_status import GitHubAppStatus
 from .git_hub_app_status_urls import GitHubAppStatusUrls
 from .git_hub_app_webhook import GitHubAppWebhook
@@ -342,8 +339,6 @@ __all__ = (
     "GetServerEventFacetsMinSeverity",
     "GitHubApp",
     "GitHubAppChange",
-    "GitHubAppFallback",
-    "GitHubAppFallbackSource",
     "GitHubAppInput",
     "GitHubAppInstallation",
     "GitHubAppManifestRequest",
@@ -352,7 +347,6 @@ __all__ = (
     "GitHubAppPermission",
     "GitHubAppPermissionGranted",
     "GitHubAppPermissionRequired",
-    "GitHubAppSource",
     "GitHubAppStatus",
     "GitHubAppStatusUrls",
     "GitHubAppWebhook",

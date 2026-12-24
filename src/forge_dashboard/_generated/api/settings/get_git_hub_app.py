@@ -84,15 +84,12 @@ def sync_detailed(
 ) -> Response[Error | GitHubAppStatus]:
     """ The GitHub App in effect
 
-     Facts about the one GitHub App the board uses, never a verdict. An app
-    saved in the board comes first, then the server's `GITHUB_APP_*`
-    variables, then none (`app: null`). Nothing hardcodes an app.
+     Facts about the one GitHub App the board uses, never a verdict. It is
+    the app saved in the board, or none (`app: null`). Nothing hardcodes an
+    app.
 
     No secret is ever returned: not the client secret, the private key or
-    the webhook secret, whichever way the app came. `app.source` says which
-    one is in effect. For a saved app, `app.fallback` is what removing it
-    leaves (`DELETE /api/v1/connections/github/app`), or `null` when the
-    server has no app either.
+    the webhook secret.
 
     `app.active` is whether the running board reads with that app. A saved
     or removed app applies at once, with no restart: the reads, installation
@@ -103,29 +100,20 @@ def sync_detailed(
 
     A saved app that can't be opened (the server has no `ENCRYPTION_KEY`,
     or another one than the key it was saved with) is not an error here:
-    `savedUnreadable` is `true` and `app` is the server's app or `null`.
+    `savedUnreadable` is `true` and `app` is `null`.
     The board starts without the saved app. `DELETE` removes it, which
     recovers; so does setting the key it was saved with.
 
-    `app.name` is read from GitHub (`GET /app`, signed as the app) for the
-    server's own app, and so is `app.fallback.name`; a saved app's name
-    was read when it was saved. `app.name` is `""` when GitHub could not
-    say, and the request still succeeds. The first read for an app, on a
-    cold cache, can make this answer wait up to 5 seconds. A name that was
-    read is kept for an hour, and a failed read is not repeated for a
-    minute. `app.owner` is `""` for the server's own app: its variables
-    carry no owner. A client decides the wording and never reads an
+    `app.name` and `app.owner` were read when the app was saved, and are
+    `""` when unknown. A client decides the wording and never reads an
     unknown as a no.
     `missingPermissions` lists each permission a saved app has less of
     than the board asks for, with the level it has (`none` or `read`).
-    The server's app is checked too when the server has its key. Its list
-    is read with its name, so it is kept as long as the name is.
     Optional ones (`workflows`, `vulnerability_alerts`,
     `secret_scanning_alerts`, `repository_advisories`, `security_events`, `deployments`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
-    checked: the server has no key for its app, or GitHub could not be
-    asked.
+    checked because GitHub could not be asked.
     `webhook` says whether the board was asked to set the app's webhook, and whether that worked (see
     `GitHubApp.webhook`).
 
@@ -158,15 +146,12 @@ def sync(
 ) -> Error | GitHubAppStatus | None:
     """ The GitHub App in effect
 
-     Facts about the one GitHub App the board uses, never a verdict. An app
-    saved in the board comes first, then the server's `GITHUB_APP_*`
-    variables, then none (`app: null`). Nothing hardcodes an app.
+     Facts about the one GitHub App the board uses, never a verdict. It is
+    the app saved in the board, or none (`app: null`). Nothing hardcodes an
+    app.
 
     No secret is ever returned: not the client secret, the private key or
-    the webhook secret, whichever way the app came. `app.source` says which
-    one is in effect. For a saved app, `app.fallback` is what removing it
-    leaves (`DELETE /api/v1/connections/github/app`), or `null` when the
-    server has no app either.
+    the webhook secret.
 
     `app.active` is whether the running board reads with that app. A saved
     or removed app applies at once, with no restart: the reads, installation
@@ -177,29 +162,20 @@ def sync(
 
     A saved app that can't be opened (the server has no `ENCRYPTION_KEY`,
     or another one than the key it was saved with) is not an error here:
-    `savedUnreadable` is `true` and `app` is the server's app or `null`.
+    `savedUnreadable` is `true` and `app` is `null`.
     The board starts without the saved app. `DELETE` removes it, which
     recovers; so does setting the key it was saved with.
 
-    `app.name` is read from GitHub (`GET /app`, signed as the app) for the
-    server's own app, and so is `app.fallback.name`; a saved app's name
-    was read when it was saved. `app.name` is `""` when GitHub could not
-    say, and the request still succeeds. The first read for an app, on a
-    cold cache, can make this answer wait up to 5 seconds. A name that was
-    read is kept for an hour, and a failed read is not repeated for a
-    minute. `app.owner` is `""` for the server's own app: its variables
-    carry no owner. A client decides the wording and never reads an
+    `app.name` and `app.owner` were read when the app was saved, and are
+    `""` when unknown. A client decides the wording and never reads an
     unknown as a no.
     `missingPermissions` lists each permission a saved app has less of
     than the board asks for, with the level it has (`none` or `read`).
-    The server's app is checked too when the server has its key. Its list
-    is read with its name, so it is kept as long as the name is.
     Optional ones (`workflows`, `vulnerability_alerts`,
     `secret_scanning_alerts`, `repository_advisories`, `security_events`, `deployments`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
-    checked: the server has no key for its app, or GitHub could not be
-    asked.
+    checked because GitHub could not be asked.
     `webhook` says whether the board was asked to set the app's webhook, and whether that worked (see
     `GitHubApp.webhook`).
 
@@ -227,15 +203,12 @@ async def asyncio_detailed(
 ) -> Response[Error | GitHubAppStatus]:
     """ The GitHub App in effect
 
-     Facts about the one GitHub App the board uses, never a verdict. An app
-    saved in the board comes first, then the server's `GITHUB_APP_*`
-    variables, then none (`app: null`). Nothing hardcodes an app.
+     Facts about the one GitHub App the board uses, never a verdict. It is
+    the app saved in the board, or none (`app: null`). Nothing hardcodes an
+    app.
 
     No secret is ever returned: not the client secret, the private key or
-    the webhook secret, whichever way the app came. `app.source` says which
-    one is in effect. For a saved app, `app.fallback` is what removing it
-    leaves (`DELETE /api/v1/connections/github/app`), or `null` when the
-    server has no app either.
+    the webhook secret.
 
     `app.active` is whether the running board reads with that app. A saved
     or removed app applies at once, with no restart: the reads, installation
@@ -246,29 +219,20 @@ async def asyncio_detailed(
 
     A saved app that can't be opened (the server has no `ENCRYPTION_KEY`,
     or another one than the key it was saved with) is not an error here:
-    `savedUnreadable` is `true` and `app` is the server's app or `null`.
+    `savedUnreadable` is `true` and `app` is `null`.
     The board starts without the saved app. `DELETE` removes it, which
     recovers; so does setting the key it was saved with.
 
-    `app.name` is read from GitHub (`GET /app`, signed as the app) for the
-    server's own app, and so is `app.fallback.name`; a saved app's name
-    was read when it was saved. `app.name` is `""` when GitHub could not
-    say, and the request still succeeds. The first read for an app, on a
-    cold cache, can make this answer wait up to 5 seconds. A name that was
-    read is kept for an hour, and a failed read is not repeated for a
-    minute. `app.owner` is `""` for the server's own app: its variables
-    carry no owner. A client decides the wording and never reads an
+    `app.name` and `app.owner` were read when the app was saved, and are
+    `""` when unknown. A client decides the wording and never reads an
     unknown as a no.
     `missingPermissions` lists each permission a saved app has less of
     than the board asks for, with the level it has (`none` or `read`).
-    The server's app is checked too when the server has its key. Its list
-    is read with its name, so it is kept as long as the name is.
     Optional ones (`workflows`, `vulnerability_alerts`,
     `secret_scanning_alerts`, `repository_advisories`, `security_events`, `deployments`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
-    checked: the server has no key for its app, or GitHub could not be
-    asked.
+    checked because GitHub could not be asked.
     `webhook` says whether the board was asked to set the app's webhook, and whether that worked (see
     `GitHubApp.webhook`).
 
@@ -301,15 +265,12 @@ async def asyncio(
 ) -> Error | GitHubAppStatus | None:
     """ The GitHub App in effect
 
-     Facts about the one GitHub App the board uses, never a verdict. An app
-    saved in the board comes first, then the server's `GITHUB_APP_*`
-    variables, then none (`app: null`). Nothing hardcodes an app.
+     Facts about the one GitHub App the board uses, never a verdict. It is
+    the app saved in the board, or none (`app: null`). Nothing hardcodes an
+    app.
 
     No secret is ever returned: not the client secret, the private key or
-    the webhook secret, whichever way the app came. `app.source` says which
-    one is in effect. For a saved app, `app.fallback` is what removing it
-    leaves (`DELETE /api/v1/connections/github/app`), or `null` when the
-    server has no app either.
+    the webhook secret.
 
     `app.active` is whether the running board reads with that app. A saved
     or removed app applies at once, with no restart: the reads, installation
@@ -320,29 +281,20 @@ async def asyncio(
 
     A saved app that can't be opened (the server has no `ENCRYPTION_KEY`,
     or another one than the key it was saved with) is not an error here:
-    `savedUnreadable` is `true` and `app` is the server's app or `null`.
+    `savedUnreadable` is `true` and `app` is `null`.
     The board starts without the saved app. `DELETE` removes it, which
     recovers; so does setting the key it was saved with.
 
-    `app.name` is read from GitHub (`GET /app`, signed as the app) for the
-    server's own app, and so is `app.fallback.name`; a saved app's name
-    was read when it was saved. `app.name` is `""` when GitHub could not
-    say, and the request still succeeds. The first read for an app, on a
-    cold cache, can make this answer wait up to 5 seconds. A name that was
-    read is kept for an hour, and a failed read is not repeated for a
-    minute. `app.owner` is `""` for the server's own app: its variables
-    carry no owner. A client decides the wording and never reads an
+    `app.name` and `app.owner` were read when the app was saved, and are
+    `""` when unknown. A client decides the wording and never reads an
     unknown as a no.
     `missingPermissions` lists each permission a saved app has less of
     than the board asks for, with the level it has (`none` or `read`).
-    The server's app is checked too when the server has its key. Its list
-    is read with its name, so it is kept as long as the name is.
     Optional ones (`workflows`, `vulnerability_alerts`,
     `secret_scanning_alerts`, `repository_advisories`, `security_events`, `deployments`) are listed with
     `optional: true`, and a client doesn't warn about them. An empty list
     means nothing is missing. It is `null` when permissions could not be
-    checked: the server has no key for its app, or GitHub could not be
-    asked.
+    checked because GitHub could not be asked.
     `webhook` says whether the board was asked to set the app's webhook, and whether that worked (see
     `GitHubApp.webhook`).
 
