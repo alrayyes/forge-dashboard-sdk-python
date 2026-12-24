@@ -33,7 +33,6 @@ class SettingsSummary:
             github_app_configured (bool):
             github_app_installed (bool):
             forgejo_url (str):
-            forgejo_o_auth_configured (bool):
             forgejo_o_auth_connected (bool):
             github_o_auth_configured (bool):
             github_o_auth_connected (bool):
@@ -74,7 +73,6 @@ class SettingsSummary:
     github_app_configured: bool
     github_app_installed: bool
     forgejo_url: str
-    forgejo_o_auth_configured: bool
     forgejo_o_auth_connected: bool
     github_o_auth_configured: bool
     github_o_auth_connected: bool
@@ -109,8 +107,6 @@ class SettingsSummary:
         github_app_installed = self.github_app_installed
 
         forgejo_url = self.forgejo_url
-
-        forgejo_o_auth_configured = self.forgejo_o_auth_configured
 
         forgejo_o_auth_connected = self.forgejo_o_auth_connected
 
@@ -177,7 +173,6 @@ class SettingsSummary:
             "githubAppConfigured": github_app_configured,
             "githubAppInstalled": github_app_installed,
             "forgejoUrl": forgejo_url,
-            "forgejoOAuthConfigured": forgejo_o_auth_configured,
             "forgejoOAuthConnected": forgejo_o_auth_connected,
             "githubOAuthConfigured": github_o_auth_configured,
             "githubOAuthConnected": github_o_auth_connected,
@@ -220,8 +215,6 @@ class SettingsSummary:
         github_app_installed = d.pop("githubAppInstalled")
 
         forgejo_url = d.pop("forgejoUrl")
-
-        forgejo_o_auth_configured = d.pop("forgejoOAuthConfigured")
 
         forgejo_o_auth_connected = d.pop("forgejoOAuthConnected")
 
@@ -289,7 +282,6 @@ class SettingsSummary:
             github_app_configured=github_app_configured,
             github_app_installed=github_app_installed,
             forgejo_url=forgejo_url,
-            forgejo_o_auth_configured=forgejo_o_auth_configured,
             forgejo_o_auth_connected=forgejo_o_auth_connected,
             github_o_auth_configured=github_o_auth_configured,
             github_o_auth_connected=github_o_auth_connected,

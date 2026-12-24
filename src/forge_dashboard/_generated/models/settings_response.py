@@ -36,9 +36,6 @@ class SettingsResponse:
                 an App when it's false.
             forgejo_url (str): Always without a username, password, query string or fragment,
                 even if the stored value predates those being refused.
-            forgejo_o_auth_configured (bool): Whether this server has a Forgejo OAuth client (`FORGEJO_OAUTH_CLIENT_ID`
-                and `FORGEJO_OAUTH_CLIENT_SECRET`), so `POST /api/v1/connections/forgejo`
-                can work at all.
             forgejo_o_auth_connected (bool): Whether a Forgejo account is linked with OAuth. It says only
                 that one is on file; the access and refresh tokens are never
                 returned.
@@ -131,7 +128,6 @@ class SettingsResponse:
     github_app_installed: bool
     github_app_configured: bool
     forgejo_url: str
-    forgejo_o_auth_configured: bool
     forgejo_o_auth_connected: bool
     github_o_auth_configured: bool
     github_o_auth_connected: bool
@@ -165,8 +161,6 @@ class SettingsResponse:
         github_app_configured = self.github_app_configured
 
         forgejo_url = self.forgejo_url
-
-        forgejo_o_auth_configured = self.forgejo_o_auth_configured
 
         forgejo_o_auth_connected = self.forgejo_o_auth_connected
 
@@ -233,7 +227,6 @@ class SettingsResponse:
             "githubAppInstalled": github_app_installed,
             "githubAppConfigured": github_app_configured,
             "forgejoUrl": forgejo_url,
-            "forgejoOAuthConfigured": forgejo_o_auth_configured,
             "forgejoOAuthConnected": forgejo_o_auth_connected,
             "githubOAuthConfigured": github_o_auth_configured,
             "githubOAuthConnected": github_o_auth_connected,
@@ -278,8 +271,6 @@ class SettingsResponse:
         github_app_configured = d.pop("githubAppConfigured")
 
         forgejo_url = d.pop("forgejoUrl")
-
-        forgejo_o_auth_configured = d.pop("forgejoOAuthConfigured")
 
         forgejo_o_auth_connected = d.pop("forgejoOAuthConnected")
 
@@ -345,7 +336,6 @@ class SettingsResponse:
             github_app_installed=github_app_installed,
             github_app_configured=github_app_configured,
             forgejo_url=forgejo_url,
-            forgejo_o_auth_configured=forgejo_o_auth_configured,
             forgejo_o_auth_connected=forgejo_o_auth_connected,
             github_o_auth_configured=github_o_auth_configured,
             github_o_auth_connected=github_o_auth_connected,
