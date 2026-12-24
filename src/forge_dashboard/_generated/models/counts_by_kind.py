@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
@@ -32,7 +33,8 @@ class CountsByKind:
     `leakedSecrets` is the one fact about them: how many open leaked
     secrets the followed repositories have, for the key on the Branches
     link. It is a count only; the alerts are served to a signed-in session
-    alone, and MCP's `get_dashboard` sends zero.
+    alone, and MCP's `get_dashboard` sends zero. `milestones` is how many
+    milestones are open.
 
         Attributes:
             regular (NavPullRequestCount): The numbers for one group of pull requests. `running`, `queued`,
@@ -65,6 +67,7 @@ class CountsByKind:
                 Read from the webhook-fed advisory cache, so it costs the forge
                 nothing between deliveries, and it follows a delivery on the next
                 snapshot.
+            milestones (NavIssueCount | Unset):
      """
 
     regular: NavPullRequestCount
@@ -72,6 +75,7 @@ class CountsByKind:
     release: NavPullRequestCount
     issues: NavIssueCount
     leaked_secrets: int
+    milestones: NavIssueCount | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -91,6 +95,10 @@ class CountsByKind:
 
         leaked_secrets = self.leaked_secrets
 
+        milestones: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.milestones, Unset):
+            milestones = self.milestones.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -101,6 +109,8 @@ class CountsByKind:
             "issues": issues,
             "leakedSecrets": leaked_secrets,
         })
+        if milestones is not UNSET:
+            field_dict["milestones"] = milestones
 
         return field_dict
 
@@ -133,12 +143,23 @@ class CountsByKind:
 
         leaked_secrets = d.pop("leakedSecrets")
 
+        _milestones = d.pop("milestones", UNSET)
+        milestones: NavIssueCount | Unset
+        if isinstance(_milestones,  Unset):
+            milestones = UNSET
+        else:
+            milestones = NavIssueCount.from_dict(_milestones)
+
+
+
+
         counts_by_kind = cls(
             regular=regular,
             dependency=dependency,
             release=release,
             issues=issues,
             leaked_secrets=leaked_secrets,
+            milestones=milestones,
         )
 
 
