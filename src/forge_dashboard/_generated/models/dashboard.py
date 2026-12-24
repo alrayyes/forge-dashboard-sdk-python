@@ -94,7 +94,8 @@ class Dashboard:
                 `leakedSecrets` is the one fact about them: how many open leaked
                 secrets the followed repositories have, for the key on the Branches
                 link. It is a count only; the alerts are served to a signed-in session
-                alone, and MCP's `get_dashboard` sends zero.
+                alone, and MCP's `get_dashboard` sends zero. `milestones` is how many
+                milestones are open.
             main_branch_page (MainBranches): Every default branch the page lists, in no particular order. There is
                 no tally: a client counts the rows it holds, so the filter pills and
                 the navigation badge always agree with the list.

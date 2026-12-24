@@ -192,8 +192,8 @@ def sync_detailed(
     without, and the answer itself still succeeded. Its `subject` is
     `webhook_deliveries`, `ignored_repos`, `auto_update_branch_repos`,
     `rebase_bots_repos`, `pull_request_auto_update`, `queued_actions`,
-    `auto_merge_intents`, `hidden_pull_requests`, `issue_settings` or
-    `ignored_title_patterns`, and its `code` is `failed`, `timeout` or
+    `auto_merge_intents`, `hidden_pull_requests`, `issue_settings`,
+    `ignored_title_patterns` or `milestones`, and its `code` is `failed`, `timeout` or
     `invalid` (a saved pattern that no longer compiles). The error's own
     text is left out. Each `subject` and `code` is recorded once every five
     minutes at most, and the next one says how many it left out in
@@ -436,8 +436,8 @@ def sync(
     without, and the answer itself still succeeded. Its `subject` is
     `webhook_deliveries`, `ignored_repos`, `auto_update_branch_repos`,
     `rebase_bots_repos`, `pull_request_auto_update`, `queued_actions`,
-    `auto_merge_intents`, `hidden_pull_requests`, `issue_settings` or
-    `ignored_title_patterns`, and its `code` is `failed`, `timeout` or
+    `auto_merge_intents`, `hidden_pull_requests`, `issue_settings`,
+    `ignored_title_patterns` or `milestones`, and its `code` is `failed`, `timeout` or
     `invalid` (a saved pattern that no longer compiles). The error's own
     text is left out. Each `subject` and `code` is recorded once every five
     minutes at most, and the next one says how many it left out in
@@ -675,8 +675,8 @@ async def asyncio_detailed(
     without, and the answer itself still succeeded. Its `subject` is
     `webhook_deliveries`, `ignored_repos`, `auto_update_branch_repos`,
     `rebase_bots_repos`, `pull_request_auto_update`, `queued_actions`,
-    `auto_merge_intents`, `hidden_pull_requests`, `issue_settings` or
-    `ignored_title_patterns`, and its `code` is `failed`, `timeout` or
+    `auto_merge_intents`, `hidden_pull_requests`, `issue_settings`,
+    `ignored_title_patterns` or `milestones`, and its `code` is `failed`, `timeout` or
     `invalid` (a saved pattern that no longer compiles). The error's own
     text is left out. Each `subject` and `code` is recorded once every five
     minutes at most, and the next one says how many it left out in
@@ -919,8 +919,8 @@ async def asyncio(
     without, and the answer itself still succeeded. Its `subject` is
     `webhook_deliveries`, `ignored_repos`, `auto_update_branch_repos`,
     `rebase_bots_repos`, `pull_request_auto_update`, `queued_actions`,
-    `auto_merge_intents`, `hidden_pull_requests`, `issue_settings` or
-    `ignored_title_patterns`, and its `code` is `failed`, `timeout` or
+    `auto_merge_intents`, `hidden_pull_requests`, `issue_settings`,
+    `ignored_title_patterns` or `milestones`, and its `code` is `failed`, `timeout` or
     `invalid` (a saved pattern that no longer compiles). The error's own
     text is left out. Each `subject` and `code` is recorded once every five
     minutes at most, and the next one says how many it left out in
