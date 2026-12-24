@@ -29,8 +29,11 @@ class Error:
                 so a client can mark that input without parsing `error`.
             code (str | Unset): A stable name for the refusal, present where a client acts on it.
                 `passkey_required` means the session began with a forge sign-in,
-                which can't disconnect a forge, or add a passkey while one is
-                registered.
+                which can't disconnect a forge, add a passkey while one is
+                registered, or remove the last one.
+                `last_way_in` means the change would leave no way to sign in, and
+                `ways_in_unreadable` that the ways in couldn't be read, so the
+                change is worth trying again.
                 `stream_unknown` means the stream a watch named is gone, as after
                 a restart: open a new stream and watch again.
                 `installation_permission` is a read a GitHub App installation

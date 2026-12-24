@@ -117,6 +117,8 @@ def sync_detailed(
     Where the browser goes was fixed when the attempt started
     (`returnTo`); nothing in this request can change it. A `setup` attempt
     goes to `/setup`, a `settings` one to `/settings.html#connections`.
+    `error=last_way_in` means the new app would end the only way to sign
+    in, so it was not stored: it exists on GitHub only.
     A state that is missing, unknown, used, expired or another session's
     goes to `/setup?error=app_invalid_state`, and the app is not touched.
     Any other failure stores nothing and goes to the page the attempt
@@ -201,6 +203,8 @@ def sync(
     Where the browser goes was fixed when the attempt started
     (`returnTo`); nothing in this request can change it. A `setup` attempt
     goes to `/setup`, a `settings` one to `/settings.html#connections`.
+    `error=last_way_in` means the new app would end the only way to sign
+    in, so it was not stored: it exists on GitHub only.
     A state that is missing, unknown, used, expired or another session's
     goes to `/setup?error=app_invalid_state`, and the app is not touched.
     Any other failure stores nothing and goes to the page the attempt
@@ -280,6 +284,8 @@ async def asyncio_detailed(
     Where the browser goes was fixed when the attempt started
     (`returnTo`); nothing in this request can change it. A `setup` attempt
     goes to `/setup`, a `settings` one to `/settings.html#connections`.
+    `error=last_way_in` means the new app would end the only way to sign
+    in, so it was not stored: it exists on GitHub only.
     A state that is missing, unknown, used, expired or another session's
     goes to `/setup?error=app_invalid_state`, and the app is not touched.
     Any other failure stores nothing and goes to the page the attempt
@@ -364,6 +370,8 @@ async def asyncio(
     Where the browser goes was fixed when the attempt started
     (`returnTo`); nothing in this request can change it. A `setup` attempt
     goes to `/setup`, a `settings` one to `/settings.html#connections`.
+    `error=last_way_in` means the new app would end the only way to sign
+    in, so it was not stored: it exists on GitHub only.
     A state that is missing, unknown, used, expired or another session's
     goes to `/setup?error=app_invalid_state`, and the app is not touched.
     Any other failure stores nothing and goes to the page the attempt

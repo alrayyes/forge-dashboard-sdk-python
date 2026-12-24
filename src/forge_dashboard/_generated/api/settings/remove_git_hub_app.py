@@ -55,12 +55,26 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_403
 
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+
+
+        return response_409
+
     if response.status_code == 500:
         response_500 = Error.from_dict(response.json())
 
 
 
         return response_500
+
+    if response.status_code == 503:
+        response_503 = Error.from_dict(response.json())
+
+
+
+        return response_503
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -97,6 +111,8 @@ def sync_detailed(
     could not be reached, so the grant may still be live and is worth
     checking on GitHub; `null` when no revocation was tried: there was no
     sign-in, or no app in effect to revoke it as).
+
+    Refused with 409 while that sign-in is the only way in.
 
     A 500 means the change may already be applied: the app and its
     grants can be gone while a later step, such as rebuilding the
@@ -150,6 +166,8 @@ def sync(
     checking on GitHub; `null` when no revocation was tried: there was no
     sign-in, or no app in effect to revoke it as).
 
+    Refused with 409 while that sign-in is the only way in.
+
     A 500 means the change may already be applied: the app and its
     grants can be gone while a later step, such as rebuilding the
     sources, failed. Send the same request again; a repeat is safe, but
@@ -196,6 +214,8 @@ async def asyncio_detailed(
     could not be reached, so the grant may still be live and is worth
     checking on GitHub; `null` when no revocation was tried: there was no
     sign-in, or no app in effect to revoke it as).
+
+    Refused with 409 while that sign-in is the only way in.
 
     A 500 means the change may already be applied: the app and its
     grants can be gone while a later step, such as rebuilding the
@@ -248,6 +268,8 @@ async def asyncio(
     could not be reached, so the grant may still be live and is worth
     checking on GitHub; `null` when no revocation was tried: there was no
     sign-in, or no app in effect to revoke it as).
+
+    Refused with 409 while that sign-in is the only way in.
 
     A 500 means the change may already be applied: the app and its
     grants can be gone while a later step, such as rebuilding the
