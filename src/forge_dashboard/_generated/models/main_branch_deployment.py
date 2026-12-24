@@ -33,6 +33,11 @@ class MainBranchDeployment:
             state (MainBranchDeploymentState):
             sha (str): The deployed commit, shortened to seven characters.
             at (datetime.datetime | None): When the forge last reported on the deployment, or null when it didn't say.
+            hide_id (str | Unset): Only on a failed deployment. Names this failure to POST /api/v1/needs-you/hide and
+                /unhide. Send it
+                back as it is, and don't read anything into it.
+            hidden (bool | Unset): True while this item is hidden. Absent otherwise.
+            hidden_until (datetime.datetime | Unset): When the hide ends by itself. Absent when it has no end.
             tag (str | Unset): The tag that was deployed. Absent when a branch or a bare commit was.
             url (str | Unset): The deployment's log page. Only an http or https address is ever sent.
             live (MainBranchDeploymentLive | Unset): What the environment still runs after a failure. Only on a failed
@@ -49,6 +54,9 @@ class MainBranchDeployment:
     state: MainBranchDeploymentState
     sha: str
     at: datetime.datetime | None
+    hide_id: str | Unset = UNSET
+    hidden: bool | Unset = UNSET
+    hidden_until: datetime.datetime | Unset = UNSET
     tag: str | Unset = UNSET
     url: str | Unset = UNSET
     live: MainBranchDeploymentLive | Unset = UNSET
@@ -73,6 +81,14 @@ class MainBranchDeployment:
         else:
             at = self.at
 
+        hide_id = self.hide_id
+
+        hidden = self.hidden
+
+        hidden_until: str | Unset = UNSET
+        if not isinstance(self.hidden_until, Unset):
+            hidden_until = self.hidden_until.isoformat()
+
         tag = self.tag
 
         url = self.url
@@ -92,6 +108,12 @@ class MainBranchDeployment:
             "sha": sha,
             "at": at,
         })
+        if hide_id is not UNSET:
+            field_dict["hideId"] = hide_id
+        if hidden is not UNSET:
+            field_dict["hidden"] = hidden
+        if hidden_until is not UNSET:
+            field_dict["hiddenUntil"] = hidden_until
         if tag is not UNSET:
             field_dict["tag"] = tag
         if url is not UNSET:
@@ -136,6 +158,20 @@ class MainBranchDeployment:
         at = _parse_at(d.pop("at"))
 
 
+        hide_id = d.pop("hideId", UNSET)
+
+        hidden = d.pop("hidden", UNSET)
+
+        _hidden_until = d.pop("hiddenUntil", UNSET)
+        hidden_until: datetime.datetime | Unset
+        if isinstance(_hidden_until,  Unset):
+            hidden_until = UNSET
+        else:
+            hidden_until = datetime.datetime.fromisoformat(_hidden_until)
+
+
+
+
         tag = d.pop("tag", UNSET)
 
         url = d.pop("url", UNSET)
@@ -157,6 +193,9 @@ class MainBranchDeployment:
             state=state,
             sha=sha,
             at=at,
+            hide_id=hide_id,
+            hidden=hidden,
+            hidden_until=hidden_until,
             tag=tag,
             url=url,
             live=live,
