@@ -131,7 +131,10 @@ def sync_detailed(
     unknown count as waiting), and this call restarts it, while the row's
     `status` reads `running` unless another run on the commit has already
     failed. When the job list of such a run, or of a cancelled one, can't be
-    read or is cut short, the call fails and nothing restarts. A row with a
+    read, the call fails and nothing restarts. When it is cut short (more
+    jobs than the dashboard reads, or an instance that doesn't page its
+    answer), a failed run goes again as a whole, passed jobs included, and a
+    cancelled or still-going run is refused with `run_too_large` (409). A row with a
     `jobsTruncated` run is drawn from its `status`, so the page can show it
     running and still offer this call, which fails if it has to read the cut
     list. A failed check that isn't an Actions job (a third-party check, a
@@ -188,7 +191,10 @@ def sync(
     unknown count as waiting), and this call restarts it, while the row's
     `status` reads `running` unless another run on the commit has already
     failed. When the job list of such a run, or of a cancelled one, can't be
-    read or is cut short, the call fails and nothing restarts. A row with a
+    read, the call fails and nothing restarts. When it is cut short (more
+    jobs than the dashboard reads, or an instance that doesn't page its
+    answer), a failed run goes again as a whole, passed jobs included, and a
+    cancelled or still-going run is refused with `run_too_large` (409). A row with a
     `jobsTruncated` run is drawn from its `status`, so the page can show it
     running and still offer this call, which fails if it has to read the cut
     list. A failed check that isn't an Actions job (a third-party check, a
@@ -240,7 +246,10 @@ async def asyncio_detailed(
     unknown count as waiting), and this call restarts it, while the row's
     `status` reads `running` unless another run on the commit has already
     failed. When the job list of such a run, or of a cancelled one, can't be
-    read or is cut short, the call fails and nothing restarts. A row with a
+    read, the call fails and nothing restarts. When it is cut short (more
+    jobs than the dashboard reads, or an instance that doesn't page its
+    answer), a failed run goes again as a whole, passed jobs included, and a
+    cancelled or still-going run is refused with `run_too_large` (409). A row with a
     `jobsTruncated` run is drawn from its `status`, so the page can show it
     running and still offer this call, which fails if it has to read the cut
     list. A failed check that isn't an Actions job (a third-party check, a
@@ -297,7 +306,10 @@ async def asyncio(
     unknown count as waiting), and this call restarts it, while the row's
     `status` reads `running` unless another run on the commit has already
     failed. When the job list of such a run, or of a cancelled one, can't be
-    read or is cut short, the call fails and nothing restarts. A row with a
+    read, the call fails and nothing restarts. When it is cut short (more
+    jobs than the dashboard reads, or an instance that doesn't page its
+    answer), a failed run goes again as a whole, passed jobs included, and a
+    cancelled or still-going run is refused with `run_too_large` (409). A row with a
     `jobsTruncated` run is drawn from its `status`, so the page can show it
     running and still offer this call, which fails if it has to read the cut
     list. A failed check that isn't an Actions job (a third-party check, a
