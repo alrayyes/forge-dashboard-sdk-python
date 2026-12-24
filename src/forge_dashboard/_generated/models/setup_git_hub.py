@@ -30,7 +30,9 @@ class SetupGitHub:
                 slug is unknown.
             authorized (bool):
             account (str): The authorized account's login, or empty.
-            installations (list[SetupInstallation]):
+            installations (list[SetupInstallation]): What GitHub lists for the authorized account, or what this server has
+                saved when it could not be asked. With no account authorized, it is
+                what this server has saved.
             installations_unavailable (bool):
             repository_count (int): Repositories the board sees on GitHub as of its last refresh.
      """
