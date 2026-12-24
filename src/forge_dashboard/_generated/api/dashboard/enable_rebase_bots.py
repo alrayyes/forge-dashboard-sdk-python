@@ -95,8 +95,10 @@ def sync_detailed(
     rebase label. It is never given a generic branch update or a pushed
     commit. Human, draft and release-please pull requests are not
     touched, and a choice made on one pull request still wins. Works
-    with or without automatic branch updates on the repo. Idempotent:
-    enabling an already-enabled repo is a no-op, not an error.
+    with or without automatic branch updates on the repo. A value equal
+    to the default (PUT /api/v1/repos/defaults) is not kept as the repo's
+    own, except on an ignored repo or a forge where the control is locked.
+    Idempotent: enabling an already-enabled repo is a no-op, not an error.
 
     Args:
         body (WebhookEnsureRequest): Which repo a repo-level action targets.
@@ -135,8 +137,10 @@ def sync(
     rebase label. It is never given a generic branch update or a pushed
     commit. Human, draft and release-please pull requests are not
     touched, and a choice made on one pull request still wins. Works
-    with or without automatic branch updates on the repo. Idempotent:
-    enabling an already-enabled repo is a no-op, not an error.
+    with or without automatic branch updates on the repo. A value equal
+    to the default (PUT /api/v1/repos/defaults) is not kept as the repo's
+    own, except on an ignored repo or a forge where the control is locked.
+    Idempotent: enabling an already-enabled repo is a no-op, not an error.
 
     Args:
         body (WebhookEnsureRequest): Which repo a repo-level action targets.
@@ -170,8 +174,10 @@ async def asyncio_detailed(
     rebase label. It is never given a generic branch update or a pushed
     commit. Human, draft and release-please pull requests are not
     touched, and a choice made on one pull request still wins. Works
-    with or without automatic branch updates on the repo. Idempotent:
-    enabling an already-enabled repo is a no-op, not an error.
+    with or without automatic branch updates on the repo. A value equal
+    to the default (PUT /api/v1/repos/defaults) is not kept as the repo's
+    own, except on an ignored repo or a forge where the control is locked.
+    Idempotent: enabling an already-enabled repo is a no-op, not an error.
 
     Args:
         body (WebhookEnsureRequest): Which repo a repo-level action targets.
@@ -210,8 +216,10 @@ async def asyncio(
     rebase label. It is never given a generic branch update or a pushed
     commit. Human, draft and release-please pull requests are not
     touched, and a choice made on one pull request still wins. Works
-    with or without automatic branch updates on the repo. Idempotent:
-    enabling an already-enabled repo is a no-op, not an error.
+    with or without automatic branch updates on the repo. A value equal
+    to the default (PUT /api/v1/repos/defaults) is not kept as the repo's
+    own, except on an ignored repo or a forge where the control is locked.
+    Idempotent: enabling an already-enabled repo is a no-op, not an error.
 
     Args:
         body (WebhookEnsureRequest): Which repo a repo-level action targets.

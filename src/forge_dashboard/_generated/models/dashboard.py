@@ -23,6 +23,7 @@ if TYPE_CHECKING:
   from ..models.nav_counts import NavCounts
   from ..models.pull_request import PullRequest
   from ..models.queued_action import QueuedAction
+  from ..models.repo_defaults import RepoDefaults
   from ..models.repo_status import RepoStatus
   from ..models.shared_failure import SharedFailure
 
@@ -137,6 +138,8 @@ class Dashboard:
             pull_requests (list[PullRequest]):
             issues (list[Issue]):
             repos (list[RepoStatus]):
+            repo_defaults (RepoDefaults): The value of each per-repo automation control for a repo with no
+                choice of its own (PUT /api/v1/repos/defaults).
             settings_hidden_issue_count (int | Unset): How many open issues the user's own settings
                 (`hideDependencyDashboard`
                 and `ignoredTitles`) left out of `issues`, so a client can say
@@ -178,6 +181,7 @@ class Dashboard:
     pull_requests: list[PullRequest]
     issues: list[Issue]
     repos: list[RepoStatus]
+    repo_defaults: RepoDefaults
     settings_hidden_issue_count: int | Unset = UNSET
     hidden_pull_requests: int | Unset = UNSET
     shared_failure: SharedFailure | Unset = UNSET
@@ -199,6 +203,7 @@ class Dashboard:
         from ..models.nav_counts import NavCounts # noqa: PLC0415
         from ..models.pull_request import PullRequest # noqa: PLC0415
         from ..models.queued_action import QueuedAction # noqa: PLC0415
+        from ..models.repo_defaults import RepoDefaults # noqa: PLC0415
         from ..models.repo_status import RepoStatus # noqa: PLC0415
         from ..models.shared_failure import SharedFailure # noqa: PLC0415
         queued_actions = []
@@ -271,6 +276,8 @@ class Dashboard:
 
 
 
+        repo_defaults = self.repo_defaults.to_dict()
+
         settings_hidden_issue_count = self.settings_hidden_issue_count
 
         hidden_pull_requests = self.hidden_pull_requests
@@ -305,6 +312,7 @@ class Dashboard:
             "pullRequests": pull_requests,
             "issues": issues,
             "repos": repos,
+            "repoDefaults": repo_defaults,
         })
         if settings_hidden_issue_count is not UNSET:
             field_dict["settingsHiddenIssueCount"] = settings_hidden_issue_count
@@ -331,6 +339,7 @@ class Dashboard:
         from ..models.nav_counts import NavCounts # noqa: PLC0415
         from ..models.pull_request import PullRequest # noqa: PLC0415
         from ..models.queued_action import QueuedAction # noqa: PLC0415
+        from ..models.repo_defaults import RepoDefaults # noqa: PLC0415
         from ..models.repo_status import RepoStatus # noqa: PLC0415
         from ..models.shared_failure import SharedFailure # noqa: PLC0415
         d = dict(src_dict)
@@ -443,6 +452,11 @@ class Dashboard:
             repos.append(repos_item)
 
 
+        repo_defaults = RepoDefaults.from_dict(d.pop("repoDefaults"))
+
+
+
+
         settings_hidden_issue_count = d.pop("settingsHiddenIssueCount", UNSET)
 
         hidden_pull_requests = d.pop("hiddenPullRequests", UNSET)
@@ -480,6 +494,7 @@ class Dashboard:
             pull_requests=pull_requests,
             issues=issues,
             repos=repos,
+            repo_defaults=repo_defaults,
             settings_hidden_issue_count=settings_hidden_issue_count,
             hidden_pull_requests=hidden_pull_requests,
             shared_failure=shared_failure,
