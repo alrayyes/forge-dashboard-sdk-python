@@ -33,6 +33,12 @@ class MainBranchCommit:
             committed_at (datetime.datetime | None): When the commit was made, or null when the forge didn't say.
             full_sha (str | Unset): The whole commit id. Absent when unknown.
             url (str | Unset): The commit's page on its forge. Absent when unknown.
+            author_avatar_url (str | Unset): The forge's own avatar URL for the author of this commit, passed
+                through unchanged. The page loads it through GET /api/v1/images.
+                Empty when the forge gives no picture.
+            author_url (str | Unset): The author's profile page on the forge, built by the server from the
+                forge's own web address. Empty when no account matched the commit, so
+                a client never has to guess a link from a name.
      """
 
     sha: str
@@ -41,6 +47,8 @@ class MainBranchCommit:
     committed_at: datetime.datetime | None
     full_sha: str | Unset = UNSET
     url: str | Unset = UNSET
+    author_avatar_url: str | Unset = UNSET
+    author_url: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -64,6 +72,10 @@ class MainBranchCommit:
 
         url = self.url
 
+        author_avatar_url = self.author_avatar_url
+
+        author_url = self.author_url
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -77,6 +89,10 @@ class MainBranchCommit:
             field_dict["fullSha"] = full_sha
         if url is not UNSET:
             field_dict["url"] = url
+        if author_avatar_url is not UNSET:
+            field_dict["authorAvatarUrl"] = author_avatar_url
+        if author_url is not UNSET:
+            field_dict["authorUrl"] = author_url
 
         return field_dict
 
@@ -113,6 +129,10 @@ class MainBranchCommit:
 
         url = d.pop("url", UNSET)
 
+        author_avatar_url = d.pop("authorAvatarUrl", UNSET)
+
+        author_url = d.pop("authorUrl", UNSET)
+
         main_branch_commit = cls(
             sha=sha,
             subject=subject,
@@ -120,6 +140,8 @@ class MainBranchCommit:
             committed_at=committed_at,
             full_sha=full_sha,
             url=url,
+            author_avatar_url=author_avatar_url,
+            author_url=author_url,
         )
 
 

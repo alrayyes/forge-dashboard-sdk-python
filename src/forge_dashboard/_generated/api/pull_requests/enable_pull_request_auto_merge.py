@@ -125,9 +125,9 @@ def sync_detailed(
 ) -> Response[ActionError | Any | Error]:
     """ Arm auto-merge on a pull request, on the signed-in user's behalf
 
-     Forgejo: this app keeps the intent itself and merges the pull
-    request from its background pass once its checks pass (Forgejo's
-    own scheduled merge has no way to read its state back). That merge
+     Forgejo: this app keeps the intent itself, instead of scheduling
+    the merge on Forgejo, and merges the pull request from its
+    background pass once its checks pass. That merge
     names the head whose checks it read, so a push in between is not
     merged unchecked: the pass tries again later. Nothing is
     sent to the forge now. The intent is stored per signed-in user and
@@ -195,9 +195,9 @@ def sync(
 ) -> ActionError | Any | Error | None:
     """ Arm auto-merge on a pull request, on the signed-in user's behalf
 
-     Forgejo: this app keeps the intent itself and merges the pull
-    request from its background pass once its checks pass (Forgejo's
-    own scheduled merge has no way to read its state back). That merge
+     Forgejo: this app keeps the intent itself, instead of scheduling
+    the merge on Forgejo, and merges the pull request from its
+    background pass once its checks pass. That merge
     names the head whose checks it read, so a push in between is not
     merged unchecked: the pass tries again later. Nothing is
     sent to the forge now. The intent is stored per signed-in user and
@@ -260,9 +260,9 @@ async def asyncio_detailed(
 ) -> Response[ActionError | Any | Error]:
     """ Arm auto-merge on a pull request, on the signed-in user's behalf
 
-     Forgejo: this app keeps the intent itself and merges the pull
-    request from its background pass once its checks pass (Forgejo's
-    own scheduled merge has no way to read its state back). That merge
+     Forgejo: this app keeps the intent itself, instead of scheduling
+    the merge on Forgejo, and merges the pull request from its
+    background pass once its checks pass. That merge
     names the head whose checks it read, so a push in between is not
     merged unchecked: the pass tries again later. Nothing is
     sent to the forge now. The intent is stored per signed-in user and
@@ -330,9 +330,9 @@ async def asyncio(
 ) -> ActionError | Any | Error | None:
     """ Arm auto-merge on a pull request, on the signed-in user's behalf
 
-     Forgejo: this app keeps the intent itself and merges the pull
-    request from its background pass once its checks pass (Forgejo's
-    own scheduled merge has no way to read its state back). That merge
+     Forgejo: this app keeps the intent itself, instead of scheduling
+    the merge on Forgejo, and merges the pull request from its
+    background pass once its checks pass. That merge
     names the head whose checks it read, so a push in between is not
     merged unchecked: the pass tries again later. Nothing is
     sent to the forge now. The intent is stored per signed-in user and
