@@ -89,9 +89,10 @@ def sync_detailed(
 ) -> Response[Any | Error]:
     """ Turn off automatic branch updates for one tracked repo
 
-     The reverse of POST /api/v1/repos/auto-update-branch/enable.
-    Idempotent: disabling a repo that was never enabled is a no-op,
-    not an error.
+     The reverse of POST /api/v1/repos/auto-update-branch/enable. A repo
+    turned off while the default is on keeps that as its own choice;
+    otherwise it follows the default again. Idempotent: disabling a repo
+    that was never enabled is a no-op, not an error.
 
     Args:
         body (WebhookEnsureRequest): Which repo a repo-level action targets.
@@ -124,9 +125,10 @@ def sync(
 ) -> Any | Error | None:
     """ Turn off automatic branch updates for one tracked repo
 
-     The reverse of POST /api/v1/repos/auto-update-branch/enable.
-    Idempotent: disabling a repo that was never enabled is a no-op,
-    not an error.
+     The reverse of POST /api/v1/repos/auto-update-branch/enable. A repo
+    turned off while the default is on keeps that as its own choice;
+    otherwise it follows the default again. Idempotent: disabling a repo
+    that was never enabled is a no-op, not an error.
 
     Args:
         body (WebhookEnsureRequest): Which repo a repo-level action targets.
@@ -154,9 +156,10 @@ async def asyncio_detailed(
 ) -> Response[Any | Error]:
     """ Turn off automatic branch updates for one tracked repo
 
-     The reverse of POST /api/v1/repos/auto-update-branch/enable.
-    Idempotent: disabling a repo that was never enabled is a no-op,
-    not an error.
+     The reverse of POST /api/v1/repos/auto-update-branch/enable. A repo
+    turned off while the default is on keeps that as its own choice;
+    otherwise it follows the default again. Idempotent: disabling a repo
+    that was never enabled is a no-op, not an error.
 
     Args:
         body (WebhookEnsureRequest): Which repo a repo-level action targets.
@@ -189,9 +192,10 @@ async def asyncio(
 ) -> Any | Error | None:
     """ Turn off automatic branch updates for one tracked repo
 
-     The reverse of POST /api/v1/repos/auto-update-branch/enable.
-    Idempotent: disabling a repo that was never enabled is a no-op,
-    not an error.
+     The reverse of POST /api/v1/repos/auto-update-branch/enable. A repo
+    turned off while the default is on keeps that as its own choice;
+    otherwise it follows the default again. Idempotent: disabling a repo
+    that was never enabled is a no-op, not an error.
 
     Args:
         body (WebhookEnsureRequest): Which repo a repo-level action targets.

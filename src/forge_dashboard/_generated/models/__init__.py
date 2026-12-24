@@ -213,6 +213,9 @@ from .release_counts_repositories_item import ReleaseCountsRepositoriesItem
 from .release_details import ReleaseDetails
 from .release_forge import ReleaseForge
 from .releases import Releases
+from .repo_default_request import RepoDefaultRequest
+from .repo_default_request_setting import RepoDefaultRequestSetting
+from .repo_defaults import RepoDefaults
 from .repo_ignore_request import RepoIgnoreRequest
 from .repo_status import RepoStatus
 from .repo_status_visibility import RepoStatusVisibility
@@ -469,6 +472,9 @@ __all__ = (
     "ReleaseDetails",
     "ReleaseForge",
     "Releases",
+    "RepoDefaultRequest",
+    "RepoDefaultRequestSetting",
+    "RepoDefaults",
     "RepoIgnoreRequest",
     "RepoStatus",
     "RepoStatusVisibility",

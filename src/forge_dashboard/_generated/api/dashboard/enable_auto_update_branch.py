@@ -93,9 +93,11 @@ def sync_detailed(
     behind its base branch gets updated automatically from then on, the same as clicking
     "Update branch" would, except that a Dependabot pull request gets
     its rebase comment and a Renovate one its rebase label instead, and
-    a release-please pull request follows only its own switch. Idempotent: enabling an already-enabled
-    repo
-    is a no-op, not an error.
+    a release-please pull request follows only its own switch. A value
+    equal to the default (PUT /api/v1/repos/defaults) is not kept as the
+    repo's own, so the repo follows the default again; a different one is.
+    A repo whose pull requests are ignored keeps "on" as its own.
+    Idempotent: enabling an already-enabled repo is a no-op, not an error.
 
     Args:
         body (WebhookEnsureRequest): Which repo a repo-level action targets.
@@ -132,9 +134,11 @@ def sync(
     behind its base branch gets updated automatically from then on, the same as clicking
     "Update branch" would, except that a Dependabot pull request gets
     its rebase comment and a Renovate one its rebase label instead, and
-    a release-please pull request follows only its own switch. Idempotent: enabling an already-enabled
-    repo
-    is a no-op, not an error.
+    a release-please pull request follows only its own switch. A value
+    equal to the default (PUT /api/v1/repos/defaults) is not kept as the
+    repo's own, so the repo follows the default again; a different one is.
+    A repo whose pull requests are ignored keeps "on" as its own.
+    Idempotent: enabling an already-enabled repo is a no-op, not an error.
 
     Args:
         body (WebhookEnsureRequest): Which repo a repo-level action targets.
@@ -166,9 +170,11 @@ async def asyncio_detailed(
     behind its base branch gets updated automatically from then on, the same as clicking
     "Update branch" would, except that a Dependabot pull request gets
     its rebase comment and a Renovate one its rebase label instead, and
-    a release-please pull request follows only its own switch. Idempotent: enabling an already-enabled
-    repo
-    is a no-op, not an error.
+    a release-please pull request follows only its own switch. A value
+    equal to the default (PUT /api/v1/repos/defaults) is not kept as the
+    repo's own, so the repo follows the default again; a different one is.
+    A repo whose pull requests are ignored keeps "on" as its own.
+    Idempotent: enabling an already-enabled repo is a no-op, not an error.
 
     Args:
         body (WebhookEnsureRequest): Which repo a repo-level action targets.
@@ -205,9 +211,11 @@ async def asyncio(
     behind its base branch gets updated automatically from then on, the same as clicking
     "Update branch" would, except that a Dependabot pull request gets
     its rebase comment and a Renovate one its rebase label instead, and
-    a release-please pull request follows only its own switch. Idempotent: enabling an already-enabled
-    repo
-    is a no-op, not an error.
+    a release-please pull request follows only its own switch. A value
+    equal to the default (PUT /api/v1/repos/defaults) is not kept as the
+    repo's own, so the repo follows the default again; a different one is.
+    A repo whose pull requests are ignored keeps "on" as its own.
+    Idempotent: enabling an already-enabled repo is a no-op, not an error.
 
     Args:
         body (WebhookEnsureRequest): Which repo a repo-level action targets.

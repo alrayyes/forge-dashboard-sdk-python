@@ -59,13 +59,17 @@ class RepoStatus:
                 said true. For a GitHub App connection
                 there is no user role to read, so this is true when listing
                 the repo's webhooks worked on the last refresh.
-            rebase_bots (bool): Whether the signed-in user has turned on rebasing bot pull
-                requests for this repo. A behind Dependabot or Renovate pull
+            auto_update_branch_own (bool): Whether this repo keeps a choice of its own for automatic branch
+                updates, rather than following `repoDefaults`. It says nothing
+                about whether the two differ.
+            rebase_bots_own (bool): The same for rebasing bot pull requests.
+            rebase_bots (bool): Whether rebasing bot pull requests is on for this repo: its own
+                choice, else the default. A behind Dependabot or Renovate pull
                 request gets the bot's own rebase, whatever the repo's
                 automatic branch update setting says. Human, draft and
                 release-please pull requests are not covered.
-            auto_update_branch (bool): Whether the signed-in user has turned on automatic branch
-                updates for this repo — any of its pull requests the
+            auto_update_branch (bool): Whether automatic branch updates are on for this repo (its own
+                choice, else the default) — any of its pull requests the
                 background refresh finds behind its base branch gets updated
                 the same way a manual "Update branch" click would. A
                 Dependabot pull request gets its own rebase comment instead,
@@ -151,6 +155,8 @@ class RepoStatus:
     ignored_issues: bool
     has_webhook: bool
     can_manage_webhooks: bool
+    auto_update_branch_own: bool
+    rebase_bots_own: bool
     rebase_bots: bool
     auto_update_branch: bool
     logo_url: str | Unset = UNSET
@@ -183,6 +189,10 @@ class RepoStatus:
         has_webhook = self.has_webhook
 
         can_manage_webhooks = self.can_manage_webhooks
+
+        auto_update_branch_own = self.auto_update_branch_own
+
+        rebase_bots_own = self.rebase_bots_own
 
         rebase_bots = self.rebase_bots
 
@@ -223,6 +233,8 @@ class RepoStatus:
             "ignoredIssues": ignored_issues,
             "hasWebhook": has_webhook,
             "canManageWebhooks": can_manage_webhooks,
+            "autoUpdateBranchOwn": auto_update_branch_own,
+            "rebaseBotsOwn": rebase_bots_own,
             "rebaseBots": rebase_bots,
             "autoUpdateBranch": auto_update_branch,
         })
@@ -268,6 +280,10 @@ class RepoStatus:
         has_webhook = d.pop("hasWebhook")
 
         can_manage_webhooks = d.pop("canManageWebhooks")
+
+        auto_update_branch_own = d.pop("autoUpdateBranchOwn")
+
+        rebase_bots_own = d.pop("rebaseBotsOwn")
 
         rebase_bots = d.pop("rebaseBots")
 
@@ -322,6 +338,8 @@ class RepoStatus:
             ignored_issues=ignored_issues,
             has_webhook=has_webhook,
             can_manage_webhooks=can_manage_webhooks,
+            auto_update_branch_own=auto_update_branch_own,
+            rebase_bots_own=rebase_bots_own,
             rebase_bots=rebase_bots,
             auto_update_branch=auto_update_branch,
             logo_url=logo_url,
