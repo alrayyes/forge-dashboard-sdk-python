@@ -59,6 +59,20 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_403
 
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+
+
+        return response_409
+
+    if response.status_code == 503:
+        response_503 = Error.from_dict(response.json())
+
+
+
+        return response_503
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -91,7 +105,8 @@ def sync_detailed(
     all the same and the answer is 200 with `revoked: false`; nothing is
     retried. Forgejo, the webhook token and secret, and the choices made per
     repository stay. The App stays installed on GitHub and webhooks
-    registered there stay too. Passkey sign-in is unaffected.
+    registered there stay too. Passkey sign-in is unaffected. A link
+    allowed to sign in can't be disconnected while it is the only way in.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -129,7 +144,8 @@ def sync(
     all the same and the answer is 200 with `revoked: false`; nothing is
     retried. Forgejo, the webhook token and secret, and the choices made per
     repository stay. The App stays installed on GitHub and webhooks
-    registered there stay too. Passkey sign-in is unaffected.
+    registered there stay too. Passkey sign-in is unaffected. A link
+    allowed to sign in can't be disconnected while it is the only way in.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -162,7 +178,8 @@ async def asyncio_detailed(
     all the same and the answer is 200 with `revoked: false`; nothing is
     retried. Forgejo, the webhook token and secret, and the choices made per
     repository stay. The App stays installed on GitHub and webhooks
-    registered there stay too. Passkey sign-in is unaffected.
+    registered there stay too. Passkey sign-in is unaffected. A link
+    allowed to sign in can't be disconnected while it is the only way in.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -200,7 +217,8 @@ async def asyncio(
     all the same and the answer is 200 with `revoked: false`; nothing is
     retried. Forgejo, the webhook token and secret, and the choices made per
     repository stay. The App stays installed on GitHub and webhooks
-    registered there stay too. Passkey sign-in is unaffected.
+    registered there stay too. Passkey sign-in is unaffected. A link
+    allowed to sign in can't be disconnected while it is the only way in.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

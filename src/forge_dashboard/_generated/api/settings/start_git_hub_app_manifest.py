@@ -84,6 +84,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_500
 
+    if response.status_code == 503:
+        response_503 = Error.from_dict(response.json())
+
+
+
+        return response_503
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -145,6 +152,10 @@ def sync_detailed(
     the board's address is one GitHub can reach (`publicAddress` of
     `GET /api/v1/connections/github/app`); otherwise the webhook is
     inactive and nothing else changes.
+
+    Refused while an app is in effect and its GitHub sign-in is the only
+    way in, since the new app would end it: better here than after the app
+    exists on GitHub.
 
     Needs `ENCRYPTION_KEY`, since the app's secrets are stored encrypted.
     A signed-in browser session only: a personal API token is refused
@@ -220,6 +231,10 @@ def sync(
     `GET /api/v1/connections/github/app`); otherwise the webhook is
     inactive and nothing else changes.
 
+    Refused while an app is in effect and its GitHub sign-in is the only
+    way in, since the new app would end it: better here than after the app
+    exists on GitHub.
+
     Needs `ENCRYPTION_KEY`, since the app's secrets are stored encrypted.
     A signed-in browser session only: a personal API token is refused
     with 403.
@@ -288,6 +303,10 @@ async def asyncio_detailed(
     the board's address is one GitHub can reach (`publicAddress` of
     `GET /api/v1/connections/github/app`); otherwise the webhook is
     inactive and nothing else changes.
+
+    Refused while an app is in effect and its GitHub sign-in is the only
+    way in, since the new app would end it: better here than after the app
+    exists on GitHub.
 
     Needs `ENCRYPTION_KEY`, since the app's secrets are stored encrypted.
     A signed-in browser session only: a personal API token is refused
@@ -362,6 +381,10 @@ async def asyncio(
     the board's address is one GitHub can reach (`publicAddress` of
     `GET /api/v1/connections/github/app`); otherwise the webhook is
     inactive and nothing else changes.
+
+    Refused while an app is in effect and its GitHub sign-in is the only
+    way in, since the new app would end it: better here than after the app
+    exists on GitHub.
 
     Needs `ENCRYPTION_KEY`, since the app's secrets are stored encrypted.
     A signed-in browser session only: a personal API token is refused

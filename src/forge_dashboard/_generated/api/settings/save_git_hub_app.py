@@ -91,6 +91,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_502
 
+    if response.status_code == 503:
+        response_503 = Error.from_dict(response.json())
+
+
+
+        return response_503
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -140,7 +147,8 @@ def sync_detailed(
     revocation still makes the change (`revoked: false`). Saving the same
     `appId` again, with a new secret or key, keeps the sign-in and the
     installations. The webhook secret already saved for the same app is
-    kept.
+    kept. Another `appId` is refused with 409 while the GitHub sign-in is
+    the only way in.
 
     A 500 means the change may already be applied: the app can be saved
     and in effect while a later step failed. Read `GET` to see, and send
@@ -208,7 +216,8 @@ def sync(
     revocation still makes the change (`revoked: false`). Saving the same
     `appId` again, with a new secret or key, keeps the sign-in and the
     installations. The webhook secret already saved for the same app is
-    kept.
+    kept. Another `appId` is refused with 409 while the GitHub sign-in is
+    the only way in.
 
     A 500 means the change may already be applied: the app can be saved
     and in effect while a later step failed. Read `GET` to see, and send
@@ -271,7 +280,8 @@ async def asyncio_detailed(
     revocation still makes the change (`revoked: false`). Saving the same
     `appId` again, with a new secret or key, keeps the sign-in and the
     installations. The webhook secret already saved for the same app is
-    kept.
+    kept. Another `appId` is refused with 409 while the GitHub sign-in is
+    the only way in.
 
     A 500 means the change may already be applied: the app can be saved
     and in effect while a later step failed. Read `GET` to see, and send
@@ -339,7 +349,8 @@ async def asyncio(
     revocation still makes the change (`revoked: false`). Saving the same
     `appId` again, with a new secret or key, keeps the sign-in and the
     installations. The webhook secret already saved for the same app is
-    kept.
+    kept. Another `appId` is refused with 409 while the GitHub sign-in is
+    the only way in.
 
     A 500 means the change may already be applied: the app can be saved
     and in effect while a later step failed. Read `GET` to see, and send
