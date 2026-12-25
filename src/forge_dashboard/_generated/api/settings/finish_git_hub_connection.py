@@ -116,6 +116,14 @@ def sync_detailed(
     wins too: nothing is stored, and the browser goes to the page the
     sign-in was started from with `invalid_state`.
 
+    For the browser holding setup for `github`, it finishes the sign-in
+    started in that hold, and no other: the account becomes the owner, the
+    app kept aside is saved and applied, sign-in by GitHub is turned on,
+    a session starts and the hold ends. On an error the board still has no
+    owner and the hold stays. If the app kept aside was asked to have a
+    webhook, it is set then; when that fails the browser goes to
+    `/setup?webhook=not_set`.
+
     The same address finishes a sign-in to the dashboard begun with
     `POST /api/v1/auth/oauth/{forge}/begin`, chosen by the state, and needs
     no session. It checks the browser holds the `__Host-fd_login` cookie of
@@ -205,6 +213,14 @@ def sync(
     wins too: nothing is stored, and the browser goes to the page the
     sign-in was started from with `invalid_state`.
 
+    For the browser holding setup for `github`, it finishes the sign-in
+    started in that hold, and no other: the account becomes the owner, the
+    app kept aside is saved and applied, sign-in by GitHub is turned on,
+    a session starts and the hold ends. On an error the board still has no
+    owner and the hold stays. If the app kept aside was asked to have a
+    webhook, it is set then; when that fails the browser goes to
+    `/setup?webhook=not_set`.
+
     The same address finishes a sign-in to the dashboard begun with
     `POST /api/v1/auth/oauth/{forge}/begin`, chosen by the state, and needs
     no session. It checks the browser holds the `__Host-fd_login` cookie of
@@ -288,6 +304,14 @@ async def asyncio_detailed(
     was started. A disconnect that lands while the code is being exchanged
     wins too: nothing is stored, and the browser goes to the page the
     sign-in was started from with `invalid_state`.
+
+    For the browser holding setup for `github`, it finishes the sign-in
+    started in that hold, and no other: the account becomes the owner, the
+    app kept aside is saved and applied, sign-in by GitHub is turned on,
+    a session starts and the hold ends. On an error the board still has no
+    owner and the hold stays. If the app kept aside was asked to have a
+    webhook, it is set then; when that fails the browser goes to
+    `/setup?webhook=not_set`.
 
     The same address finishes a sign-in to the dashboard begun with
     `POST /api/v1/auth/oauth/{forge}/begin`, chosen by the state, and needs
@@ -377,6 +401,14 @@ async def asyncio(
     was started. A disconnect that lands while the code is being exchanged
     wins too: nothing is stored, and the browser goes to the page the
     sign-in was started from with `invalid_state`.
+
+    For the browser holding setup for `github`, it finishes the sign-in
+    started in that hold, and no other: the account becomes the owner, the
+    app kept aside is saved and applied, sign-in by GitHub is turned on,
+    a session starts and the hold ends. On an error the board still has no
+    owner and the hold stays. If the app kept aside was asked to have a
+    webhook, it is set then; when that fails the browser goes to
+    `/setup?webhook=not_set`.
 
     The same address finishes a sign-in to the dashboard begun with
     `POST /api/v1/auth/oauth/{forge}/begin`, chosen by the state, and needs

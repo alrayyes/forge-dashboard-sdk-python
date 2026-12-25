@@ -77,6 +77,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_409
 
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
     if response.status_code == 500:
         response_500 = Error.from_dict(response.json())
 
@@ -166,7 +173,13 @@ def sync_detailed(
     already removed the sign-in.
 
     A signed-in browser session only: a personal API token is refused
-    with 403.
+    with 403. The exception is the browser holding setup for `github`,
+    which needs no session. It can enter an app only while the board has
+    none it can use, saved or entered in this hold, else 409. A saved app
+    that can't be read does not count. The app is checked the same way,
+    then kept aside until the sign-in makes its account the owner, or the
+    hold ends. Here `clientSecret` is required, since the sign-in needs it. A webhook asked for is set
+    once the board is claimed.
 
     Args:
         body (GitHubAppInput):
@@ -244,7 +257,13 @@ def sync(
     already removed the sign-in.
 
     A signed-in browser session only: a personal API token is refused
-    with 403.
+    with 403. The exception is the browser holding setup for `github`,
+    which needs no session. It can enter an app only while the board has
+    none it can use, saved or entered in this hold, else 409. A saved app
+    that can't be read does not count. The app is checked the same way,
+    then kept aside until the sign-in makes its account the owner, or the
+    hold ends. Here `clientSecret` is required, since the sign-in needs it. A webhook asked for is set
+    once the board is claimed.
 
     Args:
         body (GitHubAppInput):
@@ -317,7 +336,13 @@ async def asyncio_detailed(
     already removed the sign-in.
 
     A signed-in browser session only: a personal API token is refused
-    with 403.
+    with 403. The exception is the browser holding setup for `github`,
+    which needs no session. It can enter an app only while the board has
+    none it can use, saved or entered in this hold, else 409. A saved app
+    that can't be read does not count. The app is checked the same way,
+    then kept aside until the sign-in makes its account the owner, or the
+    hold ends. Here `clientSecret` is required, since the sign-in needs it. A webhook asked for is set
+    once the board is claimed.
 
     Args:
         body (GitHubAppInput):
@@ -395,7 +420,13 @@ async def asyncio(
     already removed the sign-in.
 
     A signed-in browser session only: a personal API token is refused
-    with 403.
+    with 403. The exception is the browser holding setup for `github`,
+    which needs no session. It can enter an app only while the board has
+    none it can use, saved or entered in this hold, else 409. A saved app
+    that can't be read does not count. The app is checked the same way,
+    then kept aside until the sign-in makes its account the owner, or the
+    hold ends. Here `clientSecret` is required, since the sign-in needs it. A webhook asked for is set
+    once the board is claimed.
 
     Args:
         body (GitHubAppInput):

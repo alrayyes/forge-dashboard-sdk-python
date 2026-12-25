@@ -159,7 +159,11 @@ def sync_detailed(
 
     Needs `ENCRYPTION_KEY`, since the app's secrets are stored encrypted.
     A signed-in browser session only: a personal API token is refused
-    with 403.
+    with 403. The exception is the browser holding setup for `github`,
+    which needs no session. Its `state` belongs to the hold instead, its
+    attempt goes back to `setup`, and it is refused with 409 while the
+    board has an app it can use, saved or created in this hold. The
+    manifest's webhook address is a placeholder until the board is claimed.
 
     Args:
         body (GitHubAppManifestRequest):
@@ -237,7 +241,11 @@ def sync(
 
     Needs `ENCRYPTION_KEY`, since the app's secrets are stored encrypted.
     A signed-in browser session only: a personal API token is refused
-    with 403.
+    with 403. The exception is the browser holding setup for `github`,
+    which needs no session. Its `state` belongs to the hold instead, its
+    attempt goes back to `setup`, and it is refused with 409 while the
+    board has an app it can use, saved or created in this hold. The
+    manifest's webhook address is a placeholder until the board is claimed.
 
     Args:
         body (GitHubAppManifestRequest):
@@ -310,7 +318,11 @@ async def asyncio_detailed(
 
     Needs `ENCRYPTION_KEY`, since the app's secrets are stored encrypted.
     A signed-in browser session only: a personal API token is refused
-    with 403.
+    with 403. The exception is the browser holding setup for `github`,
+    which needs no session. Its `state` belongs to the hold instead, its
+    attempt goes back to `setup`, and it is refused with 409 while the
+    board has an app it can use, saved or created in this hold. The
+    manifest's webhook address is a placeholder until the board is claimed.
 
     Args:
         body (GitHubAppManifestRequest):
@@ -388,7 +400,11 @@ async def asyncio(
 
     Needs `ENCRYPTION_KEY`, since the app's secrets are stored encrypted.
     A signed-in browser session only: a personal API token is refused
-    with 403.
+    with 403. The exception is the browser holding setup for `github`,
+    which needs no session. Its `state` belongs to the hold instead, its
+    attempt goes back to `setup`, and it is refused with 409 while the
+    board has an app it can use, saved or created in this hold. The
+    manifest's webhook address is a placeholder until the board is claimed.
 
     Args:
         body (GitHubAppManifestRequest):

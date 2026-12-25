@@ -66,6 +66,20 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_401
 
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
+    if response.status_code == 500:
+        response_500 = Error.from_dict(response.json())
+
+
+
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -102,6 +116,11 @@ def sync_detailed(
     `SettingsResponse.githubOAuthConfigured`. `returnTo` says which page
     the callback sends the browser back to (`SignInReturnTo`). The body is
     optional.
+
+    The browser holding setup for `github`
+    (`POST /api/v1/auth/setup-hold`) calls this without a session, with the
+    App it entered or one saved before. The sign-in goes back to `setup`
+    whatever `returnTo` says.
 
     Args:
         body (StartGitHubConnectionRequest | Unset):
@@ -148,6 +167,11 @@ def sync(
     the callback sends the browser back to (`SignInReturnTo`). The body is
     optional.
 
+    The browser holding setup for `github`
+    (`POST /api/v1/auth/setup-hold`) calls this without a session, with the
+    App it entered or one saved before. The sign-in goes back to `setup`
+    whatever `returnTo` says.
+
     Args:
         body (StartGitHubConnectionRequest | Unset):
 
@@ -187,6 +211,11 @@ async def asyncio_detailed(
     `SettingsResponse.githubOAuthConfigured`. `returnTo` says which page
     the callback sends the browser back to (`SignInReturnTo`). The body is
     optional.
+
+    The browser holding setup for `github`
+    (`POST /api/v1/auth/setup-hold`) calls this without a session, with the
+    App it entered or one saved before. The sign-in goes back to `setup`
+    whatever `returnTo` says.
 
     Args:
         body (StartGitHubConnectionRequest | Unset):
@@ -232,6 +261,11 @@ async def asyncio(
     `SettingsResponse.githubOAuthConfigured`. `returnTo` says which page
     the callback sends the browser back to (`SignInReturnTo`). The body is
     optional.
+
+    The browser holding setup for `github`
+    (`POST /api/v1/auth/setup-hold`) calls this without a session, with the
+    App it entered or one saved before. The sign-in goes back to `setup`
+    whatever `returnTo` says.
 
     Args:
         body (StartGitHubConnectionRequest | Unset):
