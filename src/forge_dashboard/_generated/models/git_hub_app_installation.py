@@ -27,12 +27,15 @@ class GitHubAppInstallation:
         Attributes:
             id (int):
             account_login (str): The account or organization; empty when never recorded.
+            settings_url (str): The installation's settings page on GitHub, where a permission change is accepted; empty
+                when the installation could not be read.
             missing_permissions (list[GitHubAppPermission] | None): Null means they could not be checked; an empty list
                 means nothing is missing.
      """
 
     id: int
     account_login: str
+    settings_url: str
     missing_permissions: list[GitHubAppPermission] | None
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -45,6 +48,8 @@ class GitHubAppInstallation:
         id = self.id
 
         account_login = self.account_login
+
+        settings_url = self.settings_url
 
         missing_permissions: list[dict[str, Any]] | None
         if isinstance(self.missing_permissions, list):
@@ -63,6 +68,7 @@ class GitHubAppInstallation:
         field_dict.update({
             "id": id,
             "accountLogin": account_login,
+            "settingsUrl": settings_url,
             "missingPermissions": missing_permissions,
         })
 
@@ -77,6 +83,8 @@ class GitHubAppInstallation:
         id = d.pop("id")
 
         account_login = d.pop("accountLogin")
+
+        settings_url = d.pop("settingsUrl")
 
         def _parse_missing_permissions(data: object) -> list[GitHubAppPermission] | None:
             if data is None:
@@ -104,6 +112,7 @@ class GitHubAppInstallation:
         git_hub_app_installation = cls(
             id=id,
             account_login=account_login,
+            settings_url=settings_url,
             missing_permissions=missing_permissions,
         )
 

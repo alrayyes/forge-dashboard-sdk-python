@@ -36,6 +36,8 @@ class GitHubApp:
             owner (str): The owning login; empty when unknown.
             settings_url (str): The app's page on GitHub, which its owner reaches the settings from; empty when the slug is
                 unknown.
+            permissions_url (str): Where the app's owner changes its permissions on GitHub, under the organization when one
+                owns the app; empty when the slug or the kind of owner is unknown.
             missing_permissions (list[GitHubAppPermission] | None): Null means they could not be checked; an empty list
                 means nothing is missing.
             installations (list[GitHubAppInstallation]): Each saved installation with the permissions it has not accepted.
@@ -62,6 +64,7 @@ class GitHubApp:
     name: str
     owner: str
     settings_url: str
+    permissions_url: str
     missing_permissions: list[GitHubAppPermission] | None
     installations: list[GitHubAppInstallation]
     webhook: GitHubAppWebhook
@@ -87,6 +90,8 @@ class GitHubApp:
         owner = self.owner
 
         settings_url = self.settings_url
+
+        permissions_url = self.permissions_url
 
         missing_permissions: list[dict[str, Any]] | None
         if isinstance(self.missing_permissions, list):
@@ -119,6 +124,7 @@ class GitHubApp:
             "name": name,
             "owner": owner,
             "settingsUrl": settings_url,
+            "permissionsUrl": permissions_url,
             "missingPermissions": missing_permissions,
             "installations": installations,
             "webhook": webhook,
@@ -146,6 +152,8 @@ class GitHubApp:
         owner = d.pop("owner")
 
         settings_url = d.pop("settingsUrl")
+
+        permissions_url = d.pop("permissionsUrl")
 
         def _parse_missing_permissions(data: object) -> list[GitHubAppPermission] | None:
             if data is None:
@@ -193,6 +201,7 @@ class GitHubApp:
             name=name,
             owner=owner,
             settings_url=settings_url,
+            permissions_url=permissions_url,
             missing_permissions=missing_permissions,
             installations=installations,
             webhook=webhook,
