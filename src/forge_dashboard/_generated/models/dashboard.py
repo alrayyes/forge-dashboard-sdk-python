@@ -21,6 +21,7 @@ if TYPE_CHECKING:
   from ..models.issue import Issue
   from ..models.main_branches import MainBranches
   from ..models.nav_counts import NavCounts
+  from ..models.page_auto_update import PageAutoUpdate
   from ..models.pull_request import PullRequest
   from ..models.queued_action import QueuedAction
   from ..models.repo_defaults import RepoDefaults
@@ -140,6 +141,8 @@ class Dashboard:
             repos (list[RepoStatus]):
             repo_defaults (RepoDefaults): The value of each per-repo automation control for a repo with no
                 choice of its own (PUT /api/v1/repos/defaults).
+            page_auto_update (PageAutoUpdate): Which pages keep every pull request up to date
+                (PUT /api/v1/pull-requests/auto-update/pages).
             settings_hidden_issue_count (int | Unset): How many open issues the user's own settings
                 (`hideDependencyDashboard`
                 and `ignoredTitles`) left out of `issues`, so a client can say
@@ -182,6 +185,7 @@ class Dashboard:
     issues: list[Issue]
     repos: list[RepoStatus]
     repo_defaults: RepoDefaults
+    page_auto_update: PageAutoUpdate
     settings_hidden_issue_count: int | Unset = UNSET
     hidden_pull_requests: int | Unset = UNSET
     shared_failure: SharedFailure | Unset = UNSET
@@ -201,6 +205,7 @@ class Dashboard:
         from ..models.issue import Issue # noqa: PLC0415
         from ..models.main_branches import MainBranches # noqa: PLC0415
         from ..models.nav_counts import NavCounts # noqa: PLC0415
+        from ..models.page_auto_update import PageAutoUpdate # noqa: PLC0415
         from ..models.pull_request import PullRequest # noqa: PLC0415
         from ..models.queued_action import QueuedAction # noqa: PLC0415
         from ..models.repo_defaults import RepoDefaults # noqa: PLC0415
@@ -278,6 +283,8 @@ class Dashboard:
 
         repo_defaults = self.repo_defaults.to_dict()
 
+        page_auto_update = self.page_auto_update.to_dict()
+
         settings_hidden_issue_count = self.settings_hidden_issue_count
 
         hidden_pull_requests = self.hidden_pull_requests
@@ -313,6 +320,7 @@ class Dashboard:
             "issues": issues,
             "repos": repos,
             "repoDefaults": repo_defaults,
+            "pageAutoUpdate": page_auto_update,
         })
         if settings_hidden_issue_count is not UNSET:
             field_dict["settingsHiddenIssueCount"] = settings_hidden_issue_count
@@ -337,6 +345,7 @@ class Dashboard:
         from ..models.issue import Issue # noqa: PLC0415
         from ..models.main_branches import MainBranches # noqa: PLC0415
         from ..models.nav_counts import NavCounts # noqa: PLC0415
+        from ..models.page_auto_update import PageAutoUpdate # noqa: PLC0415
         from ..models.pull_request import PullRequest # noqa: PLC0415
         from ..models.queued_action import QueuedAction # noqa: PLC0415
         from ..models.repo_defaults import RepoDefaults # noqa: PLC0415
@@ -457,6 +466,11 @@ class Dashboard:
 
 
 
+        page_auto_update = PageAutoUpdate.from_dict(d.pop("pageAutoUpdate"))
+
+
+
+
         settings_hidden_issue_count = d.pop("settingsHiddenIssueCount", UNSET)
 
         hidden_pull_requests = d.pop("hiddenPullRequests", UNSET)
@@ -495,6 +509,7 @@ class Dashboard:
             issues=issues,
             repos=repos,
             repo_defaults=repo_defaults,
+            page_auto_update=page_auto_update,
             settings_hidden_issue_count=settings_hidden_issue_count,
             hidden_pull_requests=hidden_pull_requests,
             shared_failure=shared_failure,

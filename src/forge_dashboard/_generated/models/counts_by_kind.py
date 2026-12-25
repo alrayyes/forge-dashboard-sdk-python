@@ -44,7 +44,7 @@ class CountsByKind:
                 `behindBase` and `inConflict` are not parts of `total`. They are facts
                 about the same pull requests, so a client can mark the group that holds
                 one. A draft, a hidden pull request and an empty one (behind only) are
-                counted nowhere. All ten are always present.
+                counted nowhere. All ten are always present; `failedRunning` is left out when zero.
             dependency (NavPullRequestCount): The numbers for one group of pull requests. `running`, `queued`,
                 `failed`,
                 `passed`, `cancelled`, `noChecks` and `awaitingApproval` split `total`:
@@ -52,7 +52,7 @@ class CountsByKind:
                 `behindBase` and `inConflict` are not parts of `total`. They are facts
                 about the same pull requests, so a client can mark the group that holds
                 one. A draft, a hidden pull request and an empty one (behind only) are
-                counted nowhere. All ten are always present.
+                counted nowhere. All ten are always present; `failedRunning` is left out when zero.
             release (NavPullRequestCount): The numbers for one group of pull requests. `running`, `queued`,
                 `failed`,
                 `passed`, `cancelled`, `noChecks` and `awaitingApproval` split `total`:
@@ -60,7 +60,7 @@ class CountsByKind:
                 `behindBase` and `inConflict` are not parts of `total`. They are facts
                 about the same pull requests, so a client can mark the group that holds
                 one. A draft, a hidden pull request and an empty one (behind only) are
-                counted nowhere. All ten are always present.
+                counted nowhere. All ten are always present; `failedRunning` is left out when zero.
             issues (NavIssueCount):
             leaked_secrets (int): Open leaked secrets across the followed repositories. Zero where
                 the forge has no secret scanning or the permission isn't granted.
