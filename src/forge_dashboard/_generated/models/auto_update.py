@@ -38,7 +38,8 @@ class AutoUpdate:
             source (AutoUpdateSource): `repo` when the pull request follows its repo's setting,
                 `pullRequest` when the user chose for this one, `autoMerge` when
                 nothing else turned it on but auto-merge is waiting for the branch
-                to be up to date.
+                to be up to date, `page` when its page's setting covers it, whatever
+                the other two say (PUT /api/v1/pull-requests/auto-update/pages).
             unavailable (AutoUpdateUnavailable | None): Set when the pass skips this pull request however it is switched,
                 so a client shows the reason instead of a switch that does
                 nothing. Null otherwise.

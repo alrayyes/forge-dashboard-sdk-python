@@ -193,7 +193,8 @@ def sync_detailed(
     `webhook_deliveries`, `ignored_repos`, `auto_update_branch_repos`,
     `rebase_bots_repos`, `pull_request_auto_update`, `queued_actions`,
     `auto_merge_intents`, `hidden_pull_requests`, `issue_settings`,
-    `ignored_title_patterns` or `milestones`, and its `code` is `failed`, `timeout` or
+    `ignored_title_patterns`, `milestones` or `page_auto_update`, and its `code` is `failed`, `timeout`
+    or
     `invalid` (a saved pattern that no longer compiles). The error's own
     text is left out. Each `subject` and `code` is recorded once every five
     minutes at most, and the next one says how many it left out in
@@ -280,6 +281,9 @@ def sync_detailed(
     merge-stack `job`. No error text is kept. A wait or failure that goes on
     is recorded once an hour, and one that comes back after clearing up at
     once.
+    An `automation` event with `page_auto_update` as its `subject` is
+    somebody turning a page's auto-update setting on or off: its `code` is
+    `enabled` or `disabled`, `actor` who did it and `attrs.page` which page.
 
     A `request` event is one request the server answered, with the route
     pattern as its `subject`, never the path or query. When somebody signed
@@ -438,7 +442,8 @@ def sync(
     `webhook_deliveries`, `ignored_repos`, `auto_update_branch_repos`,
     `rebase_bots_repos`, `pull_request_auto_update`, `queued_actions`,
     `auto_merge_intents`, `hidden_pull_requests`, `issue_settings`,
-    `ignored_title_patterns` or `milestones`, and its `code` is `failed`, `timeout` or
+    `ignored_title_patterns`, `milestones` or `page_auto_update`, and its `code` is `failed`, `timeout`
+    or
     `invalid` (a saved pattern that no longer compiles). The error's own
     text is left out. Each `subject` and `code` is recorded once every five
     minutes at most, and the next one says how many it left out in
@@ -525,6 +530,9 @@ def sync(
     merge-stack `job`. No error text is kept. A wait or failure that goes on
     is recorded once an hour, and one that comes back after clearing up at
     once.
+    An `automation` event with `page_auto_update` as its `subject` is
+    somebody turning a page's auto-update setting on or off: its `code` is
+    `enabled` or `disabled`, `actor` who did it and `attrs.page` which page.
 
     A `request` event is one request the server answered, with the route
     pattern as its `subject`, never the path or query. When somebody signed
@@ -678,7 +686,8 @@ async def asyncio_detailed(
     `webhook_deliveries`, `ignored_repos`, `auto_update_branch_repos`,
     `rebase_bots_repos`, `pull_request_auto_update`, `queued_actions`,
     `auto_merge_intents`, `hidden_pull_requests`, `issue_settings`,
-    `ignored_title_patterns` or `milestones`, and its `code` is `failed`, `timeout` or
+    `ignored_title_patterns`, `milestones` or `page_auto_update`, and its `code` is `failed`, `timeout`
+    or
     `invalid` (a saved pattern that no longer compiles). The error's own
     text is left out. Each `subject` and `code` is recorded once every five
     minutes at most, and the next one says how many it left out in
@@ -765,6 +774,9 @@ async def asyncio_detailed(
     merge-stack `job`. No error text is kept. A wait or failure that goes on
     is recorded once an hour, and one that comes back after clearing up at
     once.
+    An `automation` event with `page_auto_update` as its `subject` is
+    somebody turning a page's auto-update setting on or off: its `code` is
+    `enabled` or `disabled`, `actor` who did it and `attrs.page` which page.
 
     A `request` event is one request the server answered, with the route
     pattern as its `subject`, never the path or query. When somebody signed
@@ -923,7 +935,8 @@ async def asyncio(
     `webhook_deliveries`, `ignored_repos`, `auto_update_branch_repos`,
     `rebase_bots_repos`, `pull_request_auto_update`, `queued_actions`,
     `auto_merge_intents`, `hidden_pull_requests`, `issue_settings`,
-    `ignored_title_patterns` or `milestones`, and its `code` is `failed`, `timeout` or
+    `ignored_title_patterns`, `milestones` or `page_auto_update`, and its `code` is `failed`, `timeout`
+    or
     `invalid` (a saved pattern that no longer compiles). The error's own
     text is left out. Each `subject` and `code` is recorded once every five
     minutes at most, and the next one says how many it left out in
@@ -1010,6 +1023,9 @@ async def asyncio(
     merge-stack `job`. No error text is kept. A wait or failure that goes on
     is recorded once an hour, and one that comes back after clearing up at
     once.
+    An `automation` event with `page_auto_update` as its `subject` is
+    somebody turning a page's auto-update setting on or off: its `code` is
+    `enabled` or `disabled`, `actor` who did it and `attrs.page` which page.
 
     A `request` event is one request the server answered, with the route
     pattern as its `subject`, never the path or query. When somebody signed
