@@ -92,6 +92,11 @@ keep an open release pull request with the next version and changelog;
 merging that pull request tags the release and, once tagged, publishes to
 PyPI via Trusted Publishing.
 
+Dependabot titles a transitive `uv` bump `fix:` even when only development
+tooling uses it. `dependabot-auto-merge` reads `uv.lock` before and after
+(`scripts/squash-subject.py`) and squashes those as `chore(deps-dev):`, so they
+don't cut a release. A bump that moves a shipped package stays `fix:`.
+
 ## Branching
 
 Every change lands through a pull request; nothing is pushed straight to

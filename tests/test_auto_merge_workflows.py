@@ -40,9 +40,8 @@ REQUIRED_PENDING = "X Pull request #280 is not mergeable: 6 of 6 required status
 def merge_step_script(workflow: str) -> str:
     """The ``run`` script of the one step that calls ``gh pr merge``."""
     parsed: dict[str, Any] = yaml.safe_load((WORKFLOWS / workflow).read_text())
-    scripts = [
-        step["run"] for job in parsed["jobs"].values() for step in job["steps"] if "gh pr merge" in step.get("run", "")
-    ]
+    steps = [step for job in parsed["jobs"].values() for step in job["steps"]]
+    scripts = [step["run"] for step in steps if "gh pr merge --auto" in step.get("run", "")]
     assert len(scripts) == 1, f"{workflow} should have exactly one merge step"
     return str(scripts[0])
 
@@ -92,6 +91,7 @@ def run_step(
             "PATH": f"{tmp_path}:{os.environ['PATH']}",
             "PR_URL": PR_URL,
             "GH_TOKEN": "secret-release-token",
+            "SUBJECT": SUBJECT,
             "FAKE_LOG": str(log),
             "FAKE_AUTO_OUT": auto.out,
             "FAKE_AUTO_RC": str(auto.rc),
@@ -106,8 +106,15 @@ def run_step(
     return Result(proc.returncode, proc.stdout + proc.stderr, [line for line in log.read_text().splitlines() if line])
 
 
-AUTO_CALL = f"pr merge --auto --squash {PR_URL}"
-DIRECT_CALL = f"pr merge --squash {PR_URL}"
+SUBJECT = "chore(deps-dev): bump mutmut (#280)"
+
+
+def merge_call(workflow: str, *, auto: bool) -> str:
+    # Only Dependabot's title is rewritten (scripts/squash-subject.py).
+    subject = f" --subject {SUBJECT}" if workflow == "dependabot-auto-merge.yml" else ""
+    return f"pr merge{' --auto' if auto else ''} --squash{subject} {PR_URL}"
+
+
 VIEW_CALL = f"pr view {PR_URL} --json mergeStateStatus --jq .mergeStateStatus"
 
 
@@ -117,7 +124,7 @@ class TestMergeStep:
         result = run_step(workflow, tmp_path, Answer())
 
         assert result.code == 0
-        assert result.calls == [AUTO_CALL]
+        assert result.calls == [merge_call(workflow, auto=True)]
 
     @pytest.mark.parametrize(("refusal", "state"), [(UNSTABLE, "UNSTABLE"), (CLEAN, "CLEAN")])
     def test_merges_directly_when_nothing_is_left_to_wait_for(
@@ -126,7 +133,7 @@ class TestMergeStep:
         result = run_step(workflow, tmp_path, Answer(refusal, 1), state=state)
 
         assert result.code == 0
-        assert result.calls == [AUTO_CALL, VIEW_CALL, DIRECT_CALL]
+        assert result.calls == [merge_call(workflow, auto=True), VIEW_CALL, merge_call(workflow, auto=False)]
 
     @pytest.mark.parametrize("state", ["BLOCKED", "BEHIND", "DIRTY", "UNKNOWN"])
     def test_does_not_merge_directly_if_the_state_changed_in_between(
@@ -138,21 +145,21 @@ class TestMergeStep:
         result = run_step(workflow, tmp_path, Answer(UNSTABLE, 1), state=state)
 
         assert result.code != 0
-        assert result.calls == [AUTO_CALL, VIEW_CALL]
+        assert result.calls == [merge_call(workflow, auto=True), VIEW_CALL]
         assert state in result.output
 
     def test_fails_visibly_and_merges_nothing_on_any_other_refusal(self, workflow: str, tmp_path: Path) -> None:
         result = run_step(workflow, tmp_path, Answer(CONFLICT, 1))
 
         assert result.code != 0
-        assert result.calls == [AUTO_CALL]
+        assert result.calls == [merge_call(workflow, auto=True)]
         assert "cannot be cleanly created" in result.output
 
     def test_fails_when_the_direct_merge_is_refused(self, workflow: str, tmp_path: Path) -> None:
         result = run_step(workflow, tmp_path, Answer(UNSTABLE, 1), Answer(REQUIRED_PENDING, 1))
 
         assert result.code != 0
-        assert result.calls == [AUTO_CALL, VIEW_CALL, DIRECT_CALL]
+        assert result.calls == [merge_call(workflow, auto=True), VIEW_CALL, merge_call(workflow, auto=False)]
         assert "required status checks" in result.output
 
     def test_does_not_print_the_token(self, workflow: str, tmp_path: Path) -> None:
