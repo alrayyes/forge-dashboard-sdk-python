@@ -482,7 +482,7 @@ wheels = [
 
 [[package]]
 name = "forge-dashboard-sdk"
-version = "34.0.12"
+version = "34.0.13"
 source = { editable = "." }
 dependencies = [
     { name = "attrs" },
