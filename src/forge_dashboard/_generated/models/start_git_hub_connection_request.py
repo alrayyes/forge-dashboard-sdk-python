@@ -26,7 +26,9 @@ class StartGitHubConnectionRequest:
         Attributes:
             return_to (SignInReturnTo | Unset): The page a sign-in comes back to: `setup` is the first-login page
                 (`/setup`), `settings` is Settings, Connections
-                (`/settings.html#connections`). Omitted means `setup`. A name from this
+                (`/settings.html#connections`), `account` is the Account page
+                (`/account.html`). Creating a GitHub App is Settings' job, so there
+                `account` ends as `settings` does. Omitted means `setup`. A name from this
                 list, never an address; any other value is refused with 400.
      """
 
