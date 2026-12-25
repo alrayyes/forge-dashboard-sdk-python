@@ -116,7 +116,8 @@ def sync_detailed(
 
     Where the browser goes was fixed when the attempt started
     (`returnTo`); nothing in this request can change it. A `setup` attempt
-    goes to `/setup`, a `settings` one to `/settings.html#connections`.
+    goes to `/setup`, a `settings` or `account` one to
+    `/settings.html#connections`.
     `error=last_way_in` means the new app would end the only way to sign
     in, so it was not stored: it exists on GitHub only.
     A state that is missing, unknown, used, expired or another session's
@@ -202,7 +203,8 @@ def sync(
 
     Where the browser goes was fixed when the attempt started
     (`returnTo`); nothing in this request can change it. A `setup` attempt
-    goes to `/setup`, a `settings` one to `/settings.html#connections`.
+    goes to `/setup`, a `settings` or `account` one to
+    `/settings.html#connections`.
     `error=last_way_in` means the new app would end the only way to sign
     in, so it was not stored: it exists on GitHub only.
     A state that is missing, unknown, used, expired or another session's
@@ -283,7 +285,8 @@ async def asyncio_detailed(
 
     Where the browser goes was fixed when the attempt started
     (`returnTo`); nothing in this request can change it. A `setup` attempt
-    goes to `/setup`, a `settings` one to `/settings.html#connections`.
+    goes to `/setup`, a `settings` or `account` one to
+    `/settings.html#connections`.
     `error=last_way_in` means the new app would end the only way to sign
     in, so it was not stored: it exists on GitHub only.
     A state that is missing, unknown, used, expired or another session's
@@ -369,7 +372,8 @@ async def asyncio(
 
     Where the browser goes was fixed when the attempt started
     (`returnTo`); nothing in this request can change it. A `setup` attempt
-    goes to `/setup`, a `settings` one to `/settings.html#connections`.
+    goes to `/setup`, a `settings` or `account` one to
+    `/settings.html#connections`.
     `error=last_way_in` means the new app would end the only way to sign
     in, so it was not stored: it exists on GitHub only.
     A state that is missing, unknown, used, expired or another session's

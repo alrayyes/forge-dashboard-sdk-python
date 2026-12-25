@@ -105,7 +105,9 @@ def sync_detailed(
     can change it. A sign-in started for `setup` goes to `/setup`, or
     `/setup?error=<code>`. One started for `settings` goes to
     `/settings.html#connections`, or
-    `/settings.html?error=<code>&forge=github#connections`. `<code>` is a
+    `/settings.html?error=<code>&forge=github#connections`. One started
+    for `account` goes to `/account.html`, or
+    `/account.html?error=<code>&forge=github`. `<code>` is a
     `SetupErrorCode`. Every answer uses up the `state`, a denied consent
     included. When `state` is missing, unknown, used or older than ten
     minutes (or the server restarted, or the forge was disconnected,
@@ -129,8 +131,8 @@ def sync_detailed(
     answered with a server error. When the account is the linked one but
     the forge has rejected the link stored for it (a revoked or expired
     token), the session still starts, and the redirect goes to
-    `/settings.html?error=needs_reconnect&forge=<forge>#connections`
-    instead of `next`, so Settings can say to sign in again. A sign-in's
+    `/account.html?error=needs_reconnect&forge=<forge>`
+    instead of `next`, so the Account page can say to sign in again. A sign-in's
     callback counts against the address's sign-in allowance
     (`AuthRateLimited`); past it the attempt is dropped and the redirect
     says `rate_limited`, not 429. A connection's callback isn't counted.
@@ -192,7 +194,9 @@ def sync(
     can change it. A sign-in started for `setup` goes to `/setup`, or
     `/setup?error=<code>`. One started for `settings` goes to
     `/settings.html#connections`, or
-    `/settings.html?error=<code>&forge=github#connections`. `<code>` is a
+    `/settings.html?error=<code>&forge=github#connections`. One started
+    for `account` goes to `/account.html`, or
+    `/account.html?error=<code>&forge=github`. `<code>` is a
     `SetupErrorCode`. Every answer uses up the `state`, a denied consent
     included. When `state` is missing, unknown, used or older than ten
     minutes (or the server restarted, or the forge was disconnected,
@@ -216,8 +220,8 @@ def sync(
     answered with a server error. When the account is the linked one but
     the forge has rejected the link stored for it (a revoked or expired
     token), the session still starts, and the redirect goes to
-    `/settings.html?error=needs_reconnect&forge=<forge>#connections`
-    instead of `next`, so Settings can say to sign in again. A sign-in's
+    `/account.html?error=needs_reconnect&forge=<forge>`
+    instead of `next`, so the Account page can say to sign in again. A sign-in's
     callback counts against the address's sign-in allowance
     (`AuthRateLimited`); past it the attempt is dropped and the redirect
     says `rate_limited`, not 429. A connection's callback isn't counted.
@@ -274,7 +278,9 @@ async def asyncio_detailed(
     can change it. A sign-in started for `setup` goes to `/setup`, or
     `/setup?error=<code>`. One started for `settings` goes to
     `/settings.html#connections`, or
-    `/settings.html?error=<code>&forge=github#connections`. `<code>` is a
+    `/settings.html?error=<code>&forge=github#connections`. One started
+    for `account` goes to `/account.html`, or
+    `/account.html?error=<code>&forge=github`. `<code>` is a
     `SetupErrorCode`. Every answer uses up the `state`, a denied consent
     included. When `state` is missing, unknown, used or older than ten
     minutes (or the server restarted, or the forge was disconnected,
@@ -298,8 +304,8 @@ async def asyncio_detailed(
     answered with a server error. When the account is the linked one but
     the forge has rejected the link stored for it (a revoked or expired
     token), the session still starts, and the redirect goes to
-    `/settings.html?error=needs_reconnect&forge=<forge>#connections`
-    instead of `next`, so Settings can say to sign in again. A sign-in's
+    `/account.html?error=needs_reconnect&forge=<forge>`
+    instead of `next`, so the Account page can say to sign in again. A sign-in's
     callback counts against the address's sign-in allowance
     (`AuthRateLimited`); past it the attempt is dropped and the redirect
     says `rate_limited`, not 429. A connection's callback isn't counted.
@@ -361,7 +367,9 @@ async def asyncio(
     can change it. A sign-in started for `setup` goes to `/setup`, or
     `/setup?error=<code>`. One started for `settings` goes to
     `/settings.html#connections`, or
-    `/settings.html?error=<code>&forge=github#connections`. `<code>` is a
+    `/settings.html?error=<code>&forge=github#connections`. One started
+    for `account` goes to `/account.html`, or
+    `/account.html?error=<code>&forge=github`. `<code>` is a
     `SetupErrorCode`. Every answer uses up the `state`, a denied consent
     included. When `state` is missing, unknown, used or older than ten
     minutes (or the server restarted, or the forge was disconnected,
@@ -385,8 +393,8 @@ async def asyncio(
     answered with a server error. When the account is the linked one but
     the forge has rejected the link stored for it (a revoked or expired
     token), the session still starts, and the redirect goes to
-    `/settings.html?error=needs_reconnect&forge=<forge>#connections`
-    instead of `next`, so Settings can say to sign in again. A sign-in's
+    `/account.html?error=needs_reconnect&forge=<forge>`
+    instead of `next`, so the Account page can say to sign in again. A sign-in's
     callback counts against the address's sign-in allowance
     (`AuthRateLimited`); past it the attempt is dropped and the redirect
     says `rate_limited`, not 429. A connection's callback isn't counted.
