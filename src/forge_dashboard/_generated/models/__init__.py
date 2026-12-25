@@ -170,6 +170,9 @@ from .milestone_state import MilestoneState
 from .nav_counts import NavCounts
 from .nav_issue_count import NavIssueCount
 from .nav_pull_request_count import NavPullRequestCount
+from .page_auto_update import PageAutoUpdate
+from .page_auto_update_request import PageAutoUpdateRequest
+from .page_auto_update_request_page import PageAutoUpdateRequestPage
 from .person import Person
 from .poll_cost import PollCost
 from .poll_cost_state import PollCostState
@@ -429,6 +432,9 @@ __all__ = (
     "NavCounts",
     "NavIssueCount",
     "NavPullRequestCount",
+    "PageAutoUpdate",
+    "PageAutoUpdateRequest",
+    "PageAutoUpdateRequestPage",
     "Person",
     "PollCost",
     "PollCostState",

@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 
 
 
@@ -27,7 +28,7 @@ class NavPullRequestCount:
     `behindBase` and `inConflict` are not parts of `total`. They are facts
     about the same pull requests, so a client can mark the group that holds
     one. A draft, a hidden pull request and an empty one (behind only) are
-    counted nowhere. All ten are always present.
+    counted nowhere. All ten are always present; `failedRunning` is left out when zero.
 
         Attributes:
             total (int): How many pull requests are in the group.
@@ -56,6 +57,8 @@ class NavPullRequestCount:
             in_conflict (int): How many of them are in conflict with their base branch, whatever
                 their CI. Not a part of `total`: it is the sum of the pull requests'
                 `navConflict`.
+            failed_running (int | Unset): How many of the `failed` ones still have a check running or waiting.
+                Not a part of `total`. Left out when there are none.
      """
 
     total: int
@@ -68,6 +71,7 @@ class NavPullRequestCount:
     awaiting_approval: int
     behind_base: int
     in_conflict: int
+    failed_running: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -95,6 +99,8 @@ class NavPullRequestCount:
 
         in_conflict = self.in_conflict
 
+        failed_running = self.failed_running
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -110,6 +116,8 @@ class NavPullRequestCount:
             "behindBase": behind_base,
             "inConflict": in_conflict,
         })
+        if failed_running is not UNSET:
+            field_dict["failedRunning"] = failed_running
 
         return field_dict
 
@@ -138,6 +146,8 @@ class NavPullRequestCount:
 
         in_conflict = d.pop("inConflict")
 
+        failed_running = d.pop("failedRunning", UNSET)
+
         nav_pull_request_count = cls(
             total=total,
             running=running,
@@ -149,6 +159,7 @@ class NavPullRequestCount:
             awaiting_approval=awaiting_approval,
             behind_base=behind_base,
             in_conflict=in_conflict,
+            failed_running=failed_running,
         )
 
 
