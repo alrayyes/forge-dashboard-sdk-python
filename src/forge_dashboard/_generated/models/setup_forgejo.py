@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
@@ -38,6 +39,8 @@ class SetupForgejo:
             reachable (bool): Whether the last refresh reached the instance. True while there has been none.
             choices (None | SetupForgejoChoices): Null when no Forgejo per-repository choices are stored. Otherwise
                 some are, whether or not an account is linked.
+            registered (bool | Unset): True for the browser holding the setup of a board that already
+                has a Forgejo OAuth app saved, as after a reset. Absent otherwise.
      """
 
     redirect_uri: str
@@ -49,6 +52,7 @@ class SetupForgejo:
     repository_count: int
     reachable: bool
     choices: None | SetupForgejoChoices
+    registered: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -81,6 +85,8 @@ class SetupForgejo:
         else:
             choices = self.choices
 
+        registered = self.registered
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -95,6 +101,8 @@ class SetupForgejo:
             "reachable": reachable,
             "choices": choices,
         })
+        if registered is not UNSET:
+            field_dict["registered"] = registered
 
         return field_dict
 
@@ -139,6 +147,8 @@ class SetupForgejo:
         choices = _parse_choices(d.pop("choices"))
 
 
+        registered = d.pop("registered", UNSET)
+
         setup_forgejo = cls(
             redirect_uri=redirect_uri,
             scopes=scopes,
@@ -149,6 +159,7 @@ class SetupForgejo:
             repository_count=repository_count,
             reachable=reachable,
             choices=choices,
+            registered=registered,
         )
 
 

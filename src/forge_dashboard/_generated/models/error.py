@@ -9,6 +9,8 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
+from typing import cast
+import datetime
 
 
 
@@ -41,11 +43,15 @@ class Error:
                 board needs, or its permissions could not be read. `error` names
                 the account and, where known, each permission with what it needs
                 and has.
+                `setup_held` means another browser is setting the board up, and
+                `setup_code_required` that a reset board wants its setup code.
+            held_until (datetime.datetime | Unset): With `setup_held`, when known, the time the other browser's hold ends.
      """
 
     error: str
     field: str | Unset = UNSET
     code: str | Unset = UNSET
+    held_until: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -59,6 +65,10 @@ class Error:
 
         code = self.code
 
+        held_until: str | Unset = UNSET
+        if not isinstance(self.held_until, Unset):
+            held_until = self.held_until.isoformat()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -69,6 +79,8 @@ class Error:
             field_dict["field"] = field
         if code is not UNSET:
             field_dict["code"] = code
+        if held_until is not UNSET:
+            field_dict["heldUntil"] = held_until
 
         return field_dict
 
@@ -83,10 +95,21 @@ class Error:
 
         code = d.pop("code", UNSET)
 
+        _held_until = d.pop("heldUntil", UNSET)
+        held_until: datetime.datetime | Unset
+        if isinstance(_held_until,  Unset):
+            held_until = UNSET
+        else:
+            held_until = datetime.datetime.fromisoformat(_held_until)
+
+
+
+
         error = cls(
             error=error,
             field=field,
             code=code,
+            held_until=held_until,
         )
 
 

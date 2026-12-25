@@ -44,6 +44,9 @@ class RateLimitedError:
                 board needs, or its permissions could not be read. `error` names
                 the account and, where known, each permission with what it needs
                 and has.
+                `setup_held` means another browser is setting the board up, and
+                `setup_code_required` that a reset board wants its setup code.
+            held_until (datetime.datetime | Unset): With `setup_held`, when known, the time the other browser's hold ends.
             resets_at (datetime.datetime | Unset): When the exhausted budget comes back. Absent when the forge didn't say,
                 and when it limited the request with budget still left (GitHub's secondary limit), since no reset time is known
                 then. On Forgejo it comes from the `Retry-After` header.
@@ -52,6 +55,7 @@ class RateLimitedError:
     error: str
     field: str | Unset = UNSET
     code: str | Unset = UNSET
+    held_until: datetime.datetime | Unset = UNSET
     resets_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -65,6 +69,10 @@ class RateLimitedError:
         field = self.field
 
         code = self.code
+
+        held_until: str | Unset = UNSET
+        if not isinstance(self.held_until, Unset):
+            held_until = self.held_until.isoformat()
 
         resets_at: str | Unset = UNSET
         if not isinstance(self.resets_at, Unset):
@@ -80,6 +88,8 @@ class RateLimitedError:
             field_dict["field"] = field
         if code is not UNSET:
             field_dict["code"] = code
+        if held_until is not UNSET:
+            field_dict["heldUntil"] = held_until
         if resets_at is not UNSET:
             field_dict["resetsAt"] = resets_at
 
@@ -96,6 +106,16 @@ class RateLimitedError:
 
         code = d.pop("code", UNSET)
 
+        _held_until = d.pop("heldUntil", UNSET)
+        held_until: datetime.datetime | Unset
+        if isinstance(_held_until,  Unset):
+            held_until = UNSET
+        else:
+            held_until = datetime.datetime.fromisoformat(_held_until)
+
+
+
+
         _resets_at = d.pop("resetsAt", UNSET)
         resets_at: datetime.datetime | Unset
         if isinstance(_resets_at,  Unset):
@@ -110,6 +130,7 @@ class RateLimitedError:
             error=error,
             field=field,
             code=code,
+            held_until=held_until,
             resets_at=resets_at,
         )
 
