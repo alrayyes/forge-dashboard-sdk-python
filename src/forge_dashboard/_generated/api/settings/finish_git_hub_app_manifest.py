@@ -90,8 +90,10 @@ def sync_detailed(
 
      The manifest's `redirect_url`. GitHub sends the browser here with a
     temporary `code` and the `state` it was given. The state is checked
-    first: it must be one this server issued, to this browser session,
-    unused and under an hour old. It is used up by the check, so a replay
+    first: it must be one this server issued, to this browser session (or
+    to this browser's setup hold, and then the app is kept aside until the
+    sign-in instead of being stored), unused and under an hour old. It is used up by the check, so a
+    replay
     fails. Then the server exchanges the code
     (`POST /app-manifests/{code}/conversions`,
     [docs](https://docs.github.com/en/rest/apps/apps#create-a-github-app-from-a-manifest)),
@@ -177,8 +179,10 @@ def sync(
 
      The manifest's `redirect_url`. GitHub sends the browser here with a
     temporary `code` and the `state` it was given. The state is checked
-    first: it must be one this server issued, to this browser session,
-    unused and under an hour old. It is used up by the check, so a replay
+    first: it must be one this server issued, to this browser session (or
+    to this browser's setup hold, and then the app is kept aside until the
+    sign-in instead of being stored), unused and under an hour old. It is used up by the check, so a
+    replay
     fails. Then the server exchanges the code
     (`POST /app-manifests/{code}/conversions`,
     [docs](https://docs.github.com/en/rest/apps/apps#create-a-github-app-from-a-manifest)),
@@ -259,8 +263,10 @@ async def asyncio_detailed(
 
      The manifest's `redirect_url`. GitHub sends the browser here with a
     temporary `code` and the `state` it was given. The state is checked
-    first: it must be one this server issued, to this browser session,
-    unused and under an hour old. It is used up by the check, so a replay
+    first: it must be one this server issued, to this browser session (or
+    to this browser's setup hold, and then the app is kept aside until the
+    sign-in instead of being stored), unused and under an hour old. It is used up by the check, so a
+    replay
     fails. Then the server exchanges the code
     (`POST /app-manifests/{code}/conversions`,
     [docs](https://docs.github.com/en/rest/apps/apps#create-a-github-app-from-a-manifest)),
@@ -346,8 +352,10 @@ async def asyncio(
 
      The manifest's `redirect_url`. GitHub sends the browser here with a
     temporary `code` and the `state` it was given. The state is checked
-    first: it must be one this server issued, to this browser session,
-    unused and under an hour old. It is used up by the check, so a replay
+    first: it must be one this server issued, to this browser session (or
+    to this browser's setup hold, and then the app is kept aside until the
+    sign-in instead of being stored), unused and under an hour old. It is used up by the check, so a
+    replay
     fails. Then the server exchanges the code
     (`POST /app-manifests/{code}/conversions`,
     [docs](https://docs.github.com/en/rest/apps/apps#create-a-github-app-from-a-manifest)),

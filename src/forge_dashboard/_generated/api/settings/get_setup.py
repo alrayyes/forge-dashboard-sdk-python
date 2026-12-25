@@ -97,8 +97,10 @@ def sync_detailed(
     false while a forge's first read is still running.
 
     The browser holding setup (`POST /api/v1/auth/setup-hold`) gets this
-    without a session. It holds only what the Forgejo step needs: nothing
-    is read from a forge, and nothing names a linked account.
+    without a session. It holds only what the setup steps need: nothing
+    is read from a forge, and nothing names a linked account. Its
+    `github.configured` is true once there is an app to sign in with,
+    saved before or entered in this hold.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -153,8 +155,10 @@ def sync(
     false while a forge's first read is still running.
 
     The browser holding setup (`POST /api/v1/auth/setup-hold`) gets this
-    without a session. It holds only what the Forgejo step needs: nothing
-    is read from a forge, and nothing names a linked account.
+    without a session. It holds only what the setup steps need: nothing
+    is read from a forge, and nothing names a linked account. Its
+    `github.configured` is true once there is an app to sign in with,
+    saved before or entered in this hold.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -204,8 +208,10 @@ async def asyncio_detailed(
     false while a forge's first read is still running.
 
     The browser holding setup (`POST /api/v1/auth/setup-hold`) gets this
-    without a session. It holds only what the Forgejo step needs: nothing
-    is read from a forge, and nothing names a linked account.
+    without a session. It holds only what the setup steps need: nothing
+    is read from a forge, and nothing names a linked account. Its
+    `github.configured` is true once there is an app to sign in with,
+    saved before or entered in this hold.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -260,8 +266,10 @@ async def asyncio(
     false while a forge's first read is still running.
 
     The browser holding setup (`POST /api/v1/auth/setup-hold`) gets this
-    without a session. It holds only what the Forgejo step needs: nothing
-    is read from a forge, and nothing names a linked account.
+    without a session. It holds only what the setup steps need: nothing
+    is read from a forge, and nothing names a linked account. Its
+    `github.configured` is true once there is an app to sign in with,
+    saved before or entered in this hold.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
