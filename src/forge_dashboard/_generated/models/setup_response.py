@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
@@ -31,11 +32,14 @@ class SetupResponse:
             refreshed (bool): Whether the board has finished a refresh since the process started.
                 False while a forge's first read is still running, since its
                 repositories can't be counted yet.
+            holding (bool | Unset): True on a board with no owner, for the browser that holds its
+                setup. Absent otherwise.
      """
 
     github: SetupGitHub
     forgejo: SetupForgejo
     refreshed: bool
+    holding: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -51,6 +55,8 @@ class SetupResponse:
 
         refreshed = self.refreshed
 
+        holding = self.holding
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -59,6 +65,8 @@ class SetupResponse:
             "forgejo": forgejo,
             "refreshed": refreshed,
         })
+        if holding is not UNSET:
+            field_dict["holding"] = holding
 
         return field_dict
 
@@ -81,10 +89,13 @@ class SetupResponse:
 
         refreshed = d.pop("refreshed")
 
+        holding = d.pop("holding", UNSET)
+
         setup_response = cls(
             github=github,
             forgejo=forgejo,
             refreshed=refreshed,
+            holding=holding,
         )
 
 

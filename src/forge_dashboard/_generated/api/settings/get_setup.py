@@ -96,6 +96,10 @@ def sync_detailed(
     so zero before that means "not known yet", not "none". It is also
     false while a forge's first read is still running.
 
+    The browser holding setup (`POST /api/v1/auth/setup-hold`) gets this
+    without a session. It holds only what the Forgejo step needs: nothing
+    is read from a forge, and nothing names a linked account.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
@@ -148,6 +152,10 @@ def sync(
     so zero before that means "not known yet", not "none". It is also
     false while a forge's first read is still running.
 
+    The browser holding setup (`POST /api/v1/auth/setup-hold`) gets this
+    without a session. It holds only what the Forgejo step needs: nothing
+    is read from a forge, and nothing names a linked account.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
@@ -194,6 +202,10 @@ async def asyncio_detailed(
     `refreshed` says whether one has finished since this process started,
     so zero before that means "not known yet", not "none". It is also
     false while a forge's first read is still running.
+
+    The browser holding setup (`POST /api/v1/auth/setup-hold`) gets this
+    without a session. It holds only what the Forgejo step needs: nothing
+    is read from a forge, and nothing names a linked account.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -246,6 +258,10 @@ async def asyncio(
     `refreshed` says whether one has finished since this process started,
     so zero before that means "not known yet", not "none". It is also
     false while a forge's first read is still running.
+
+    The browser holding setup (`POST /api/v1/auth/setup-hold`) gets this
+    without a session. It holds only what the Forgejo step needs: nothing
+    is read from a forge, and nothing names a linked account.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

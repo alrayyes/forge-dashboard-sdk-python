@@ -90,7 +90,9 @@ def sync_detailed(
     sign-in, with a short timeout. The same address rules as
     `POST /api/v1/connections/forgejo` apply. Stores nothing. Private and
     loopback addresses are allowed on purpose: a Forgejo on a home or office
-    network is the normal case, so the address is not filtered.
+    network is the normal case, so the address is not filtered. During
+    setup without a session (`POST /api/v1/auth/setup-hold`), the instance
+    has to be reachable from the public internet instead.
 
     Args:
         body (VerifyForgejoInstanceRequest):
@@ -127,7 +129,9 @@ def sync(
     sign-in, with a short timeout. The same address rules as
     `POST /api/v1/connections/forgejo` apply. Stores nothing. Private and
     loopback addresses are allowed on purpose: a Forgejo on a home or office
-    network is the normal case, so the address is not filtered.
+    network is the normal case, so the address is not filtered. During
+    setup without a session (`POST /api/v1/auth/setup-hold`), the instance
+    has to be reachable from the public internet instead.
 
     Args:
         body (VerifyForgejoInstanceRequest):
@@ -159,7 +163,9 @@ async def asyncio_detailed(
     sign-in, with a short timeout. The same address rules as
     `POST /api/v1/connections/forgejo` apply. Stores nothing. Private and
     loopback addresses are allowed on purpose: a Forgejo on a home or office
-    network is the normal case, so the address is not filtered.
+    network is the normal case, so the address is not filtered. During
+    setup without a session (`POST /api/v1/auth/setup-hold`), the instance
+    has to be reachable from the public internet instead.
 
     Args:
         body (VerifyForgejoInstanceRequest):
@@ -196,7 +202,9 @@ async def asyncio(
     sign-in, with a short timeout. The same address rules as
     `POST /api/v1/connections/forgejo` apply. Stores nothing. Private and
     loopback addresses are allowed on purpose: a Forgejo on a home or office
-    network is the normal case, so the address is not filtered.
+    network is the normal case, so the address is not filtered. During
+    setup without a session (`POST /api/v1/auth/setup-hold`), the instance
+    has to be reachable from the public internet instead.
 
     Args:
         body (VerifyForgejoInstanceRequest):
