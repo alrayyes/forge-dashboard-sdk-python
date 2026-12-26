@@ -153,6 +153,12 @@ def sync_detailed(
     timeline that fails leaves the references read before the failure, or
     none, without failing the read.
 
+    `timeSpentSeconds` is Forgejo's tracked time. The same timeline shows
+    whether any was logged, so an issue with none costs no further request.
+    One with some, or with a timeline longer than the pages read, costs one
+    request per page of tracked times, at most 10. A repository with time
+    tracking off answers that request with a 404, and the field is left out.
+
     Every text is Markdown exactly as the forge stores it (`format` is
     always `markdown`). The server neither converts nor sanitises it, so a
     client must render it with raw HTML disabled. Each text is cut at
@@ -232,6 +238,12 @@ def sync(
     timeline that fails leaves the references read before the failure, or
     none, without failing the read.
 
+    `timeSpentSeconds` is Forgejo's tracked time. The same timeline shows
+    whether any was logged, so an issue with none costs no further request.
+    One with some, or with a timeline longer than the pages read, costs one
+    request per page of tracked times, at most 10. A repository with time
+    tracking off answers that request with a 404, and the field is left out.
+
     Every text is Markdown exactly as the forge stores it (`format` is
     always `markdown`). The server neither converts nor sanitises it, so a
     client must render it with raw HTML disabled. Each text is cut at
@@ -305,6 +317,12 @@ async def asyncio_detailed(
     pages), so the newest references of a longer thread are left out. A
     timeline that fails leaves the references read before the failure, or
     none, without failing the read.
+
+    `timeSpentSeconds` is Forgejo's tracked time. The same timeline shows
+    whether any was logged, so an issue with none costs no further request.
+    One with some, or with a timeline longer than the pages read, costs one
+    request per page of tracked times, at most 10. A repository with time
+    tracking off answers that request with a 404, and the field is left out.
 
     Every text is Markdown exactly as the forge stores it (`format` is
     always `markdown`). The server neither converts nor sanitises it, so a
@@ -384,6 +402,12 @@ async def asyncio(
     pages), so the newest references of a longer thread are left out. A
     timeline that fails leaves the references read before the failure, or
     none, without failing the read.
+
+    `timeSpentSeconds` is Forgejo's tracked time. The same timeline shows
+    whether any was logged, so an issue with none costs no further request.
+    One with some, or with a timeline longer than the pages read, costs one
+    request per page of tracked times, at most 10. A repository with time
+    tracking off answers that request with a 404, and the field is left out.
 
     Every text is Markdown exactly as the forge stores it (`format` is
     always `markdown`). The server neither converts nor sanitises it, so a
