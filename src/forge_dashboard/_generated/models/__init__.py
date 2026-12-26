@@ -124,6 +124,8 @@ from .item_reference_relation import ItemReferenceRelation
 from .item_reference_state import ItemReferenceState
 from .label import Label
 from .linked_pull_request import LinkedPullRequest
+from .list_milestones_due import ListMilestonesDue
+from .list_milestones_sort import ListMilestonesSort
 from .list_milestones_state import ListMilestonesState
 from .list_releases_sort import ListReleasesSort
 from .list_releases_status import ListReleasesStatus
@@ -155,6 +157,10 @@ from .merge_stack_job_request import MergeStackJobRequest
 from .merge_stack_job_status import MergeStackJobStatus
 from .merge_status import MergeStatus
 from .milestone import Milestone
+from .milestone_counts import MilestoneCounts
+from .milestone_counts_due import MilestoneCountsDue
+from .milestone_counts_forge import MilestoneCountsForge
+from .milestone_counts_state import MilestoneCountsState
 from .milestone_forge import MilestoneForge
 from .milestone_issue import MilestoneIssue
 from .milestone_issue_closed_by import MilestoneIssueClosedBy
@@ -388,6 +394,8 @@ __all__ = (
     "LinkedPullRequest",
     "ListedMilestone",
     "ListedMilestoneState",
+    "ListMilestonesDue",
+    "ListMilestonesSort",
     "ListMilestonesState",
     "ListReleasesSort",
     "ListReleasesStatus",
@@ -417,6 +425,10 @@ __all__ = (
     "MergeStackJobStatus",
     "MergeStatus",
     "Milestone",
+    "MilestoneCounts",
+    "MilestoneCountsDue",
+    "MilestoneCountsForge",
+    "MilestoneCountsState",
     "MilestoneForge",
     "MilestoneIssue",
     "MilestoneIssueClosedBy",
