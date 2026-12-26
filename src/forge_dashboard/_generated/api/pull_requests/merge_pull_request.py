@@ -147,7 +147,8 @@ def sync_detailed(
     every client gets the same reason without parsing forge text. A
     pull request that is already merged or closed answers
     `already_merged` / `already_closed`. If the re-read itself fails,
-    the original forge error is returned with `code: unknown`.
+    the original forge error is returned with `code: unknown`, or
+    `forge_refused` when it reads as a sentence.
 
     `expectedHeadSha` pins the merge to the commit the caller looked at:
     GitHub gets it as `sha`, Forgejo as `head_commit_id`. When the head
@@ -211,7 +212,8 @@ def sync(
     every client gets the same reason without parsing forge text. A
     pull request that is already merged or closed answers
     `already_merged` / `already_closed`. If the re-read itself fails,
-    the original forge error is returned with `code: unknown`.
+    the original forge error is returned with `code: unknown`, or
+    `forge_refused` when it reads as a sentence.
 
     `expectedHeadSha` pins the merge to the commit the caller looked at:
     GitHub gets it as `sha`, Forgejo as `head_commit_id`. When the head
@@ -270,7 +272,8 @@ async def asyncio_detailed(
     every client gets the same reason without parsing forge text. A
     pull request that is already merged or closed answers
     `already_merged` / `already_closed`. If the re-read itself fails,
-    the original forge error is returned with `code: unknown`.
+    the original forge error is returned with `code: unknown`, or
+    `forge_refused` when it reads as a sentence.
 
     `expectedHeadSha` pins the merge to the commit the caller looked at:
     GitHub gets it as `sha`, Forgejo as `head_commit_id`. When the head
@@ -334,7 +337,8 @@ async def asyncio(
     every client gets the same reason without parsing forge text. A
     pull request that is already merged or closed answers
     `already_merged` / `already_closed`. If the re-read itself fails,
-    the original forge error is returned with `code: unknown`.
+    the original forge error is returned with `code: unknown`, or
+    `forge_refused` when it reads as a sentence.
 
     `expectedHeadSha` pins the merge to the commit the caller looked at:
     GitHub gets it as `sha`, Forgejo as `head_commit_id`. When the head

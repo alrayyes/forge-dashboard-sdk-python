@@ -27,7 +27,8 @@ class ActionError:
     and Renovate rebase). `code` and `message` are what a client should act on and show.
 
         Attributes:
-            error (str): The same string every Error carries. With `code: unknown` it
+            error (str): The same string every Error carries. With `code: unknown` or
+                `forge_refused` it
                 is the same plain words as `message`, since the raw text
                 (internal prefixes, API paths, URLs) goes to the server log.
                 With any other code it is the forge's own text, for logs.
@@ -45,6 +46,10 @@ class ActionError:
                 has more jobs than the dashboard can list, so it can't tell which
                 failed, and the run isn't one it may rerun as a whole. Asking again
                 gives the same answer; rerun it on the forge.
+
+                `forge_refused` means no other code fits and `message` is the
+                forge's own sentence, so it can be shown as what the forge said.
+                With `unknown` the sentence is this server's.
 
                 `unsupported` belongs to the dependency-bot actions: the bot has
                 no such action (Renovate has no recreate) or doesn't run on that
@@ -72,12 +77,13 @@ class ActionError:
                 request doesn't allow it) and `ready_to_merge` (Enable
                 auto-merge: already clean, use Merge).
             message (str): A short reason in plain words, safe to show a person, always.
-                With `code: unknown` it is the forge's own sentence when that
-                reads as one, "The forge didn't answer. Try again in a moment."
-                when the forge was unreachable (including a 502, 503 or 504),
-                and "The forge refused this action and gave no reason."
-                otherwise. It never holds an internal prefix, an API path, a
-                URL or JSON.
+                With `code: forge_refused` it is the forge's own sentence. With
+                `code: unknown` it is one of this server's sentences, for example
+                that the forge didn't answer (including a 502, 503 or 504), that the
+                sign-in expired, that a repository, run or job wasn't found, that
+                there is nothing to rerun, that the branch changed while updating,
+                or that the forge refused and gave no reason. It never holds an
+                internal prefix, an API path, a URL or JSON.
             resets_at (datetime.datetime | Unset): Only with `rate_limited`, when the forge said so. When the budget comes
                 back. On Forgejo it comes from the `Retry-After` header, in seconds or as a date.
             upstream_status (int | Unset): Only with `forge_error`. The HTTP status the forge answered with.
