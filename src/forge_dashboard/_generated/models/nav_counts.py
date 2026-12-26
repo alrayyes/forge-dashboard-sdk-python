@@ -38,7 +38,7 @@ class NavCounts:
     zeros when there is nothing. A client hides a page's whole nav item at
     zero total, and a state's number at zero. Every page except Issues also
     carries `running`, `passed` and `cancelled`. The Branches badge isn't here: a
-    client counts the rows of `mainBranchPage`.
+    client counts the rows of `mainBranches`.
 
         Attributes:
             pull_requests (NavPullRequestCount): The numbers for one group of pull requests. `running`, `queued`,
