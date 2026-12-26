@@ -15,6 +15,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.details_body import DetailsBody
   from ..models.details_stale import DetailsStale
+  from ..models.person import Person
 
 
 
@@ -35,6 +36,7 @@ class ReleaseDetails:
             published_at (str): When it was published, RFC 3339. Always set, since a release with no publish date is a 404
                 instead.
             prerelease (bool): True for a pre-release, so a client can label it as one.
+            author (None | Person): Who published it. Null when the forge names nobody, for example a deleted account.
             notes (DetailsBody): A pull request's description, or the release notes of a release pull request.
             read_at (datetime.datetime | Unset): When the forge was last read for this content. On a `stale` answer
                 this is the earlier read being shown, not now.
@@ -49,6 +51,7 @@ class ReleaseDetails:
     url: str
     published_at: str
     prerelease: bool
+    author: None | Person
     notes: DetailsBody
     read_at: datetime.datetime | Unset = UNSET
     stale: DetailsStale | Unset = UNSET
@@ -61,6 +64,7 @@ class ReleaseDetails:
     def to_dict(self) -> dict[str, Any]:
         from ..models.details_body import DetailsBody # noqa: PLC0415
         from ..models.details_stale import DetailsStale # noqa: PLC0415
+        from ..models.person import Person # noqa: PLC0415
         tag = self.tag
 
         name = self.name
@@ -70,6 +74,12 @@ class ReleaseDetails:
         published_at = self.published_at
 
         prerelease = self.prerelease
+
+        author: dict[str, Any] | None
+        if isinstance(self.author, Person):
+            author = self.author.to_dict()
+        else:
+            author = self.author
 
         notes = self.notes.to_dict()
 
@@ -90,6 +100,7 @@ class ReleaseDetails:
             "url": url,
             "publishedAt": published_at,
             "prerelease": prerelease,
+            "author": author,
             "notes": notes,
         })
         if read_at is not UNSET:
@@ -105,6 +116,7 @@ class ReleaseDetails:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.details_body import DetailsBody # noqa: PLC0415
         from ..models.details_stale import DetailsStale # noqa: PLC0415
+        from ..models.person import Person # noqa: PLC0415
         d = dict(src_dict)
         tag = d.pop("tag")
 
@@ -115,6 +127,24 @@ class ReleaseDetails:
         published_at = d.pop("publishedAt")
 
         prerelease = d.pop("prerelease")
+
+        def _parse_author(data: object) -> None | Person:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                author_type_1 = Person.from_dict(data)
+
+
+
+                return author_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Person, data)
+
+        author = _parse_author(d.pop("author"))
+
 
         notes = DetailsBody.from_dict(d.pop("notes"))
 
@@ -147,6 +177,7 @@ class ReleaseDetails:
             url=url,
             published_at=published_at,
             prerelease=prerelease,
+            author=author,
             notes=notes,
             read_at=read_at,
             stale=stale,
