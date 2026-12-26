@@ -230,6 +230,7 @@ from .repo_status import RepoStatus
 from .repo_status_visibility import RepoStatusVisibility
 from .review_state import ReviewState
 from .review_state_decision import ReviewStateDecision
+from .scheduled_failure import ScheduledFailure
 from .server_event import ServerEvent
 from .server_event_attrs import ServerEventAttrs
 from .server_event_facets import ServerEventFacets
@@ -497,6 +498,7 @@ __all__ = (
     "RepoStatusVisibility",
     "ReviewState",
     "ReviewStateDecision",
+    "ScheduledFailure",
     "ServerEvent",
     "ServerEventAttrs",
     "ServerEventFacets",
