@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 import datetime
 
@@ -25,16 +26,26 @@ class ScheduledFailure:
     """ A scheduled workflow whose newest finished run failed.
 
         Attributes:
+            hide_id (str): Names this workflow's streak of failures to POST
+                /api/v1/needs-you/hide and /unhide, as kind `scheduledFailure`. It
+                holds over later failed runs, and over cancelled and skipped ones. A
+                failure after a run that passed has another one. Send it back as it
+                is, and don't read anything into it.
             workflow (str): The workflow's file name, such as "nightly.yml".
             url (str): The failed run's page on the forge.
             commit (str): The commit the run was on.
             finished_at (datetime.datetime | None): When the run finished, or null when the forge didn't say.
+            hidden (bool | Unset): True while this item is hidden. Absent otherwise.
+            hidden_until (datetime.datetime | Unset): When the hide ends by itself. Absent when it has no end.
      """
 
+    hide_id: str
     workflow: str
     url: str
     commit: str
     finished_at: datetime.datetime | None
+    hidden: bool | Unset = UNSET
+    hidden_until: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -42,6 +53,8 @@ class ScheduledFailure:
 
 
     def to_dict(self) -> dict[str, Any]:
+        hide_id = self.hide_id
+
         workflow = self.workflow
 
         url = self.url
@@ -54,15 +67,26 @@ class ScheduledFailure:
         else:
             finished_at = self.finished_at
 
+        hidden = self.hidden
+
+        hidden_until: str | Unset = UNSET
+        if not isinstance(self.hidden_until, Unset):
+            hidden_until = self.hidden_until.isoformat()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
+            "hideId": hide_id,
             "workflow": workflow,
             "url": url,
             "commit": commit,
             "finishedAt": finished_at,
         })
+        if hidden is not UNSET:
+            field_dict["hidden"] = hidden
+        if hidden_until is not UNSET:
+            field_dict["hiddenUntil"] = hidden_until
 
         return field_dict
 
@@ -71,6 +95,8 @@ class ScheduledFailure:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        hide_id = d.pop("hideId")
+
         workflow = d.pop("workflow")
 
         url = d.pop("url")
@@ -95,11 +121,26 @@ class ScheduledFailure:
         finished_at = _parse_finished_at(d.pop("finishedAt"))
 
 
+        hidden = d.pop("hidden", UNSET)
+
+        _hidden_until = d.pop("hiddenUntil", UNSET)
+        hidden_until: datetime.datetime | Unset
+        if isinstance(_hidden_until,  Unset):
+            hidden_until = UNSET
+        else:
+            hidden_until = datetime.datetime.fromisoformat(_hidden_until)
+
+
+
+
         scheduled_failure = cls(
+            hide_id=hide_id,
             workflow=workflow,
             url=url,
             commit=commit,
             finished_at=finished_at,
+            hidden=hidden,
+            hidden_until=hidden_until,
         )
 
 
