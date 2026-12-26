@@ -238,7 +238,6 @@ from .server_event_page import ServerEventPage
 from .server_event_severity import ServerEventSeverity
 from .session_user import SessionUser
 from .session_user_kind import SessionUserKind
-from .settings_request import SettingsRequest
 from .settings_response import SettingsResponse
 from .settings_response_theme import SettingsResponseTheme
 from .settings_summary import SettingsSummary
@@ -506,7 +505,6 @@ __all__ = (
     "ServerEventSeverity",
     "SessionUser",
     "SessionUserKind",
-    "SettingsRequest",
     "SettingsResponse",
     "SettingsResponseTheme",
     "SettingsSummary",

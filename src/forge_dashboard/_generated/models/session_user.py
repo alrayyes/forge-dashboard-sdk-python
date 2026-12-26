@@ -29,7 +29,7 @@ class SessionUser:
             kind (SessionUserKind): How the session began. A `forge` session started with a connected
                 forge account and can't disconnect a forge or add a passkey while one
                 is registered, or remove the last passkey. A request with a personal API token and no cookie
-                reports `passkey`, since a token can do both.
+                reports `passkey`.
             signed_in_with (str | Unset): The name of the forge a `forge` session started with, to show as it
                 is. Absent for a passkey session.
      """
