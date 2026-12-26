@@ -10,10 +10,13 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.forge import Forge
+from ...models.list_milestones_due import ListMilestonesDue
+from ...models.list_milestones_sort import ListMilestonesSort
 from ...models.list_milestones_state import ListMilestonesState
 from ...models.milestone_list import MilestoneList
 from ...types import UNSET, Unset
 from typing import cast
+import datetime
 
 
 
@@ -22,6 +25,12 @@ def _get_kwargs(
     forge: Forge | Unset = UNSET,
     repository: str | Unset = UNSET,
     state: ListMilestonesState | Unset = UNSET,
+    due: ListMilestonesDue | Unset = UNSET,
+    today: datetime.date | Unset = UNSET,
+    q: str | Unset = UNSET,
+    sort: ListMilestonesSort | Unset = UNSET,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -43,6 +52,29 @@ def _get_kwargs(
         json_state = state.value
 
     params["state"] = json_state
+
+    json_due: str | Unset = UNSET
+    if not isinstance(due, Unset):
+        json_due = due.value
+
+    params["due"] = json_due
+
+    json_today: str | Unset = UNSET
+    if not isinstance(today, Unset):
+        json_today = today.isoformat()
+    params["today"] = json_today
+
+    params["q"] = q
+
+    json_sort: str | Unset = UNSET
+    if not isinstance(sort, Unset):
+        json_sort = sort.value
+
+    params["sort"] = json_sort
+
+    params["page"] = page
+
+    params["perPage"] = per_page
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -109,12 +141,18 @@ def sync_detailed(
     forge: Forge | Unset = UNSET,
     repository: str | Unset = UNSET,
     state: ListMilestonesState | Unset = UNSET,
+    due: ListMilestonesDue | Unset = UNSET,
+    today: datetime.date | Unset = UNSET,
+    q: str | Unset = UNSET,
+    sort: ListMilestonesSort | Unset = UNSET,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
 
 ) -> Response[Error | MilestoneList]:
     """ List the milestones of every repository, open and closed
 
-     Every milestone of the connected repositories, open and closed, with the
-    facts to show it: title, description, state, due date, how many issues
+     The milestones of the connected repositories, open and closed, with the
+    facts to show them: title, description, state, due date, how many issues
     are open and closed, and when it last changed. A repository ignored for
     pull requests, or no longer tracked, is left out. A milestone with no
     open issues is listed with its closed count. The server states facts
@@ -137,10 +175,28 @@ def sync_detailed(
     `openCount` and `closedCount` count issues only, pull requests not
     included, as the milestone's issues list does.
 
+    Without `page` or `perPage` the reply holds every matching milestone.
+    With either, it holds one page, along with `total`, `all`, `page`,
+    `perPage` and `counts`, and needs `today`. Each figure in `counts` is
+    over the milestones the other filters leave, so it says how many
+    choosing that option would list. `repository` and `q` apply to every
+    figure.
+
+    A milestone is overdue when it is open and due before `today`, and in
+    the next 14 days when it is open and due from `today` to 14 days after
+    it. The server takes `today` from the caller, so it follows the
+    reader's time zone.
+
     Args:
         forge (Forge | Unset):
         repository (str | Unset):
         state (ListMilestonesState | Unset):
+        due (ListMilestonesDue | Unset):
+        today (datetime.date | Unset):
+        q (str | Unset):
+        sort (ListMilestonesSort | Unset):
+        page (int | Unset):
+        per_page (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -155,6 +211,12 @@ def sync_detailed(
         forge=forge,
 repository=repository,
 state=state,
+due=due,
+today=today,
+q=q,
+sort=sort,
+page=page,
+per_page=per_page,
 
     )
 
@@ -170,12 +232,18 @@ def sync(
     forge: Forge | Unset = UNSET,
     repository: str | Unset = UNSET,
     state: ListMilestonesState | Unset = UNSET,
+    due: ListMilestonesDue | Unset = UNSET,
+    today: datetime.date | Unset = UNSET,
+    q: str | Unset = UNSET,
+    sort: ListMilestonesSort | Unset = UNSET,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
 
 ) -> Error | MilestoneList | None:
     """ List the milestones of every repository, open and closed
 
-     Every milestone of the connected repositories, open and closed, with the
-    facts to show it: title, description, state, due date, how many issues
+     The milestones of the connected repositories, open and closed, with the
+    facts to show them: title, description, state, due date, how many issues
     are open and closed, and when it last changed. A repository ignored for
     pull requests, or no longer tracked, is left out. A milestone with no
     open issues is listed with its closed count. The server states facts
@@ -198,10 +266,28 @@ def sync(
     `openCount` and `closedCount` count issues only, pull requests not
     included, as the milestone's issues list does.
 
+    Without `page` or `perPage` the reply holds every matching milestone.
+    With either, it holds one page, along with `total`, `all`, `page`,
+    `perPage` and `counts`, and needs `today`. Each figure in `counts` is
+    over the milestones the other filters leave, so it says how many
+    choosing that option would list. `repository` and `q` apply to every
+    figure.
+
+    A milestone is overdue when it is open and due before `today`, and in
+    the next 14 days when it is open and due from `today` to 14 days after
+    it. The server takes `today` from the caller, so it follows the
+    reader's time zone.
+
     Args:
         forge (Forge | Unset):
         repository (str | Unset):
         state (ListMilestonesState | Unset):
+        due (ListMilestonesDue | Unset):
+        today (datetime.date | Unset):
+        q (str | Unset):
+        sort (ListMilestonesSort | Unset):
+        page (int | Unset):
+        per_page (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -217,6 +303,12 @@ def sync(
 forge=forge,
 repository=repository,
 state=state,
+due=due,
+today=today,
+q=q,
+sort=sort,
+page=page,
+per_page=per_page,
 
     ).parsed
 
@@ -226,12 +318,18 @@ async def asyncio_detailed(
     forge: Forge | Unset = UNSET,
     repository: str | Unset = UNSET,
     state: ListMilestonesState | Unset = UNSET,
+    due: ListMilestonesDue | Unset = UNSET,
+    today: datetime.date | Unset = UNSET,
+    q: str | Unset = UNSET,
+    sort: ListMilestonesSort | Unset = UNSET,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
 
 ) -> Response[Error | MilestoneList]:
     """ List the milestones of every repository, open and closed
 
-     Every milestone of the connected repositories, open and closed, with the
-    facts to show it: title, description, state, due date, how many issues
+     The milestones of the connected repositories, open and closed, with the
+    facts to show them: title, description, state, due date, how many issues
     are open and closed, and when it last changed. A repository ignored for
     pull requests, or no longer tracked, is left out. A milestone with no
     open issues is listed with its closed count. The server states facts
@@ -254,10 +352,28 @@ async def asyncio_detailed(
     `openCount` and `closedCount` count issues only, pull requests not
     included, as the milestone's issues list does.
 
+    Without `page` or `perPage` the reply holds every matching milestone.
+    With either, it holds one page, along with `total`, `all`, `page`,
+    `perPage` and `counts`, and needs `today`. Each figure in `counts` is
+    over the milestones the other filters leave, so it says how many
+    choosing that option would list. `repository` and `q` apply to every
+    figure.
+
+    A milestone is overdue when it is open and due before `today`, and in
+    the next 14 days when it is open and due from `today` to 14 days after
+    it. The server takes `today` from the caller, so it follows the
+    reader's time zone.
+
     Args:
         forge (Forge | Unset):
         repository (str | Unset):
         state (ListMilestonesState | Unset):
+        due (ListMilestonesDue | Unset):
+        today (datetime.date | Unset):
+        q (str | Unset):
+        sort (ListMilestonesSort | Unset):
+        page (int | Unset):
+        per_page (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -272,6 +388,12 @@ async def asyncio_detailed(
         forge=forge,
 repository=repository,
 state=state,
+due=due,
+today=today,
+q=q,
+sort=sort,
+page=page,
+per_page=per_page,
 
     )
 
@@ -287,12 +409,18 @@ async def asyncio(
     forge: Forge | Unset = UNSET,
     repository: str | Unset = UNSET,
     state: ListMilestonesState | Unset = UNSET,
+    due: ListMilestonesDue | Unset = UNSET,
+    today: datetime.date | Unset = UNSET,
+    q: str | Unset = UNSET,
+    sort: ListMilestonesSort | Unset = UNSET,
+    page: int | Unset = UNSET,
+    per_page: int | Unset = UNSET,
 
 ) -> Error | MilestoneList | None:
     """ List the milestones of every repository, open and closed
 
-     Every milestone of the connected repositories, open and closed, with the
-    facts to show it: title, description, state, due date, how many issues
+     The milestones of the connected repositories, open and closed, with the
+    facts to show them: title, description, state, due date, how many issues
     are open and closed, and when it last changed. A repository ignored for
     pull requests, or no longer tracked, is left out. A milestone with no
     open issues is listed with its closed count. The server states facts
@@ -315,10 +443,28 @@ async def asyncio(
     `openCount` and `closedCount` count issues only, pull requests not
     included, as the milestone's issues list does.
 
+    Without `page` or `perPage` the reply holds every matching milestone.
+    With either, it holds one page, along with `total`, `all`, `page`,
+    `perPage` and `counts`, and needs `today`. Each figure in `counts` is
+    over the milestones the other filters leave, so it says how many
+    choosing that option would list. `repository` and `q` apply to every
+    figure.
+
+    A milestone is overdue when it is open and due before `today`, and in
+    the next 14 days when it is open and due from `today` to 14 days after
+    it. The server takes `today` from the caller, so it follows the
+    reader's time zone.
+
     Args:
         forge (Forge | Unset):
         repository (str | Unset):
         state (ListMilestonesState | Unset):
+        due (ListMilestonesDue | Unset):
+        today (datetime.date | Unset):
+        q (str | Unset):
+        sort (ListMilestonesSort | Unset):
+        page (int | Unset):
+        per_page (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -334,5 +480,11 @@ async def asyncio(
 forge=forge,
 repository=repository,
 state=state,
+due=due,
+today=today,
+q=q,
+sort=sort,
+page=page,
+per_page=per_page,
 
     )).parsed
