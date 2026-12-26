@@ -24,6 +24,7 @@ if TYPE_CHECKING:
   from ..models.main_branch_run import MainBranchRun
   from ..models.main_branch_unreleased import MainBranchUnreleased
   from ..models.published_package import PublishedPackage
+  from ..models.scheduled_failure import ScheduledFailure
 
 
 
@@ -202,6 +203,15 @@ class MainBranch:
                 `jobsTruncated` when the commit has more checks than that.
                 Absent for a repository with no check.
             unreleased (MainBranchUnreleased | Unset): The commits on a default branch that aren't in its latest release.
+            scheduled_failures (list[ScheduledFailure] | Unset): Each scheduled workflow of the repository whose newest
+                finished
+                scheduled run failed, ordered by workflow. A later successful
+                scheduled run of the same workflow removes its entry; a cancelled
+                or skipped one changes nothing. The server learns them from
+                workflow run webhooks and, on Forgejo, also from the runs list it
+                already reads for the row, so they cost no forge request of their
+                own. A GitHub repository with no webhook reports none. Absent when
+                there are none.
             deployments (list[MainBranchDeployment] | Unset): Where the repository is deployed, one entry per environment,
                 failed
                 ones first. Absent when there are none, when the read was refused
@@ -258,6 +268,7 @@ class MainBranch:
     queued_only: bool | Unset = UNSET
     runs: list[MainBranchRun] | Unset = UNSET
     unreleased: MainBranchUnreleased | Unset = UNSET
+    scheduled_failures: list[ScheduledFailure] | Unset = UNSET
     deployments: list[MainBranchDeployment] | Unset = UNSET
     registry_releases: list[PublishedPackage] | Unset = UNSET
     advisories: Advisories | Unset = UNSET
@@ -280,6 +291,7 @@ class MainBranch:
         from ..models.main_branch_run import MainBranchRun # noqa: PLC0415
         from ..models.main_branch_unreleased import MainBranchUnreleased # noqa: PLC0415
         from ..models.published_package import PublishedPackage # noqa: PLC0415
+        from ..models.scheduled_failure import ScheduledFailure # noqa: PLC0415
         forge = self.forge.value
 
         full_name = self.full_name
@@ -340,6 +352,15 @@ class MainBranch:
         if not isinstance(self.unreleased, Unset):
             unreleased = self.unreleased.to_dict()
 
+        scheduled_failures: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.scheduled_failures, Unset):
+            scheduled_failures = []
+            for scheduled_failures_item_data in self.scheduled_failures:
+                scheduled_failures_item = scheduled_failures_item_data.to_dict()
+                scheduled_failures.append(scheduled_failures_item)
+
+
+
         deployments: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.deployments, Unset):
             deployments = []
@@ -397,6 +418,8 @@ class MainBranch:
             field_dict["runs"] = runs
         if unreleased is not UNSET:
             field_dict["unreleased"] = unreleased
+        if scheduled_failures is not UNSET:
+            field_dict["scheduledFailures"] = scheduled_failures
         if deployments is not UNSET:
             field_dict["deployments"] = deployments
         if registry_releases is not UNSET:
@@ -426,6 +449,7 @@ class MainBranch:
         from ..models.main_branch_run import MainBranchRun # noqa: PLC0415
         from ..models.main_branch_unreleased import MainBranchUnreleased # noqa: PLC0415
         from ..models.published_package import PublishedPackage # noqa: PLC0415
+        from ..models.scheduled_failure import ScheduledFailure # noqa: PLC0415
         d = dict(src_dict)
         forge = Forge(d.pop("forge"))
 
@@ -557,6 +581,18 @@ class MainBranch:
 
 
 
+        _scheduled_failures = d.pop("scheduledFailures", UNSET)
+        scheduled_failures: list[ScheduledFailure] | Unset = UNSET
+        if _scheduled_failures is not UNSET:
+            scheduled_failures = []
+            for scheduled_failures_item_data in _scheduled_failures:
+                scheduled_failures_item = ScheduledFailure.from_dict(scheduled_failures_item_data)
+
+
+
+                scheduled_failures.append(scheduled_failures_item)
+
+
         _deployments = d.pop("deployments", UNSET)
         deployments: list[MainBranchDeployment] | Unset = UNSET
         if _deployments is not UNSET:
@@ -624,6 +660,7 @@ class MainBranch:
             queued_only=queued_only,
             runs=runs,
             unreleased=unreleased,
+            scheduled_failures=scheduled_failures,
             deployments=deployments,
             registry_releases=registry_releases,
             advisories=advisories,
