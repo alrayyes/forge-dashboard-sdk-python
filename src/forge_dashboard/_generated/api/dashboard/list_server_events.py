@@ -261,7 +261,7 @@ def sync_detailed(
 
     A `forge_call` event with `list_checks` as its `subject` and `slow` as
     its `code` is a read of a pull request's or a default branch's job list
-    that took the forge more than two seconds, at `warn` (`info` for one
+    that took the forge ten seconds or more, at `warn` (`info` for one
     that succeeded just after a start). `durationMs` is
     how long the read took. `attrs` names the `forge`, the `repo`, the
     `kind` (`pull_request` or `main_branch`), the `number` for a pull
@@ -510,7 +510,7 @@ def sync(
 
     A `forge_call` event with `list_checks` as its `subject` and `slow` as
     its `code` is a read of a pull request's or a default branch's job list
-    that took the forge more than two seconds, at `warn` (`info` for one
+    that took the forge ten seconds or more, at `warn` (`info` for one
     that succeeded just after a start). `durationMs` is
     how long the read took. `attrs` names the `forge`, the `repo`, the
     `kind` (`pull_request` or `main_branch`), the `number` for a pull
@@ -754,7 +754,7 @@ async def asyncio_detailed(
 
     A `forge_call` event with `list_checks` as its `subject` and `slow` as
     its `code` is a read of a pull request's or a default branch's job list
-    that took the forge more than two seconds, at `warn` (`info` for one
+    that took the forge ten seconds or more, at `warn` (`info` for one
     that succeeded just after a start). `durationMs` is
     how long the read took. `attrs` names the `forge`, the `repo`, the
     `kind` (`pull_request` or `main_branch`), the `number` for a pull
@@ -1003,7 +1003,7 @@ async def asyncio(
 
     A `forge_call` event with `list_checks` as its `subject` and `slow` as
     its `code` is a read of a pull request's or a default branch's job list
-    that took the forge more than two seconds, at `warn` (`info` for one
+    that took the forge ten seconds or more, at `warn` (`info` for one
     that succeeded just after a start). `durationMs` is
     how long the read took. `attrs` names the `forge`, the `repo`, the
     `kind` (`pull_request` or `main_branch`), the `number` for a pull

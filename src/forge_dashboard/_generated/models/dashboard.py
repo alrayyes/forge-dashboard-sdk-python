@@ -87,7 +87,7 @@ class Dashboard:
                 zeros when there is nothing. A client hides a page's whole nav item at
                 zero total, and a state's number at zero. Every page except Issues also
                 carries `running`, `passed` and `cancelled`. The Branches badge isn't here: a
-                client counts the rows of `mainBranchPage`.
+                client counts the rows of `mainBranches`.
             counts_by_kind (CountsByKind): The board's numbers by the data they count, so a client decides where
                 each is shown. Pull requests are grouped by their `kind`, and leave out
                 ignored repos, drafts and hidden pull requests whatever `includeDrafts`
@@ -98,9 +98,6 @@ class Dashboard:
                 link. It is a count only; the alerts are served to a signed-in session
                 alone, and MCP's `get_dashboard` sends zero. `milestones` is how many
                 milestones are open.
-            main_branch_page (MainBranches): Every default branch the page lists, in no particular order. There is
-                no tally: a client counts the rows it holds, so the filter pills and
-                the navigation badge always agree with the list.
             main_branches (MainBranches): Every default branch the page lists, in no particular order. There is
                 no tally: a client counts the rows it holds, so the filter pills and
                 the navigation badge always agree with the list.
@@ -172,7 +169,6 @@ class Dashboard:
     first_refresh_done: bool
     nav_counts: NavCounts
     counts_by_kind: CountsByKind
-    main_branch_page: MainBranches
     main_branches: MainBranches
     generated_at: datetime.datetime
     recently_started: bool
@@ -236,8 +232,6 @@ class Dashboard:
         nav_counts = self.nav_counts.to_dict()
 
         counts_by_kind = self.counts_by_kind.to_dict()
-
-        main_branch_page = self.main_branch_page.to_dict()
 
         main_branches = self.main_branches.to_dict()
 
@@ -307,7 +301,6 @@ class Dashboard:
             "firstRefreshDone": first_refresh_done,
             "navCounts": nav_counts,
             "countsByKind": counts_by_kind,
-            "mainBranchPage": main_branch_page,
             "mainBranches": main_branches,
             "generatedAt": generated_at,
             "recentlyStarted": recently_started,
@@ -386,11 +379,6 @@ class Dashboard:
 
 
         counts_by_kind = CountsByKind.from_dict(d.pop("countsByKind"))
-
-
-
-
-        main_branch_page = MainBranches.from_dict(d.pop("mainBranchPage"))
 
 
 
@@ -496,7 +484,6 @@ class Dashboard:
             first_refresh_done=first_refresh_done,
             nav_counts=nav_counts,
             counts_by_kind=counts_by_kind,
-            main_branch_page=main_branch_page,
             main_branches=main_branches,
             generated_at=generated_at,
             recently_started=recently_started,
