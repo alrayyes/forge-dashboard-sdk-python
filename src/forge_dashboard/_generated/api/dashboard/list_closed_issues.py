@@ -10,14 +10,21 @@ from ... import errors
 
 from ...models.closed_issues import ClosedIssues
 from ...models.error import Error
+from ...types import UNSET, Unset
 from typing import cast
 
 
 
 def _get_kwargs(
-    
+    *,
+    if_none_match: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
-    
+    headers: dict[str, Any] = {}
+    if not isinstance(if_none_match, Unset):
+        headers["If-None-Match"] = if_none_match
+
+
 
     
 
@@ -29,17 +36,22 @@ def _get_kwargs(
     }
 
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ClosedIssues | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | ClosedIssues | Error | None:
     if response.status_code == 200:
         response_200 = ClosedIssues.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 304:
+        response_304 = cast(Any, None)
+        return response_304
 
     if response.status_code == 401:
         response_401 = Error.from_dict(response.json())
@@ -54,7 +66,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ClosedIssues | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | ClosedIssues | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -66,8 +78,9 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    if_none_match: str | Unset = UNSET,
 
-) -> Response[ClosedIssues | Error]:
+) -> Response[Any | ClosedIssues | Error]:
     """ List the issues closed in the last 90 days
 
      Every issue the dashboard has read that closed within `windowDays`
@@ -97,17 +110,24 @@ def sync_detailed(
     `filling` is true while a forge's first read of the window is still
     running, so a list that looks short is not mistaken for a quiet period.
 
+    The list can be long, so the reply carries an `ETag`. Send it back as
+    `If-None-Match` and an unchanged list answers 304 with no body.
+
+    Args:
+        if_none_match (str | Unset):
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ClosedIssues | Error]
+        Response[Any | ClosedIssues | Error]
      """
 
 
     kwargs = _get_kwargs(
-        
+        if_none_match=if_none_match,
+
     )
 
     response = client.get_httpx_client().request(
@@ -119,8 +139,9 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    if_none_match: str | Unset = UNSET,
 
-) -> ClosedIssues | Error | None:
+) -> Any | ClosedIssues | Error | None:
     """ List the issues closed in the last 90 days
 
      Every issue the dashboard has read that closed within `windowDays`
@@ -150,25 +171,33 @@ def sync(
     `filling` is true while a forge's first read of the window is still
     running, so a list that looks short is not mistaken for a quiet period.
 
+    The list can be long, so the reply carries an `ETag`. Send it back as
+    `If-None-Match` and an unchanged list answers 304 with no body.
+
+    Args:
+        if_none_match (str | Unset):
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ClosedIssues | Error
+        Any | ClosedIssues | Error
      """
 
 
     return sync_detailed(
         client=client,
+if_none_match=if_none_match,
 
     ).parsed
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    if_none_match: str | Unset = UNSET,
 
-) -> Response[ClosedIssues | Error]:
+) -> Response[Any | ClosedIssues | Error]:
     """ List the issues closed in the last 90 days
 
      Every issue the dashboard has read that closed within `windowDays`
@@ -198,17 +227,24 @@ async def asyncio_detailed(
     `filling` is true while a forge's first read of the window is still
     running, so a list that looks short is not mistaken for a quiet period.
 
+    The list can be long, so the reply carries an `ETag`. Send it back as
+    `If-None-Match` and an unchanged list answers 304 with no body.
+
+    Args:
+        if_none_match (str | Unset):
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ClosedIssues | Error]
+        Response[Any | ClosedIssues | Error]
      """
 
 
     kwargs = _get_kwargs(
-        
+        if_none_match=if_none_match,
+
     )
 
     response = await client.get_async_httpx_client().request(
@@ -220,8 +256,9 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    if_none_match: str | Unset = UNSET,
 
-) -> ClosedIssues | Error | None:
+) -> Any | ClosedIssues | Error | None:
     """ List the issues closed in the last 90 days
 
      Every issue the dashboard has read that closed within `windowDays`
@@ -251,16 +288,23 @@ async def asyncio(
     `filling` is true while a forge's first read of the window is still
     running, so a list that looks short is not mistaken for a quiet period.
 
+    The list can be long, so the reply carries an `ETag`. Send it back as
+    `If-None-Match` and an unchanged list answers 304 with no body.
+
+    Args:
+        if_none_match (str | Unset):
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ClosedIssues | Error
+        Any | ClosedIssues | Error
      """
 
 
     return (await asyncio_detailed(
         client=client,
+if_none_match=if_none_match,
 
     )).parsed
