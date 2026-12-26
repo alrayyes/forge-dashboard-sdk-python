@@ -435,7 +435,8 @@ class PullRequest:
                 dashboard's `queuedActions`.
             rechecking (bool | Unset): True while `checks`, `ci` and `mergeStatus` were read before a
                 delivery the server trusts said they moved, and the pull request
-                is being read again. A check delivery sets it, and so does a push
+                is being read again. A check delivery sets it (on Forgejo, which
+                sends none per check, an Actions run delivery), and so does a push
                 to the pull request's head or base branch or a review that states
                 a verdict, and a branch protection rule on its base branch, once
                 the forge's comparisons of that kind are proven.
