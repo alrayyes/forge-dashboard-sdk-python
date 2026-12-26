@@ -111,6 +111,12 @@ class IssueDetails:
             pull_request (IssuePullRequest | Unset): Present only when `kind` is `pullRequest`: what the header of a pull
                 request needs when the board has no row for it, because it is closed,
                 merged or in a repository the board doesn't track. The dialog words it.
+            time_spent_seconds (int | Unset): The time logged on a Forgejo issue, added up, in seconds. Forgejo
+                gives a token that can't write issues only its own entries, so the
+                total is then its own time. Left out for a GitHub issue, which has no
+                time tracking, for a pull request, on a repository with time tracking
+                off, where no time is logged, where the entries go past 10 pages or
+                couldn't be read, and on a `partial` answer.
             sub_issue_progress (SubIssueProgress | Unset): How many of an issue's sub-issues are closed. Left out for an
                 issue
                 with none, and for a forge without sub-issues (Forgejo). It comes with
@@ -140,6 +146,7 @@ class IssueDetails:
     current: bool | Unset = UNSET
     partial: bool | Unset = UNSET
     pull_request: IssuePullRequest | Unset = UNSET
+    time_spent_seconds: int | Unset = UNSET
     sub_issue_progress: SubIssueProgress | Unset = UNSET
     sub_issues: list[IssueLink] | Unset = UNSET
     blockers: list[IssueLink] | Unset = UNSET
@@ -207,6 +214,8 @@ class IssueDetails:
         if not isinstance(self.pull_request, Unset):
             pull_request = self.pull_request.to_dict()
 
+        time_spent_seconds = self.time_spent_seconds
+
         sub_issue_progress: dict[str, Any] | Unset = UNSET
         if not isinstance(self.sub_issue_progress, Unset):
             sub_issue_progress = self.sub_issue_progress.to_dict()
@@ -253,6 +262,8 @@ class IssueDetails:
             field_dict["partial"] = partial
         if pull_request is not UNSET:
             field_dict["pullRequest"] = pull_request
+        if time_spent_seconds is not UNSET:
+            field_dict["timeSpentSeconds"] = time_spent_seconds
         if sub_issue_progress is not UNSET:
             field_dict["subIssueProgress"] = sub_issue_progress
         if sub_issues is not UNSET:
@@ -360,6 +371,8 @@ class IssueDetails:
 
 
 
+        time_spent_seconds = d.pop("timeSpentSeconds", UNSET)
+
         _sub_issue_progress = d.pop("subIssueProgress", UNSET)
         sub_issue_progress: SubIssueProgress | Unset
         if isinstance(_sub_issue_progress,  Unset):
@@ -409,6 +422,7 @@ class IssueDetails:
             current=current,
             partial=partial,
             pull_request=pull_request,
+            time_spent_seconds=time_spent_seconds,
             sub_issue_progress=sub_issue_progress,
             sub_issues=sub_issues,
             blockers=blockers,
