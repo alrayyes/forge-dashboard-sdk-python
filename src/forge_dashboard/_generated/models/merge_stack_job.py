@@ -34,8 +34,10 @@ class MergeStackJob:
             full_name (str):
             base (str): The branch the bottom member targets, and the one each child is pointed at once its parent merges.
             members (list[int]): The pull request numbers, bottom first. Fixed when the job starts.
-            merged (int): How many members have merged.
-            status (MergeStackJobStatus): `queued` and `running` are live. `done` merged every member.
+            merged (int): How many members have merged. Below the length of `members` on a
+                `done` job whose last member is only in the merge queue.
+            status (MergeStackJobStatus): `queued` and `running` are live. `done` merged every member, or
+                put the last one in its merge queue, which `message` says.
                 `refused` changed nothing because the stack isn't one the job
                 merges. `failed` stopped at a member for a reason a person has
                 to act on; `code` and `message` say which.
@@ -44,7 +46,8 @@ class MergeStackJob:
             phase (MergeStackJobPhase | Unset): What a running job is doing at its current member.
             code (str | Unset): Why the job stopped or waits, from the `ActionError.code` set. A
                 client treats a code it doesn't know like `unknown`.
-            message (str | Unset): Plain words naming the member and the reason.
+            message (str | Unset): Plain words naming the member and the reason. A `done` job has one
+                only when its last member is in the merge queue.
             retry_at (datetime.datetime | Unset): When a job backing off (rate limit, forge down) next asks the forge.
             finished_at (datetime.datetime | Unset): Set once the status is final.
      """

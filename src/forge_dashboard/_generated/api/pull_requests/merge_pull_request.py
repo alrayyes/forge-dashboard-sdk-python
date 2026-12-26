@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.action_error import ActionError
 from ...models.error import Error
+from ...models.pull_request_merge_queued import PullRequestMergeQueued
 from ...models.pull_request_merge_request import PullRequestMergeRequest
 from ...models.pull_request_merge_result import PullRequestMergeResult
 from typing import cast
@@ -42,13 +43,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ActionError | Any | Error | PullRequestMergeResult | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ActionError | Any | Error | PullRequestMergeQueued | PullRequestMergeResult | None:
     if response.status_code == 200:
         response_200 = PullRequestMergeResult.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 202:
+        response_202 = PullRequestMergeQueued.from_dict(response.json())
+
+
+
+        return response_202
 
     if response.status_code == 204:
         response_204 = cast(Any, None)
@@ -116,7 +124,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ActionError | Any | Error | PullRequestMergeResult]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ActionError | Any | Error | PullRequestMergeQueued | PullRequestMergeResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -130,7 +138,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: PullRequestMergeRequest,
 
-) -> Response[ActionError | Any | Error | PullRequestMergeResult]:
+) -> Response[ActionError | Any | Error | PullRequestMergeQueued | PullRequestMergeResult]:
     """ Merge one pull request, on the signed-in user's behalf
 
      Merges the named pull request using its repo's own configured
@@ -160,6 +168,13 @@ def sync_detailed(
     gets 409 `already_up_to_date` from this server, which never asks the
     forge.
 
+    A base branch that requires a merge queue, which only GitHub has,
+    can't be merged directly. The pull request is added to the queue and
+    the answer is 202: nothing has merged yet, so it stays open and its
+    branch is kept, whatever `deleteBranch` says. The queue picks the
+    merge method. When GitHub won't add it, the answer is 409 with
+    GitHub's own reason as `message`.
+
     `deleteBranch: true` also asks for the pull request's source branch
     to be deleted once the merge has landed. The merge never depends on
     it: a branch that can't or shouldn't be deleted leaves the merge
@@ -175,7 +190,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ActionError | Any | Error | PullRequestMergeResult]
+        Response[ActionError | Any | Error | PullRequestMergeQueued | PullRequestMergeResult]
      """
 
 
@@ -195,7 +210,7 @@ def sync(
     client: AuthenticatedClient,
     body: PullRequestMergeRequest,
 
-) -> ActionError | Any | Error | PullRequestMergeResult | None:
+) -> ActionError | Any | Error | PullRequestMergeQueued | PullRequestMergeResult | None:
     """ Merge one pull request, on the signed-in user's behalf
 
      Merges the named pull request using its repo's own configured
@@ -225,6 +240,13 @@ def sync(
     gets 409 `already_up_to_date` from this server, which never asks the
     forge.
 
+    A base branch that requires a merge queue, which only GitHub has,
+    can't be merged directly. The pull request is added to the queue and
+    the answer is 202: nothing has merged yet, so it stays open and its
+    branch is kept, whatever `deleteBranch` says. The queue picks the
+    merge method. When GitHub won't add it, the answer is 409 with
+    GitHub's own reason as `message`.
+
     `deleteBranch: true` also asks for the pull request's source branch
     to be deleted once the merge has landed. The merge never depends on
     it: a branch that can't or shouldn't be deleted leaves the merge
@@ -240,7 +262,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ActionError | Any | Error | PullRequestMergeResult
+        ActionError | Any | Error | PullRequestMergeQueued | PullRequestMergeResult
      """
 
 
@@ -255,7 +277,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: PullRequestMergeRequest,
 
-) -> Response[ActionError | Any | Error | PullRequestMergeResult]:
+) -> Response[ActionError | Any | Error | PullRequestMergeQueued | PullRequestMergeResult]:
     """ Merge one pull request, on the signed-in user's behalf
 
      Merges the named pull request using its repo's own configured
@@ -285,6 +307,13 @@ async def asyncio_detailed(
     gets 409 `already_up_to_date` from this server, which never asks the
     forge.
 
+    A base branch that requires a merge queue, which only GitHub has,
+    can't be merged directly. The pull request is added to the queue and
+    the answer is 202: nothing has merged yet, so it stays open and its
+    branch is kept, whatever `deleteBranch` says. The queue picks the
+    merge method. When GitHub won't add it, the answer is 409 with
+    GitHub's own reason as `message`.
+
     `deleteBranch: true` also asks for the pull request's source branch
     to be deleted once the merge has landed. The merge never depends on
     it: a branch that can't or shouldn't be deleted leaves the merge
@@ -300,7 +329,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ActionError | Any | Error | PullRequestMergeResult]
+        Response[ActionError | Any | Error | PullRequestMergeQueued | PullRequestMergeResult]
      """
 
 
@@ -320,7 +349,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: PullRequestMergeRequest,
 
-) -> ActionError | Any | Error | PullRequestMergeResult | None:
+) -> ActionError | Any | Error | PullRequestMergeQueued | PullRequestMergeResult | None:
     """ Merge one pull request, on the signed-in user's behalf
 
      Merges the named pull request using its repo's own configured
@@ -350,6 +379,13 @@ async def asyncio(
     gets 409 `already_up_to_date` from this server, which never asks the
     forge.
 
+    A base branch that requires a merge queue, which only GitHub has,
+    can't be merged directly. The pull request is added to the queue and
+    the answer is 202: nothing has merged yet, so it stays open and its
+    branch is kept, whatever `deleteBranch` says. The queue picks the
+    merge method. When GitHub won't add it, the answer is 409 with
+    GitHub's own reason as `message`.
+
     `deleteBranch: true` also asks for the pull request's source branch
     to be deleted once the merge has landed. The merge never depends on
     it: a branch that can't or shouldn't be deleted leaves the merge
@@ -365,7 +401,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ActionError | Any | Error | PullRequestMergeResult
+        ActionError | Any | Error | PullRequestMergeQueued | PullRequestMergeResult
      """
 
 
