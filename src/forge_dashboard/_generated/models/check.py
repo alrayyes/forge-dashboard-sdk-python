@@ -79,12 +79,23 @@ class Check:
                 `POST /api/v1/checks/cancel-run`. Present on every Actions job,
                 finished or not; only a job that is queued or running has
                 anything left to cancel, which a client reads from `status`. A
-                third-party check and a legacy commit status have none.
+                third-party check and a legacy commit status have none. A GitHub
+                workflow held for approval has one and no `jobId`, to pass to
+                `POST /api/v1/checks/approve-run`.
 
                 A Forgejo run whose jobs couldn't be read is listed as one check
                 named for the run, with a `runId` and no `jobId`. A client treats
                 a check with a `runId` and no `jobId` as the run itself, not as a
                 job of it, and doesn't list its name among the run's jobs.
+            approvable (bool | Unset): Present and true when the check is a run waiting for an approval
+                that `POST /api/v1/checks/approve-run` can give. A client decides
+                on this, not on the forge.
+            head_sha (str | Unset): The commit an `approvable` check's run is for, which can be older
+                than the row's. Send it back as `expectedHeadSha`. Absent on every
+                other check.
+            head_owner (str | Unset): The owner of the repository that commit is in, a fork's owner for
+                a fork's run, so a client can compare `base...headOwner:headSha`.
+                Absent on every other check.
             run_name (str | Unset): The name of that workflow run, for a client to say which run a
                 cancel stops. Present with `runId`; on GitHub it can be absent
                 when the lookup of the commit's runs failed or didn't list the run.
@@ -168,6 +179,9 @@ class Check:
     waiting_for: CheckWaitingFor | Unset = UNSET
     job_id: int | Unset = UNSET
     run_id: int | Unset = UNSET
+    approvable: bool | Unset = UNSET
+    head_sha: str | Unset = UNSET
+    head_owner: str | Unset = UNSET
     run_name: str | Unset = UNSET
     run_number: int | Unset = UNSET
     workflow: str | Unset = UNSET
@@ -206,6 +220,12 @@ class Check:
         job_id = self.job_id
 
         run_id = self.run_id
+
+        approvable = self.approvable
+
+        head_sha = self.head_sha
+
+        head_owner = self.head_owner
 
         run_name = self.run_name
 
@@ -258,6 +278,12 @@ class Check:
             field_dict["jobId"] = job_id
         if run_id is not UNSET:
             field_dict["runId"] = run_id
+        if approvable is not UNSET:
+            field_dict["approvable"] = approvable
+        if head_sha is not UNSET:
+            field_dict["headSha"] = head_sha
+        if head_owner is not UNSET:
+            field_dict["headOwner"] = head_owner
         if run_name is not UNSET:
             field_dict["runName"] = run_name
         if run_number is not UNSET:
@@ -319,6 +345,12 @@ class Check:
 
         run_id = d.pop("runId", UNSET)
 
+        approvable = d.pop("approvable", UNSET)
+
+        head_sha = d.pop("headSha", UNSET)
+
+        head_owner = d.pop("headOwner", UNSET)
+
         run_name = d.pop("runName", UNSET)
 
         run_number = d.pop("runNumber", UNSET)
@@ -378,6 +410,9 @@ class Check:
             waiting_for=waiting_for,
             job_id=job_id,
             run_id=run_id,
+            approvable=approvable,
+            head_sha=head_sha,
+            head_owner=head_owner,
             run_name=run_name,
             run_number=run_number,
             workflow=workflow,
