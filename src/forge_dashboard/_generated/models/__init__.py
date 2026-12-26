@@ -230,6 +230,10 @@ from .repo_status import RepoStatus
 from .repo_status_visibility import RepoStatusVisibility
 from .review_state import ReviewState
 from .review_state_decision import ReviewStateDecision
+from .run_workflow_request import RunWorkflowRequest
+from .run_workflow_request_inputs import RunWorkflowRequestInputs
+from .runnable_workflow import RunnableWorkflow
+from .runnable_workflows import RunnableWorkflows
 from .scheduled_failure import ScheduledFailure
 from .server_event import ServerEvent
 from .server_event_attrs import ServerEventAttrs
@@ -266,6 +270,7 @@ from .webhook_ensure_request import WebhookEnsureRequest
 from .webhook_fact_comparison import WebhookFactComparison
 from .webhook_fact_field_difference import WebhookFactFieldDifference
 from .webhook_fact_stats import WebhookFactStats
+from .workflow_input import WorkflowInput
 
 __all__ = (
     "ActionError",
@@ -498,6 +503,10 @@ __all__ = (
     "RepoStatusVisibility",
     "ReviewState",
     "ReviewStateDecision",
+    "RunnableWorkflow",
+    "RunnableWorkflows",
+    "RunWorkflowRequest",
+    "RunWorkflowRequestInputs",
     "ScheduledFailure",
     "ServerEvent",
     "ServerEventAttrs",
@@ -534,4 +543,5 @@ __all__ = (
     "WebhookFactComparison",
     "WebhookFactFieldDifference",
     "WebhookFactStats",
+    "WorkflowInput",
 )
