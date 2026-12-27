@@ -99,7 +99,8 @@ def sync_detailed(
     An organization needs the App's optional organization permissions
     `organization_administration` and `organization_plan`, both read. A
     personal account needs the App's optional account permission Plan
-    read, added by hand and authorized by that person.
+    read, authorized by that person. An app created from Settings asks for
+    it; add it by hand on an older one.
     A reading is kept for 15 minutes, and a failed or refused one for one
     minute.
 
@@ -151,7 +152,8 @@ def sync(
     An organization needs the App's optional organization permissions
     `organization_administration` and `organization_plan`, both read. A
     personal account needs the App's optional account permission Plan
-    read, added by hand and authorized by that person.
+    read, authorized by that person. An app created from Settings asks for
+    it; add it by hand on an older one.
     A reading is kept for 15 minutes, and a failed or refused one for one
     minute.
 
@@ -198,7 +200,8 @@ async def asyncio_detailed(
     An organization needs the App's optional organization permissions
     `organization_administration` and `organization_plan`, both read. A
     personal account needs the App's optional account permission Plan
-    read, added by hand and authorized by that person.
+    read, authorized by that person. An app created from Settings asks for
+    it; add it by hand on an older one.
     A reading is kept for 15 minutes, and a failed or refused one for one
     minute.
 
@@ -250,7 +253,8 @@ async def asyncio(
     An organization needs the App's optional organization permissions
     `organization_administration` and `organization_plan`, both read. A
     personal account needs the App's optional account permission Plan
-    read, added by hand and authorized by that person.
+    read, authorized by that person. An app created from Settings asks for
+    it; add it by hand on an older one.
     A reading is kept for 15 minutes, and a failed or refused one for one
     minute.
 
