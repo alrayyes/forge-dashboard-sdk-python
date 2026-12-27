@@ -134,7 +134,8 @@ def sync_detailed(
     chosen at begin, else `/`. Anything else redirects to `/login.html` with
     `?error=<code>&forge=<forge>`: `access_denied`, `invalid_state`,
     `not_linked`, `not_available`, `no_account`, `exchange_failed`,
-    `account_unreadable`, `forge_unreachable`, `rate_limited` or
+    `account_unreadable`, `forge_unreachable`, `rate_limited`,
+    `grant_exists` (see `SetupErrorCode`; Forgejo only) or
     `internal`. `forge_unreachable` means the forge didn't answer, or
     answered with a server error. When the account is the linked one but
     the forge has rejected the link stored for it (a revoked or expired
@@ -231,7 +232,8 @@ def sync(
     chosen at begin, else `/`. Anything else redirects to `/login.html` with
     `?error=<code>&forge=<forge>`: `access_denied`, `invalid_state`,
     `not_linked`, `not_available`, `no_account`, `exchange_failed`,
-    `account_unreadable`, `forge_unreachable`, `rate_limited` or
+    `account_unreadable`, `forge_unreachable`, `rate_limited`,
+    `grant_exists` (see `SetupErrorCode`; Forgejo only) or
     `internal`. `forge_unreachable` means the forge didn't answer, or
     answered with a server error. When the account is the linked one but
     the forge has rejected the link stored for it (a revoked or expired
@@ -323,7 +325,8 @@ async def asyncio_detailed(
     chosen at begin, else `/`. Anything else redirects to `/login.html` with
     `?error=<code>&forge=<forge>`: `access_denied`, `invalid_state`,
     `not_linked`, `not_available`, `no_account`, `exchange_failed`,
-    `account_unreadable`, `forge_unreachable`, `rate_limited` or
+    `account_unreadable`, `forge_unreachable`, `rate_limited`,
+    `grant_exists` (see `SetupErrorCode`; Forgejo only) or
     `internal`. `forge_unreachable` means the forge didn't answer, or
     answered with a server error. When the account is the linked one but
     the forge has rejected the link stored for it (a revoked or expired
@@ -420,7 +423,8 @@ async def asyncio(
     chosen at begin, else `/`. Anything else redirects to `/login.html` with
     `?error=<code>&forge=<forge>`: `access_denied`, `invalid_state`,
     `not_linked`, `not_available`, `no_account`, `exchange_failed`,
-    `account_unreadable`, `forge_unreachable`, `rate_limited` or
+    `account_unreadable`, `forge_unreachable`, `rate_limited`,
+    `grant_exists` (see `SetupErrorCode`; Forgejo only) or
     `internal`. `forge_unreachable` means the forge didn't answer, or
     answered with a server error. When the account is the linked one but
     the forge has rejected the link stored for it (a revoked or expired

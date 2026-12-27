@@ -27,7 +27,8 @@ class SetupForgejo:
     """ 
         Attributes:
             redirect_uri (str): What the owner enters as the Redirect URI of the app they create on their Forgejo.
-            scopes (list[str]): The permissions the dashboard asks for, as Forgejo names them.
+            scopes (list[str]): The permissions the next sign-in asks for, as Forgejo names them.
+                `read:notification` is among them only once it was granted.
             instance_url (str): The saved instance address, or empty. It is kept after a
                 disconnect, to fill in the sign-in form, so it says nothing about
                 whether an account is linked. `linked` does.

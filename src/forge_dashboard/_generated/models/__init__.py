@@ -81,6 +81,10 @@ from .forge_failure_request import ForgeFailureRequest
 from .forge_health import ForgeHealth
 from .forge_health_blocks_item import ForgeHealthBlocksItem
 from .forge_health_cause import ForgeHealthCause
+from .forge_notification import ForgeNotification
+from .forge_notification_kind import ForgeNotificationKind
+from .forge_notifications import ForgeNotifications
+from .forge_notifications_forgejo import ForgeNotificationsForgejo
 from .forgejo_instance_check import ForgejoInstanceCheck
 from .get_milestone_issues_state import GetMilestoneIssuesState
 from .get_pull_request_rerunnable_response_200 import GetPullRequestRerunnableResponse200
@@ -356,6 +360,10 @@ __all__ = (
     "ForgeHealthBlocksItem",
     "ForgeHealthCause",
     "ForgejoInstanceCheck",
+    "ForgeNotification",
+    "ForgeNotificationKind",
+    "ForgeNotifications",
+    "ForgeNotificationsForgejo",
     "GetMilestoneIssuesState",
     "GetPullRequestRerunnableResponse200",
     "GetServerEventFacetsInitiatorItem",
