@@ -144,7 +144,8 @@ def sync_detailed(
     `repository_advisories`, `security_events`, `deployments` and `metadata`. Its organization
     permissions are
     `organization_self_hosted_runners`, `members`,
-    `organization_administration` and `organization_plan`, all read. The
+    `organization_administration`, `organization_plan` and
+    `organization_personal_access_tokens`, all read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
@@ -227,7 +228,8 @@ def sync(
     `repository_advisories`, `security_events`, `deployments` and `metadata`. Its organization
     permissions are
     `organization_self_hosted_runners`, `members`,
-    `organization_administration` and `organization_plan`, all read. The
+    `organization_administration`, `organization_plan` and
+    `organization_personal_access_tokens`, all read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
@@ -305,7 +307,8 @@ async def asyncio_detailed(
     `repository_advisories`, `security_events`, `deployments` and `metadata`. Its organization
     permissions are
     `organization_self_hosted_runners`, `members`,
-    `organization_administration` and `organization_plan`, all read. The
+    `organization_administration`, `organization_plan` and
+    `organization_personal_access_tokens`, all read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
@@ -388,7 +391,8 @@ async def asyncio(
     `repository_advisories`, `security_events`, `deployments` and `metadata`. Its organization
     permissions are
     `organization_self_hosted_runners`, `members`,
-    `organization_administration` and `organization_plan`, all read. The
+    `organization_administration`, `organization_plan` and
+    `organization_personal_access_tokens`, all read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
