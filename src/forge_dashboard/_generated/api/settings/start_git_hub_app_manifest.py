@@ -143,7 +143,8 @@ def sync_detailed(
     `vulnerability_alerts`, `secret_scanning_alerts`,
     `repository_advisories`, `security_events`, `deployments` and `metadata`. Its organization
     permissions are
-    `organization_self_hosted_runners` and `members`, both read. The
+    `organization_self_hosted_runners`, `members`,
+    `organization_administration` and `organization_plan`, all read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
@@ -225,7 +226,8 @@ def sync(
     `vulnerability_alerts`, `secret_scanning_alerts`,
     `repository_advisories`, `security_events`, `deployments` and `metadata`. Its organization
     permissions are
-    `organization_self_hosted_runners` and `members`, both read. The
+    `organization_self_hosted_runners`, `members`,
+    `organization_administration` and `organization_plan`, all read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
@@ -302,7 +304,8 @@ async def asyncio_detailed(
     `vulnerability_alerts`, `secret_scanning_alerts`,
     `repository_advisories`, `security_events`, `deployments` and `metadata`. Its organization
     permissions are
-    `organization_self_hosted_runners` and `members`, both read. The
+    `organization_self_hosted_runners`, `members`,
+    `organization_administration` and `organization_plan`, all read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
@@ -384,7 +387,8 @@ async def asyncio(
     `vulnerability_alerts`, `secret_scanning_alerts`,
     `repository_advisories`, `security_events`, `deployments` and `metadata`. Its organization
     permissions are
-    `organization_self_hosted_runners` and `members`, both read. The
+    `organization_self_hosted_runners`, `members`,
+    `organization_administration` and `organization_plan`, all read. The
     suggested `name` is
     unique and at most 34 characters; the person can change it on GitHub.
 
