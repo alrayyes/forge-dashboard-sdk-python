@@ -37,12 +37,15 @@ class Check:
                 word added after the server was written. It is not queued and has not
                 failed, and the page shows it as unknown.
 
-                "waiting" is a GitHub workflow run held until a maintainer approves
-                it. It has no jobs yet, so it is not queued and has not failed; its
-                `url` is the run's page, where the approve button is. A check run
-                that finishes as `action_required` is the other shape of the same
-                wait: it is "completed" with that conclusion. The page treats the
-                two alike.
+                "waiting" is something a person has to approve before it starts. It is
+                a GitHub workflow run held until a maintainer approves it, which has no
+                jobs yet and no `jobId`, or a job waiting for a deployment review,
+                which has one. Neither is queued or has failed, and `url` is its page.
+                A job of a run with no review waiting, only a wait timer, stays
+                "queued". GitHub doesn't say which job waits for which, so in a run
+                with a review waiting, a job on a wait timer reads "waiting" too. A
+                check run that finishes as `action_required` is the other shape of the same wait: it
+                is "completed" with that conclusion. The page treats them alike.
             url (str): That job's own page on the forge that ran it — never the pull request's own page.
             conclusion (str | Unset): How a finished job ended, in the forge's own word. Sent only when
                 `status` is "completed". It is not folded onto a fixed set: GitHub
@@ -87,8 +90,9 @@ class Check:
                 named for the run, with a `runId` and no `jobId`. A client treats
                 a check with a `runId` and no `jobId` as the run itself, not as a
                 job of it, and doesn't list its name among the run's jobs.
-            approvable (bool | Unset): Present and true when the check is a run waiting for an approval
-                that `POST /api/v1/checks/approve-run` can give. A client decides
+            approvable (bool | Unset): Present and true when the check is a held run, or a job waiting for
+                a deployment review, that `POST /api/v1/checks/approve-run` can
+                approve. With a `jobId` it is a deployment. A client decides
                 on this, not on the forge.
             head_sha (str | Unset): The commit an `approvable` check's run is for, which can be older
                 than the row's. Send it back as `expectedHeadSha`. Absent on every

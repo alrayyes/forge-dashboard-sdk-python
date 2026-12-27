@@ -50,7 +50,8 @@ class MainBranch:
                 was cancelled (a newer push or a person stopped it, so nothing broke),
                 "awaiting_approval" when GitHub holds the commit's workflow runs until
                 a maintainer approves them (they create no check runs, so nothing
-                runs), "unknown" when nothing failed and nothing is running but a job
+                runs), or when a run waits for a deployment review, "unknown" when nothing failed and nothing is running but a
+                job
                 is in a state the server cannot grade (it is not a pass, and nothing
                 says it is still going), "passed" when all finished green, "none" when
                 the commit has no pipeline at all (or the repository has no commit

@@ -238,15 +238,17 @@ class PullRequest:
                 extra request: GitHub returns it with the reviewRequests count
                 already queried, Forgejo with the pull request itself.
             awaiting_workflow_approval (bool): True when GitHub is holding a workflow run on the head commit
-                until someone approves it: its rollup counts a check run
-                as ACTION_REQUIRED. Those runs also keep `ci` at failure when
-                nothing else is running, so a client reads this to say "waiting
-                for approval" rather than "check failed". It can be true while
+                until someone approves it (its rollup counts a check run as
+                ACTION_REQUIRED), or a job of it waits for a deployment review.
+                Those runs also keep `ci` at failure when nothing else is running,
+                so a client reads this to say "waiting for approval" rather than
+                "check failed". It can be true while
                 `ci` is pending (other runs are going) or failing for another
                 reason too. Always present; false on Forgejo, which has no
                 such state.
             run_awaiting_approval (ApprovalWait): Whether a workflow run on a pull request's head commit waits for
-                someone to approve it. "waiting" and "not_waiting" are answers;
+                someone to approve it, a deployment review included.
+                "waiting" and "not_waiting" are answers;
                 "unknown" is no answer (the forge's rollup was of an earlier commit,
                 or was not read), and a client must show it as neither waiting nor
                 approved. Always present. Forgejo has no such state and says
