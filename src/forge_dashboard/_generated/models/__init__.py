@@ -2,6 +2,10 @@
 
 from .action_error import ActionError
 from .action_lock import ActionLock
+from .actions_allowance import ActionsAllowance
+from .actions_allowance_account import ActionsAllowanceAccount
+from .actions_allowance_account_plan_reason import ActionsAllowanceAccountPlanReason
+from .actions_allowance_account_status import ActionsAllowanceAccountStatus
 from .advisories import Advisories
 from .advisory_cvss import AdvisoryCVSS
 from .advisory_epss import AdvisoryEPSS
@@ -280,6 +284,10 @@ from .workflow_input import WorkflowInput
 __all__ = (
     "ActionError",
     "ActionLock",
+    "ActionsAllowance",
+    "ActionsAllowanceAccount",
+    "ActionsAllowanceAccountPlanReason",
+    "ActionsAllowanceAccountStatus",
     "Advisories",
     "AdvisoryCVSS",
     "AdvisoryEPSS",
