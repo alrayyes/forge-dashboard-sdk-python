@@ -188,6 +188,8 @@ from .milestone_state import MilestoneState
 from .nav_counts import NavCounts
 from .nav_issue_count import NavIssueCount
 from .nav_pull_request_count import NavPullRequestCount
+from .needs_you_count import NeedsYouCount
+from .needs_you_list import NeedsYouList
 from .page_auto_update import PageAutoUpdate
 from .page_auto_update_request import PageAutoUpdateRequest
 from .page_auto_update_request_page import PageAutoUpdateRequestPage
@@ -475,6 +477,8 @@ __all__ = (
     "NavCounts",
     "NavIssueCount",
     "NavPullRequestCount",
+    "NeedsYouCount",
+    "NeedsYouList",
     "PageAutoUpdate",
     "PageAutoUpdateRequest",
     "PageAutoUpdateRequestPage",
