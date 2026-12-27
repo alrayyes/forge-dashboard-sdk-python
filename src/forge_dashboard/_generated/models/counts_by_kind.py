@@ -14,6 +14,7 @@ from typing import cast
 if TYPE_CHECKING:
   from ..models.nav_issue_count import NavIssueCount
   from ..models.nav_pull_request_count import NavPullRequestCount
+  from ..models.needs_you_count import NeedsYouCount
 
 
 
@@ -29,7 +30,8 @@ class CountsByKind:
     each is shown. Pull requests are grouped by their `kind`, and leave out
     ignored repos, drafts and hidden pull requests whatever `includeDrafts`
     and `includeHidden` ask for. Always present, with zeros when there is
-    nothing. Main branches aren't counted: a client counts the rows.
+    nothing. Main branches aren't counted: a client counts the rows,
+    apart from the failed runs and deployments in `needsYou`.
     `leakedSecrets` is the one fact about them: how many open leaked
     secrets the followed repositories have, for the key on the Branches
     link. It is a count only; the alerts are served to a signed-in session
@@ -67,6 +69,10 @@ class CountsByKind:
                 Read from the webhook-fed advisory cache, so it costs the forge
                 nothing between deliveries, and it follows a delivery on the next
                 snapshot.
+            needs_you (NeedsYouCount | Unset): How much needs the account, for the number beside the avatar. Left out
+                until every list has been read once, so an unread list never looks like
+                nothing to do. MCP's `get_dashboard` leaves it out, like the lists it
+                counts.
             milestones (NavIssueCount | Unset):
      """
 
@@ -75,6 +81,7 @@ class CountsByKind:
     release: NavPullRequestCount
     issues: NavIssueCount
     leaked_secrets: int
+    needs_you: NeedsYouCount | Unset = UNSET
     milestones: NavIssueCount | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -85,6 +92,7 @@ class CountsByKind:
     def to_dict(self) -> dict[str, Any]:
         from ..models.nav_issue_count import NavIssueCount # noqa: PLC0415
         from ..models.nav_pull_request_count import NavPullRequestCount # noqa: PLC0415
+        from ..models.needs_you_count import NeedsYouCount # noqa: PLC0415
         regular = self.regular.to_dict()
 
         dependency = self.dependency.to_dict()
@@ -94,6 +102,10 @@ class CountsByKind:
         issues = self.issues.to_dict()
 
         leaked_secrets = self.leaked_secrets
+
+        needs_you: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.needs_you, Unset):
+            needs_you = self.needs_you.to_dict()
 
         milestones: dict[str, Any] | Unset = UNSET
         if not isinstance(self.milestones, Unset):
@@ -109,6 +121,8 @@ class CountsByKind:
             "issues": issues,
             "leakedSecrets": leaked_secrets,
         })
+        if needs_you is not UNSET:
+            field_dict["needsYou"] = needs_you
         if milestones is not UNSET:
             field_dict["milestones"] = milestones
 
@@ -120,6 +134,7 @@ class CountsByKind:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.nav_issue_count import NavIssueCount # noqa: PLC0415
         from ..models.nav_pull_request_count import NavPullRequestCount # noqa: PLC0415
+        from ..models.needs_you_count import NeedsYouCount # noqa: PLC0415
         d = dict(src_dict)
         regular = NavPullRequestCount.from_dict(d.pop("regular"))
 
@@ -143,6 +158,16 @@ class CountsByKind:
 
         leaked_secrets = d.pop("leakedSecrets")
 
+        _needs_you = d.pop("needsYou", UNSET)
+        needs_you: NeedsYouCount | Unset
+        if isinstance(_needs_you,  Unset):
+            needs_you = UNSET
+        else:
+            needs_you = NeedsYouCount.from_dict(_needs_you)
+
+
+
+
         _milestones = d.pop("milestones", UNSET)
         milestones: NavIssueCount | Unset
         if isinstance(_milestones,  Unset):
@@ -159,6 +184,7 @@ class CountsByKind:
             release=release,
             issues=issues,
             leaked_secrets=leaked_secrets,
+            needs_you=needs_you,
             milestones=milestones,
         )
 

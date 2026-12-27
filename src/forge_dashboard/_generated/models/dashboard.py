@@ -92,7 +92,8 @@ class Dashboard:
                 each is shown. Pull requests are grouped by their `kind`, and leave out
                 ignored repos, drafts and hidden pull requests whatever `includeDrafts`
                 and `includeHidden` ask for. Always present, with zeros when there is
-                nothing. Main branches aren't counted: a client counts the rows.
+                nothing. Main branches aren't counted: a client counts the rows,
+                apart from the failed runs and deployments in `needsYou`.
                 `leakedSecrets` is the one fact about them: how many open leaked
                 secrets the followed repositories have, for the key on the Branches
                 link. It is a count only; the alerts are served to a signed-in session
