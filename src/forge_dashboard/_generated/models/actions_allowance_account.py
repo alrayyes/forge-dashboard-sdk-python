@@ -35,6 +35,10 @@ class ActionsAllowanceAccount:
                 isn't the linked GitHub account, or whose link needs signing in
                 again.
             plan_reason (ActionsAllowanceAccountPlanReason | Unset): Why the plan is unknown, only with `plan_unknown`.
+            approval_needed (bool | Unset): Only with `not_allowed`, and only for the linked account: the App
+                asks for the account permission Plan and GitHub refused the read
+                all the same. The person has to authorize the App again, by linking
+                the account again. GitHub sends no email about it.
             plan (str | Unset): GitHub's name of the plan, only with `ok`.
             included_usd (float | Unset):
             used_usd (float | Unset):
@@ -45,6 +49,7 @@ class ActionsAllowanceAccount:
     account: str
     status: ActionsAllowanceAccountStatus
     plan_reason: ActionsAllowanceAccountPlanReason | Unset = UNSET
+    approval_needed: bool | Unset = UNSET
     plan: str | Unset = UNSET
     included_usd: float | Unset = UNSET
     used_usd: float | Unset = UNSET
@@ -66,6 +71,8 @@ class ActionsAllowanceAccount:
             plan_reason = self.plan_reason.value
 
 
+        approval_needed = self.approval_needed
+
         plan = self.plan
 
         included_usd = self.included_usd
@@ -85,6 +92,8 @@ class ActionsAllowanceAccount:
         })
         if plan_reason is not UNSET:
             field_dict["planReason"] = plan_reason
+        if approval_needed is not UNSET:
+            field_dict["approvalNeeded"] = approval_needed
         if plan is not UNSET:
             field_dict["plan"] = plan
         if included_usd is not UNSET:
@@ -120,6 +129,8 @@ class ActionsAllowanceAccount:
 
 
 
+        approval_needed = d.pop("approvalNeeded", UNSET)
+
         plan = d.pop("plan", UNSET)
 
         included_usd = d.pop("includedUsd", UNSET)
@@ -134,6 +145,7 @@ class ActionsAllowanceAccount:
             account=account,
             status=status,
             plan_reason=plan_reason,
+            approval_needed=approval_needed,
             plan=plan,
             included_usd=included_usd,
             used_usd=used_usd,

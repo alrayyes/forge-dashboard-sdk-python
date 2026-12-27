@@ -99,7 +99,7 @@ def sync_detailed(
     An organization needs the App's optional organization permissions
     `organization_administration` and `organization_plan`, both read. A
     personal account needs the App's optional account permission Plan
-    read, added by hand and approved by that person.
+    read, added by hand and authorized by that person.
     A reading is kept for 15 minutes, and a failed or refused one for one
     minute.
 
@@ -151,7 +151,7 @@ def sync(
     An organization needs the App's optional organization permissions
     `organization_administration` and `organization_plan`, both read. A
     personal account needs the App's optional account permission Plan
-    read, added by hand and approved by that person.
+    read, added by hand and authorized by that person.
     A reading is kept for 15 minutes, and a failed or refused one for one
     minute.
 
@@ -198,7 +198,7 @@ async def asyncio_detailed(
     An organization needs the App's optional organization permissions
     `organization_administration` and `organization_plan`, both read. A
     personal account needs the App's optional account permission Plan
-    read, added by hand and approved by that person.
+    read, added by hand and authorized by that person.
     A reading is kept for 15 minutes, and a failed or refused one for one
     minute.
 
@@ -250,7 +250,7 @@ async def asyncio(
     An organization needs the App's optional organization permissions
     `organization_administration` and `organization_plan`, both read. A
     personal account needs the App's optional account permission Plan
-    read, added by hand and approved by that person.
+    read, added by hand and authorized by that person.
     A reading is kept for 15 minutes, and a failed or refused one for one
     minute.
 
