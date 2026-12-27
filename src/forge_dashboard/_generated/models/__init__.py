@@ -161,6 +161,8 @@ from .memory_stats import MemoryStats
 from .mentioned_issue import MentionedIssue
 from .merge_facts import MergeFacts
 from .merge_facts_state import MergeFactsState
+from .merge_queue_place import MergeQueuePlace
+from .merge_queue_place_state import MergeQueuePlaceState
 from .merge_stack_job import MergeStackJob
 from .merge_stack_job_phase import MergeStackJobPhase
 from .merge_stack_job_request import MergeStackJobRequest
@@ -446,6 +448,8 @@ __all__ = (
     "MentionedIssue",
     "MergeFacts",
     "MergeFactsState",
+    "MergeQueuePlace",
+    "MergeQueuePlaceState",
     "MergeStackJob",
     "MergeStackJobPhase",
     "MergeStackJobRequest",

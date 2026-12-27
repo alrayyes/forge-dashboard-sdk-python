@@ -27,6 +27,7 @@ if TYPE_CHECKING:
   from ..models.closing_issue import ClosingIssue
   from ..models.label import Label
   from ..models.mentioned_issue import MentionedIssue
+  from ..models.merge_queue_place import MergeQueuePlace
   from ..models.pull_request_milestone import PullRequestMilestone
   from ..models.pull_request_status import PullRequestStatus
   from ..models.queued_action import QueuedAction
@@ -418,6 +419,9 @@ class PullRequest:
                 request gets a new head or its base moves.
             conflict_files (list[str] | Unset): The files the refusal named, when it named any. Left out unless
                 conflictConfirmed is true.
+            merge_queue_place (MergeQueuePlace | Unset): A pull request's place in its GitHub merge queue, or why it left
+                the
+                queue without merging. Absent on every other pull request.
             bot_request (BotRequest | None | Unset): A Dependabot or Renovate rebase asked for through this app and not
                 settled yet, or null. The server keeps it, so a reload during the
                 wait still shows it, and moves it along on every snapshot that
@@ -647,6 +651,7 @@ class PullRequest:
     queued_only: bool | Unset = UNSET
     conflict_confirmed: bool | Unset = UNSET
     conflict_files: list[str] | Unset = UNSET
+    merge_queue_place: MergeQueuePlace | Unset = UNSET
     bot_request: BotRequest | None | Unset = UNSET
     update_request: None | Unset | UpdateRequest = UNSET
     queued: None | QueuedAction | Unset = UNSET
@@ -683,6 +688,7 @@ class PullRequest:
         from ..models.closing_issue import ClosingIssue # noqa: PLC0415
         from ..models.label import Label # noqa: PLC0415
         from ..models.mentioned_issue import MentionedIssue # noqa: PLC0415
+        from ..models.merge_queue_place import MergeQueuePlace # noqa: PLC0415
         from ..models.pull_request_milestone import PullRequestMilestone # noqa: PLC0415
         from ..models.pull_request_status import PullRequestStatus # noqa: PLC0415
         from ..models.queued_action import QueuedAction # noqa: PLC0415
@@ -854,6 +860,10 @@ class PullRequest:
 
 
 
+        merge_queue_place: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.merge_queue_place, Unset):
+            merge_queue_place = self.merge_queue_place.to_dict()
+
         bot_request: dict[str, Any] | None | Unset
         if isinstance(self.bot_request, Unset):
             bot_request = UNSET
@@ -996,6 +1006,8 @@ class PullRequest:
             field_dict["conflictConfirmed"] = conflict_confirmed
         if conflict_files is not UNSET:
             field_dict["conflictFiles"] = conflict_files
+        if merge_queue_place is not UNSET:
+            field_dict["mergeQueuePlace"] = merge_queue_place
         if bot_request is not UNSET:
             field_dict["botRequest"] = bot_request
         if update_request is not UNSET:
@@ -1053,6 +1065,7 @@ class PullRequest:
         from ..models.closing_issue import ClosingIssue # noqa: PLC0415
         from ..models.label import Label # noqa: PLC0415
         from ..models.mentioned_issue import MentionedIssue # noqa: PLC0415
+        from ..models.merge_queue_place import MergeQueuePlace # noqa: PLC0415
         from ..models.pull_request_milestone import PullRequestMilestone # noqa: PLC0415
         from ..models.pull_request_status import PullRequestStatus # noqa: PLC0415
         from ..models.queued_action import QueuedAction # noqa: PLC0415
@@ -1312,6 +1325,16 @@ class PullRequest:
         conflict_files = cast(list[str], d.pop("conflictFiles", UNSET))
 
 
+        _merge_queue_place = d.pop("mergeQueuePlace", UNSET)
+        merge_queue_place: MergeQueuePlace | Unset
+        if isinstance(_merge_queue_place,  Unset):
+            merge_queue_place = UNSET
+        else:
+            merge_queue_place = MergeQueuePlace.from_dict(_merge_queue_place)
+
+
+
+
         def _parse_bot_request(data: object) -> BotRequest | None | Unset:
             if data is None:
                 return data
@@ -1505,6 +1528,7 @@ class PullRequest:
             queued_only=queued_only,
             conflict_confirmed=conflict_confirmed,
             conflict_files=conflict_files,
+            merge_queue_place=merge_queue_place,
             bot_request=bot_request,
             update_request=update_request,
             queued=queued,
