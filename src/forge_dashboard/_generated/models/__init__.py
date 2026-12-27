@@ -71,6 +71,7 @@ from .disk_cache import DiskCache
 from .error import Error
 from .facet_counts_item import FacetCountsItem
 from .failed_installation import FailedInstallation
+from .failed_job import FailedJob
 from .forge import Forge
 from .forge_api_bucket import ForgeApiBucket
 from .forge_api_budget import ForgeApiBudget
@@ -244,6 +245,7 @@ from .run_workflow_request_inputs import RunWorkflowRequestInputs
 from .runnable_workflow import RunnableWorkflow
 from .runnable_workflows import RunnableWorkflows
 from .scheduled_failure import ScheduledFailure
+from .scheduled_run_failed_jobs import ScheduledRunFailedJobs
 from .server_event import ServerEvent
 from .server_event_attrs import ServerEventAttrs
 from .server_event_facets import ServerEventFacets
@@ -353,6 +355,7 @@ __all__ = (
     "Error",
     "FacetCountsItem",
     "FailedInstallation",
+    "FailedJob",
     "Forge",
     "ForgeApiBucket",
     "ForgeApiBudget",
@@ -526,6 +529,7 @@ __all__ = (
     "RunWorkflowRequest",
     "RunWorkflowRequestInputs",
     "ScheduledFailure",
+    "ScheduledRunFailedJobs",
     "ServerEvent",
     "ServerEventAttrs",
     "ServerEventFacets",
