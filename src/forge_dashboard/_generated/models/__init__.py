@@ -86,6 +86,7 @@ from .forge_failure_request import ForgeFailureRequest
 from .forge_health import ForgeHealth
 from .forge_health_blocks_item import ForgeHealthBlocksItem
 from .forge_health_cause import ForgeHealthCause
+from .forge_health_starting_reason import ForgeHealthStartingReason
 from .forge_notification import ForgeNotification
 from .forge_notification_kind import ForgeNotificationKind
 from .forge_notifications import ForgeNotifications
@@ -370,6 +371,7 @@ __all__ = (
     "ForgeHealth",
     "ForgeHealthBlocksItem",
     "ForgeHealthCause",
+    "ForgeHealthStartingReason",
     "ForgejoInstanceCheck",
     "ForgeNotification",
     "ForgeNotificationKind",

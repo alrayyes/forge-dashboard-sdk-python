@@ -11,6 +11,7 @@ from ..types import UNSET, Unset
 from ..models.forge import Forge
 from ..models.forge_error_kind import ForgeErrorKind
 from ..models.forge_health_cause import ForgeHealthCause
+from ..models.forge_health_starting_reason import ForgeHealthStartingReason
 from ..types import UNSET, Unset
 from typing import cast
 import datetime
@@ -44,7 +45,8 @@ class ForgeHealth:
                 no change for it.
             starting (bool | Unset): True while the rows shown for this forge are the ones the last run
                 saved and no fetch from the forge has answered in time since the
-                app started. `reachable` is then false and errorKind is absent: it
+                server started, or since it began reading the forge again (see
+                `startingReason`). `reachable` is then false and errorKind is absent: it
                 is not in error, it has not been heard from. A first fetch that
                 passes the scheduled deadline of three minutes, and a pass skipped
                 behind it, leave this entry as it is, and the late answer is
@@ -57,11 +59,19 @@ class ForgeHealth:
                 "unreachable", with the saved rows and staleSince kept. While it is
                 true a client says "starting up, showing data from 3 minutes ago",
                 and never "unreachable".
+            starting_reason (ForgeHealthStartingReason | Unset): Why the forge has not been heard from, present only while
+                `starting` is true. "server_start" means the server has just
+                started. "reconnect" means the server kept running and is reading
+                the forge again, after a forge was connected or its settings
+                changed. A settings change reads every forge again, so each one
+                with saved rows that has not answered yet says "reconnect". A
+                client words the two differently, and treats the rows and their
+                actions the same way for both.
             cause (ForgeHealthCause | Unset): Why the rows shown for this forge are not from the latest read,
                 while the forge is not down. "starting" is the same fact as
                 the `starting` flag, and goes when that flag does: the rows are the
                 ones the last run saved and no fetch from the forge has answered in
-                time since the app started.
+                time, for the reason `startingReason` gives.
                 "slow" means the forge has not answered yet and is not counted as
                 down. Either a refresh a person asked for stopped waiting after one
                 minute and the fetch is still running, which counts as no miss, or
@@ -103,8 +113,8 @@ class ForgeHealth:
                 promise a scheduled refresh before this time while it is ahead, and
                 must not work the reserve out itself.
             stale_since (datetime.datetime | Unset): Present when the last refresh against this forge failed, or the
-                forge has not been asked yet since the app started (see
-                starting), and the pull requests, issues and repos in the
+                forge has not been asked yet (see
+                starting and startingReason), and the pull requests, issues and repos in the
                 response are the last good ones, fetched at this time, instead of
                 none. Cleared, with the forge reading as reachable again, once a
                 webhook refresh has made every repo of the forge current, even
@@ -191,6 +201,7 @@ class ForgeHealth:
     repo_count: int
     capabilities: ForgeCapabilities
     starting: bool | Unset = UNSET
+    starting_reason: ForgeHealthStartingReason | Unset = UNSET
     cause: ForgeHealthCause | Unset = UNSET
     rows_read_at: datetime.datetime | Unset = UNSET
     refresh_held_until: datetime.datetime | Unset = UNSET
@@ -229,6 +240,11 @@ class ForgeHealth:
         capabilities = self.capabilities.to_dict()
 
         starting = self.starting
+
+        starting_reason: str | Unset = UNSET
+        if not isinstance(self.starting_reason, Unset):
+            starting_reason = self.starting_reason.value
+
 
         cause: str | Unset = UNSET
         if not isinstance(self.cause, Unset):
@@ -312,6 +328,8 @@ class ForgeHealth:
         })
         if starting is not UNSET:
             field_dict["starting"] = starting
+        if starting_reason is not UNSET:
+            field_dict["startingReason"] = starting_reason
         if cause is not UNSET:
             field_dict["cause"] = cause
         if rows_read_at is not UNSET:
@@ -372,6 +390,16 @@ class ForgeHealth:
 
 
         starting = d.pop("starting", UNSET)
+
+        _starting_reason = d.pop("startingReason", UNSET)
+        starting_reason: ForgeHealthStartingReason | Unset
+        if isinstance(_starting_reason,  Unset):
+            starting_reason = UNSET
+        else:
+            starting_reason = ForgeHealthStartingReason(_starting_reason)
+
+
+
 
         _cause = d.pop("cause", UNSET)
         cause: ForgeHealthCause | Unset
@@ -511,6 +539,7 @@ class ForgeHealth:
             repo_count=repo_count,
             capabilities=capabilities,
             starting=starting,
+            starting_reason=starting_reason,
             cause=cause,
             rows_read_at=rows_read_at,
             refresh_held_until=refresh_held_until,
