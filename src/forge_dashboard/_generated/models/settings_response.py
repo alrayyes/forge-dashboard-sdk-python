@@ -98,6 +98,9 @@ class SettingsResponse:
                 Never set because the instance was unreachable, rate limited or
                 failing: those say nothing about the link. Cleared by a new sign-in
                 or a disconnect.
+            forgejo_notifications (bool | Unset): True when the connected Forgejo link was granted
+                `read:notification`, so the forge's notifications can be read.
+                Absent otherwise.
             github_o_auth_needs_sign_in (bool | Unset): `forgejoOAuthNeedsSignIn` for the linked GitHub account.
             forgejo_sign_in_enabled (bool | Unset): True when the owner allowed the linked Forgejo account to sign in to
                 the dashboard (`PUT /api/v1/connections/{forge}/sign-in`). Absent
@@ -141,6 +144,7 @@ class SettingsResponse:
     theme: SettingsResponseTheme
     ignored_title_counts: list[int | None]
     forgejo_o_auth_needs_sign_in: bool | Unset = UNSET
+    forgejo_notifications: bool | Unset = UNSET
     github_o_auth_needs_sign_in: bool | Unset = UNSET
     forgejo_sign_in_enabled: bool | Unset = UNSET
     github_sign_in_enabled: bool | Unset = UNSET
@@ -200,6 +204,8 @@ class SettingsResponse:
 
         forgejo_o_auth_needs_sign_in = self.forgejo_o_auth_needs_sign_in
 
+        forgejo_notifications = self.forgejo_notifications
+
         github_o_auth_needs_sign_in = self.github_o_auth_needs_sign_in
 
         forgejo_sign_in_enabled = self.forgejo_sign_in_enabled
@@ -242,6 +248,8 @@ class SettingsResponse:
         })
         if forgejo_o_auth_needs_sign_in is not UNSET:
             field_dict["forgejoOAuthNeedsSignIn"] = forgejo_o_auth_needs_sign_in
+        if forgejo_notifications is not UNSET:
+            field_dict["forgejoNotifications"] = forgejo_notifications
         if github_o_auth_needs_sign_in is not UNSET:
             field_dict["githubOAuthNeedsSignIn"] = github_o_auth_needs_sign_in
         if forgejo_sign_in_enabled is not UNSET:
@@ -315,6 +323,8 @@ class SettingsResponse:
 
         forgejo_o_auth_needs_sign_in = d.pop("forgejoOAuthNeedsSignIn", UNSET)
 
+        forgejo_notifications = d.pop("forgejoNotifications", UNSET)
+
         github_o_auth_needs_sign_in = d.pop("githubOAuthNeedsSignIn", UNSET)
 
         forgejo_sign_in_enabled = d.pop("forgejoSignInEnabled", UNSET)
@@ -349,6 +359,7 @@ class SettingsResponse:
             theme=theme,
             ignored_title_counts=ignored_title_counts,
             forgejo_o_auth_needs_sign_in=forgejo_o_auth_needs_sign_in,
+            forgejo_notifications=forgejo_notifications,
             github_o_auth_needs_sign_in=github_o_auth_needs_sign_in,
             forgejo_sign_in_enabled=forgejo_sign_in_enabled,
             github_sign_in_enabled=github_sign_in_enabled,
