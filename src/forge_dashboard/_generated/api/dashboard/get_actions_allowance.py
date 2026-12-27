@@ -77,12 +77,12 @@ def sync_detailed(
 ) -> Response[ActionsAllowance | Error]:
     """ What is left of this month's included GitHub Actions use
 
-     One entry per organization the GitHub App is installed on, enabled and
-    not hidden, for the current calendar month in UTC. Personal accounts
-    are listed as `personal_account` with no figures: GitHub reports a
-    person's usage only to that person's own token, which this server
-    doesn't use for it. Forgejo has no billing, so it never appears.
-    `accounts` is empty with no GitHub App in use.
+     One entry per account the GitHub App is installed on, enabled and not
+    hidden, for the current calendar month in UTC. GitHub reports a
+    person's usage only to that person's own token, so a personal account
+    has figures only when it is the linked GitHub account, and any other is
+    listed as `personal_account` with none. Forgejo has no billing, so it
+    never appears. `accounts` is empty with no GitHub App in use.
 
     `usedUsd` is the discounted amount of the month's Actions and Copilot
     sandbox compute on repositories that aren't public. Storage, self-hosted
@@ -90,14 +90,16 @@ def sync_detailed(
     hasn't read counts as private, which can overstate the figure. One made
     public during the month takes its earlier use out, which understates
     it. `includedUsd` comes from
-    the organization's plan and
+    the account's plan and
     [GitHub's published amounts](https://docs.github.com/en/billing/concepts/product-billing/github-
     actions),
     and `remainingUsd` is the difference, never below zero. A figure that
     isn't known is left out, never sent as zero.
 
-    Reading it needs the App's optional organization permissions
-    `organization_administration` and `organization_plan`, both read.
+    An organization needs the App's optional organization permissions
+    `organization_administration` and `organization_plan`, both read. A
+    personal account needs the App's optional account permission Plan
+    read, added by hand and approved by that person.
     A reading is kept for 15 minutes, and a failed or refused one for one
     minute.
 
@@ -127,12 +129,12 @@ def sync(
 ) -> ActionsAllowance | Error | None:
     """ What is left of this month's included GitHub Actions use
 
-     One entry per organization the GitHub App is installed on, enabled and
-    not hidden, for the current calendar month in UTC. Personal accounts
-    are listed as `personal_account` with no figures: GitHub reports a
-    person's usage only to that person's own token, which this server
-    doesn't use for it. Forgejo has no billing, so it never appears.
-    `accounts` is empty with no GitHub App in use.
+     One entry per account the GitHub App is installed on, enabled and not
+    hidden, for the current calendar month in UTC. GitHub reports a
+    person's usage only to that person's own token, so a personal account
+    has figures only when it is the linked GitHub account, and any other is
+    listed as `personal_account` with none. Forgejo has no billing, so it
+    never appears. `accounts` is empty with no GitHub App in use.
 
     `usedUsd` is the discounted amount of the month's Actions and Copilot
     sandbox compute on repositories that aren't public. Storage, self-hosted
@@ -140,14 +142,16 @@ def sync(
     hasn't read counts as private, which can overstate the figure. One made
     public during the month takes its earlier use out, which understates
     it. `includedUsd` comes from
-    the organization's plan and
+    the account's plan and
     [GitHub's published amounts](https://docs.github.com/en/billing/concepts/product-billing/github-
     actions),
     and `remainingUsd` is the difference, never below zero. A figure that
     isn't known is left out, never sent as zero.
 
-    Reading it needs the App's optional organization permissions
-    `organization_administration` and `organization_plan`, both read.
+    An organization needs the App's optional organization permissions
+    `organization_administration` and `organization_plan`, both read. A
+    personal account needs the App's optional account permission Plan
+    read, added by hand and approved by that person.
     A reading is kept for 15 minutes, and a failed or refused one for one
     minute.
 
@@ -172,12 +176,12 @@ async def asyncio_detailed(
 ) -> Response[ActionsAllowance | Error]:
     """ What is left of this month's included GitHub Actions use
 
-     One entry per organization the GitHub App is installed on, enabled and
-    not hidden, for the current calendar month in UTC. Personal accounts
-    are listed as `personal_account` with no figures: GitHub reports a
-    person's usage only to that person's own token, which this server
-    doesn't use for it. Forgejo has no billing, so it never appears.
-    `accounts` is empty with no GitHub App in use.
+     One entry per account the GitHub App is installed on, enabled and not
+    hidden, for the current calendar month in UTC. GitHub reports a
+    person's usage only to that person's own token, so a personal account
+    has figures only when it is the linked GitHub account, and any other is
+    listed as `personal_account` with none. Forgejo has no billing, so it
+    never appears. `accounts` is empty with no GitHub App in use.
 
     `usedUsd` is the discounted amount of the month's Actions and Copilot
     sandbox compute on repositories that aren't public. Storage, self-hosted
@@ -185,14 +189,16 @@ async def asyncio_detailed(
     hasn't read counts as private, which can overstate the figure. One made
     public during the month takes its earlier use out, which understates
     it. `includedUsd` comes from
-    the organization's plan and
+    the account's plan and
     [GitHub's published amounts](https://docs.github.com/en/billing/concepts/product-billing/github-
     actions),
     and `remainingUsd` is the difference, never below zero. A figure that
     isn't known is left out, never sent as zero.
 
-    Reading it needs the App's optional organization permissions
-    `organization_administration` and `organization_plan`, both read.
+    An organization needs the App's optional organization permissions
+    `organization_administration` and `organization_plan`, both read. A
+    personal account needs the App's optional account permission Plan
+    read, added by hand and approved by that person.
     A reading is kept for 15 minutes, and a failed or refused one for one
     minute.
 
@@ -222,12 +228,12 @@ async def asyncio(
 ) -> ActionsAllowance | Error | None:
     """ What is left of this month's included GitHub Actions use
 
-     One entry per organization the GitHub App is installed on, enabled and
-    not hidden, for the current calendar month in UTC. Personal accounts
-    are listed as `personal_account` with no figures: GitHub reports a
-    person's usage only to that person's own token, which this server
-    doesn't use for it. Forgejo has no billing, so it never appears.
-    `accounts` is empty with no GitHub App in use.
+     One entry per account the GitHub App is installed on, enabled and not
+    hidden, for the current calendar month in UTC. GitHub reports a
+    person's usage only to that person's own token, so a personal account
+    has figures only when it is the linked GitHub account, and any other is
+    listed as `personal_account` with none. Forgejo has no billing, so it
+    never appears. `accounts` is empty with no GitHub App in use.
 
     `usedUsd` is the discounted amount of the month's Actions and Copilot
     sandbox compute on repositories that aren't public. Storage, self-hosted
@@ -235,14 +241,16 @@ async def asyncio(
     hasn't read counts as private, which can overstate the figure. One made
     public during the month takes its earlier use out, which understates
     it. `includedUsd` comes from
-    the organization's plan and
+    the account's plan and
     [GitHub's published amounts](https://docs.github.com/en/billing/concepts/product-billing/github-
     actions),
     and `remainingUsd` is the difference, never below zero. A figure that
     isn't known is left out, never sent as zero.
 
-    Reading it needs the App's optional organization permissions
-    `organization_administration` and `organization_plan`, both read.
+    An organization needs the App's optional organization permissions
+    `organization_administration` and `organization_plan`, both read. A
+    personal account needs the App's optional account permission Plan
+    read, added by hand and approved by that person.
     A reading is kept for 15 minutes, and a failed or refused one for one
     minute.
 

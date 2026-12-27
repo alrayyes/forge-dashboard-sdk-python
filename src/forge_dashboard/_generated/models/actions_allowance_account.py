@@ -31,8 +31,9 @@ class ActionsAllowanceAccount:
                 App or the installation lacks the permission, or GitHub refused.
                 `older_billing`: GitHub has no usage report for the account, as
                 for one not on the enhanced billing platform. `no_answer`: GitHub
-                could not be asked. `personal_account`: not read for a person's
-                account.
+                could not be asked. `personal_account`: a person's account that
+                isn't the linked GitHub account, or whose link needs signing in
+                again.
             plan_reason (ActionsAllowanceAccountPlanReason | Unset): Why the plan is unknown, only with `plan_unknown`.
             plan (str | Unset): GitHub's name of the plan, only with `ok`.
             included_usd (float | Unset):
