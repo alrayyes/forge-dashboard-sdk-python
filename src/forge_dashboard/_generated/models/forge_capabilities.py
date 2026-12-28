@@ -61,6 +61,10 @@ class ForgeCapabilities:
             notification_marks (bool | Unset): Whether this forge's notifications can mark a pull request or issue as
                 needing the account. A client doesn't offer to filter to what needs you when no connected forge says `true`.
                 Optional so a client written before it still reads the object; the server always sends it.
+            actions_allowance (bool | Unset): Whether accounts on this forge can have a monthly Actions allowance, so that
+                `GET /api/v1/actions-allowance` may answer with one. A client holds a place for it while it reads only when a
+                connected forge says `true`. Optional so a client written before it still reads the object; the server always
+                sends it.
             rate_limit_kind (str | Unset): Whether the forge counts requests. `limited` means it does and reports a budget
                 in `rateLimits`; a `limited` forge with no budget in `rateLimits` has not reported one, and a client says so.
                 `unlimited` means the forge has no request limit, so there is never a budget to report and a client says it has
@@ -80,6 +84,7 @@ class ForgeCapabilities:
     badge_tone: ForgeCapabilitiesBadgeTone
     short_label: str | Unset = UNSET
     notification_marks: bool | Unset = UNSET
+    actions_allowance: bool | Unset = UNSET
     rate_limit_kind: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -109,6 +114,8 @@ class ForgeCapabilities:
 
         notification_marks = self.notification_marks
 
+        actions_allowance = self.actions_allowance
+
         rate_limit_kind = self.rate_limit_kind
 
 
@@ -128,6 +135,8 @@ class ForgeCapabilities:
             field_dict["shortLabel"] = short_label
         if notification_marks is not UNSET:
             field_dict["notificationMarks"] = notification_marks
+        if actions_allowance is not UNSET:
+            field_dict["actionsAllowance"] = actions_allowance
         if rate_limit_kind is not UNSET:
             field_dict["rateLimitKind"] = rate_limit_kind
 
@@ -167,6 +176,8 @@ class ForgeCapabilities:
 
         notification_marks = d.pop("notificationMarks", UNSET)
 
+        actions_allowance = d.pop("actionsAllowance", UNSET)
+
         rate_limit_kind = d.pop("rateLimitKind", UNSET)
 
         forge_capabilities = cls(
@@ -180,6 +191,7 @@ class ForgeCapabilities:
             badge_tone=badge_tone,
             short_label=short_label,
             notification_marks=notification_marks,
+            actions_allowance=actions_allowance,
             rate_limit_kind=rate_limit_kind,
         )
 
