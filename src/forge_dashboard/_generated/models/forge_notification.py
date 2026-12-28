@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..models.forge import Forge
 from ..models.forge_notification_kind import ForgeNotificationKind
+from ..models.forge_notification_kinds_item import ForgeNotificationKindsItem
 from ..types import UNSET, Unset
 from typing import cast
 import datetime
@@ -35,6 +36,8 @@ class ForgeNotification:
             kind (ForgeNotificationKind): What is true of the item: the account was mentioned in it, is
                 assigned to it, or has its review requested. Where more than one
                 holds, the newest wins.
+            kinds (list[ForgeNotificationKindsItem]): Every reason that holds, in the order review request, assigned,
+                mention. It includes `kind`.
             is_pull_request (bool):
             at (datetime.datetime): When the mention, assignment or request happened, or the
                 notification's last update where the forge shows no event for it.
@@ -51,6 +54,7 @@ class ForgeNotification:
     title: str
     url: str
     kind: ForgeNotificationKind
+    kinds: list[ForgeNotificationKindsItem]
     is_pull_request: bool
     at: datetime.datetime
     hide_id: str | Unset = UNSET
@@ -75,6 +79,13 @@ class ForgeNotification:
 
         kind = self.kind.value
 
+        kinds = []
+        for kinds_item_data in self.kinds:
+            kinds_item = kinds_item_data.value
+            kinds.append(kinds_item)
+
+
+
         is_pull_request = self.is_pull_request
 
         at = self.at.isoformat()
@@ -97,6 +108,7 @@ class ForgeNotification:
             "title": title,
             "url": url,
             "kind": kind,
+            "kinds": kinds,
             "isPullRequest": is_pull_request,
             "at": at,
         })
@@ -132,6 +144,16 @@ class ForgeNotification:
 
 
 
+        kinds = []
+        _kinds = d.pop("kinds")
+        for kinds_item_data in (_kinds):
+            kinds_item = ForgeNotificationKindsItem(kinds_item_data)
+
+
+
+            kinds.append(kinds_item)
+
+
         is_pull_request = d.pop("isPullRequest")
 
         at = datetime.datetime.fromisoformat(d.pop("at"))
@@ -160,6 +182,7 @@ class ForgeNotification:
             title=title,
             url=url,
             kind=kind,
+            kinds=kinds,
             is_pull_request=is_pull_request,
             at=at,
             hide_id=hide_id,
