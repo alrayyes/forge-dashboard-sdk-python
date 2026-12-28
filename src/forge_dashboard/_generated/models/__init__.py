@@ -193,6 +193,7 @@ from .nav_issue_count import NavIssueCount
 from .nav_pull_request_count import NavPullRequestCount
 from .needs_you_count import NeedsYouCount
 from .needs_you_list import NeedsYouList
+from .notice import Notice
 from .page_auto_update import PageAutoUpdate
 from .page_auto_update_request import PageAutoUpdateRequest
 from .page_auto_update_request_page import PageAutoUpdateRequestPage
@@ -485,6 +486,7 @@ __all__ = (
     "NavPullRequestCount",
     "NeedsYouCount",
     "NeedsYouList",
+    "Notice",
     "PageAutoUpdate",
     "PageAutoUpdateRequest",
     "PageAutoUpdateRequestPage",

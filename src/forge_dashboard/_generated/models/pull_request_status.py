@@ -12,6 +12,8 @@ from ..types import UNSET, Unset
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.notice import Notice
 
 
 
@@ -44,6 +46,9 @@ class PullRequestStatus:
                 it is not offered. When set it is the entry marked
                 `primary`. The reverse doesn't hold: a behind bot pull request
                 that waits on checks has a primary rebase and no `action` here.
+            notice (Notice | Unset): A reason as a row shows it in a box: a title of a few words and one
+                short line. A sentence that would name the forge says "the forge", and
+                the page puts the forge's label in its place.
      """
 
     code: str
@@ -52,6 +57,7 @@ class PullRequestStatus:
     next_: str | Unset = UNSET
     reason: str | Unset = UNSET
     action: str | Unset = UNSET
+    notice: Notice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -59,6 +65,7 @@ class PullRequestStatus:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.notice import Notice # noqa: PLC0415
         code = self.code
 
         message = self.message
@@ -72,6 +79,10 @@ class PullRequestStatus:
         reason = self.reason
 
         action = self.action
+
+        notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.notice, Unset):
+            notice = self.notice.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -88,6 +99,8 @@ class PullRequestStatus:
             field_dict["reason"] = reason
         if action is not UNSET:
             field_dict["action"] = action
+        if notice is not UNSET:
+            field_dict["notice"] = notice
 
         return field_dict
 
@@ -95,6 +108,7 @@ class PullRequestStatus:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.notice import Notice # noqa: PLC0415
         d = dict(src_dict)
         code = d.pop("code")
 
@@ -116,6 +130,16 @@ class PullRequestStatus:
 
         action = d.pop("action", UNSET)
 
+        _notice = d.pop("notice", UNSET)
+        notice: Notice | Unset
+        if isinstance(_notice,  Unset):
+            notice = UNSET
+        else:
+            notice = Notice.from_dict(_notice)
+
+
+
+
         pull_request_status = cls(
             code=code,
             message=message,
@@ -123,6 +147,7 @@ class PullRequestStatus:
             next_=next_,
             reason=reason,
             action=action,
+            notice=notice,
         )
 
 
