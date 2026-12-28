@@ -12,6 +12,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.git_hub_app import GitHubApp
+  from ..models.git_hub_app_replacement import GitHubAppReplacement
   from ..models.git_hub_app_status_urls import GitHubAppStatusUrls
 
 
@@ -26,6 +27,7 @@ T = TypeVar("T", bound="GitHubAppStatus")
 class GitHubAppStatus:
     """ 
         Attributes:
+            replacement (GitHubAppReplacement | None): An unfinished replacement of the saved app, or null.
             app (GitHubApp | None): The app in effect, or null when there is none.
             can_save (bool): False when the server has no `ENCRYPTION_KEY`, so no secret can be saved.
             saved_unreadable (bool): True when an app is saved but can't be opened with this server's `ENCRYPTION_KEY`.
@@ -35,6 +37,7 @@ class GitHubAppStatus:
             urls (GitHubAppStatusUrls):
      """
 
+    replacement: GitHubAppReplacement | None
     app: GitHubApp | None
     can_save: bool
     saved_unreadable: bool
@@ -48,7 +51,14 @@ class GitHubAppStatus:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.git_hub_app import GitHubApp # noqa: PLC0415
+        from ..models.git_hub_app_replacement import GitHubAppReplacement # noqa: PLC0415
         from ..models.git_hub_app_status_urls import GitHubAppStatusUrls # noqa: PLC0415
+        replacement: dict[str, Any] | None
+        if isinstance(self.replacement, GitHubAppReplacement):
+            replacement = self.replacement.to_dict()
+        else:
+            replacement = self.replacement
+
         app: dict[str, Any] | None
         if isinstance(self.app, GitHubApp):
             app = self.app.to_dict()
@@ -67,6 +77,7 @@ class GitHubAppStatus:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
+            "replacement": replacement,
             "app": app,
             "canSave": can_save,
             "savedUnreadable": saved_unreadable,
@@ -81,8 +92,27 @@ class GitHubAppStatus:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.git_hub_app import GitHubApp # noqa: PLC0415
+        from ..models.git_hub_app_replacement import GitHubAppReplacement # noqa: PLC0415
         from ..models.git_hub_app_status_urls import GitHubAppStatusUrls # noqa: PLC0415
         d = dict(src_dict)
+        def _parse_replacement(data: object) -> GitHubAppReplacement | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                replacement_type_0 = GitHubAppReplacement.from_dict(data)
+
+
+
+                return replacement_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GitHubAppReplacement | None, data)
+
+        replacement = _parse_replacement(d.pop("replacement"))
+
+
         def _parse_app(data: object) -> GitHubApp | None:
             if data is None:
                 return data
@@ -113,6 +143,7 @@ class GitHubAppStatus:
 
 
         git_hub_app_status = cls(
+            replacement=replacement,
             app=app,
             can_save=can_save,
             saved_unreadable=saved_unreadable,
