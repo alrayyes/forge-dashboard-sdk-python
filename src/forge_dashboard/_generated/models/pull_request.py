@@ -28,6 +28,7 @@ if TYPE_CHECKING:
   from ..models.label import Label
   from ..models.mentioned_issue import MentionedIssue
   from ..models.merge_queue_place import MergeQueuePlace
+  from ..models.notice import Notice
   from ..models.pull_request_milestone import PullRequestMilestone
   from ..models.pull_request_status import PullRequestStatus
   from ..models.queued_action import QueuedAction
@@ -589,6 +590,9 @@ class PullRequest:
                 the base some other way): `stopped`, code `already_up_to_date` and the
                 message "Auto-merge was cancelled: there is nothing left to merge."
                 Auto-merge is off by then, so this is the only place the reason lives.
+            conflict_notice (Notice | Unset): A reason as a row shows it in a box: a title of a few words and one
+                short line. A sentence that would name the forge says "the forge", and
+                the page puts the forge's label in its place.
             hidden (bool | Unset): True on a pull request the user hid. Only present when the request
                 set `includeHidden=true`: without it a hidden pull request isn't
                 in the list at all.
@@ -671,6 +675,7 @@ class PullRequest:
     merge_deletes_branch: bool | Unset = UNSET
     review: ReviewState | Unset = UNSET
     auto_merge: AutoMergeStatus | Unset = UNSET
+    conflict_notice: Notice | Unset = UNSET
     hidden: bool | Unset = UNSET
     hidden_until: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -689,6 +694,7 @@ class PullRequest:
         from ..models.label import Label # noqa: PLC0415
         from ..models.mentioned_issue import MentionedIssue # noqa: PLC0415
         from ..models.merge_queue_place import MergeQueuePlace # noqa: PLC0415
+        from ..models.notice import Notice # noqa: PLC0415
         from ..models.pull_request_milestone import PullRequestMilestone # noqa: PLC0415
         from ..models.pull_request_status import PullRequestStatus # noqa: PLC0415
         from ..models.queued_action import QueuedAction # noqa: PLC0415
@@ -933,6 +939,10 @@ class PullRequest:
         if not isinstance(self.auto_merge, Unset):
             auto_merge = self.auto_merge.to_dict()
 
+        conflict_notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.conflict_notice, Unset):
+            conflict_notice = self.conflict_notice.to_dict()
+
         hidden = self.hidden
 
         hidden_until: str | Unset = UNSET
@@ -1046,6 +1056,8 @@ class PullRequest:
             field_dict["review"] = review
         if auto_merge is not UNSET:
             field_dict["autoMerge"] = auto_merge
+        if conflict_notice is not UNSET:
+            field_dict["conflictNotice"] = conflict_notice
         if hidden is not UNSET:
             field_dict["hidden"] = hidden
         if hidden_until is not UNSET:
@@ -1066,6 +1078,7 @@ class PullRequest:
         from ..models.label import Label # noqa: PLC0415
         from ..models.mentioned_issue import MentionedIssue # noqa: PLC0415
         from ..models.merge_queue_place import MergeQueuePlace # noqa: PLC0415
+        from ..models.notice import Notice # noqa: PLC0415
         from ..models.pull_request_milestone import PullRequestMilestone # noqa: PLC0415
         from ..models.pull_request_status import PullRequestStatus # noqa: PLC0415
         from ..models.queued_action import QueuedAction # noqa: PLC0415
@@ -1460,6 +1473,16 @@ class PullRequest:
 
 
 
+        _conflict_notice = d.pop("conflictNotice", UNSET)
+        conflict_notice: Notice | Unset
+        if isinstance(_conflict_notice,  Unset):
+            conflict_notice = UNSET
+        else:
+            conflict_notice = Notice.from_dict(_conflict_notice)
+
+
+
+
         hidden = d.pop("hidden", UNSET)
 
         _hidden_until = d.pop("hiddenUntil", UNSET)
@@ -1548,6 +1571,7 @@ class PullRequest:
             merge_deletes_branch=merge_deletes_branch,
             review=review,
             auto_merge=auto_merge,
+            conflict_notice=conflict_notice,
             hidden=hidden,
             hidden_until=hidden_until,
         )

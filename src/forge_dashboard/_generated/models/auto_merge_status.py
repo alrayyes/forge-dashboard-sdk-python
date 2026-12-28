@@ -10,7 +10,10 @@ from ..types import UNSET, Unset
 
 from ..models.auto_merge_status_state import AutoMergeStatusState
 from ..types import UNSET, Unset
+from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.notice import Notice
 
 
 
@@ -55,11 +58,15 @@ class AutoMergeStatus:
                 ago or more and that still hasn't happened. `message` says why when
                 the server knows. Merge stays in `allowedActions` whenever the
                 forge would take it.
+            notice (Notice | Unset): A reason as a row shows it in a box: a title of a few words and one
+                short line. A sentence that would name the forge says "the forge", and
+                the page puts the forge's label in its place.
      """
 
     state: AutoMergeStatusState
     message: str
     code: str | Unset = UNSET
+    notice: Notice | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -67,11 +74,16 @@ class AutoMergeStatus:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.notice import Notice # noqa: PLC0415
         state = self.state.value
 
         message = self.message
 
         code = self.code
+
+        notice: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.notice, Unset):
+            notice = self.notice.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -82,6 +94,8 @@ class AutoMergeStatus:
         })
         if code is not UNSET:
             field_dict["code"] = code
+        if notice is not UNSET:
+            field_dict["notice"] = notice
 
         return field_dict
 
@@ -89,6 +103,7 @@ class AutoMergeStatus:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.notice import Notice # noqa: PLC0415
         d = dict(src_dict)
         state = AutoMergeStatusState(d.pop("state"))
 
@@ -99,10 +114,21 @@ class AutoMergeStatus:
 
         code = d.pop("code", UNSET)
 
+        _notice = d.pop("notice", UNSET)
+        notice: Notice | Unset
+        if isinstance(_notice,  Unset):
+            notice = UNSET
+        else:
+            notice = Notice.from_dict(_notice)
+
+
+
+
         auto_merge_status = cls(
             state=state,
             message=message,
             code=code,
+            notice=notice,
         )
 
 
