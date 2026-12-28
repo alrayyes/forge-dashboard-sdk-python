@@ -14,6 +14,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.auto_merged_pull_request import AutoMergedPullRequest
+  from ..models.connected_forge import ConnectedForge
   from ..models.counts_by_kind import CountsByKind
   from ..models.forge_health import ForgeHealth
   from ..models.hidden_draft_counts import HiddenDraftCounts
@@ -151,6 +152,12 @@ class Dashboard:
                 expired. Always present, so a client can render "Hidden (N)"
                 without a special case. With `includeHidden=true` they are in
                 `pullRequests`, marked `hidden`, and this still counts them.
+            connected_forges (list[ConnectedForge] | Unset): Every forge the user is connected to, with what it can do, also
+                one `forges` has no entry for yet: a webhook or a stored list can
+                show a forge's rows before its first full read. A client takes a
+                forge's label and `brandMark` from here as well as from `forges`.
+                It says nothing about health. Always present on
+                GET /api/v1/dashboard; the stream's `board` event leaves it out.
             shared_failure (SharedFailure | Unset): What every forge failing together says about where the fault is
                 (Dashboard.sharedFailure). Facts only, read from each forge's `failure` and never from error text.
             webhook_origin_problem (str | Unset): Why the automatic webhook pass creates no hook on any repo: the
@@ -185,6 +192,7 @@ class Dashboard:
     page_auto_update: PageAutoUpdate
     settings_hidden_issue_count: int | Unset = UNSET
     hidden_pull_requests: int | Unset = UNSET
+    connected_forges: list[ConnectedForge] | Unset = UNSET
     shared_failure: SharedFailure | Unset = UNSET
     webhook_origin_problem: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -195,6 +203,7 @@ class Dashboard:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.auto_merged_pull_request import AutoMergedPullRequest # noqa: PLC0415
+        from ..models.connected_forge import ConnectedForge # noqa: PLC0415
         from ..models.counts_by_kind import CountsByKind # noqa: PLC0415
         from ..models.forge_health import ForgeHealth # noqa: PLC0415
         from ..models.hidden_draft_counts import HiddenDraftCounts # noqa: PLC0415
@@ -284,6 +293,15 @@ class Dashboard:
 
         hidden_pull_requests = self.hidden_pull_requests
 
+        connected_forges: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.connected_forges, Unset):
+            connected_forges = []
+            for connected_forges_item_data in self.connected_forges:
+                connected_forges_item = connected_forges_item_data.to_dict()
+                connected_forges.append(connected_forges_item)
+
+
+
         shared_failure: dict[str, Any] | Unset = UNSET
         if not isinstance(self.shared_failure, Unset):
             shared_failure = self.shared_failure.to_dict()
@@ -320,6 +338,8 @@ class Dashboard:
             field_dict["settingsHiddenIssueCount"] = settings_hidden_issue_count
         if hidden_pull_requests is not UNSET:
             field_dict["hiddenPullRequests"] = hidden_pull_requests
+        if connected_forges is not UNSET:
+            field_dict["connectedForges"] = connected_forges
         if shared_failure is not UNSET:
             field_dict["sharedFailure"] = shared_failure
         if webhook_origin_problem is not UNSET:
@@ -332,6 +352,7 @@ class Dashboard:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.auto_merged_pull_request import AutoMergedPullRequest # noqa: PLC0415
+        from ..models.connected_forge import ConnectedForge # noqa: PLC0415
         from ..models.counts_by_kind import CountsByKind # noqa: PLC0415
         from ..models.forge_health import ForgeHealth # noqa: PLC0415
         from ..models.hidden_draft_counts import HiddenDraftCounts # noqa: PLC0415
@@ -464,6 +485,18 @@ class Dashboard:
 
         hidden_pull_requests = d.pop("hiddenPullRequests", UNSET)
 
+        _connected_forges = d.pop("connectedForges", UNSET)
+        connected_forges: list[ConnectedForge] | Unset = UNSET
+        if _connected_forges is not UNSET:
+            connected_forges = []
+            for connected_forges_item_data in _connected_forges:
+                connected_forges_item = ConnectedForge.from_dict(connected_forges_item_data)
+
+
+
+                connected_forges.append(connected_forges_item)
+
+
         _shared_failure = d.pop("sharedFailure", UNSET)
         shared_failure: SharedFailure | Unset
         if isinstance(_shared_failure,  Unset):
@@ -500,6 +533,7 @@ class Dashboard:
             page_auto_update=page_auto_update,
             settings_hidden_issue_count=settings_hidden_issue_count,
             hidden_pull_requests=hidden_pull_requests,
+            connected_forges=connected_forges,
             shared_failure=shared_failure,
             webhook_origin_problem=webhook_origin_problem,
         )

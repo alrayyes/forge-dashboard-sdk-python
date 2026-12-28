@@ -58,6 +58,7 @@ from .closed_issues import ClosedIssues
 from .closed_pull_request import ClosedPullRequest
 from .closed_pull_requests import ClosedPullRequests
 from .closing_issue import ClosingIssue
+from .connected_forge import ConnectedForge
 from .connection_authorize_response import ConnectionAuthorizeResponse
 from .counts_by_kind import CountsByKind
 from .dashboard import Dashboard
@@ -347,6 +348,7 @@ __all__ = (
     "ClosedPullRequest",
     "ClosedPullRequests",
     "ClosingIssue",
+    "ConnectedForge",
     "ConnectionAuthorizeResponse",
     "CountsByKind",
     "Dashboard",
