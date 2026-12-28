@@ -107,6 +107,7 @@ from .git_hub_app_manifest_start_manifest import GitHubAppManifestStartManifest
 from .git_hub_app_permission import GitHubAppPermission
 from .git_hub_app_permission_granted import GitHubAppPermissionGranted
 from .git_hub_app_permission_required import GitHubAppPermissionRequired
+from .git_hub_app_replacement import GitHubAppReplacement
 from .git_hub_app_status import GitHubAppStatus
 from .git_hub_app_status_urls import GitHubAppStatusUrls
 from .git_hub_app_webhook import GitHubAppWebhook
@@ -397,6 +398,7 @@ __all__ = (
     "GitHubAppPermission",
     "GitHubAppPermissionGranted",
     "GitHubAppPermissionRequired",
+    "GitHubAppReplacement",
     "GitHubAppStatus",
     "GitHubAppStatusUrls",
     "GitHubAppWebhook",
