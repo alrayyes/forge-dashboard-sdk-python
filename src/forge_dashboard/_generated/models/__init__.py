@@ -90,6 +90,7 @@ from .forge_health_cause import ForgeHealthCause
 from .forge_health_starting_reason import ForgeHealthStartingReason
 from .forge_notification import ForgeNotification
 from .forge_notification_kind import ForgeNotificationKind
+from .forge_notification_kinds_item import ForgeNotificationKindsItem
 from .forge_notifications import ForgeNotifications
 from .forge_notifications_forgejo import ForgeNotificationsForgejo
 from .forgejo_instance_check import ForgejoInstanceCheck
@@ -382,6 +383,7 @@ __all__ = (
     "ForgejoInstanceCheck",
     "ForgeNotification",
     "ForgeNotificationKind",
+    "ForgeNotificationKindsItem",
     "ForgeNotifications",
     "ForgeNotificationsForgejo",
     "GetMilestoneIssuesState",
