@@ -58,6 +58,9 @@ class ForgeCapabilities:
             short_label (str | Unset): The forge's abbreviation for a tight header, such as `GH`. Empty when the server does
                 not know the forge: a client then shows `label` and never derives an abbreviation from the forge's identifier.
                 Optional so a client written before it still reads the object; the server always sends it.
+            notification_marks (bool | Unset): Whether this forge's notifications can mark a pull request or issue as
+                needing the account. A client doesn't offer to filter to what needs you when no connected forge says `true`.
+                Optional so a client written before it still reads the object; the server always sends it.
             rate_limit_kind (str | Unset): Whether the forge counts requests. `limited` means it does and reports a budget
                 in `rateLimits`; a `limited` forge with no budget in `rateLimits` has not reported one, and a client says so.
                 `unlimited` means the forge has no request limit, so there is never a budget to report and a client says it has
@@ -76,6 +79,7 @@ class ForgeCapabilities:
     brand_mark: None | str
     badge_tone: ForgeCapabilitiesBadgeTone
     short_label: str | Unset = UNSET
+    notification_marks: bool | Unset = UNSET
     rate_limit_kind: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -103,6 +107,8 @@ class ForgeCapabilities:
 
         short_label = self.short_label
 
+        notification_marks = self.notification_marks
+
         rate_limit_kind = self.rate_limit_kind
 
 
@@ -120,6 +126,8 @@ class ForgeCapabilities:
         })
         if short_label is not UNSET:
             field_dict["shortLabel"] = short_label
+        if notification_marks is not UNSET:
+            field_dict["notificationMarks"] = notification_marks
         if rate_limit_kind is not UNSET:
             field_dict["rateLimitKind"] = rate_limit_kind
 
@@ -157,6 +165,8 @@ class ForgeCapabilities:
 
         short_label = d.pop("shortLabel", UNSET)
 
+        notification_marks = d.pop("notificationMarks", UNSET)
+
         rate_limit_kind = d.pop("rateLimitKind", UNSET)
 
         forge_capabilities = cls(
@@ -169,6 +179,7 @@ class ForgeCapabilities:
             brand_mark=brand_mark,
             badge_tone=badge_tone,
             short_label=short_label,
+            notification_marks=notification_marks,
             rate_limit_kind=rate_limit_kind,
         )
 
