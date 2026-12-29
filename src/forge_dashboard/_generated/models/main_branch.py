@@ -21,6 +21,7 @@ if TYPE_CHECKING:
   from ..models.approval import Approval
   from ..models.check_counts import CheckCounts
   from ..models.environments import Environments
+  from ..models.inactive_schedule import InactiveSchedule
   from ..models.main_branch_commit import MainBranchCommit
   from ..models.main_branch_deployment import MainBranchDeployment
   from ..models.main_branch_release import MainBranchRelease
@@ -222,6 +223,13 @@ class MainBranch:
                 runs, ordered by workflow. It goes by the last read of the
                 workflow's newest scheduled run, so it costs no forge request of its
                 own. Absent when there are none.
+            inactive_schedules (list[InactiveSchedule] | Unset): Each scheduled workflow of the repository that GitHub
+                turned off
+                for inactivity, ordered by workflow. One turned off by hand, or in a
+                fork, isn't listed: `state` on GET /api/v1/scheduled-workflows says
+                which it is. It goes by the list of workflows the server already
+                reads, so it costs no forge request of its own. Absent when there
+                are none.
             approval (Approval | Unset): One "Needs you" approval line: the runs of one pull request's or default
                 branch's head commit that wait for an approval the linked user can
                 give, or, under a branch row's `deploymentApprovals`, one run with a
@@ -299,6 +307,7 @@ class MainBranch:
     unreleased: MainBranchUnreleased | Unset = UNSET
     scheduled_failures: list[ScheduledFailure] | Unset = UNSET
     missed_schedules: list[MissedScheduledRun] | Unset = UNSET
+    inactive_schedules: list[InactiveSchedule] | Unset = UNSET
     approval: Approval | Unset = UNSET
     deployment_approvals: list[Approval] | Unset = UNSET
     deployments: list[MainBranchDeployment] | Unset = UNSET
@@ -321,6 +330,7 @@ class MainBranch:
         from ..models.approval import Approval # noqa: PLC0415
         from ..models.check_counts import CheckCounts # noqa: PLC0415
         from ..models.environments import Environments # noqa: PLC0415
+        from ..models.inactive_schedule import InactiveSchedule # noqa: PLC0415
         from ..models.main_branch_commit import MainBranchCommit # noqa: PLC0415
         from ..models.main_branch_deployment import MainBranchDeployment # noqa: PLC0415
         from ..models.main_branch_release import MainBranchRelease # noqa: PLC0415
@@ -407,6 +417,15 @@ class MainBranch:
 
 
 
+        inactive_schedules: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.inactive_schedules, Unset):
+            inactive_schedules = []
+            for inactive_schedules_item_data in self.inactive_schedules:
+                inactive_schedules_item = inactive_schedules_item_data.to_dict()
+                inactive_schedules.append(inactive_schedules_item)
+
+
+
         approval: dict[str, Any] | Unset = UNSET
         if not isinstance(self.approval, Unset):
             approval = self.approval.to_dict()
@@ -490,6 +509,8 @@ class MainBranch:
             field_dict["scheduledFailures"] = scheduled_failures
         if missed_schedules is not UNSET:
             field_dict["missedSchedules"] = missed_schedules
+        if inactive_schedules is not UNSET:
+            field_dict["inactiveSchedules"] = inactive_schedules
         if approval is not UNSET:
             field_dict["approval"] = approval
         if deployment_approvals is not UNSET:
@@ -523,6 +544,7 @@ class MainBranch:
         from ..models.approval import Approval # noqa: PLC0415
         from ..models.check_counts import CheckCounts # noqa: PLC0415
         from ..models.environments import Environments # noqa: PLC0415
+        from ..models.inactive_schedule import InactiveSchedule # noqa: PLC0415
         from ..models.main_branch_commit import MainBranchCommit # noqa: PLC0415
         from ..models.main_branch_deployment import MainBranchDeployment # noqa: PLC0415
         from ..models.main_branch_release import MainBranchRelease # noqa: PLC0415
@@ -686,6 +708,18 @@ class MainBranch:
                 missed_schedules.append(missed_schedules_item)
 
 
+        _inactive_schedules = d.pop("inactiveSchedules", UNSET)
+        inactive_schedules: list[InactiveSchedule] | Unset = UNSET
+        if _inactive_schedules is not UNSET:
+            inactive_schedules = []
+            for inactive_schedules_item_data in _inactive_schedules:
+                inactive_schedules_item = InactiveSchedule.from_dict(inactive_schedules_item_data)
+
+
+
+                inactive_schedules.append(inactive_schedules_item)
+
+
         _approval = d.pop("approval", UNSET)
         approval: Approval | Unset
         if isinstance(_approval,  Unset):
@@ -797,6 +831,7 @@ class MainBranch:
             unreleased=unreleased,
             scheduled_failures=scheduled_failures,
             missed_schedules=missed_schedules,
+            inactive_schedules=inactive_schedules,
             approval=approval,
             deployment_approvals=deployment_approvals,
             deployments=deployments,
