@@ -26,6 +26,7 @@ if TYPE_CHECKING:
   from ..models.main_branch_release import MainBranchRelease
   from ..models.main_branch_run import MainBranchRun
   from ..models.main_branch_unreleased import MainBranchUnreleased
+  from ..models.missed_scheduled_run import MissedScheduledRun
   from ..models.published_package import PublishedPackage
   from ..models.scheduled_failure import ScheduledFailure
 
@@ -216,6 +217,11 @@ class MainBranch:
                 already reads for the row, so they cost no forge request of their
                 own. A GitHub repository with no webhook reports none. Absent when
                 there are none.
+            missed_schedules (list[MissedScheduledRun] | Unset): Each scheduled workflow of the repository that has stopped
+                starting
+                runs, ordered by workflow. It goes by the last read of the
+                workflow's newest scheduled run, so it costs no forge request of its
+                own. Absent when there are none.
             approval (Approval | Unset): One "Needs you" approval line: the runs of one pull request's or default
                 branch's head commit that wait for an approval the linked user can
                 give, or, under a branch row's `deploymentApprovals`, one run with a
@@ -292,6 +298,7 @@ class MainBranch:
     runs: list[MainBranchRun] | Unset = UNSET
     unreleased: MainBranchUnreleased | Unset = UNSET
     scheduled_failures: list[ScheduledFailure] | Unset = UNSET
+    missed_schedules: list[MissedScheduledRun] | Unset = UNSET
     approval: Approval | Unset = UNSET
     deployment_approvals: list[Approval] | Unset = UNSET
     deployments: list[MainBranchDeployment] | Unset = UNSET
@@ -319,6 +326,7 @@ class MainBranch:
         from ..models.main_branch_release import MainBranchRelease # noqa: PLC0415
         from ..models.main_branch_run import MainBranchRun # noqa: PLC0415
         from ..models.main_branch_unreleased import MainBranchUnreleased # noqa: PLC0415
+        from ..models.missed_scheduled_run import MissedScheduledRun # noqa: PLC0415
         from ..models.published_package import PublishedPackage # noqa: PLC0415
         from ..models.scheduled_failure import ScheduledFailure # noqa: PLC0415
         forge = self.forge.value
@@ -387,6 +395,15 @@ class MainBranch:
             for scheduled_failures_item_data in self.scheduled_failures:
                 scheduled_failures_item = scheduled_failures_item_data.to_dict()
                 scheduled_failures.append(scheduled_failures_item)
+
+
+
+        missed_schedules: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.missed_schedules, Unset):
+            missed_schedules = []
+            for missed_schedules_item_data in self.missed_schedules:
+                missed_schedules_item = missed_schedules_item_data.to_dict()
+                missed_schedules.append(missed_schedules_item)
 
 
 
@@ -471,6 +488,8 @@ class MainBranch:
             field_dict["unreleased"] = unreleased
         if scheduled_failures is not UNSET:
             field_dict["scheduledFailures"] = scheduled_failures
+        if missed_schedules is not UNSET:
+            field_dict["missedSchedules"] = missed_schedules
         if approval is not UNSET:
             field_dict["approval"] = approval
         if deployment_approvals is not UNSET:
@@ -509,6 +528,7 @@ class MainBranch:
         from ..models.main_branch_release import MainBranchRelease # noqa: PLC0415
         from ..models.main_branch_run import MainBranchRun # noqa: PLC0415
         from ..models.main_branch_unreleased import MainBranchUnreleased # noqa: PLC0415
+        from ..models.missed_scheduled_run import MissedScheduledRun # noqa: PLC0415
         from ..models.published_package import PublishedPackage # noqa: PLC0415
         from ..models.scheduled_failure import ScheduledFailure # noqa: PLC0415
         d = dict(src_dict)
@@ -654,6 +674,18 @@ class MainBranch:
                 scheduled_failures.append(scheduled_failures_item)
 
 
+        _missed_schedules = d.pop("missedSchedules", UNSET)
+        missed_schedules: list[MissedScheduledRun] | Unset = UNSET
+        if _missed_schedules is not UNSET:
+            missed_schedules = []
+            for missed_schedules_item_data in _missed_schedules:
+                missed_schedules_item = MissedScheduledRun.from_dict(missed_schedules_item_data)
+
+
+
+                missed_schedules.append(missed_schedules_item)
+
+
         _approval = d.pop("approval", UNSET)
         approval: Approval | Unset
         if isinstance(_approval,  Unset):
@@ -764,6 +796,7 @@ class MainBranch:
             runs=runs,
             unreleased=unreleased,
             scheduled_failures=scheduled_failures,
+            missed_schedules=missed_schedules,
             approval=approval,
             deployment_approvals=deployment_approvals,
             deployments=deployments,
