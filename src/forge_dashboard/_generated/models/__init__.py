@@ -271,6 +271,9 @@ from .schedule_reason import ScheduleReason
 from .schedule_run import ScheduleRun
 from .schedule_run_status import ScheduleRunStatus
 from .scheduled_failure import ScheduledFailure
+from .scheduled_rerun import ScheduledRerun
+from .scheduled_rerun_code import ScheduledRerunCode
+from .scheduled_rerun_request import ScheduledRerunRequest
 from .scheduled_run_failed_jobs import ScheduledRunFailedJobs
 from .scheduled_workflow import ScheduledWorkflow
 from .scheduled_workflow_last_run_status import ScheduledWorkflowLastRunStatus
@@ -582,6 +585,9 @@ __all__ = (
     "RunWorkflowRequest",
     "RunWorkflowRequestInputs",
     "ScheduledFailure",
+    "ScheduledRerun",
+    "ScheduledRerunCode",
+    "ScheduledRerunRequest",
     "ScheduledRunFailedJobs",
     "ScheduledWorkflow",
     "ScheduledWorkflowLastRunStatus",
