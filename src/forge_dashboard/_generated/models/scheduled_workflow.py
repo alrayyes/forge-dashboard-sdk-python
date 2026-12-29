@@ -18,6 +18,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.missed_schedule import MissedSchedule
+  from ..models.run_by_hand import RunByHand
   from ..models.schedule_line import ScheduleLine
   from ..models.schedule_run import ScheduleRun
   from ..models.scheduled_rerun import ScheduledRerun
@@ -67,6 +68,16 @@ class ScheduledWorkflow:
                 `lastRunStatus` is `unknown`, the workflow is turned off, a run
                 waits for approval, or a line has an `error`. Forgejo doesn't say
                 whether a workflow is turned off, so a missed one there may be.
+            run_by_hand (None | RunByHand): Whether to offer a run by hand, with `POST /api/v1/workflows/run`.
+                Set when `missed` is set, or `lastRunStatus` is `none`. Null
+                otherwise.
+            last_run_by_hand (None | ScheduleRun): The newest run started by hand (the `workflow_dispatch` event) since
+                `missed.firstDueAt`, or since `since` when no schedule has run it.
+                It doesn't end a miss: only a scheduled run does. It is collected in
+                the background like `lastRun`, so a run just started shows up to
+                five minutes later. Null when there is none, and whenever
+                `runByHand` is null. A turned off workflow has none. On Forgejo it
+                is looked for among the workflow's newest 150 runs.
             last_run_reason (ScheduleReason | Unset): Why something isn't known: not read yet, the request budget is spent,
                 the read failed, or the run is further back than the server looks.
      """
@@ -87,6 +98,8 @@ class ScheduledWorkflow:
     failing_since: datetime.datetime | None
     rerun: None | ScheduledRerun
     missed: MissedSchedule | None
+    run_by_hand: None | RunByHand
+    last_run_by_hand: None | ScheduleRun
     last_run_reason: ScheduleReason | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -96,6 +109,7 @@ class ScheduledWorkflow:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.missed_schedule import MissedSchedule # noqa: PLC0415
+        from ..models.run_by_hand import RunByHand # noqa: PLC0415
         from ..models.schedule_line import ScheduleLine # noqa: PLC0415
         from ..models.schedule_run import ScheduleRun # noqa: PLC0415
         from ..models.scheduled_rerun import ScheduledRerun # noqa: PLC0415
@@ -160,6 +174,18 @@ class ScheduledWorkflow:
         else:
             missed = self.missed
 
+        run_by_hand: dict[str, Any] | None
+        if isinstance(self.run_by_hand, RunByHand):
+            run_by_hand = self.run_by_hand.to_dict()
+        else:
+            run_by_hand = self.run_by_hand
+
+        last_run_by_hand: dict[str, Any] | None
+        if isinstance(self.last_run_by_hand, ScheduleRun):
+            last_run_by_hand = self.last_run_by_hand.to_dict()
+        else:
+            last_run_by_hand = self.last_run_by_hand
+
         last_run_reason: str | Unset = UNSET
         if not isinstance(self.last_run_reason, Unset):
             last_run_reason = self.last_run_reason.value
@@ -185,6 +211,8 @@ class ScheduledWorkflow:
             "failingSince": failing_since,
             "rerun": rerun,
             "missed": missed,
+            "runByHand": run_by_hand,
+            "lastRunByHand": last_run_by_hand,
         })
         if last_run_reason is not UNSET:
             field_dict["lastRunReason"] = last_run_reason
@@ -196,6 +224,7 @@ class ScheduledWorkflow:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.missed_schedule import MissedSchedule # noqa: PLC0415
+        from ..models.run_by_hand import RunByHand # noqa: PLC0415
         from ..models.schedule_line import ScheduleLine # noqa: PLC0415
         from ..models.schedule_run import ScheduleRun # noqa: PLC0415
         from ..models.scheduled_rerun import ScheduledRerun # noqa: PLC0415
@@ -348,6 +377,42 @@ class ScheduledWorkflow:
         missed = _parse_missed(d.pop("missed"))
 
 
+        def _parse_run_by_hand(data: object) -> None | RunByHand:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                run_by_hand_type_0 = RunByHand.from_dict(data)
+
+
+
+                return run_by_hand_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | RunByHand, data)
+
+        run_by_hand = _parse_run_by_hand(d.pop("runByHand"))
+
+
+        def _parse_last_run_by_hand(data: object) -> None | ScheduleRun:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                last_run_by_hand_type_0 = ScheduleRun.from_dict(data)
+
+
+
+                return last_run_by_hand_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ScheduleRun, data)
+
+        last_run_by_hand = _parse_last_run_by_hand(d.pop("lastRunByHand"))
+
+
         _last_run_reason = d.pop("lastRunReason", UNSET)
         last_run_reason: ScheduleReason | Unset
         if isinstance(_last_run_reason,  Unset):
@@ -375,6 +440,8 @@ class ScheduledWorkflow:
             failing_since=failing_since,
             rerun=rerun,
             missed=missed,
+            run_by_hand=run_by_hand,
+            last_run_by_hand=last_run_by_hand,
             last_run_reason=last_run_reason,
         )
 
