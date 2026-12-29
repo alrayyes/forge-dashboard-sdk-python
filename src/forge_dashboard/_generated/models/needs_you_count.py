@@ -28,9 +28,10 @@ class NeedsYouCount:
     counts.
 
         Attributes:
-            total (int): Open lines, hidden and dismissed ones left out.
-            urgent (int): The open lines that report something broken or exposed. A forge notification and an access token
-                running out only warn.
+            total (int): Open lines, hidden and dismissed ones left out. Each pull request
+                and default branch with an `approval` is one line, drafts too.
+            urgent (int): The open lines that report something broken or exposed, or a run held up until you approve it. A
+                forge notification and an access token running out only warn.
             unread (list[NeedsYouList]): The lists that could not be read in full. Their last lines are still
                 counted, so `total` covers what is known. A list the forge refuses,
                 for a missing permission or a feature that is off, is not named.

@@ -18,6 +18,8 @@ from .advisory_state import AdvisoryState
 from .advisory_weakness import AdvisoryWeakness
 from .allowed_action import AllowedAction
 from .allowed_action_blocked import AllowedActionBlocked
+from .approval import Approval
+from .approval_run import ApprovalRun
 from .approval_wait import ApprovalWait
 from .auth_method_forge import AuthMethodForge
 from .auth_method_forge_forge import AuthMethodForgeForge
@@ -339,6 +341,8 @@ __all__ = (
     "AdvisoryWeakness",
     "AllowedAction",
     "AllowedActionBlocked",
+    "Approval",
+    "ApprovalRun",
     "ApprovalWait",
     "AuthMethodForge",
     "AuthMethodForgeForge",
