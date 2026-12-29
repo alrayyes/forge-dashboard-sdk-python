@@ -174,6 +174,7 @@ from .merge_stack_job_request import MergeStackJobRequest
 from .merge_stack_job_status import MergeStackJobStatus
 from .merge_status import MergeStatus
 from .milestone import Milestone
+from .milestone_action_request import MilestoneActionRequest
 from .milestone_counts import MilestoneCounts
 from .milestone_counts_due import MilestoneCountsDue
 from .milestone_counts_forge import MilestoneCountsForge
@@ -469,6 +470,7 @@ __all__ = (
     "MergeStackJobStatus",
     "MergeStatus",
     "Milestone",
+    "MilestoneActionRequest",
     "MilestoneCounts",
     "MilestoneCountsDue",
     "MilestoneCountsForge",
