@@ -200,6 +200,7 @@ from .milestone_issues_milestone_state import MilestoneIssuesMilestoneState
 from .milestone_issues_pull_requests import MilestoneIssuesPullRequests
 from .milestone_list import MilestoneList
 from .milestone_state import MilestoneState
+from .missed_schedule import MissedSchedule
 from .nav_counts import NavCounts
 from .nav_issue_count import NavIssueCount
 from .nav_pull_request_count import NavPullRequestCount
@@ -514,6 +515,7 @@ __all__ = (
     "MilestoneIssueState",
     "MilestoneList",
     "MilestoneState",
+    "MissedSchedule",
     "NavCounts",
     "NavIssueCount",
     "NavPullRequestCount",
