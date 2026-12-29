@@ -43,7 +43,9 @@ class ScheduledWorkflow:
             schedules (list[ScheduleLine]): The cron lines, as written, in the file's order. At most 20.
             state (ScheduledWorkflowState): Whether the forge runs it. GitHub turns a workflow off after a
                 stretch of inactivity, by hand, or in a fork. Forgejo's API has no
-                workflow state, so it is `unknown` there.
+                workflow state, so it is `unknown` there. A `disabledInactivity`
+                one is also listed under Needs you, as `inactiveSchedules` on GET
+                /api/v1/main-branches.
             dispatchable (bool): True when the workflow can also be run by hand.
             since (datetime.datetime): When the server first saw the workflow with these cron lines, or saw
                 it turned back on. A time due before this says nothing.

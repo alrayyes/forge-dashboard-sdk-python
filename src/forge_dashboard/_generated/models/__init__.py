@@ -129,6 +129,7 @@ from .git_hub_app_status_urls import GitHubAppStatusUrls
 from .git_hub_app_webhook import GitHubAppWebhook
 from .hidden_draft_counts import HiddenDraftCounts
 from .hidden_drafts_by_kind import HiddenDraftsByKind
+from .inactive_schedule import InactiveSchedule
 from .installation_show_request import InstallationShowRequest
 from .installation_show_response import InstallationShowResponse
 from .issue import Issue
@@ -284,6 +285,7 @@ from .scheduled_failure import ScheduledFailure
 from .scheduled_rerun import ScheduledRerun
 from .scheduled_rerun_code import ScheduledRerunCode
 from .scheduled_rerun_request import ScheduledRerunRequest
+from .scheduled_run_checks import ScheduledRunChecks
 from .scheduled_run_failed_jobs import ScheduledRunFailedJobs
 from .scheduled_workflow import ScheduledWorkflow
 from .scheduled_workflow_last_run_status import ScheduledWorkflowLastRunStatus
@@ -457,6 +459,7 @@ __all__ = (
     "GitHubAppWebhook",
     "HiddenDraftCounts",
     "HiddenDraftsByKind",
+    "InactiveSchedule",
     "InstallationShowRequest",
     "InstallationShowResponse",
     "Issue",
@@ -608,6 +611,7 @@ __all__ = (
     "ScheduledRerun",
     "ScheduledRerunCode",
     "ScheduledRerunRequest",
+    "ScheduledRunChecks",
     "ScheduledRunFailedJobs",
     "ScheduledWorkflow",
     "ScheduledWorkflowLastRunStatus",
