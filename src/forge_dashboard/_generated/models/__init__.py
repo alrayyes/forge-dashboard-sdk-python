@@ -66,6 +66,7 @@ from .connection_authorize_response import ConnectionAuthorizeResponse
 from .counts_by_kind import CountsByKind
 from .dashboard import Dashboard
 from .deployment_attempt import DeploymentAttempt
+from .deployment_attempt_cannot_approve import DeploymentAttemptCannotApprove
 from .deployment_attempt_state import DeploymentAttemptState
 from .deployment_history import DeploymentHistory
 from .deployment_history_entry import DeploymentHistoryEntry
@@ -393,6 +394,7 @@ __all__ = (
     "CountsByKind",
     "Dashboard",
     "DeploymentAttempt",
+    "DeploymentAttemptCannotApprove",
     "DeploymentAttemptState",
     "DeploymentHistory",
     "DeploymentHistoryEntry",
