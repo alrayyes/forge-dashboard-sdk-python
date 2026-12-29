@@ -28,14 +28,15 @@ class NavPullRequestCount:
     `behindBase` and `inConflict` are not parts of `total`. They are facts
     about the same pull requests, so a client can mark the group that holds
     one. A draft, a hidden pull request and an empty one (behind only) are
-    counted nowhere. All ten are always present; `failedRunning` is left out when zero.
+    counted nowhere. All ten are always present; `failedRunning` and `queuedStarted` are left
+    out when zero.
 
         Attributes:
             total (int): How many pull requests are in the group.
             running (int): How many of them have CI that is still pending, leaving out the
                 ones counted in `queued`.
-            queued (int): How many of them have pending CI whose checks all wait for a
-                runner (`queuedOnly`).
+            queued (int): How many of them have pending CI that only waits for a runner
+                (`queuedOnly`).
             failed (int): How many of them have failing CI. A pull request whose only
                 failure is workflow runs held until someone approves them
                 (`awaitingWorkflowApproval`) is counted in `total` and not here,
@@ -57,6 +58,8 @@ class NavPullRequestCount:
             in_conflict (int): How many of them are in conflict with their base branch, whatever
                 their CI. Not a part of `total`: it is the sum of the pull requests'
                 `navConflict`.
+            queued_started (int | Unset): How many of the `queued` ones have a check already passed.
+                Not a part of `total`. Left out when there are none.
             failed_running (int | Unset): How many of the `failed` ones still have a check running or waiting.
                 Not a part of `total`. Left out when there are none.
      """
@@ -71,6 +74,7 @@ class NavPullRequestCount:
     awaiting_approval: int
     behind_base: int
     in_conflict: int
+    queued_started: int | Unset = UNSET
     failed_running: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -99,6 +103,8 @@ class NavPullRequestCount:
 
         in_conflict = self.in_conflict
 
+        queued_started = self.queued_started
+
         failed_running = self.failed_running
 
 
@@ -116,6 +122,8 @@ class NavPullRequestCount:
             "behindBase": behind_base,
             "inConflict": in_conflict,
         })
+        if queued_started is not UNSET:
+            field_dict["queuedStarted"] = queued_started
         if failed_running is not UNSET:
             field_dict["failedRunning"] = failed_running
 
@@ -146,6 +154,8 @@ class NavPullRequestCount:
 
         in_conflict = d.pop("inConflict")
 
+        queued_started = d.pop("queuedStarted", UNSET)
+
         failed_running = d.pop("failedRunning", UNSET)
 
         nav_pull_request_count = cls(
@@ -159,6 +169,7 @@ class NavPullRequestCount:
             awaiting_approval=awaiting_approval,
             behind_base=behind_base,
             in_conflict=in_conflict,
+            queued_started=queued_started,
             failed_running=failed_running,
         )
 

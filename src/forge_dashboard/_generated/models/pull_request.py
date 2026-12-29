@@ -400,12 +400,12 @@ class PullRequest:
                 username saved in Settings for its forge. Absent when neither is known, so a client must not read it as false.
             first_contribution (bool | Unset): Present and true when the forge says this is the author's first contribution
                 to the repository. Forgejo reports nothing, so it is never present there.
-            queued_only (bool | Unset): True when the pipeline is waiting for a runner and nothing has
-                started: `ci` reads `pending`, no check is running, every check that has
+            queued_only (bool | Unset): True when the pipeline is only waiting for a runner, whether or not
+                some checks have finished: `ci` reads `pending`, no check is running, every check that has
                 not finished is known to be queued (`checks.queued` equals
                 `checks.waiting`, and is above 0), and none is held for approval or
-                ungradable. Only skipped checks may sit beside the queued
-                ones. False when anything runs, when a workflow is held for
+                ungradable. Passed and skipped checks may sit beside the queued
+                ones. False when anything runs or has failed, when a workflow is held for
                 approval (`awaitingWorkflowApproval`, `checks.held`), and when the
                 forge does not say which waiting checks are queued, as with a
                 pending commit status. It is a fact beside `ci`, not a new value of
