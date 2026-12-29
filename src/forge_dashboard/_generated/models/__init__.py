@@ -256,8 +256,16 @@ from .run_workflow_request import RunWorkflowRequest
 from .run_workflow_request_inputs import RunWorkflowRequestInputs
 from .runnable_workflow import RunnableWorkflow
 from .runnable_workflows import RunnableWorkflows
+from .schedule_line import ScheduleLine
+from .schedule_reason import ScheduleReason
+from .schedule_run import ScheduleRun
+from .schedule_run_status import ScheduleRunStatus
 from .scheduled_failure import ScheduledFailure
 from .scheduled_run_failed_jobs import ScheduledRunFailedJobs
+from .scheduled_workflow import ScheduledWorkflow
+from .scheduled_workflow_last_run_status import ScheduledWorkflowLastRunStatus
+from .scheduled_workflow_state import ScheduledWorkflowState
+from .scheduled_workflows import ScheduledWorkflows
 from .server_event import ServerEvent
 from .server_event_attrs import ServerEventAttrs
 from .server_event_facets import ServerEventFacets
@@ -285,6 +293,7 @@ from .start_git_hub_connection_request import StartGitHubConnectionRequest
 from .status import Status
 from .status_phase import StatusPhase
 from .sub_issue_progress import SubIssueProgress
+from .unread_schedule_repository import UnreadScheduleRepository
 from .update_request import UpdateRequest
 from .update_request_phase import UpdateRequestPhase
 from .verify_forgejo_instance_request import VerifyForgejoInstanceRequest
@@ -554,6 +563,14 @@ __all__ = (
     "RunWorkflowRequestInputs",
     "ScheduledFailure",
     "ScheduledRunFailedJobs",
+    "ScheduledWorkflow",
+    "ScheduledWorkflowLastRunStatus",
+    "ScheduledWorkflows",
+    "ScheduledWorkflowState",
+    "ScheduleLine",
+    "ScheduleReason",
+    "ScheduleRun",
+    "ScheduleRunStatus",
     "ServerEvent",
     "ServerEventAttrs",
     "ServerEventFacets",
@@ -581,6 +598,7 @@ __all__ = (
     "Status",
     "StatusPhase",
     "SubIssueProgress",
+    "UnreadScheduleRepository",
     "UpdateRequest",
     "UpdateRequestPhase",
     "VerifyForgejoInstanceRequest",
