@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..models.issue_relation import IssueRelation
 from ..models.issue_state import IssueState
+from ..models.mentioned_issue_kind import MentionedIssueKind
 from ..types import UNSET, Unset
 
 
@@ -52,6 +53,8 @@ class MentionedIssue:
                 a client can show it on hover. Left out when the dashboard does
                 not hold it, and a client then words the pill without it. Text,
                 never markup.
+            kind (MentionedIssueKind | Unset): What the number points at, when the board holds it. Left out when
+                it does not, since the address is written the same for both.
      """
 
     relation: IssueRelation
@@ -62,6 +65,7 @@ class MentionedIssue:
     page_url: str
     tracked: bool
     title: str | Unset = UNSET
+    kind: MentionedIssueKind | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -85,6 +89,11 @@ class MentionedIssue:
 
         title = self.title
 
+        kind: str | Unset = UNSET
+        if not isinstance(self.kind, Unset):
+            kind = self.kind.value
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -99,6 +108,8 @@ class MentionedIssue:
         })
         if title is not UNSET:
             field_dict["title"] = title
+        if kind is not UNSET:
+            field_dict["kind"] = kind
 
         return field_dict
 
@@ -129,6 +140,16 @@ class MentionedIssue:
 
         title = d.pop("title", UNSET)
 
+        _kind = d.pop("kind", UNSET)
+        kind: MentionedIssueKind | Unset
+        if isinstance(_kind,  Unset):
+            kind = UNSET
+        else:
+            kind = MentionedIssueKind(_kind)
+
+
+
+
         mentioned_issue = cls(
             relation=relation,
             state=state,
@@ -138,6 +159,7 @@ class MentionedIssue:
             page_url=page_url,
             tracked=tracked,
             title=title,
+            kind=kind,
         )
 
 

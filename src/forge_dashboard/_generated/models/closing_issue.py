@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.closing_issue_kind import ClosingIssueKind
 from ..models.issue_relation import IssueRelation
 from ..models.issue_state import IssueState
 from ..types import UNSET, Unset
@@ -23,7 +24,9 @@ T = TypeVar("T", bound="ClosingIssue")
 
 @_attrs_define
 class ClosingIssue:
-    """ One issue a pull request will close when it merges.
+    """ One issue a pull request will close when it merges. On Forgejo the
+    number comes from a closing keyword in the description, so it can
+    name a pull request; `kind` says which.
 
         Attributes:
             relation (IssueRelation): How a pull request relates to an issue: `closes` (it will close the
@@ -50,6 +53,9 @@ class ClosingIssue:
                 on hover. Left out when the dashboard does not hold the issue
                 (closed, in a repo it does not track), and a client then words
                 the pill without it. Text, never markup.
+            kind (ClosingIssueKind | Unset): What the number points at. Always `issue` on GitHub, which
+                closes issues only. On Forgejo, left out when the board does not
+                hold the target, since it could be either.
      """
 
     relation: IssueRelation
@@ -59,6 +65,7 @@ class ClosingIssue:
     url: str
     page_url: str
     title: str | Unset = UNSET
+    kind: ClosingIssueKind | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -80,6 +87,11 @@ class ClosingIssue:
 
         title = self.title
 
+        kind: str | Unset = UNSET
+        if not isinstance(self.kind, Unset):
+            kind = self.kind.value
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -93,6 +105,8 @@ class ClosingIssue:
         })
         if title is not UNSET:
             field_dict["title"] = title
+        if kind is not UNSET:
+            field_dict["kind"] = kind
 
         return field_dict
 
@@ -121,6 +135,16 @@ class ClosingIssue:
 
         title = d.pop("title", UNSET)
 
+        _kind = d.pop("kind", UNSET)
+        kind: ClosingIssueKind | Unset
+        if isinstance(_kind,  Unset):
+            kind = UNSET
+        else:
+            kind = ClosingIssueKind(_kind)
+
+
+
+
         closing_issue = cls(
             relation=relation,
             state=state,
@@ -129,6 +153,7 @@ class ClosingIssue:
             url=url,
             page_url=page_url,
             title=title,
+            kind=kind,
         )
 
 
