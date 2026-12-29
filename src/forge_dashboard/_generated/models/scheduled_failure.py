@@ -34,6 +34,8 @@ class ScheduledFailure:
                 failure after a run that passed has another one. Send it back as it
                 is, and don't read anything into it.
             workflow (str): The workflow's file name, such as "nightly.yml".
+            name (str): The workflow's name. Its file name while the server hasn't read
+                the repository's workflows.
             url (str): The failed run's page on the forge.
             commit (str): The commit the run was on.
             finished_at (datetime.datetime | None): When the run finished, or null when the forge didn't say.
@@ -47,6 +49,7 @@ class ScheduledFailure:
 
     hide_id: str
     workflow: str
+    name: str
     url: str
     commit: str
     finished_at: datetime.datetime | None
@@ -64,6 +67,8 @@ class ScheduledFailure:
         hide_id = self.hide_id
 
         workflow = self.workflow
+
+        name = self.name
 
         url = self.url
 
@@ -91,6 +96,7 @@ class ScheduledFailure:
         field_dict.update({
             "hideId": hide_id,
             "workflow": workflow,
+            "name": name,
             "url": url,
             "commit": commit,
             "finishedAt": finished_at,
@@ -113,6 +119,8 @@ class ScheduledFailure:
         hide_id = d.pop("hideId")
 
         workflow = d.pop("workflow")
+
+        name = d.pop("name")
 
         url = d.pop("url")
 
@@ -161,6 +169,7 @@ class ScheduledFailure:
         scheduled_failure = cls(
             hide_id=hide_id,
             workflow=workflow,
+            name=name,
             url=url,
             commit=commit,
             finished_at=finished_at,
