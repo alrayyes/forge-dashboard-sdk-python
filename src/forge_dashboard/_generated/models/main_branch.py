@@ -18,6 +18,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.advisories import Advisories
+  from ..models.approval import Approval
   from ..models.check_counts import CheckCounts
   from ..models.environments import Environments
   from ..models.main_branch_commit import MainBranchCommit
@@ -215,6 +216,11 @@ class MainBranch:
                 already reads for the row, so they cost no forge request of their
                 own. A GitHub repository with no webhook reports none. Absent when
                 there are none.
+            approval (Approval | Unset): One "Needs you" approval line: the runs of one pull request's or default
+                branch's head commit that wait for an approval the linked user can
+                give. GitHub only. Approve each with POST /api/v1/checks/approve-run,
+                sending its `runId` and `headSha`, and the pull request's number for a
+                pull request. An approved run leaves the list at once.
             deployments (list[MainBranchDeployment] | Unset): Where the repository is deployed, one entry per environment,
                 failed
                 ones first. Absent when there are none, when the read was refused
@@ -278,6 +284,7 @@ class MainBranch:
     runs: list[MainBranchRun] | Unset = UNSET
     unreleased: MainBranchUnreleased | Unset = UNSET
     scheduled_failures: list[ScheduledFailure] | Unset = UNSET
+    approval: Approval | Unset = UNSET
     deployments: list[MainBranchDeployment] | Unset = UNSET
     registry_releases: list[PublishedPackage] | Unset = UNSET
     environments: Environments | Unset = UNSET
@@ -295,6 +302,7 @@ class MainBranch:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.advisories import Advisories # noqa: PLC0415
+        from ..models.approval import Approval # noqa: PLC0415
         from ..models.check_counts import CheckCounts # noqa: PLC0415
         from ..models.environments import Environments # noqa: PLC0415
         from ..models.main_branch_commit import MainBranchCommit # noqa: PLC0415
@@ -373,6 +381,10 @@ class MainBranch:
 
 
 
+        approval: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.approval, Unset):
+            approval = self.approval.to_dict()
+
         deployments: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.deployments, Unset):
             deployments = []
@@ -441,6 +453,8 @@ class MainBranch:
             field_dict["unreleased"] = unreleased
         if scheduled_failures is not UNSET:
             field_dict["scheduledFailures"] = scheduled_failures
+        if approval is not UNSET:
+            field_dict["approval"] = approval
         if deployments is not UNSET:
             field_dict["deployments"] = deployments
         if registry_releases is not UNSET:
@@ -467,6 +481,7 @@ class MainBranch:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.advisories import Advisories # noqa: PLC0415
+        from ..models.approval import Approval # noqa: PLC0415
         from ..models.check_counts import CheckCounts # noqa: PLC0415
         from ..models.environments import Environments # noqa: PLC0415
         from ..models.main_branch_commit import MainBranchCommit # noqa: PLC0415
@@ -619,6 +634,16 @@ class MainBranch:
                 scheduled_failures.append(scheduled_failures_item)
 
 
+        _approval = d.pop("approval", UNSET)
+        approval: Approval | Unset
+        if isinstance(_approval,  Unset):
+            approval = UNSET
+        else:
+            approval = Approval.from_dict(_approval)
+
+
+
+
         _deployments = d.pop("deployments", UNSET)
         deployments: list[MainBranchDeployment] | Unset = UNSET
         if _deployments is not UNSET:
@@ -707,6 +732,7 @@ class MainBranch:
             runs=runs,
             unreleased=unreleased,
             scheduled_failures=scheduled_failures,
+            approval=approval,
             deployments=deployments,
             registry_releases=registry_releases,
             environments=environments,

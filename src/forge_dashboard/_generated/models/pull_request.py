@@ -20,6 +20,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.allowed_action import AllowedAction
+  from ..models.approval import Approval
   from ..models.auto_merge_status import AutoMergeStatus
   from ..models.auto_update import AutoUpdate
   from ..models.bot_request import BotRequest
@@ -440,6 +441,11 @@ class PullRequest:
                 say "Update branch queued for 14:32" from `runAt` and offer
                 Cancel with `id`. A final outcome is not here: it is in the
                 dashboard's `queuedActions`.
+            approval (Approval | Unset): One "Needs you" approval line: the runs of one pull request's or default
+                branch's head commit that wait for an approval the linked user can
+                give. GitHub only. Approve each with POST /api/v1/checks/approve-run,
+                sending its `runId` and `headSha`, and the pull request's number for a
+                pull request. An approved run leaves the list at once.
             rechecking (bool | Unset): True while `checks`, `ci` and `mergeStatus` were read before a
                 delivery the server trusts said they moved, and the pull request
                 is being read again. A check delivery sets it (on Forgejo, which
@@ -659,6 +665,7 @@ class PullRequest:
     bot_request: BotRequest | None | Unset = UNSET
     update_request: None | Unset | UpdateRequest = UNSET
     queued: None | QueuedAction | Unset = UNSET
+    approval: Approval | Unset = UNSET
     rechecking: bool | Unset = UNSET
     pending_checks: list[str] | Unset = UNSET
     last_comment_at: datetime.datetime | Unset = UNSET
@@ -686,6 +693,7 @@ class PullRequest:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.allowed_action import AllowedAction # noqa: PLC0415
+        from ..models.approval import Approval # noqa: PLC0415
         from ..models.auto_merge_status import AutoMergeStatus # noqa: PLC0415
         from ..models.auto_update import AutoUpdate # noqa: PLC0415
         from ..models.bot_request import BotRequest # noqa: PLC0415
@@ -894,6 +902,10 @@ class PullRequest:
         else:
             queued = self.queued
 
+        approval: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.approval, Unset):
+            approval = self.approval.to_dict()
+
         rechecking = self.rechecking
 
         pending_checks: list[str] | Unset = UNSET
@@ -1024,6 +1036,8 @@ class PullRequest:
             field_dict["updateRequest"] = update_request
         if queued is not UNSET:
             field_dict["queued"] = queued
+        if approval is not UNSET:
+            field_dict["approval"] = approval
         if rechecking is not UNSET:
             field_dict["rechecking"] = rechecking
         if pending_checks is not UNSET:
@@ -1070,6 +1084,7 @@ class PullRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.allowed_action import AllowedAction # noqa: PLC0415
+        from ..models.approval import Approval # noqa: PLC0415
         from ..models.auto_merge_status import AutoMergeStatus # noqa: PLC0415
         from ..models.auto_update import AutoUpdate # noqa: PLC0415
         from ..models.bot_request import BotRequest # noqa: PLC0415
@@ -1408,6 +1423,16 @@ class PullRequest:
         queued = _parse_queued(d.pop("queued", UNSET))
 
 
+        _approval = d.pop("approval", UNSET)
+        approval: Approval | Unset
+        if isinstance(_approval,  Unset):
+            approval = UNSET
+        else:
+            approval = Approval.from_dict(_approval)
+
+
+
+
         rechecking = d.pop("rechecking", UNSET)
 
         pending_checks = cast(list[str], d.pop("pendingChecks", UNSET))
@@ -1555,6 +1580,7 @@ class PullRequest:
             bot_request=bot_request,
             update_request=update_request,
             queued=queued,
+            approval=approval,
             rechecking=rechecking,
             pending_checks=pending_checks,
             last_comment_at=last_comment_at,
