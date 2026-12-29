@@ -20,6 +20,7 @@ if TYPE_CHECKING:
   from ..models.missed_schedule import MissedSchedule
   from ..models.schedule_line import ScheduleLine
   from ..models.schedule_run import ScheduleRun
+  from ..models.scheduled_rerun import ScheduledRerun
 
 
 
@@ -56,6 +57,9 @@ class ScheduledWorkflow:
             last_run (None | ScheduleRun):
             failing_since (datetime.datetime | None): When the streak of failures began, while `lastRun` failed. Null
                 otherwise, or when the server didn't see it start.
+            rerun (None | ScheduledRerun): Whether the failed run held for this workflow can be rerun with POST
+                /api/v1/scheduled-workflows/rerun-checks. Null when no failed run is
+                held, or when lastRun passed.
             missed (MissedSchedule | None): Set when a run that was due more than two hours ago never started,
                 as of `lastRunReadAt`. Due times since the last scheduled run was
                 made are counted, and none before `since`. A run started by hand,
@@ -81,6 +85,7 @@ class ScheduledWorkflow:
     last_run_read_at: datetime.datetime | None
     last_run: None | ScheduleRun
     failing_since: datetime.datetime | None
+    rerun: None | ScheduledRerun
     missed: MissedSchedule | None
     last_run_reason: ScheduleReason | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -93,6 +98,7 @@ class ScheduledWorkflow:
         from ..models.missed_schedule import MissedSchedule # noqa: PLC0415
         from ..models.schedule_line import ScheduleLine # noqa: PLC0415
         from ..models.schedule_run import ScheduleRun # noqa: PLC0415
+        from ..models.scheduled_rerun import ScheduledRerun # noqa: PLC0415
         forge = self.forge.value
 
         full_name = self.full_name
@@ -142,6 +148,12 @@ class ScheduledWorkflow:
         else:
             failing_since = self.failing_since
 
+        rerun: dict[str, Any] | None
+        if isinstance(self.rerun, ScheduledRerun):
+            rerun = self.rerun.to_dict()
+        else:
+            rerun = self.rerun
+
         missed: dict[str, Any] | None
         if isinstance(self.missed, MissedSchedule):
             missed = self.missed.to_dict()
@@ -171,6 +183,7 @@ class ScheduledWorkflow:
             "lastRunReadAt": last_run_read_at,
             "lastRun": last_run,
             "failingSince": failing_since,
+            "rerun": rerun,
             "missed": missed,
         })
         if last_run_reason is not UNSET:
@@ -185,6 +198,7 @@ class ScheduledWorkflow:
         from ..models.missed_schedule import MissedSchedule # noqa: PLC0415
         from ..models.schedule_line import ScheduleLine # noqa: PLC0415
         from ..models.schedule_run import ScheduleRun # noqa: PLC0415
+        from ..models.scheduled_rerun import ScheduledRerun # noqa: PLC0415
         d = dict(src_dict)
         forge = Forge(d.pop("forge"))
 
@@ -298,6 +312,24 @@ class ScheduledWorkflow:
         failing_since = _parse_failing_since(d.pop("failingSince"))
 
 
+        def _parse_rerun(data: object) -> None | ScheduledRerun:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                rerun_type_0 = ScheduledRerun.from_dict(data)
+
+
+
+                return rerun_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ScheduledRerun, data)
+
+        rerun = _parse_rerun(d.pop("rerun"))
+
+
         def _parse_missed(data: object) -> MissedSchedule | None:
             if data is None:
                 return data
@@ -341,6 +373,7 @@ class ScheduledWorkflow:
             last_run_read_at=last_run_read_at,
             last_run=last_run,
             failing_since=failing_since,
+            rerun=rerun,
             missed=missed,
             last_run_reason=last_run_reason,
         )

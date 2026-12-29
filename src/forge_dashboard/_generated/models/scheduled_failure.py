@@ -12,6 +12,8 @@ from ..types import UNSET, Unset
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.scheduled_rerun import ScheduledRerun
 
 
 
@@ -37,6 +39,10 @@ class ScheduledFailure:
             finished_at (datetime.datetime | None): When the run finished, or null when the forge didn't say.
             hidden (bool | Unset): True while this item is hidden. Absent otherwise.
             hidden_until (datetime.datetime | Unset): When the hide ends by itself. Absent when it has no end.
+            rerun (ScheduledRerun | Unset): Whether a failed scheduled run can be rerun with POST
+                /api/v1/scheduled-workflows/rerun-checks, going by what the server
+                already knows. It doesn't ask the forge, so a connection that lacks the
+                permission to rerun still says it is available.
      """
 
     hide_id: str
@@ -46,6 +52,7 @@ class ScheduledFailure:
     finished_at: datetime.datetime | None
     hidden: bool | Unset = UNSET
     hidden_until: datetime.datetime | Unset = UNSET
+    rerun: ScheduledRerun | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -53,6 +60,7 @@ class ScheduledFailure:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.scheduled_rerun import ScheduledRerun # noqa: PLC0415
         hide_id = self.hide_id
 
         workflow = self.workflow
@@ -73,6 +81,10 @@ class ScheduledFailure:
         if not isinstance(self.hidden_until, Unset):
             hidden_until = self.hidden_until.isoformat()
 
+        rerun: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.rerun, Unset):
+            rerun = self.rerun.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -87,6 +99,8 @@ class ScheduledFailure:
             field_dict["hidden"] = hidden
         if hidden_until is not UNSET:
             field_dict["hiddenUntil"] = hidden_until
+        if rerun is not UNSET:
+            field_dict["rerun"] = rerun
 
         return field_dict
 
@@ -94,6 +108,7 @@ class ScheduledFailure:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.scheduled_rerun import ScheduledRerun # noqa: PLC0415
         d = dict(src_dict)
         hide_id = d.pop("hideId")
 
@@ -133,6 +148,16 @@ class ScheduledFailure:
 
 
 
+        _rerun = d.pop("rerun", UNSET)
+        rerun: ScheduledRerun | Unset
+        if isinstance(_rerun,  Unset):
+            rerun = UNSET
+        else:
+            rerun = ScheduledRerun.from_dict(_rerun)
+
+
+
+
         scheduled_failure = cls(
             hide_id=hide_id,
             workflow=workflow,
@@ -141,6 +166,7 @@ class ScheduledFailure:
             finished_at=finished_at,
             hidden=hidden,
             hidden_until=hidden_until,
+            rerun=rerun,
         )
 
 
