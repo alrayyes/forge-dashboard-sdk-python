@@ -60,7 +60,8 @@ class ScheduledWorkflow:
                 otherwise, or when the server didn't see it start.
             rerun (None | ScheduledRerun): Whether the failed run held for this workflow can be rerun with POST
                 /api/v1/scheduled-workflows/rerun-checks. Null when no failed run is
-                held, or when lastRun passed.
+                held, or when lastRun passed and is newer than it: a higher run id,
+                or the same run finished later. An older pass hides nothing.
             missed (MissedSchedule | None): Set when a run that was due more than two hours ago never started,
                 as of `lastRunReadAt`. Due times since the last scheduled run was
                 made are counted, and none before `since`. A run started by hand,
