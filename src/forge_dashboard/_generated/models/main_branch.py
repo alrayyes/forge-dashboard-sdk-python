@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.forge import Forge
+from ..models.main_branch_environments_error import MainBranchEnvironmentsError
 from ..models.main_branch_status import MainBranchStatus
 from ..models.main_branch_visibility import MainBranchVisibility
 from ..types import UNSET, Unset
@@ -18,6 +19,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.advisories import Advisories
   from ..models.check_counts import CheckCounts
+  from ..models.environments import Environments
   from ..models.main_branch_commit import MainBranchCommit
   from ..models.main_branch_deployment import MainBranchDeployment
   from ..models.main_branch_release import MainBranchRelease
@@ -226,6 +228,12 @@ class MainBranch:
                 published anything. Among the newest 50 deployments and 30 releases.
                 Absent when there are none, when the read was refused and for a
                 Forgejo row. Read with the deployments, so it costs no forge request.
+            environments (Environments | Unset): The deployment environments of one repository. Torn-down ones are left out.
+            environments_error (MainBranchEnvironmentsError | Unset): Why `environments` is missing or old. "forbidden"
+                means the token or
+                the App may not read this repository's deployments. "unreadable"
+                means the read failed, and `environments` then holds the last
+                answer, when there is one. Absent otherwise.
             advisories (Advisories | Unset): The open dependency advisories on a repository's default branch, read
                 from GitHub's Dependabot alerts, or for a Forgejo repository from the
                 packages in its lockfiles matched against OSV, when the operator has
@@ -272,6 +280,8 @@ class MainBranch:
     scheduled_failures: list[ScheduledFailure] | Unset = UNSET
     deployments: list[MainBranchDeployment] | Unset = UNSET
     registry_releases: list[PublishedPackage] | Unset = UNSET
+    environments: Environments | Unset = UNSET
+    environments_error: MainBranchEnvironmentsError | Unset = UNSET
     advisories: Advisories | Unset = UNSET
     rechecking: bool | Unset = UNSET
     visibility: MainBranchVisibility | Unset = UNSET
@@ -286,6 +296,7 @@ class MainBranch:
     def to_dict(self) -> dict[str, Any]:
         from ..models.advisories import Advisories # noqa: PLC0415
         from ..models.check_counts import CheckCounts # noqa: PLC0415
+        from ..models.environments import Environments # noqa: PLC0415
         from ..models.main_branch_commit import MainBranchCommit # noqa: PLC0415
         from ..models.main_branch_deployment import MainBranchDeployment # noqa: PLC0415
         from ..models.main_branch_release import MainBranchRelease # noqa: PLC0415
@@ -380,6 +391,15 @@ class MainBranch:
 
 
 
+        environments: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.environments, Unset):
+            environments = self.environments.to_dict()
+
+        environments_error: str | Unset = UNSET
+        if not isinstance(self.environments_error, Unset):
+            environments_error = self.environments_error.value
+
+
         advisories: dict[str, Any] | Unset = UNSET
         if not isinstance(self.advisories, Unset):
             advisories = self.advisories.to_dict()
@@ -425,6 +445,10 @@ class MainBranch:
             field_dict["deployments"] = deployments
         if registry_releases is not UNSET:
             field_dict["registryReleases"] = registry_releases
+        if environments is not UNSET:
+            field_dict["environments"] = environments
+        if environments_error is not UNSET:
+            field_dict["environmentsError"] = environments_error
         if advisories is not UNSET:
             field_dict["advisories"] = advisories
         if rechecking is not UNSET:
@@ -444,6 +468,7 @@ class MainBranch:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.advisories import Advisories # noqa: PLC0415
         from ..models.check_counts import CheckCounts # noqa: PLC0415
+        from ..models.environments import Environments # noqa: PLC0415
         from ..models.main_branch_commit import MainBranchCommit # noqa: PLC0415
         from ..models.main_branch_deployment import MainBranchDeployment # noqa: PLC0415
         from ..models.main_branch_release import MainBranchRelease # noqa: PLC0415
@@ -618,6 +643,26 @@ class MainBranch:
                 registry_releases.append(registry_releases_item)
 
 
+        _environments = d.pop("environments", UNSET)
+        environments: Environments | Unset
+        if isinstance(_environments,  Unset):
+            environments = UNSET
+        else:
+            environments = Environments.from_dict(_environments)
+
+
+
+
+        _environments_error = d.pop("environmentsError", UNSET)
+        environments_error: MainBranchEnvironmentsError | Unset
+        if isinstance(_environments_error,  Unset):
+            environments_error = UNSET
+        else:
+            environments_error = MainBranchEnvironmentsError(_environments_error)
+
+
+
+
         _advisories = d.pop("advisories", UNSET)
         advisories: Advisories | Unset
         if isinstance(_advisories,  Unset):
@@ -664,6 +709,8 @@ class MainBranch:
             scheduled_failures=scheduled_failures,
             deployments=deployments,
             registry_releases=registry_releases,
+            environments=environments,
+            environments_error=environments_error,
             advisories=advisories,
             rechecking=rechecking,
             visibility=visibility,
