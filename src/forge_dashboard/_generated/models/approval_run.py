@@ -27,12 +27,17 @@ class ApprovalRun:
 
         Attributes:
             run_id (int):
-            name (str): The workflow's name, as the run gives it.
+            name (str): The workflow's name, as the run gives it. A deployment's line says
+                "Deployment" when the commit's runs list doesn't name its run.
             url (str): The run's page on the forge.
             head_sha (str): The commit the run is of.
             head_owner (str): Owner of the repository that commit is in, a fork's for a pull request from a fork.
             deployment (bool): True when the run waits for a deployment review, false when it waits
                 to be allowed to start.
+            environments (list[str] | Unset): The environments of this run you can approve, by name. Approving the
+                run approves them all. Absent when `deployment` is false.
+            tag (str | Unset): The tag the waiting deployment is of. Set only under
+                `deploymentApprovals`, and absent when it isn't of a tag.
             since (datetime.datetime | Unset): When the run was created. Absent when the forge doesn't say.
      """
 
@@ -42,6 +47,8 @@ class ApprovalRun:
     head_sha: str
     head_owner: str
     deployment: bool
+    environments: list[str] | Unset = UNSET
+    tag: str | Unset = UNSET
     since: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -62,6 +69,14 @@ class ApprovalRun:
 
         deployment = self.deployment
 
+        environments: list[str] | Unset = UNSET
+        if not isinstance(self.environments, Unset):
+            environments = self.environments
+
+
+
+        tag = self.tag
+
         since: str | Unset = UNSET
         if not isinstance(self.since, Unset):
             since = self.since.isoformat()
@@ -77,6 +92,10 @@ class ApprovalRun:
             "headOwner": head_owner,
             "deployment": deployment,
         })
+        if environments is not UNSET:
+            field_dict["environments"] = environments
+        if tag is not UNSET:
+            field_dict["tag"] = tag
         if since is not UNSET:
             field_dict["since"] = since
 
@@ -99,6 +118,11 @@ class ApprovalRun:
 
         deployment = d.pop("deployment")
 
+        environments = cast(list[str], d.pop("environments", UNSET))
+
+
+        tag = d.pop("tag", UNSET)
+
         _since = d.pop("since", UNSET)
         since: datetime.datetime | Unset
         if isinstance(_since,  Unset):
@@ -116,6 +140,8 @@ class ApprovalRun:
             head_sha=head_sha,
             head_owner=head_owner,
             deployment=deployment,
+            environments=environments,
+            tag=tag,
             since=since,
         )
 

@@ -27,14 +27,15 @@ T = TypeVar("T", bound="Approval")
 class Approval:
     """ One "Needs you" approval line: the runs of one pull request's or default
     branch's head commit that wait for an approval the linked user can
-    give. GitHub only. Approve each with POST /api/v1/checks/approve-run,
+    give, or, under a branch row's `deploymentApprovals`, one run with a
+    deployment waiting for that user. GitHub only. Approve each with POST /api/v1/checks/approve-run,
     sending its `runId` and `headSha`, and the pull request's number for a
     pull request. An approved run leaves the list at once.
 
         Attributes:
             hide_id (str): Names this line to POST /api/v1/needs-you/hide and /unhide, as kind
-                `approval`. It names the head commit, so a hidden line comes back
-                after a new push. Send it back as it is, and don't read anything
+                `approval`. It names the commit, so a hidden line comes back
+                after a new push; a deployment line names its run too. Send it back as it is, and don't read anything
                 into it.
             runs (list[ApprovalRun]):
             hidden (bool | Unset): True while this line is hidden. Absent otherwise.
