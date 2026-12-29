@@ -17,6 +17,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.missed_schedule import MissedSchedule
   from ..models.schedule_line import ScheduleLine
   from ..models.schedule_run import ScheduleRun
 
@@ -55,6 +56,13 @@ class ScheduledWorkflow:
             last_run (None | ScheduleRun):
             failing_since (datetime.datetime | None): When the streak of failures began, while `lastRun` failed. Null
                 otherwise, or when the server didn't see it start.
+            missed (MissedSchedule | None): Set when a run that was due more than two hours ago never started,
+                as of `lastRunReadAt`. Due times since the last scheduled run was
+                made are counted, and none before `since`. A run started by hand,
+                or a rerun, changes nothing. Null otherwise, and always null when
+                `lastRunStatus` is `unknown`, the workflow is turned off, a run
+                waits for approval, or a line has an `error`. Forgejo doesn't say
+                whether a workflow is turned off, so a missed one there may be.
             last_run_reason (ScheduleReason | Unset): Why something isn't known: not read yet, the request budget is spent,
                 the read failed, or the run is further back than the server looks.
      """
@@ -73,6 +81,7 @@ class ScheduledWorkflow:
     last_run_read_at: datetime.datetime | None
     last_run: None | ScheduleRun
     failing_since: datetime.datetime | None
+    missed: MissedSchedule | None
     last_run_reason: ScheduleReason | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -81,6 +90,7 @@ class ScheduledWorkflow:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.missed_schedule import MissedSchedule # noqa: PLC0415
         from ..models.schedule_line import ScheduleLine # noqa: PLC0415
         from ..models.schedule_run import ScheduleRun # noqa: PLC0415
         forge = self.forge.value
@@ -132,6 +142,12 @@ class ScheduledWorkflow:
         else:
             failing_since = self.failing_since
 
+        missed: dict[str, Any] | None
+        if isinstance(self.missed, MissedSchedule):
+            missed = self.missed.to_dict()
+        else:
+            missed = self.missed
+
         last_run_reason: str | Unset = UNSET
         if not isinstance(self.last_run_reason, Unset):
             last_run_reason = self.last_run_reason.value
@@ -155,6 +171,7 @@ class ScheduledWorkflow:
             "lastRunReadAt": last_run_read_at,
             "lastRun": last_run,
             "failingSince": failing_since,
+            "missed": missed,
         })
         if last_run_reason is not UNSET:
             field_dict["lastRunReason"] = last_run_reason
@@ -165,6 +182,7 @@ class ScheduledWorkflow:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.missed_schedule import MissedSchedule # noqa: PLC0415
         from ..models.schedule_line import ScheduleLine # noqa: PLC0415
         from ..models.schedule_run import ScheduleRun # noqa: PLC0415
         d = dict(src_dict)
@@ -280,6 +298,24 @@ class ScheduledWorkflow:
         failing_since = _parse_failing_since(d.pop("failingSince"))
 
 
+        def _parse_missed(data: object) -> MissedSchedule | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                missed_type_0 = MissedSchedule.from_dict(data)
+
+
+
+                return missed_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MissedSchedule | None, data)
+
+        missed = _parse_missed(d.pop("missed"))
+
+
         _last_run_reason = d.pop("lastRunReason", UNSET)
         last_run_reason: ScheduleReason | Unset
         if isinstance(_last_run_reason,  Unset):
@@ -305,6 +341,7 @@ class ScheduledWorkflow:
             last_run_read_at=last_run_read_at,
             last_run=last_run,
             failing_since=failing_since,
+            missed=missed,
             last_run_reason=last_run_reason,
         )
 
