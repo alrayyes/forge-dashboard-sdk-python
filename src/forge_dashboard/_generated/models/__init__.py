@@ -267,6 +267,8 @@ from .repo_status import RepoStatus
 from .repo_status_visibility import RepoStatusVisibility
 from .review_state import ReviewState
 from .review_state_decision import ReviewStateDecision
+from .run_by_hand import RunByHand
+from .run_by_hand_code import RunByHandCode
 from .run_workflow_request import RunWorkflowRequest
 from .run_workflow_request_inputs import RunWorkflowRequestInputs
 from .runnable_workflow import RunnableWorkflow
@@ -590,6 +592,8 @@ __all__ = (
     "RepoStatusVisibility",
     "ReviewState",
     "ReviewStateDecision",
+    "RunByHand",
+    "RunByHandCode",
     "RunnableWorkflow",
     "RunnableWorkflows",
     "RunWorkflowRequest",

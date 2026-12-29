@@ -82,7 +82,8 @@ def sync_detailed(
     ignored for pull requests, or no longer tracked, is left out.
 
     The server collects this in the background, within each forge's request
-    budget, so this request never reads a forge. A workflow that was deleted
+    budget, so this request reads no repository from a forge. A GitHub App
+    installation's permissions may be asked for, to fill `runByHand`. A workflow that was deleted
     drops out on the next read. A repository with no scheduled workflow is
     not listed again until its default branch moves, or after an hour where
     the forge doesn't say which commit that is.
@@ -124,7 +125,8 @@ def sync(
     ignored for pull requests, or no longer tracked, is left out.
 
     The server collects this in the background, within each forge's request
-    budget, so this request never reads a forge. A workflow that was deleted
+    budget, so this request reads no repository from a forge. A GitHub App
+    installation's permissions may be asked for, to fill `runByHand`. A workflow that was deleted
     drops out on the next read. A repository with no scheduled workflow is
     not listed again until its default branch moves, or after an hour where
     the forge doesn't say which commit that is.
@@ -161,7 +163,8 @@ async def asyncio_detailed(
     ignored for pull requests, or no longer tracked, is left out.
 
     The server collects this in the background, within each forge's request
-    budget, so this request never reads a forge. A workflow that was deleted
+    budget, so this request reads no repository from a forge. A GitHub App
+    installation's permissions may be asked for, to fill `runByHand`. A workflow that was deleted
     drops out on the next read. A repository with no scheduled workflow is
     not listed again until its default branch moves, or after an hour where
     the forge doesn't say which commit that is.
@@ -203,7 +206,8 @@ async def asyncio(
     ignored for pull requests, or no longer tracked, is left out.
 
     The server collects this in the background, within each forge's request
-    budget, so this request never reads a forge. A workflow that was deleted
+    budget, so this request reads no repository from a forge. A GitHub App
+    installation's permissions may be asked for, to fill `runByHand`. A workflow that was deleted
     drops out on the next read. A repository with no scheduled workflow is
     not listed again until its default branch moves, or after an hour where
     the forge doesn't say which commit that is.
