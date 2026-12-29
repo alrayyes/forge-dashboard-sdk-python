@@ -218,9 +218,17 @@ class MainBranch:
                 there are none.
             approval (Approval | Unset): One "Needs you" approval line: the runs of one pull request's or default
                 branch's head commit that wait for an approval the linked user can
-                give. GitHub only. Approve each with POST /api/v1/checks/approve-run,
+                give, or, under a branch row's `deploymentApprovals`, one run with a
+                deployment waiting for that user. GitHub only. Approve each with POST /api/v1/checks/approve-run,
                 sending its `runId` and `headSha`, and the pull request's number for a
                 pull request. An approved run leaves the list at once.
+            deployment_approvals (list[Approval] | Unset): One "Needs you" line for each run with a waiting deployment the
+                linked user can approve, whatever branch or tag started it, newest
+                first, each with exactly one run. A run already on `approval` here
+                or on a pull request's is left out, so nothing is listed twice.
+                Found among the newest 50 deployments, at most 20 runs a
+                repository. Needs the Deployments permission and, with a GitHub
+                App, a linked account. Absent when there are none, and on Forgejo.
             deployments (list[MainBranchDeployment] | Unset): Where the repository is deployed, one entry per environment,
                 failed
                 ones first. Absent when there are none, when the read was refused
@@ -285,6 +293,7 @@ class MainBranch:
     unreleased: MainBranchUnreleased | Unset = UNSET
     scheduled_failures: list[ScheduledFailure] | Unset = UNSET
     approval: Approval | Unset = UNSET
+    deployment_approvals: list[Approval] | Unset = UNSET
     deployments: list[MainBranchDeployment] | Unset = UNSET
     registry_releases: list[PublishedPackage] | Unset = UNSET
     environments: Environments | Unset = UNSET
@@ -385,6 +394,15 @@ class MainBranch:
         if not isinstance(self.approval, Unset):
             approval = self.approval.to_dict()
 
+        deployment_approvals: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.deployment_approvals, Unset):
+            deployment_approvals = []
+            for deployment_approvals_item_data in self.deployment_approvals:
+                deployment_approvals_item = deployment_approvals_item_data.to_dict()
+                deployment_approvals.append(deployment_approvals_item)
+
+
+
         deployments: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.deployments, Unset):
             deployments = []
@@ -455,6 +473,8 @@ class MainBranch:
             field_dict["scheduledFailures"] = scheduled_failures
         if approval is not UNSET:
             field_dict["approval"] = approval
+        if deployment_approvals is not UNSET:
+            field_dict["deploymentApprovals"] = deployment_approvals
         if deployments is not UNSET:
             field_dict["deployments"] = deployments
         if registry_releases is not UNSET:
@@ -644,6 +664,18 @@ class MainBranch:
 
 
 
+        _deployment_approvals = d.pop("deploymentApprovals", UNSET)
+        deployment_approvals: list[Approval] | Unset = UNSET
+        if _deployment_approvals is not UNSET:
+            deployment_approvals = []
+            for deployment_approvals_item_data in _deployment_approvals:
+                deployment_approvals_item = Approval.from_dict(deployment_approvals_item_data)
+
+
+
+                deployment_approvals.append(deployment_approvals_item)
+
+
         _deployments = d.pop("deployments", UNSET)
         deployments: list[MainBranchDeployment] | Unset = UNSET
         if _deployments is not UNSET:
@@ -733,6 +765,7 @@ class MainBranch:
             unreleased=unreleased,
             scheduled_failures=scheduled_failures,
             approval=approval,
+            deployment_approvals=deployment_approvals,
             deployments=deployments,
             registry_releases=registry_releases,
             environments=environments,

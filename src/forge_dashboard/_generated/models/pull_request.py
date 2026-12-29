@@ -443,7 +443,8 @@ class PullRequest:
                 dashboard's `queuedActions`.
             approval (Approval | Unset): One "Needs you" approval line: the runs of one pull request's or default
                 branch's head commit that wait for an approval the linked user can
-                give. GitHub only. Approve each with POST /api/v1/checks/approve-run,
+                give, or, under a branch row's `deploymentApprovals`, one run with a
+                deployment waiting for that user. GitHub only. Approve each with POST /api/v1/checks/approve-run,
                 sending its `runId` and `headSha`, and the pull request's number for a
                 pull request. An approved run leaves the list at once.
             rechecking (bool | Unset): True while `checks`, `ci` and `mergeStatus` were read before a
