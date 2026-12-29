@@ -58,6 +58,7 @@ from .closed_issues import ClosedIssues
 from .closed_pull_request import ClosedPullRequest
 from .closed_pull_requests import ClosedPullRequests
 from .closing_issue import ClosingIssue
+from .closing_issue_kind import ClosingIssueKind
 from .connected_forge import ConnectedForge
 from .connection_authorize_response import ConnectionAuthorizeResponse
 from .counts_by_kind import CountsByKind
@@ -162,6 +163,7 @@ from .memory_owner import MemoryOwner
 from .memory_runtime import MemoryRuntime
 from .memory_stats import MemoryStats
 from .mentioned_issue import MentionedIssue
+from .mentioned_issue_kind import MentionedIssueKind
 from .merge_facts import MergeFacts
 from .merge_facts_state import MergeFactsState
 from .merge_queue_place import MergeQueuePlace
@@ -351,6 +353,7 @@ __all__ = (
     "ClosedPullRequest",
     "ClosedPullRequests",
     "ClosingIssue",
+    "ClosingIssueKind",
     "ConnectedForge",
     "ConnectionAuthorizeResponse",
     "CountsByKind",
@@ -455,6 +458,7 @@ __all__ = (
     "MemoryRuntime",
     "MemoryStats",
     "MentionedIssue",
+    "MentionedIssueKind",
     "MergeFacts",
     "MergeFactsState",
     "MergeQueuePlace",
