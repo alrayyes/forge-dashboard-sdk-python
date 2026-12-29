@@ -48,7 +48,8 @@ class NavCounts:
                 `behindBase` and `inConflict` are not parts of `total`. They are facts
                 about the same pull requests, so a client can mark the group that holds
                 one. A draft, a hidden pull request and an empty one (behind only) are
-                counted nowhere. All ten are always present; `failedRunning` is left out when zero.
+                counted nowhere. All ten are always present; `failedRunning` and `queuedStarted` are left
+                out when zero.
             issues (NavIssueCount):
             releases (NavPullRequestCount): The numbers for one group of pull requests. `running`, `queued`,
                 `failed`,
@@ -57,7 +58,8 @@ class NavCounts:
                 `behindBase` and `inConflict` are not parts of `total`. They are facts
                 about the same pull requests, so a client can mark the group that holds
                 one. A draft, a hidden pull request and an empty one (behind only) are
-                counted nowhere. All ten are always present; `failedRunning` is left out when zero.
+                counted nowhere. All ten are always present; `failedRunning` and `queuedStarted` are left
+                out when zero.
             bots (NavPullRequestCount): The numbers for one group of pull requests. `running`, `queued`,
                 `failed`,
                 `passed`, `cancelled`, `noChecks` and `awaitingApproval` split `total`:
@@ -65,7 +67,8 @@ class NavCounts:
                 `behindBase` and `inConflict` are not parts of `total`. They are facts
                 about the same pull requests, so a client can mark the group that holds
                 one. A draft, a hidden pull request and an empty one (behind only) are
-                counted nowhere. All ten are always present; `failedRunning` is left out when zero.
+                counted nowhere. All ten are always present; `failedRunning` and `queuedStarted` are left
+                out when zero.
      """
 
     pull_requests: NavPullRequestCount
