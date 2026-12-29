@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.deployment_attempt_cannot_approve import DeploymentAttemptCannotApprove
 from ..models.deployment_attempt_state import DeploymentAttemptState
 from ..types import UNSET, Unset
 from typing import cast
@@ -42,7 +43,21 @@ class DeploymentAttempt:
             address (str | Unset): Where the environment is served, as the deployment reports it. Only
                 an http or https address without a user name or password is sent,
                 and the server never fetches it.
-            can_approve (bool | Unset): True when you are one of the reviewers it waits for. Absent otherwise.
+            can_approve (bool | Unset): True when you can approve it here: you are one of the reviewers
+                it waits for and nothing else is in the way. Absent otherwise.
+                To approve, send runId and fullSha (as expectedHeadSha) to
+                POST /api/v1/checks/approve-run.
+            cannot_approve (DeploymentAttemptCannotApprove | Unset): Why canApprove is false, on an "approval" attempt.
+                Absent
+                otherwise. "no_linked_account": the server uses a GitHub App
+                and you have not linked your account, so it can't tell whether
+                you are a reviewer. "missing_permission": the App installation
+                lacks Deployments write. A newly accepted permission counts
+                once GitHub's webhook for it arrives, else within an hour. "not_reviewer": you
+                are not one of the required reviewers.
+            environments (list[str] | Unset): Every environment of this run that one approval deploys to, by
+                name, this one among them: approval covers the whole run.
+                Present only when canApprove is true.
      """
 
     sha: str
@@ -55,6 +70,8 @@ class DeploymentAttempt:
     run_url: str | Unset = UNSET
     address: str | Unset = UNSET
     can_approve: bool | Unset = UNSET
+    cannot_approve: DeploymentAttemptCannotApprove | Unset = UNSET
+    environments: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -87,6 +104,17 @@ class DeploymentAttempt:
 
         can_approve = self.can_approve
 
+        cannot_approve: str | Unset = UNSET
+        if not isinstance(self.cannot_approve, Unset):
+            cannot_approve = self.cannot_approve.value
+
+
+        environments: list[str] | Unset = UNSET
+        if not isinstance(self.environments, Unset):
+            environments = self.environments
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -109,6 +137,10 @@ class DeploymentAttempt:
             field_dict["address"] = address
         if can_approve is not UNSET:
             field_dict["canApprove"] = can_approve
+        if cannot_approve is not UNSET:
+            field_dict["cannotApprove"] = cannot_approve
+        if environments is not UNSET:
+            field_dict["environments"] = environments
 
         return field_dict
 
@@ -157,6 +189,19 @@ class DeploymentAttempt:
 
         can_approve = d.pop("canApprove", UNSET)
 
+        _cannot_approve = d.pop("cannotApprove", UNSET)
+        cannot_approve: DeploymentAttemptCannotApprove | Unset
+        if isinstance(_cannot_approve,  Unset):
+            cannot_approve = UNSET
+        else:
+            cannot_approve = DeploymentAttemptCannotApprove(_cannot_approve)
+
+
+
+
+        environments = cast(list[str], d.pop("environments", UNSET))
+
+
         deployment_attempt = cls(
             sha=sha,
             full_sha=full_sha,
@@ -168,6 +213,8 @@ class DeploymentAttempt:
             run_url=run_url,
             address=address,
             can_approve=can_approve,
+            cannot_approve=cannot_approve,
+            environments=environments,
         )
 
 
