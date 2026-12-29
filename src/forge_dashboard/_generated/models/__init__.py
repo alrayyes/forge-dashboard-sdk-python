@@ -63,6 +63,8 @@ from .connected_forge import ConnectedForge
 from .connection_authorize_response import ConnectionAuthorizeResponse
 from .counts_by_kind import CountsByKind
 from .dashboard import Dashboard
+from .deployment_attempt import DeploymentAttempt
+from .deployment_attempt_state import DeploymentAttemptState
 from .details_body import DetailsBody
 from .details_body_format import DetailsBodyFormat
 from .details_comment import DetailsComment
@@ -70,10 +72,16 @@ from .details_comment_format import DetailsCommentFormat
 from .details_stale import DetailsStale
 from .disconnect_git_hub_response_200 import DisconnectGitHubResponse200
 from .disk_cache import DiskCache
+from .environment import Environment
+from .environment_deployment import EnvironmentDeployment
+from .environment_deployment_actor import EnvironmentDeploymentActor
+from .environments import Environments
 from .error import Error
 from .facet_counts_item import FacetCountsItem
 from .failed_installation import FailedInstallation
 from .failed_job import FailedJob
+from .finished_deployment import FinishedDeployment
+from .finished_deployment_state import FinishedDeploymentState
 from .forge import Forge
 from .forge_api_bucket import ForgeApiBucket
 from .forge_api_budget import ForgeApiBudget
@@ -152,6 +160,7 @@ from .main_branch_commit import MainBranchCommit
 from .main_branch_deployment import MainBranchDeployment
 from .main_branch_deployment_live import MainBranchDeploymentLive
 from .main_branch_deployment_state import MainBranchDeploymentState
+from .main_branch_environments_error import MainBranchEnvironmentsError
 from .main_branch_release import MainBranchRelease
 from .main_branch_rerun_request import MainBranchRerunRequest
 from .main_branch_run import MainBranchRun
@@ -368,6 +377,8 @@ __all__ = (
     "ConnectionAuthorizeResponse",
     "CountsByKind",
     "Dashboard",
+    "DeploymentAttempt",
+    "DeploymentAttemptState",
     "DetailsBody",
     "DetailsBodyFormat",
     "DetailsComment",
@@ -375,10 +386,16 @@ __all__ = (
     "DetailsStale",
     "DisconnectGitHubResponse200",
     "DiskCache",
+    "Environment",
+    "EnvironmentDeployment",
+    "EnvironmentDeploymentActor",
+    "Environments",
     "Error",
     "FacetCountsItem",
     "FailedInstallation",
     "FailedJob",
+    "FinishedDeployment",
+    "FinishedDeploymentState",
     "Forge",
     "ForgeApiBucket",
     "ForgeApiBudget",
@@ -457,6 +474,7 @@ __all__ = (
     "MainBranchDeployment",
     "MainBranchDeploymentLive",
     "MainBranchDeploymentState",
+    "MainBranchEnvironmentsError",
     "MainBranches",
     "MainBranchRelease",
     "MainBranchRerunRequest",
