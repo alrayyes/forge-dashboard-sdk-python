@@ -105,6 +105,11 @@ def sync_detailed(
     at the next read. A repository ignored for pull requests or for issues
     has none of that kind. GitHub notifications aren't listed.
 
+    Merging or closing an item here, or a Forgejo delivery that says it
+    was, takes it out of the kept list at once, without asking Forgejo, and
+    `needsYou` is sent on the stream. An item that mentions the account
+    stays, listed for the mention alone.
+
     `forgejo` is `off` when the linked account did not grant
     `read:notification`, and then Forgejo is not asked.
 
@@ -146,6 +151,11 @@ def sync(
     at the next read. A repository ignored for pull requests or for issues
     has none of that kind. GitHub notifications aren't listed.
 
+    Merging or closing an item here, or a Forgejo delivery that says it
+    was, takes it out of the kept list at once, without asking Forgejo, and
+    `needsYou` is sent on the stream. An item that mentions the account
+    stays, listed for the mention alone.
+
     `forgejo` is `off` when the linked account did not grant
     `read:notification`, and then Forgejo is not asked.
 
@@ -181,6 +191,11 @@ async def asyncio_detailed(
     newest first, one entry per item. Read or done on Forgejo, it is gone
     at the next read. A repository ignored for pull requests or for issues
     has none of that kind. GitHub notifications aren't listed.
+
+    Merging or closing an item here, or a Forgejo delivery that says it
+    was, takes it out of the kept list at once, without asking Forgejo, and
+    `needsYou` is sent on the stream. An item that mentions the account
+    stays, listed for the mention alone.
 
     `forgejo` is `off` when the linked account did not grant
     `read:notification`, and then Forgejo is not asked.
@@ -222,6 +237,11 @@ async def asyncio(
     newest first, one entry per item. Read or done on Forgejo, it is gone
     at the next read. A repository ignored for pull requests or for issues
     has none of that kind. GitHub notifications aren't listed.
+
+    Merging or closing an item here, or a Forgejo delivery that says it
+    was, takes it out of the kept list at once, without asking Forgejo, and
+    `needsYou` is sent on the stream. An item that mentions the account
+    stays, listed for the mention alone.
 
     `forgejo` is `off` when the linked account did not grant
     `read:notification`, and then Forgejo is not asked.
