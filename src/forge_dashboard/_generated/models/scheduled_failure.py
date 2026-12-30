@@ -13,6 +13,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.schedule_run import ScheduleRun
   from ..models.scheduled_rerun import ScheduledRerun
 
 
@@ -39,6 +40,12 @@ class ScheduledFailure:
             url (str): The failed run's page on the forge.
             commit (str): The commit the run was on.
             finished_at (datetime.datetime | None): When the run finished, or null when the forge didn't say.
+            last_run_by_hand (None | ScheduleRun): The newest run started by hand (the `workflow_dispatch` event) on
+                the default branch since this run finished, or since a newer
+                failure of the workflow. A passing one doesn't clear the failure: only a scheduled run or a rerun does. It is
+                collected in the background, so it shows up to five minutes later.
+                Null when there is none, or `finishedAt` is null. On Forgejo it is
+                looked for among the workflow's newest 150 runs.
             hidden (bool | Unset): True while this item is hidden. Absent otherwise.
             hidden_until (datetime.datetime | Unset): When the hide ends by itself. Absent when it has no end.
             rerun (ScheduledRerun | Unset): Whether a failed scheduled run can be rerun with POST
@@ -53,6 +60,7 @@ class ScheduledFailure:
     url: str
     commit: str
     finished_at: datetime.datetime | None
+    last_run_by_hand: None | ScheduleRun
     hidden: bool | Unset = UNSET
     hidden_until: datetime.datetime | Unset = UNSET
     rerun: ScheduledRerun | Unset = UNSET
@@ -63,6 +71,7 @@ class ScheduledFailure:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.schedule_run import ScheduleRun # noqa: PLC0415
         from ..models.scheduled_rerun import ScheduledRerun # noqa: PLC0415
         hide_id = self.hide_id
 
@@ -79,6 +88,12 @@ class ScheduledFailure:
             finished_at = self.finished_at.isoformat()
         else:
             finished_at = self.finished_at
+
+        last_run_by_hand: dict[str, Any] | None
+        if isinstance(self.last_run_by_hand, ScheduleRun):
+            last_run_by_hand = self.last_run_by_hand.to_dict()
+        else:
+            last_run_by_hand = self.last_run_by_hand
 
         hidden = self.hidden
 
@@ -100,6 +115,7 @@ class ScheduledFailure:
             "url": url,
             "commit": commit,
             "finishedAt": finished_at,
+            "lastRunByHand": last_run_by_hand,
         })
         if hidden is not UNSET:
             field_dict["hidden"] = hidden
@@ -114,6 +130,7 @@ class ScheduledFailure:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.schedule_run import ScheduleRun # noqa: PLC0415
         from ..models.scheduled_rerun import ScheduledRerun # noqa: PLC0415
         d = dict(src_dict)
         hide_id = d.pop("hideId")
@@ -142,6 +159,24 @@ class ScheduledFailure:
             return cast(datetime.datetime | None, data)
 
         finished_at = _parse_finished_at(d.pop("finishedAt"))
+
+
+        def _parse_last_run_by_hand(data: object) -> None | ScheduleRun:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                last_run_by_hand_type_0 = ScheduleRun.from_dict(data)
+
+
+
+                return last_run_by_hand_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ScheduleRun, data)
+
+        last_run_by_hand = _parse_last_run_by_hand(d.pop("lastRunByHand"))
 
 
         hidden = d.pop("hidden", UNSET)
@@ -173,6 +208,7 @@ class ScheduledFailure:
             url=url,
             commit=commit,
             finished_at=finished_at,
+            last_run_by_hand=last_run_by_hand,
             hidden=hidden,
             hidden_until=hidden_until,
             rerun=rerun,
