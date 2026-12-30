@@ -71,6 +71,8 @@ from .deployment_attempt_state import DeploymentAttemptState
 from .deployment_history import DeploymentHistory
 from .deployment_history_entry import DeploymentHistoryEntry
 from .deployment_history_entry_state import DeploymentHistoryEntryState
+from .deployment_run_checks import DeploymentRunChecks
+from .deployment_run_checks_run import DeploymentRunChecksRun
 from .details_body import DetailsBody
 from .details_body_format import DetailsBodyFormat
 from .details_comment import DetailsComment
@@ -401,6 +403,8 @@ __all__ = (
     "DeploymentHistory",
     "DeploymentHistoryEntry",
     "DeploymentHistoryEntryState",
+    "DeploymentRunChecks",
+    "DeploymentRunChecksRun",
     "DetailsBody",
     "DetailsBodyFormat",
     "DetailsComment",
