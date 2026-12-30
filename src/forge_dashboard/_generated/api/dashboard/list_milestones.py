@@ -161,9 +161,10 @@ def sync_detailed(
 
     The server keeps the list. It reads each repository's milestones from
     the forge once, then keeps them current, so this request never reads a
-    forge. GitHub sends a webhook for a milestone created, edited, closed,
-    reopened or deleted, which is applied as it arrives, and for the issues
-    in it, which moves the counts after a short delay. Forgejo has no
+    forge. A delivery can be lost, so a GitHub repository is also read
+    again every six hours. GitHub sends a webhook for a milestone created,
+    edited, closed, reopened or deleted, which is applied as it arrives,
+    and for the issues in it, which moves the counts after a short delay. Forgejo has no
     webhook for a milestone itself, only for an issue or pull request
     gaining or losing one. Any issue or pull request event of a Forgejo
     repository, and a milestone event, marks its list stale, and the list
@@ -252,9 +253,10 @@ def sync(
 
     The server keeps the list. It reads each repository's milestones from
     the forge once, then keeps them current, so this request never reads a
-    forge. GitHub sends a webhook for a milestone created, edited, closed,
-    reopened or deleted, which is applied as it arrives, and for the issues
-    in it, which moves the counts after a short delay. Forgejo has no
+    forge. A delivery can be lost, so a GitHub repository is also read
+    again every six hours. GitHub sends a webhook for a milestone created,
+    edited, closed, reopened or deleted, which is applied as it arrives,
+    and for the issues in it, which moves the counts after a short delay. Forgejo has no
     webhook for a milestone itself, only for an issue or pull request
     gaining or losing one. Any issue or pull request event of a Forgejo
     repository, and a milestone event, marks its list stale, and the list
@@ -338,9 +340,10 @@ async def asyncio_detailed(
 
     The server keeps the list. It reads each repository's milestones from
     the forge once, then keeps them current, so this request never reads a
-    forge. GitHub sends a webhook for a milestone created, edited, closed,
-    reopened or deleted, which is applied as it arrives, and for the issues
-    in it, which moves the counts after a short delay. Forgejo has no
+    forge. A delivery can be lost, so a GitHub repository is also read
+    again every six hours. GitHub sends a webhook for a milestone created,
+    edited, closed, reopened or deleted, which is applied as it arrives,
+    and for the issues in it, which moves the counts after a short delay. Forgejo has no
     webhook for a milestone itself, only for an issue or pull request
     gaining or losing one. Any issue or pull request event of a Forgejo
     repository, and a milestone event, marks its list stale, and the list
@@ -429,9 +432,10 @@ async def asyncio(
 
     The server keeps the list. It reads each repository's milestones from
     the forge once, then keeps them current, so this request never reads a
-    forge. GitHub sends a webhook for a milestone created, edited, closed,
-    reopened or deleted, which is applied as it arrives, and for the issues
-    in it, which moves the counts after a short delay. Forgejo has no
+    forge. A delivery can be lost, so a GitHub repository is also read
+    again every six hours. GitHub sends a webhook for a milestone created,
+    edited, closed, reopened or deleted, which is applied as it arrives,
+    and for the issues in it, which moves the counts after a short delay. Forgejo has no
     webhook for a milestone itself, only for an issue or pull request
     gaining or losing one. Any issue or pull request event of a Forgejo
     repository, and a milestone event, marks its list stale, and the list

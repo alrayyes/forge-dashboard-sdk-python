@@ -99,6 +99,9 @@ def sync_detailed(
     since the last read, so this request never reads a forge. An issue
     that closed again after a reopen carries its latest close. An issue
     that is open again is gone from the list until it closes once more.
+    One GitHub says was deleted or transferred is gone too. Forgejo sends
+    no delivery for a deleted issue, so one stays until it ages out or the
+    server restarts.
     Anything that closed more than `windowDays` days ago is dropped.
 
     `closeReason` says why an issue closed. GitHub reports `completed` or
@@ -160,6 +163,9 @@ def sync(
     since the last read, so this request never reads a forge. An issue
     that closed again after a reopen carries its latest close. An issue
     that is open again is gone from the list until it closes once more.
+    One GitHub says was deleted or transferred is gone too. Forgejo sends
+    no delivery for a deleted issue, so one stays until it ages out or the
+    server restarts.
     Anything that closed more than `windowDays` days ago is dropped.
 
     `closeReason` says why an issue closed. GitHub reports `completed` or
@@ -216,6 +222,9 @@ async def asyncio_detailed(
     since the last read, so this request never reads a forge. An issue
     that closed again after a reopen carries its latest close. An issue
     that is open again is gone from the list until it closes once more.
+    One GitHub says was deleted or transferred is gone too. Forgejo sends
+    no delivery for a deleted issue, so one stays until it ages out or the
+    server restarts.
     Anything that closed more than `windowDays` days ago is dropped.
 
     `closeReason` says why an issue closed. GitHub reports `completed` or
@@ -277,6 +286,9 @@ async def asyncio(
     since the last read, so this request never reads a forge. An issue
     that closed again after a reopen carries its latest close. An issue
     that is open again is gone from the list until it closes once more.
+    One GitHub says was deleted or transferred is gone too. Forgejo sends
+    no delivery for a deleted issue, so one stays until it ages out or the
+    server restarts.
     Anything that closed more than `windowDays` days ago is dropped.
 
     `closeReason` says why an issue closed. GitHub reports `completed` or
