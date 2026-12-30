@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.schedule_run_status import ScheduleRunStatus
+from ..types import UNSET, Unset
 from typing import cast
 import datetime
 
@@ -31,6 +32,8 @@ class ScheduleRun:
             commit (str):
             started_at (datetime.datetime | None):
             finished_at (datetime.datetime | None):
+            branch (str | Unset): The branch a run by hand ran on, always the default branch. Set on
+                `lastRunByHand` only.
      """
 
     id: int
@@ -39,6 +42,7 @@ class ScheduleRun:
     commit: str
     started_at: datetime.datetime | None
     finished_at: datetime.datetime | None
+    branch: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -66,6 +70,8 @@ class ScheduleRun:
         else:
             finished_at = self.finished_at
 
+        branch = self.branch
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -77,6 +83,8 @@ class ScheduleRun:
             "startedAt": started_at,
             "finishedAt": finished_at,
         })
+        if branch is not UNSET:
+            field_dict["branch"] = branch
 
         return field_dict
 
@@ -132,6 +140,8 @@ class ScheduleRun:
         finished_at = _parse_finished_at(d.pop("finishedAt"))
 
 
+        branch = d.pop("branch", UNSET)
+
         schedule_run = cls(
             id=id,
             status=status,
@@ -139,6 +149,7 @@ class ScheduleRun:
             commit=commit,
             started_at=started_at,
             finished_at=finished_at,
+            branch=branch,
         )
 
 

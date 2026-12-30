@@ -76,13 +76,17 @@ class ScheduledWorkflow:
             run_by_hand (None | RunByHand): Whether to offer a run by hand, with `POST /api/v1/workflows/run`.
                 Set when `missed` is set, or `lastRunStatus` is `none`. Null
                 otherwise.
-            last_run_by_hand (None | ScheduleRun): The newest run started by hand (the `workflow_dispatch` event) since
+            last_run_by_hand (None | ScheduleRun): The newest run started by hand (the `workflow_dispatch` event) on the
+                default branch. With `runByHand` set, it is one since
                 `missed.firstDueAt`, or since `since` when no schedule has run it.
-                It doesn't end a miss: only a scheduled run does. It is collected in
-                the background like `lastRun`, so a run just started shows up to
-                five minutes later. Null when there is none, and whenever
-                `runByHand` is null. A turned off workflow has none. On Forgejo it
-                is looked for among the workflow's newest 150 runs.
+                When there is none and the last scheduled run failed, it is one
+                since that failure, so one started before `missed.firstDueAt` is
+                of the failure and not the miss. On any other row it is one made
+                since the workflow's scheduled run failed. It ends neither a miss
+                nor a failure: only a scheduled run does, or for a failure a rerun.
+                It is collected in the background like `lastRun`, so a run just
+                started shows up to five minutes later. Null when there is none. On
+                Forgejo it is looked for among the workflow's newest 150 runs.
             last_run_reason (ScheduleReason | Unset): Why something isn't known: not read yet, the request budget is spent,
                 the read failed, or the run is further back than the server looks.
      """
