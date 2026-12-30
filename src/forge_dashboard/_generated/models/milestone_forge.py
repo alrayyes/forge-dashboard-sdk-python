@@ -31,11 +31,19 @@ class MilestoneForge:
                 a repository's milestones couldn't be read from it.
             last_read_at (datetime.datetime | Unset): When the server last got milestones from this forge, by reading
                 them or by webhook. Absent when it never has.
+            pushed (bool | Unset): True when this kind of forge can tell the server about every
+                milestone change, so the stream's `milestones` event covers it. It
+                says what the forge is able to do, not that a webhook is set up or
+                working here. False: a change on the forge sends no event until the
+                list is read again, so a client showing the list reads it on a
+                timer. Optional so a client written before it still reads the
+                object; the server always sends it.
      """
 
     forge: Forge
     readable: bool
     last_read_at: datetime.datetime | Unset = UNSET
+    pushed: bool | Unset = UNSET
 
 
 
@@ -50,6 +58,8 @@ class MilestoneForge:
         if not isinstance(self.last_read_at, Unset):
             last_read_at = self.last_read_at.isoformat()
 
+        pushed = self.pushed
+
 
         field_dict: dict[str, Any] = {}
 
@@ -59,6 +69,8 @@ class MilestoneForge:
         })
         if last_read_at is not UNSET:
             field_dict["lastReadAt"] = last_read_at
+        if pushed is not UNSET:
+            field_dict["pushed"] = pushed
 
         return field_dict
 
@@ -84,10 +96,13 @@ class MilestoneForge:
 
 
 
+        pushed = d.pop("pushed", UNSET)
+
         milestone_forge = cls(
             forge=forge,
             readable=readable,
             last_read_at=last_read_at,
+            pushed=pushed,
         )
 
         return milestone_forge
