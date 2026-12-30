@@ -93,7 +93,9 @@ def sync_detailed(
     The list is kept by the server. It grows from `closed` webhook
     deliveries, and by reading only what changed since the last read, so
     this request never reads a forge. One that is open again is gone from
-    the list until it closes once more. Anything that closed more than
+    the list until it closes once more. Forgejo sends no delivery for a
+    deleted pull request, so one stays until it ages out or the server
+    restarts. Anything that closed more than
     `windowDays` days ago is dropped. A repository ignored for pull
     requests, or no longer listed by the dashboard, is left out.
 
@@ -144,7 +146,9 @@ def sync(
     The list is kept by the server. It grows from `closed` webhook
     deliveries, and by reading only what changed since the last read, so
     this request never reads a forge. One that is open again is gone from
-    the list until it closes once more. Anything that closed more than
+    the list until it closes once more. Forgejo sends no delivery for a
+    deleted pull request, so one stays until it ages out or the server
+    restarts. Anything that closed more than
     `windowDays` days ago is dropped. A repository ignored for pull
     requests, or no longer listed by the dashboard, is left out.
 
@@ -190,7 +194,9 @@ async def asyncio_detailed(
     The list is kept by the server. It grows from `closed` webhook
     deliveries, and by reading only what changed since the last read, so
     this request never reads a forge. One that is open again is gone from
-    the list until it closes once more. Anything that closed more than
+    the list until it closes once more. Forgejo sends no delivery for a
+    deleted pull request, so one stays until it ages out or the server
+    restarts. Anything that closed more than
     `windowDays` days ago is dropped. A repository ignored for pull
     requests, or no longer listed by the dashboard, is left out.
 
@@ -241,7 +247,9 @@ async def asyncio(
     The list is kept by the server. It grows from `closed` webhook
     deliveries, and by reading only what changed since the last read, so
     this request never reads a forge. One that is open again is gone from
-    the list until it closes once more. Anything that closed more than
+    the list until it closes once more. Forgejo sends no delivery for a
+    deleted pull request, so one stays until it ages out or the server
+    restarts. Anything that closed more than
     `windowDays` days ago is dropped. A repository ignored for pull
     requests, or no longer listed by the dashboard, is left out.
 
