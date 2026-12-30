@@ -147,7 +147,8 @@ class LinkedPullRequest:
             awaiting_workflow_approval (bool): The same flag as on the pull request itself: true when GitHub is
                 holding a workflow run on the head commit until someone approves
                 it. A client says "waiting for approval" rather than "check
-                failed" while it is true. Always present; false on Forgejo.
+                failed" while it is true and `failingCi` is not. Always present;
+                false on Forgejo.
             checks_incomplete (bool): The same flag as on the pull request itself: true while the forge
                 has not yet listed every check of the head commit, so `checks`
                 counts some of them. A fact only; the client decides how to say it.
@@ -163,6 +164,12 @@ class LinkedPullRequest:
                 is held for approval, and when the forge does not say which waits
                 are queued. `ci` is unchanged beside it. Always sent; a client that
                 may talk to an older server reads a missing one as false.
+            failing_ci (bool | Unset): The same fact as `PullRequest.failingCi`: true when `ci` reads
+                `failure` and the cause isn't only a run held for approval. A
+                client says the failure rather than "waiting for approval" while it
+                is true, even with `awaitingWorkflowApproval` also true. Always
+                sent; a client that may talk to an older server, which can't say,
+                keeps showing the held run.
      """
 
     forge: Forge
@@ -176,6 +183,7 @@ class LinkedPullRequest:
     checks_incomplete: bool
     title: str | Unset = UNSET
     queued_only: bool | Unset = UNSET
+    failing_ci: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -206,6 +214,8 @@ class LinkedPullRequest:
 
         queued_only = self.queued_only
 
+        failing_ci = self.failing_ci
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -224,6 +234,8 @@ class LinkedPullRequest:
             field_dict["title"] = title
         if queued_only is not UNSET:
             field_dict["queuedOnly"] = queued_only
+        if failing_ci is not UNSET:
+            field_dict["failingCi"] = failing_ci
 
         return field_dict
 
@@ -264,6 +276,8 @@ class LinkedPullRequest:
 
         queued_only = d.pop("queuedOnly", UNSET)
 
+        failing_ci = d.pop("failingCi", UNSET)
+
         linked_pull_request = cls(
             forge=forge,
             repo=repo,
@@ -276,6 +290,7 @@ class LinkedPullRequest:
             checks_incomplete=checks_incomplete,
             title=title,
             queued_only=queued_only,
+            failing_ci=failing_ci,
         )
 
 
