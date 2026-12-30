@@ -64,7 +64,9 @@ class ScheduledWorkflow:
                 /api/v1/scheduled-workflows/rerun-checks. Null when no failed run is
                 held, or when lastRun passed and is newer than it: a higher run id,
                 or the same run finished later. An older pass hides nothing.
-            missed (MissedSchedule | None): Set when a run that was due more than two hours ago never started,
+            missed (MissedSchedule | None): Set when a run that was due more than 24 hours ago on GitHub (which
+                starts scheduled runs hours late), or two hours on Forgejo, never
+                started,
                 as of `lastRunReadAt`. Due times since the last scheduled run was
                 made are counted, and none before `since`. A run started by hand,
                 or a rerun, changes nothing. Null otherwise, and always null when
