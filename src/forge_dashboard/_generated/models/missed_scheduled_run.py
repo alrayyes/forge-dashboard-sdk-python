@@ -37,6 +37,9 @@ class MissedScheduledRun:
                 off, as Forgejo doesn't, so the workflow may be. A turned off
                 workflow is never listed.
             last_run_at (datetime.datetime | None): When the last scheduled run was made, null when there never was one.
+            last_run_url (None | str): The forge's page for the last scheduled run that started, the
+                `lastRun.url` of GET /api/v1/scheduled-workflows. Null when there
+                never was one.
             first_due_at (datetime.datetime): The oldest due time no run started for.
             due_count (int): How many times it was due since. Counting stops at 1000, so 1000
                 means that many or more.
@@ -54,6 +57,7 @@ class MissedScheduledRun:
     url: str
     state: MissedScheduledRunState
     last_run_at: datetime.datetime | None
+    last_run_url: None | str
     first_due_at: datetime.datetime
     due_count: int
     hide_id: str
@@ -82,6 +86,9 @@ class MissedScheduledRun:
         else:
             last_run_at = self.last_run_at
 
+        last_run_url: None | str
+        last_run_url = self.last_run_url
+
         first_due_at = self.first_due_at.isoformat()
 
         due_count = self.due_count
@@ -105,6 +112,7 @@ class MissedScheduledRun:
             "url": url,
             "state": state,
             "lastRunAt": last_run_at,
+            "lastRunUrl": last_run_url,
             "firstDueAt": first_due_at,
             "dueCount": due_count,
             "hideId": hide_id,
@@ -152,6 +160,14 @@ class MissedScheduledRun:
         last_run_at = _parse_last_run_at(d.pop("lastRunAt"))
 
 
+        def _parse_last_run_url(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        last_run_url = _parse_last_run_url(d.pop("lastRunUrl"))
+
+
         first_due_at = datetime.datetime.fromisoformat(d.pop("firstDueAt"))
 
 
@@ -184,6 +200,7 @@ class MissedScheduledRun:
             url=url,
             state=state,
             last_run_at=last_run_at,
+            last_run_url=last_run_url,
             first_due_at=first_due_at,
             due_count=due_count,
             hide_id=hide_id,
