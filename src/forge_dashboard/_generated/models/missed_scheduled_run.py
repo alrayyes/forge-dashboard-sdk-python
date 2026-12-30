@@ -15,6 +15,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.run_by_hand import RunByHand
+  from ..models.schedule_run import ScheduleRun
 
 
 
@@ -48,6 +49,10 @@ class MissedScheduledRun:
                 next scheduled run starts. Send it back as it is, and don't read
                 anything into it.
             run_by_hand (RunByHand):
+            last_run_by_hand (None | ScheduleRun): The newest run started by hand since `firstDueAt`, the
+                `lastRunByHand` of GET /api/v1/scheduled-workflows. A run just
+                started shows up to five minutes later. Null when there is none. It
+                doesn't end the miss.
             hidden (bool | Unset): True while this item is hidden. Absent otherwise.
             hidden_until (datetime.datetime | Unset): When the hide ends by itself. Absent when it has no end.
      """
@@ -62,6 +67,7 @@ class MissedScheduledRun:
     due_count: int
     hide_id: str
     run_by_hand: RunByHand
+    last_run_by_hand: None | ScheduleRun
     hidden: bool | Unset = UNSET
     hidden_until: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -72,6 +78,7 @@ class MissedScheduledRun:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.run_by_hand import RunByHand # noqa: PLC0415
+        from ..models.schedule_run import ScheduleRun # noqa: PLC0415
         workflow = self.workflow
 
         name = self.name
@@ -97,6 +104,12 @@ class MissedScheduledRun:
 
         run_by_hand = self.run_by_hand.to_dict()
 
+        last_run_by_hand: dict[str, Any] | None
+        if isinstance(self.last_run_by_hand, ScheduleRun):
+            last_run_by_hand = self.last_run_by_hand.to_dict()
+        else:
+            last_run_by_hand = self.last_run_by_hand
+
         hidden = self.hidden
 
         hidden_until: str | Unset = UNSET
@@ -117,6 +130,7 @@ class MissedScheduledRun:
             "dueCount": due_count,
             "hideId": hide_id,
             "runByHand": run_by_hand,
+            "lastRunByHand": last_run_by_hand,
         })
         if hidden is not UNSET:
             field_dict["hidden"] = hidden
@@ -130,6 +144,7 @@ class MissedScheduledRun:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.run_by_hand import RunByHand # noqa: PLC0415
+        from ..models.schedule_run import ScheduleRun # noqa: PLC0415
         d = dict(src_dict)
         workflow = d.pop("workflow")
 
@@ -182,6 +197,24 @@ class MissedScheduledRun:
 
 
 
+        def _parse_last_run_by_hand(data: object) -> None | ScheduleRun:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                last_run_by_hand_type_0 = ScheduleRun.from_dict(data)
+
+
+
+                return last_run_by_hand_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ScheduleRun, data)
+
+        last_run_by_hand = _parse_last_run_by_hand(d.pop("lastRunByHand"))
+
+
         hidden = d.pop("hidden", UNSET)
 
         _hidden_until = d.pop("hiddenUntil", UNSET)
@@ -205,6 +238,7 @@ class MissedScheduledRun:
             due_count=due_count,
             hide_id=hide_id,
             run_by_hand=run_by_hand,
+            last_run_by_hand=last_run_by_hand,
             hidden=hidden,
             hidden_until=hidden_until,
         )
