@@ -62,7 +62,6 @@ from .closed_pull_requests import ClosedPullRequests
 from .closing_issue import ClosingIssue
 from .closing_issue_kind import ClosingIssueKind
 from .connected_forge import ConnectedForge
-from .connection_authorize_response import ConnectionAuthorizeResponse
 from .counts_by_kind import CountsByKind
 from .dashboard import Dashboard
 from .deployment_attempt import DeploymentAttempt
@@ -78,7 +77,6 @@ from .details_body_format import DetailsBodyFormat
 from .details_comment import DetailsComment
 from .details_comment_format import DetailsCommentFormat
 from .details_stale import DetailsStale
-from .disconnect_git_hub_response_200 import DisconnectGitHubResponse200
 from .disk_cache import DiskCache
 from .environment import Environment
 from .environment_deployment import EnvironmentDeployment
@@ -132,8 +130,6 @@ from .git_hub_app_webhook import GitHubAppWebhook
 from .hidden_draft_counts import HiddenDraftCounts
 from .hidden_drafts_by_kind import HiddenDraftsByKind
 from .inactive_schedule import InactiveSchedule
-from .installation_show_request import InstallationShowRequest
-from .installation_show_response import InstallationShowResponse
 from .issue import Issue
 from .issue_action_request import IssueActionRequest
 from .issue_close_request import IssueCloseRequest
@@ -316,7 +312,6 @@ from .shipped_release import ShippedRelease
 from .sign_in_return_to import SignInReturnTo
 from .stack_position import StackPosition
 from .stack_ref import StackRef
-from .start_git_hub_connection_request import StartGitHubConnectionRequest
 from .status import Status
 from .status_phase import StatusPhase
 from .sub_issue_progress import SubIssueProgress
@@ -394,7 +389,6 @@ __all__ = (
     "ClosingIssue",
     "ClosingIssueKind",
     "ConnectedForge",
-    "ConnectionAuthorizeResponse",
     "CountsByKind",
     "Dashboard",
     "DeploymentAttempt",
@@ -410,7 +404,6 @@ __all__ = (
     "DetailsComment",
     "DetailsCommentFormat",
     "DetailsStale",
-    "DisconnectGitHubResponse200",
     "DiskCache",
     "Environment",
     "EnvironmentDeployment",
@@ -464,8 +457,6 @@ __all__ = (
     "HiddenDraftCounts",
     "HiddenDraftsByKind",
     "InactiveSchedule",
-    "InstallationShowRequest",
-    "InstallationShowResponse",
     "Issue",
     "IssueActionRequest",
     "IssueCloseRequest",
@@ -648,7 +639,6 @@ __all__ = (
     "SignInReturnTo",
     "StackPosition",
     "StackRef",
-    "StartGitHubConnectionRequest",
     "Status",
     "StatusPhase",
     "SubIssueProgress",
