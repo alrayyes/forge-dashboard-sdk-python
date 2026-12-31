@@ -28,7 +28,10 @@ T = TypeVar("T", bound="MissedScheduledRun")
 @_attrs_define
 class MissedScheduledRun:
     """ A scheduled workflow that has stopped starting runs: the same finding as
-    `missed` on GET /api/v1/scheduled-workflows. No notification is sent.
+    `missed` on GET /api/v1/scheduled-workflows. One is left out, and out
+    of the needs-you counts, once the newest run by hand on the default
+    branch since `firstDueAt` has passed, though the schedule still hasn't
+    fired. No notification is sent.
 
         Attributes:
             workflow (str): The workflow's file name, such as "nightly.yml".
@@ -52,7 +55,7 @@ class MissedScheduledRun:
             last_run_by_hand (None | ScheduleRun): The newest run started by hand on the default branch since
                 `firstDueAt`, the `lastRunByHand` of GET /api/v1/scheduled-workflows. A run just
                 started shows up to five minutes later. Null when there is none. It
-                doesn't end the miss.
+                doesn't end the miss. A passing one takes the line off this list.
             hidden (bool | Unset): True while this item is hidden. Absent otherwise.
             hidden_until (datetime.datetime | Unset): When the hide ends by itself. Absent when it has no end.
      """
