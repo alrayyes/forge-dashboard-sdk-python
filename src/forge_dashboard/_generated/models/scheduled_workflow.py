@@ -84,6 +84,8 @@ class ScheduledWorkflow:
                 of the failure and not the miss. On any other row it is one made
                 since the workflow's scheduled run failed. It ends neither a miss
                 nor a failure: only a scheduled run does, or for a failure a rerun.
+                A passing one since `missed.firstDueAt` takes the workflow off
+                `missedSchedules` on GET /api/v1/main-branches.
                 It is collected in the background like `lastRun`, so a run just
                 started shows up to five minutes later. Null when there is none. On
                 Forgejo it is looked for among the workflow's newest 150 runs.

@@ -222,7 +222,8 @@ class MainBranch:
                 starting
                 runs, ordered by workflow. It goes by the last read of the
                 workflow's newest scheduled run, so it costs no forge request of its
-                own. Absent when there are none.
+                own. One whose newest run by hand since the miss passed is left out.
+                Absent when there are none.
             inactive_schedules (list[InactiveSchedule] | Unset): Each scheduled workflow of the repository that GitHub
                 turned off
                 for inactivity, ordered by workflow. One turned off by hand, or in a
