@@ -324,6 +324,7 @@ from .webhook_ensure_request import WebhookEnsureRequest
 from .webhook_fact_comparison import WebhookFactComparison
 from .webhook_fact_field_difference import WebhookFactFieldDifference
 from .webhook_fact_stats import WebhookFactStats
+from .webhook_fact_subset_count import WebhookFactSubsetCount
 from .workflow_input import WorkflowInput
 
 __all__ = (
@@ -651,5 +652,6 @@ __all__ = (
     "WebhookFactComparison",
     "WebhookFactFieldDifference",
     "WebhookFactStats",
+    "WebhookFactSubsetCount",
     "WorkflowInput",
 )
