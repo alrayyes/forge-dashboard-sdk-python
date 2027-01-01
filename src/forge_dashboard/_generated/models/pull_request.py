@@ -424,6 +424,11 @@ class PullRequest:
             merge_queue_place (MergeQueuePlace | Unset): A pull request's place in its GitHub merge queue, or why it left
                 the
                 queue without merging. Absent on every other pull request.
+            auto_rebase_requested_at (datetime.datetime | Unset): When the auto-update pass last asked Dependabot to rebase
+                this pull
+                request. Present while it is still behind and nothing has been
+                pushed since. Held in memory per account: a server restart forgets
+                it.
             bot_request (BotRequest | None | Unset): A Dependabot or Renovate rebase asked for through this app and not
                 settled yet, or null. The server keeps it, so a reload during the
                 wait still shows it, and moves it along on every snapshot that
@@ -663,6 +668,7 @@ class PullRequest:
     conflict_confirmed: bool | Unset = UNSET
     conflict_files: list[str] | Unset = UNSET
     merge_queue_place: MergeQueuePlace | Unset = UNSET
+    auto_rebase_requested_at: datetime.datetime | Unset = UNSET
     bot_request: BotRequest | None | Unset = UNSET
     update_request: None | Unset | UpdateRequest = UNSET
     queued: None | QueuedAction | Unset = UNSET
@@ -879,6 +885,10 @@ class PullRequest:
         if not isinstance(self.merge_queue_place, Unset):
             merge_queue_place = self.merge_queue_place.to_dict()
 
+        auto_rebase_requested_at: str | Unset = UNSET
+        if not isinstance(self.auto_rebase_requested_at, Unset):
+            auto_rebase_requested_at = self.auto_rebase_requested_at.isoformat()
+
         bot_request: dict[str, Any] | None | Unset
         if isinstance(self.bot_request, Unset):
             bot_request = UNSET
@@ -1031,6 +1041,8 @@ class PullRequest:
             field_dict["conflictFiles"] = conflict_files
         if merge_queue_place is not UNSET:
             field_dict["mergeQueuePlace"] = merge_queue_place
+        if auto_rebase_requested_at is not UNSET:
+            field_dict["autoRebaseRequestedAt"] = auto_rebase_requested_at
         if bot_request is not UNSET:
             field_dict["botRequest"] = bot_request
         if update_request is not UNSET:
@@ -1364,6 +1376,16 @@ class PullRequest:
 
 
 
+        _auto_rebase_requested_at = d.pop("autoRebaseRequestedAt", UNSET)
+        auto_rebase_requested_at: datetime.datetime | Unset
+        if isinstance(_auto_rebase_requested_at,  Unset):
+            auto_rebase_requested_at = UNSET
+        else:
+            auto_rebase_requested_at = datetime.datetime.fromisoformat(_auto_rebase_requested_at)
+
+
+
+
         def _parse_bot_request(data: object) -> BotRequest | None | Unset:
             if data is None:
                 return data
@@ -1578,6 +1600,7 @@ class PullRequest:
             conflict_confirmed=conflict_confirmed,
             conflict_files=conflict_files,
             merge_queue_place=merge_queue_place,
+            auto_rebase_requested_at=auto_rebase_requested_at,
             bot_request=bot_request,
             update_request=update_request,
             queued=queued,
