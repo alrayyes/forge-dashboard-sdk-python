@@ -32,8 +32,8 @@ class WebhookFactComparison:
             kind (str): The kind of fact. Open-ended, so a new kind is not a breaking change; today `check`, `push`,
                 `review`, `comment`, `issueComment`, `release`, `releaseRemoved`, `advisory`, `branchRule`, `ruleset`,
                 `visibility`, `archived`, `pullRequestClosed`, `pullRequestMerged`, `pullRequestReopened`, `pullRequestLabels`,
-                `pullRequestTitle`, `issueClosed`, `issueReopened`, `issueLabels`, `issueTitle` and `commentList`. The last
-                counts full reads of a thread set against the comments held from deliveries.
+                `pullRequestTitle`, `issueClosed`, `issueReopened`, `issueLabels`, `issueTitle`, `reviewThread` and
+                `commentList`. The last counts full reads of a thread set against the comments held from deliveries.
             agreed (int): Comparisons where the read said what the fact said.
             differed (int): Comparisons where it did not.
             differed_fields (list[WebhookFactFieldDifference]): The fields that differed, ordered by name. Empty when none
