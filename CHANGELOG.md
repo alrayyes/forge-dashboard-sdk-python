@@ -1,5 +1,12 @@
 # Changelog
 
+## [37.0.5](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v37.0.4...v37.0.5) (2027-01-02)
+
+
+### Bug Fixes
+
+* bump the minor-and-patch group across 1 directory with 7 updates ([#1311](https://github.com/alrayyes/forge-dashboard-sdk-python/issues/1311)) ([c2d5f3b](https://github.com/alrayyes/forge-dashboard-sdk-python/commit/c2d5f3b117848125fb46a0262f898dc5e13ba7d7))
+
 ## [37.0.4](https://github.com/alrayyes/forge-dashboard-sdk-python/compare/v37.0.3...v37.0.4) (2027-01-01)
 
 
