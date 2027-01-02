@@ -378,8 +378,9 @@ class PullRequest:
                 hidden: what the "behind the base branch" chip lists. Always
                 present.
             nav_behind (bool): True when this pull request is in its page's `behindBase` nav
-                count: behind its base branch with something left to merge, CI not
-                failing, not a draft, not hidden. Always present.
+                count: behind its base branch with something left to merge, not in
+                conflict with it, CI not failing, not a draft, not hidden. Always
+                present.
             nav_conflict (bool): True when this pull request is in its page's `inConflict` nav
                 count: in conflict with its base branch at any CI state, not a
                 draft, not hidden. Always present.
